@@ -128,8 +128,8 @@ module.exports = class extends Npm {
     }
     await assert.rejects(invoke(['--registry=https://example.com/']), error => error.code === 1 && /用法/.test(error.stderr));
     assert.equal(requests.length, 0);
-    await truncate(filename, 200_000_001);
-    await assert.rejects(invoke([]), error => error.code === 1 && /200 MB/.test(error.stderr));
+    await truncate(filename, 210_000_001);
+    await assert.rejects(invoke([]), error => error.code === 1 && /210 MB/.test(error.stderr));
     assert.equal(requests.length, 0, '超过项目体积预算时不上传或索取网页验证');
   } finally {
     await new Promise(resolve => server.close(resolve));

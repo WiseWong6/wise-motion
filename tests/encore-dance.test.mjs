@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import {JSDOM} from 'jsdom';
 import {environment,data,frameMarkup} from './helpers.mjs';
-const source='/Users/wisewong/Documents/Developer/scenes/未完成/singintherain-encore/app/';
+const source='/Users/wisewong/Documents/Developer/scenes/unfinished/singintherain-encore/app/';
 const clips=[['hook',0,3.81],['tap',4.678,9.373],['flight',9.373,13.064],['tip',13.064,17],['roll',17,20.752],['shed',20.752,24.543]];
 // 用原画布绘制记录线条；逐条比较，包含遮挡后的伞骨、水花、倒影与历史尾迹。
 let lines=[],path='',state={transform:'',globalAlpha:1},stack=[];

@@ -100,6 +100,12 @@ for (const e of data.effects) {
   }
   files.add(e.source.path);
 }
+// 自带绘制文件的示例（挂在已有条目下的新画面）也要载入，下面才核对得了绘制入口与登记一一对应；
+// 放在各条目自己的绘制文件之后，保持原有加载顺序。
+for(const e of data.effects)for(const variant of e.variants||[]){
+  for(const dependency of variant.source?.dependencies||[])files.add(dependency);
+  if(variant.source?.path)files.add(variant.source.path);
+}
 const factories = {}; const context = vm.createContext({MotionFactories: factories});
 for (const file of files) vm.runInContext(await read(file), context, {filename:file});
 const drawings=data.effects.flatMap(e=>[resolveEffect(e),...(e.variants||[]).map(v=>resolveEffect(e,v.id))]);
@@ -182,7 +188,8 @@ const extractSources=(await readdir(path.join(root,'catalog/remotion/reel-extrac
 const legoSources=(await readdir(path.join(root,'catalog/remotion/lego-kingdom'))).filter(name=>/\.(jsx|js|mjs)$/.test(name)).map(name=>'catalog/remotion/lego-kingdom/'+name);
 const reviewSources=(await readdir(path.join(root,'catalog/remotion/deepseek-review'))).filter(name=>/\.(tsx?|jsx?|mjs)$/.test(name)).map(name=>'catalog/remotion/deepseek-review/'+name);
 const knowledgeSources=(await readdir(path.join(root,'catalog/remotion/knowledge-video'))).filter(name=>/\.(jsx?|mjs)$/.test(name)).map(name=>'catalog/remotion/knowledge-video/'+name);
-const ownFiles = [...knowledgeSources,...extractSources,...legoSources,...reviewSources,'catalog/runtime.js','catalog/history-runtime.js','catalog/history.css','catalog/export.js','catalog/dropdown.js','catalog/matching.js','catalog/app.js','catalog/app.css','catalog/frame.css','catalog/scenes.css','catalog/book-controls.js','catalog/book-controls.css','catalog/composition-controls.js','catalog/related-preview.js', ...files];
+const intakeSources=(await readdir(path.join(root,'catalog/remotion/intake-20261203'),{recursive:true})).filter(name=>/\.(jsx?|mjs)$/.test(name)).map(name=>'catalog/remotion/intake-20261203/'+name);
+const ownFiles = [...knowledgeSources,...intakeSources,...extractSources,...legoSources,...reviewSources,'catalog/runtime.js','catalog/history-runtime.js','catalog/history.css','catalog/export.js','catalog/dropdown.js','catalog/matching.js','catalog/app.js','catalog/app.css','catalog/frame.css','catalog/source-han-sans.css','catalog/scenes.css','catalog/book-controls.js','catalog/book-controls.css','catalog/composition-controls.js','catalog/related-preview.js', ...files];
 for (const file of ownFiles) {
   const content = await read(file);
   assert.ok(!/\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bimport\s*\(|@import\s|url\(\s*["']?(?:https?:|\/\/)/.test(content), '运行时有联网或模块依赖：' + file);

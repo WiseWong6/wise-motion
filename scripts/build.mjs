@@ -15,9 +15,14 @@ const {buildReviewMotion} = await import('./build-review-motion.mjs');
 await buildReviewMotion(checking);
 const {buildKnowledgeMotion} = await import('./build-knowledge-motion.mjs');
 await buildKnowledgeMotion(checking);
+const {buildIntakeMotion} = await import('./build-intake-motion.mjs');
+await buildIntakeMotion(checking);
 const {spawnSync}=await import('node:child_process');
 const sceneImages=spawnSync(process.execPath,[path.join(root,'scripts/build-scene-images.mjs'),...(checking?['--check']:[])],{encoding:'utf8'});
 if(sceneImages.status!==0)throw new Error(sceneImages.stderr||sceneImages.stdout||'原图片封装生成失败');
+// 思源黑体分段登记：目录会显示的文字或字体文件变了才重建，否则只核对摘要（核对不需要 fontTools）。
+const fontSegments=spawnSync('python3',[path.join(root,'scripts/build-font-segments.py'),...(checking?['--check']:[])],{encoding:'utf8'});
+if(fontSegments.status!==0)throw new Error(fontSegments.stderr||fontSegments.stdout||'思源黑体分段登记生成失败');
 async function output(relative, content) {
   const target = path.join(root, relative);
   if (checking) {
@@ -61,7 +66,8 @@ const sharedImageCopy = `Object.defineProperty(globalThis.MotionRemotionSources,
 await output('catalog/remotion-sources.js', '/* Generated from registered Remotion source files. Apache-2.0. */\nglobalThis.MotionRemotionSources = ' + JSON.stringify(remotionFiles).replace(/</g, '\\u003c') + ';\n' + sharedImageCopy);
 const {describe} = createRequire(import.meta.url)('../catalog/matching.js');
 await mkdir(path.join(root, 'references/effects'), {recursive: true});
-// 重复的长说明只写一份字符串；对象与数组仍各自创建，保持目录数据和可编辑性。
+// 重复的长说明只写一份字符串；整块相同的对象或数组（同一作品的工程清单、来源记录等）写成一份模板，
+// 每处调用各自新建，目录里的对象与数组仍互不共享，保持目录数据和可编辑性。
 function browserRegistrySource(registry) {
   const counts=new Map();
   function count(value) {
@@ -71,13 +77,40 @@ function browserRegistrySource(registry) {
   count(registry);
   const shared=new Map();
   for(const [value,n] of counts)if(n>1&&(n-1)*Buffer.byteLength(JSON.stringify(value))>n*6+12)shared.set(value,'$'+shared.size.toString(36));
-  function serialize(value) {
+  const texts=new Map();
+  function literal(value) {
     if(typeof value==='string')return shared.get(value)||JSON.stringify(value);
-    if(Array.isArray(value))return '['+value.map(serialize).join(',')+']';
-    if(value&&typeof value==='object')return '{'+Object.entries(value).map(([key,item])=>JSON.stringify(key)+':'+serialize(item)).join(',')+'}';
+    if(Array.isArray(value)||value&&typeof value==='object') {
+      if(!texts.has(value))texts.set(value,Array.isArray(value)?'['+value.map(literal).join(',')+']':'{'+Object.entries(value).map(([key,item])=>JSON.stringify(key)+':'+literal(item)).join(',')+'}');
+      return texts.get(value);
+    }
     return JSON.stringify(value);
   }
-  return '(function(){const '+[...shared].map(([value,name])=>name+'='+JSON.stringify(value)).join(',')+';\nglobalThis.MotionRegistry = '+serialize(registry)+';})();\n';
+  function tally(value) {
+    if(!value||typeof value!=='object')return;
+    const text=literal(value);
+    if(text.length>60)repeats.set(text,(repeats.get(text)||0)+1);
+    for(const item of Object.values(value))tally(item);
+  }
+  const repeats=new Map();
+  tally(registry);
+  const templates=new Map();
+  function serialize(value) {
+    if(typeof value==='string')return shared.get(value)||JSON.stringify(value);
+    if(Array.isArray(value)||value&&typeof value==='object') {
+      const text=literal(value),n=repeats.get(text)||0;
+      // 引用处按次数摊薄后仍比重复写省才立模板；模板里的内容就是这段文字，不再引用别的模板。
+      if(n>1&&(n-2)*Buffer.byteLength(text)>n*6+8) {
+        if(!templates.has(text))templates.set(text,'$'+(shared.size+templates.size).toString(36));
+        return templates.get(text)+'()';
+      }
+      return Array.isArray(value)?'['+value.map(serialize).join(',')+']':'{'+Object.entries(value).map(([key,item])=>JSON.stringify(key)+':'+serialize(item)).join(',')+'}';
+    }
+    return JSON.stringify(value);
+  }
+  const body=serialize(registry);
+  const constants=[...shared].map(([value,name])=>name+'='+JSON.stringify(value)).concat([...templates].map(([text,name])=>name+'=()=>('+text+')'));
+  return '(function(){const '+constants.join(',')+';\nglobalThis.MotionRegistry = '+body+';})();\n';
 }
 await output('catalog/registry-data.js', '/* 自动生成自 registry.json；请修改权威定义后运行 node scripts/build.mjs。Apache-2.0 */\n' + browserRegistrySource(registry));
 // 首屏三个页签数量从正式目录生成。

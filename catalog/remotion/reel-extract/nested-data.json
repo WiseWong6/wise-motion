@@ -535,7 +535,7 @@
           "catalog/effects/scene-letter-images.js"
         ],
         "assets": [
-          "catalog/assets/scene-sources/letter/素材来源.md",
+          "catalog/assets/scene-sources/letter/asset-source.md",
           "catalog/assets/scene-sources/letter/galaxy-sky.webp",
           "catalog/assets/scene-sources/letter/fonts/OFL-MaShanZheng.txt",
           "catalog/fonts/LXGWWenKai-Regular.woff2",

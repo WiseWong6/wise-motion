@@ -6,7 +6,9 @@ import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {environment,data} from './helpers.mjs';
 
-const record=JSON.parse(await readFile(new URL('../../../state/wise-motion/kimi-illustrations-20261002/extraction.json',import.meta.url),'utf8'));
+// 私有提取记录只留在收录时的本机；没有它无法对照原作，显式跳过而不是当作通过。
+const record=await readFile(new URL('../../../state/wise-motion/kimi-illustrations-20261002/extraction.json',import.meta.url),'utf8').then(JSON.parse,error=>{if(error.code!=='ENOENT')throw error;});
+const local={skip:!record&&'本机没有收录时的私有提取记录'};
 const source=file=>readFile(record.source_root+file,'utf8');
 const near=(a,b,label)=>assert.ok(Math.abs(Number(a)-Number(b))<1e-8,`${label}: ${a} / ${b}`);
 const nums=n=>n.getAttribute('transform').match(/-?(?:\d*\.)?\d+(?:e[+-]?\d+)?/gi).map(Number);
@@ -17,7 +19,7 @@ async function original(extra={}){
   return c;
 }
 
-test('Kimi 插画提取保持原工程只读，八项来源可追溯，已有点阵与纸卷不重复',async()=>{
+test('Kimi 插画提取保持原工程只读，八项来源可追溯，已有点阵与纸卷不重复',local,async()=>{
   for(const [file,expected] of Object.entries(record.source_files)){
     const bytes=await readFile(record.source_root+file);
     assert.equal(bytes.length,expected.bytes,file);
@@ -33,7 +35,7 @@ test('Kimi 插画提取保持原工程只读，八项来源可追溯，已有点
   assert.ok(record.omitted.some(v=>v.source.endsWith('s7_logo.html')));
 });
 
-test('月相卡由原绘图程序核对：二十六个月坑、月相弧线与渐变参数保持',async()=>{
+test('月相卡由原绘图程序核对：二十六个月坑、月相弧线与渐变参数保持',local,async()=>{
   const arcs=[],fills=[],gradients=[];let arc;
   const ctx={save(){},restore(){},translate(){},rotate(){},fillRect(){},beginPath(){},
     arc(...a){arc=a;arcs.push(a);},fill(){fills.push({arc,color:this.fillStyle});},fillText(){},
@@ -56,7 +58,7 @@ test('月相卡由原绘图程序核对：二十六个月坑、月相弧线与�
   }finally{env.close();}
 });
 
-test('手绘图卡用原固定种子生成九个点，双笔、网格和峰值标记保持',async()=>{
+test('手绘图卡用原固定种子生成九个点，双笔、网格和峰值标记保持',local,async()=>{
   const html=await source('scenes/s4_multimodal.html'),c=await original({chartPts:[]});
   vm.runInContext('const {clamp}=ANIM;'+html.slice(html.indexOf('const RC = ANIM.rng(77)'),html.indexOf('// 各卡"细节点"')),c);
   const pts=c.chartPts,env=await environment();
@@ -71,7 +73,7 @@ test('手绘图卡用原固定种子生成九个点，双笔、网格和峰值�
   }finally{env.close();}
 });
 
-test('档案盒对照原文件浮出程序，保留左缘开盖、七条轨迹与四加三终态',async()=>{
+test('档案盒对照原文件浮出程序，保留左缘开盖、七条轨迹与四加三终态',local,async()=>{
   const html=await source('scenes/s6_open.html'),calls=[];
   const ctx={save(){},restore(){},translate(...args){calls.push(['translate',...args]);},rotate(...args){calls.push(['rotate',...args]);},scale(...args){calls.push(['scale',...args]);},beginPath(){},arc(){},fill(){},fillText(){}};
   const c=await original({BOX:{cx:900,cy:700,w:560,h:300},CHIP:{w:264,h:74,gap:24},GRID_CX:1230,ROW_Y:[210,300],N_CHIPS:7,chipTargets:[],chipSeeds:[],ctx,PROPS:{withShadow(c,f){f();}},PAPER:{roundRect(){}}});
@@ -94,7 +96,7 @@ test('档案盒对照原文件浮出程序，保留左缘开盖、七条轨迹�
   }finally{env.close();}
 });
 
-test('八项 Kimi 插画可反复定位，双实例标识独立，物件原色不跟随目录主题改变',async()=>{
+test('八项 Kimi 插画可反复定位，双实例标识独立，物件原色不跟随目录主题改变',local,async()=>{
   const env=await environment();
   try{
     const d=env.w.document,root=d.getElementById('root'),other=d.createElement('div');root.after(other);

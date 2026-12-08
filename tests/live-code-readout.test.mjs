@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {runInNewContext} from 'node:vm';
 import {createRequire} from 'node:module';
 import {history,state} from '../scripts/history.mjs';
+import {readHistorySource} from './history-sources.mjs';
 import {environment,data,sourceDefinition} from './helpers.mjs';
 
 const effect=data.effects.find(e=>e.id==='live-code-readout');
@@ -20,11 +21,11 @@ test('代码窗口纳入数据分类、旧名称可找到新动作，原工程�
   assert.ok(historical.excluded.some(r=>r.id==='promo-live-readout'));
   assert.ok(!historical.recipes.some(r=>r.history_id==='promo-live-readout'));
   assert.equal(migration.effect,effect.id);
-  for(const source of migration.files)assert.equal(createHash('sha256').update(await readFile(source.file)).digest('hex'),source.sha256);
+  for(const source of migration.files)assert.equal(createHash('sha256').update(await readHistorySource(source)).digest('hex'),source.sha256);
 });
 
 test('代码内容、逐字时序和高亮与原作一致，读数与进度条采用原作传给形变程序的同帧参数',async()=>{
-  const source=await readFile(migration.files[0].file,'utf8');
+  const source=await readHistorySource(migration.files[0],'utf8');
   const math=source.slice(source.indexOf('const clamp ='),source.indexOf('function mulberry32'));
   const scene=source.slice(source.indexOf('const SDF_CODE ='),source.indexOf('// ===',source.indexOf('function scene4')));
   let frame;

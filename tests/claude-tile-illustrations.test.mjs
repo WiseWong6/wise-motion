@@ -7,20 +7,22 @@ import vm from 'node:vm';
 import {JSDOM} from 'jsdom';
 import {environment,data,frameMarkup} from './helpers.mjs';
 
-const record=JSON.parse(await readFile(new URL('../../../state/wise-motion/claude-tile-illustrations-20261002/extraction.json',import.meta.url),'utf8'));
-const source=await readFile(record.source_root+'main.js','utf8');
+// 私有提取记录只留在收录时的本机；没有它无法对照原作，显式跳过而不是当作通过。
+const record=await readFile(new URL('../../../state/wise-motion/claude-tile-illustrations-20261002/extraction.json',import.meta.url),'utf8').then(JSON.parse,error=>{if(error.code!=='ENOENT')throw error;});
+const local={skip:!record&&'本机没有收录时的私有提取记录'};
+const source=record?await readFile(record.source_root+'main.js','utf8'):'';
 const moduleSource=await readFile(new URL('../catalog/effects/claude-tile-illustrations.js',import.meta.url),'utf8');
 const slugs=['lissajous','wireframe','flow-field','pendulum-wave','phyllotaxis','kick-rings','spectrum','warp','sine-grid','fractal-tree','glyph-rain','hex-pulse','orbits','terrain','plexus','frame-counter'];
 const ids=slugs.map(s=>'claude-'+s+'-illustration');
 const definitions=ids.map(id=>data.effects.find(e=>e.id===id));
 const original=vm.createContext({window:{},location:{search:''},URLSearchParams});
-vm.runInContext(await readFile(record.source_root+'build/audio_data.js','utf8'),original);
+vm.runInContext(record?await readFile(record.source_root+'build/audio_data.js','utf8'):'',original);
 const tiles=source.slice(source.indexOf('const TILES = ['),source.indexOf('function scene6('));
-vm.runInContext(source.slice(0,source.indexOf('const cv ='))+
+if(record)vm.runInContext(source.slice(0,source.indexOf('const cv ='))+
   source.slice(source.indexOf('const clamp ='),source.indexOf('// ---------- global fx envelopes'))+
   source.slice(source.indexOf('const GLYPHS ='),source.indexOf('function scramble('))+
   tiles+'\nthis.tiles=TILES;',original);
-const audio=JSON.parse(JSON.stringify(original.window.AUDIO));
+const audio=original.window.AUDIO&&JSON.parse(JSON.stringify(original.window.AUDIO));
 const near=(a,b,label)=>assert.ok(Number.isFinite(Number(a))&&Math.abs(Number(a)-Number(b))<1e-8,`${label}: ${a} / ${b}`);
 const number=(n,key)=>{assert.ok(n.hasAttribute(key),key+' 缺失');return Number(n.getAttribute(key));};
 const numbers=d=>(d.match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi)||[]).map(Number);
@@ -84,7 +86,7 @@ function compareDrawing(node,expected,label){
   }
 }
 
-test('十六项算法插画来源可追溯，原绘制函数与声音取样完整保留',async()=>{
+test('十六项算法插画来源可追溯，原绘制函数与声音取样完整保留',local,async()=>{
   assert.deepEqual(record.entries.map(e=>e.id),ids);
   for(const [file,expected] of Object.entries(record.source_files)){
     const bytes=await readFile(record.source_root+file);
@@ -106,7 +108,7 @@ test('十六项算法插画来源可追溯，原绘制函数与声音取样完�
   });
 });
 
-test('全部十六项按原函数核对每条绘图命令，字形、帧数、噪声与音频柱保持',async()=>{
+test('全部十六项按原函数核对每条绘图命令，字形、帧数、噪声与音频柱保持',local,async()=>{
   const env=await environment();
   try{
     const root=env.w.document.getElementById('root');
@@ -130,7 +132,7 @@ test('全部十六项按原函数核对每条绘图命令，字形、帧数、�
   }finally{env.close();}
 });
 
-test('十六项可反复定位、双实例裁剪互不冲突，末尾停住且释放实例不留资源',async()=>{
+test('十六项可反复定位、双实例裁剪互不冲突，末尾停住且释放实例不留资源',local,async()=>{
   const env=await environment();
   try{
     const {w}=env,d=w.document,root=d.getElementById('root'),other=d.createElement('div');root.after(other);
@@ -155,7 +157,7 @@ test('十六项可反复定位、双实例裁剪互不冲突，末尾停住且�
   }finally{env.close();}
 });
 
-test('正式目录加载全部十六项，缩略图、点击预览与独立导出使用同一原插画',async()=>{
+test('正式目录加载全部十六项，缩略图、点击预览与独立导出使用同一原插画',local,async()=>{
   const env=await environment(true,{staticPreview:true,lazyAssets:true});
   try{
     const {w}=env,d=w.document;

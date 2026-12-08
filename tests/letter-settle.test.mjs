@@ -22,7 +22,7 @@ test('126 件物品的轨迹、减速与化星曲线对照原作，落点来自�
   for(const [a,b]of [['function flightPoint(','function position('],['function poseAt(','function flashPulse('],['function starAmount(','// 参考花落成蝶']]){
     vm.runInContext(original.slice(original.indexOf(a),original.indexOf(b)),reference);
   }
-  vm.runInContext(await readFile(migration.files[1].file,'utf8')+';globalThis.targets=GALAXY_STARS;',reference);
+  vm.runInContext(await readHistorySource(migration.files[1],'utf8')+';globalThis.targets=GALAXY_STARS;',reference);
   const env=await environment();
   try{
     const {w}=env;

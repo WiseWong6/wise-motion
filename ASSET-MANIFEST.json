@@ -13,8 +13,8 @@
     },
     {
       "path": "catalog/assets/WEBP-SOURCES.json",
-      "bytes": 53449,
-      "sha256": "e5ffc08f2955a0cd8d737d24ff338d0e562fa78c6a7ff6e861963bffadc1b85f"
+      "bytes": 53459,
+      "sha256": "4afc4da005ffcb1d69d97bdd9f368af26e8f76b0743d872714405ba2a08ea3b7"
     },
     {
       "path": "catalog/assets/aboutlove/README.md",
@@ -604,12 +604,17 @@
     {
       "path": "catalog/assets/composition-audio/factory/SOURCE.json",
       "bytes": 4594,
-      "sha256": "941d88063de55e2e3c5c97ad6441f67fa225ef4f77d14fcae607248ea8773d91"
+      "sha256": "3d352a0660c105ab6798303def484b7aba03eda003ea2e8b32f7b47ccf958190"
     },
     {
       "path": "catalog/assets/composition-audio/factory/angry.wav",
       "bytes": 57644,
       "sha256": "d39652f1164f8f6dfa0737db44073a06912c2f70adbecb71e8ce27b0dbe3079a"
+    },
+    {
+      "path": "catalog/assets/composition-audio/factory/asset-source.md",
+      "bytes": 6712,
+      "sha256": "17e81dddae536754ccb88254e0e765cf2ac4a75dd6f3446128da2b07f233a04a"
     },
     {
       "path": "catalog/assets/composition-audio/factory/beans.wav",
@@ -832,29 +837,24 @@
       "sha256": "108df91a31e9998d3b986548c183db0b683457d4d181d4a0be8857d5ad80c4ce"
     },
     {
-      "path": "catalog/assets/composition-audio/factory/素材来源.md",
-      "bytes": 6712,
-      "sha256": "17e81dddae536754ccb88254e0e765cf2ac4a75dd6f3446128da2b07f233a04a"
-    },
-    {
       "path": "catalog/assets/composition-audio/ink/Root.tsx",
       "bytes": 4756,
       "sha256": "0bb497485f1bd6a03135e151c6d9ea99d5d128ec02ba390ddaee47c94e49dbf6"
     },
     {
       "path": "catalog/assets/composition-audio/ink/SOURCE.json",
-      "bytes": 1137,
-      "sha256": "8292751c88dad635f5994bd86e0681ebde7f4d98b35d1fbdce15fb016a2b14ea"
+      "bytes": 1136,
+      "sha256": "d7d48a8154437e8cd96f99451fc029f83ce2ad35a321065c7a5c8c5c58e14378"
+    },
+    {
+      "path": "catalog/assets/composition-audio/ink/ink-glimmer.m4a",
+      "bytes": 4521704,
+      "sha256": "474b802f67663e8094d6b5e607351f20723deb71b0e64701f024e1fa902c3620"
     },
     {
       "path": "catalog/assets/composition-audio/ink/make_music.py",
       "bytes": 12509,
       "sha256": "5fcf175e1bfe057e4d7ae43df5bba7473e4cc4165c6149f1a3de448618c646fd"
-    },
-    {
-      "path": "catalog/assets/composition-audio/ink/水墨微光.m4a",
-      "bytes": 4521704,
-      "sha256": "474b802f67663e8094d6b5e607351f20723deb71b0e64701f024e1fa902c3620"
     },
     {
       "path": "catalog/assets/composition-audio/letter/SOURCE.json",
@@ -1052,6 +1052,11 @@
       "sha256": "e3cc119d142e433432f351a87a8cf0a86ebe170a28f7770af1c541055213130e"
     },
     {
+      "path": "catalog/assets/composition-audio/time-in-motion/beat-anchors.json",
+      "bytes": 15644,
+      "sha256": "48eb7ebdb5017a099f837b1f8dc6936bb919758c1129ec9cc825dd0972f3d448"
+    },
+    {
       "path": "catalog/assets/composition-audio/time-in-motion/sound.py",
       "bytes": 15089,
       "sha256": "66a34be9ce7c6abf493844312b66c51b26493285c668ae83ea181d78c92733e1"
@@ -1062,14 +1067,9 @@
       "sha256": "a4d43700abc273bbea5acc49c5ff270b0ad73d867e106e9758fede79793d8890"
     },
     {
-      "path": "catalog/assets/composition-audio/time-in-motion/来源与测量.json",
+      "path": "catalog/assets/composition-audio/time-in-motion/sources-measure.json",
       "bytes": 10796,
       "sha256": "d2ee94ca66565e44e3fd6d02a53fa992d9e712fae94e49f6fcd810cc51e825a8"
-    },
-    {
-      "path": "catalog/assets/composition-audio/time-in-motion/节拍锚点.json",
-      "bytes": 15644,
-      "sha256": "48eb7ebdb5017a099f837b1f8dc6936bb919758c1129ec9cc825dd0972f3d448"
     },
     {
       "path": "catalog/assets/cyanotype/SOURCE.json",
@@ -1110,6 +1110,116 @@
       "path": "catalog/assets/history-nature/SOURCE.json",
       "bytes": 1772,
       "sha256": "7df05ca50c5b2314bcd6ac49e15b6b2af4350c79074c1edfd75cd8ccd37788cf"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/ai-costly/README.md",
+      "bytes": 2290,
+      "sha256": "e11dd55d2aa9a017fa0c47170cdc12f140c5c65f77a15b4108c36e39c2769e9d"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+      "bytes": 3164,
+      "sha256": "2fe15bd51efcb4ecb88e7445cba2ff25d25dc035b57ccb7ec19af9947e249266"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+      "bytes": 998,
+      "sha256": "43af9ae9c954261ce68f48f47a8bb16d2829f9fecb9c6605e98c39830f447e68"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/boids/Pexels-license.txt",
+      "bytes": 735,
+      "sha256": "bbfa9d42413704e2492d357fd940d2ef27c863d2a90e6c8c6dd16367a82150aa"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/boids/README.md",
+      "bytes": 3744,
+      "sha256": "361511e63306b8394589dd7e9c40faf0d3e36d8fca81817f2c215eef25aa5249"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/boids/SOURCE.json",
+      "bytes": 4176,
+      "sha256": "236f5d89c120744264cdf7208cb61806dd7081f211172d243edc39f9b231f37f"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/boids/agent-relay/base.webp",
+      "bytes": 32088,
+      "sha256": "0675290c23896a80a7da1b16c19f454402f20d3debd8071640a10b5bf32ad5fc"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/boids/agent-relay/lid.webp",
+      "bytes": 24824,
+      "sha256": "7e69ccb0dacd40ee557691079483ea38d2c7013d2570dc6ef09f29996fbdf17e"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/boids/agent-relay/rotor.webp",
+      "bytes": 27762,
+      "sha256": "6fd51ea239a2d6ff6c8827ac7e771159ebcc7c168a927a8cab6453d82bd11ffc"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/boids/agent-relay/tool.webp",
+      "bytes": 6550,
+      "sha256": "2aeee4d154c9cd6ed78a0c9e284b61262ad8a8ed67b80f31598c065e8c799b13"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/boids/rome-camera-atlas.webp",
+      "bytes": 26842,
+      "sha256": "400963217108da5f7ac55ead418f1bcf93aa180dc01f1265f1056519e742e226"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+      "bytes": 30706,
+      "sha256": "77757cf0b3c877729537d0b394aca0458c42eabed94eccef1d60c4c85e952a04"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/boids/verify-source.mjs",
+      "bytes": 569,
+      "sha256": "8c6cd55a3e4685451f34e978eef4a68742937d5c07a154f839affd401b43a509"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/boids/wise-outro.webp",
+      "bytes": 74468,
+      "sha256": "d5d7afe3eb90c1536c35bdd6865d8957cfe70847e9725d6a01bf942484d1fdd3"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/codex6skill/README.md",
+      "bytes": 2505,
+      "sha256": "327ff1041b30872fd55adb7dd5b2198aeced4d7d0eeb70e0b6a712bedbcc431f"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/codex6skill/SOURCE.json",
+      "bytes": 2294,
+      "sha256": "11a1308fa9553cd7bf38869b6b9874fca295eaa0a5269a89fca3abf07de3835e"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/codex6skill/after_hero.png",
+      "bytes": 698769,
+      "sha256": "159a255cd6553cbc3db69202369f4368ed02390e0a9d2b39f5ec3b5509c9c783"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/codex6skill/before_slop.png",
+      "bytes": 575744,
+      "sha256": "1a43d70930dc9803604fe61315625afeaf79b5f7f58c12985cca20e8dfb74943"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/codex6skill/verify-source.mjs",
+      "bytes": 569,
+      "sha256": "8c6cd55a3e4685451f34e978eef4a68742937d5c07a154f839affd401b43a509"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/inference/README.md",
+      "bytes": 2126,
+      "sha256": "f918fb5dc512045b2e13ede82ee274e22f5b87e2d25dccdfa954785269bbed9e"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/inference/SOURCE.json",
+      "bytes": 2935,
+      "sha256": "819e0faa5d1316d794e5e73a319d3f50532e00e9a324100dc860ff009f057267"
+    },
+    {
+      "path": "catalog/assets/intake-20261203/inference/verify-source.mjs",
+      "bytes": 569,
+      "sha256": "8c6cd55a3e4685451f34e978eef4a68742937d5c07a154f839affd401b43a509"
     },
     {
       "path": "catalog/assets/knowledge-video/3D-Chladni-Apache-2.0.txt",
@@ -2100,7 +2210,7 @@
       "sha256": "129c46c57ecb4c87acec90f82cf4946675270b1fbb8efb4c39974b8f7b4da08a"
     },
     {
-      "path": "catalog/assets/particle-scenes/notes/assets/来源.md",
+      "path": "catalog/assets/particle-scenes/notes/assets/sources.md",
       "bytes": 1995,
       "sha256": "1501bc26f01b16bea581f233cb3ded3a2109adeecc5b8c582791905bf95c5eae"
     },
@@ -2505,6 +2615,11 @@
       "sha256": "185ecf1270a19a2f212b5b2c7784ba6fdbcac52d6fc0458a15419bd5683a5814"
     },
     {
+      "path": "catalog/assets/scene-sources/letter/asset-source.md",
+      "bytes": 984,
+      "sha256": "2058739e5bbe406394ae11155448f23957f13c9c6ab0ab5de60301d367d1bca1"
+    },
+    {
       "path": "catalog/assets/scene-sources/letter/fonts/MaShanZheng-Regular.ttf",
       "bytes": 5857936,
       "sha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb"
@@ -2525,39 +2640,39 @@
       "sha256": "d74d6fa282b199c3740b184d3ec58d7737016c0bc65784b86f34046257111903"
     },
     {
-      "path": "catalog/assets/scene-sources/letter/素材来源.md",
-      "bytes": 984,
-      "sha256": "2058739e5bbe406394ae11155448f23957f13c9c6ab0ab5de60301d367d1bca1"
+      "path": "catalog/assets/scene-sources/original-migration-record.json",
+      "bytes": 23838,
+      "sha256": "eda4fc9484897194b3f850d85c182b75464c6f0fb7be585eaa0d5dd923063aa5"
     },
     {
-      "path": "catalog/assets/scene-sources/selfie/小葵原设定补充视角.webp",
-      "bytes": 388740,
-      "sha256": "dd5c8d12c23fb532fdc80e77c8380619f6fea562a6fa29f94f767a55c0d6c893"
-    },
-    {
-      "path": "catalog/assets/scene-sources/selfie/小葵朝右下.webp",
-      "bytes": 365288,
-      "sha256": "66be5126a4089f1036464eb9a332aa38a0234f249bf457691e623c837c873c63"
-    },
-    {
-      "path": "catalog/assets/scene-sources/selfie/小葵朝左上.webp",
-      "bytes": 278962,
-      "sha256": "4e5f73e9772f795077d3a2c11efc6e9efcc2d062daede1693c744e980c494973"
-    },
-    {
-      "path": "catalog/assets/scene-sources/selfie/小葵转身与低头.webp",
-      "bytes": 350936,
-      "sha256": "4825714cb9ec40100fcad43feb7d1187ae9fd560c54c7012099fd33614d7bd8c"
-    },
-    {
-      "path": "catalog/assets/scene-sources/selfie/我的自拍.webp",
+      "path": "catalog/assets/scene-sources/selfie/my-selfie.webp",
       "bytes": 864714,
       "sha256": "6b0db97232f4de1210b1e3e795c1751220851a61f1bf3c3552d4a15125cf5b17"
     },
     {
-      "path": "catalog/assets/scene-sources/selfie/手机与人物.webp",
+      "path": "catalog/assets/scene-sources/selfie/phone-and-character.webp",
       "bytes": 854208,
       "sha256": "cb54550006744aec348c6d8508ea5f9af7954a5870e7adafb83283639bc8a052"
+    },
+    {
+      "path": "catalog/assets/scene-sources/selfie/xiaokui-facing-br.webp",
+      "bytes": 365288,
+      "sha256": "66be5126a4089f1036464eb9a332aa38a0234f249bf457691e623c837c873c63"
+    },
+    {
+      "path": "catalog/assets/scene-sources/selfie/xiaokui-facing-tl.webp",
+      "bytes": 278962,
+      "sha256": "4e5f73e9772f795077d3a2c11efc6e9efcc2d062daede1693c744e980c494973"
+    },
+    {
+      "path": "catalog/assets/scene-sources/selfie/xiaokui-setting-extra-view.webp",
+      "bytes": 388740,
+      "sha256": "dd5c8d12c23fb532fdc80e77c8380619f6fea562a6fa29f94f767a55c0d6c893"
+    },
+    {
+      "path": "catalog/assets/scene-sources/selfie/xiaokui-turn-and-lower-head.webp",
+      "bytes": 350936,
+      "sha256": "4825714cb9ec40100fcad43feb7d1187ae9fd560c54c7012099fd33614d7bd8c"
     },
     {
       "path": "catalog/assets/scene-sources/snow/THIRD-PARTY.json",
@@ -2610,11 +2725,6 @@
       "sha256": "5315b800f3280956097eb1577a304c78806b37706c0efbd0be425abfee98b62c"
     },
     {
-      "path": "catalog/assets/scene-sources/原作与迁入记录.json",
-      "bytes": 23838,
-      "sha256": "f508ead8bd2b84f3b9ca53448a6afb32d833549777d4750b035e169f0343e5e2"
-    },
-    {
       "path": "catalog/assets/selfie-phone.webp",
       "bytes": 698886,
       "sha256": "d0cd0465e6534e5079e6a43952f48e2de0fd5b2f711dc02390c2f85ed8e90a93"
@@ -2656,8 +2766,8 @@
     },
     {
       "path": "catalog/assets/time-in-motion/SOURCE.json",
-      "bytes": 9033,
-      "sha256": "91fad8e40cfaf1732b4336ceeb44be2a61c84c96d619cd29e1793df1893e1aad"
+      "bytes": 9118,
+      "sha256": "64de4ed516ecc81686e3e2062e6dcf74ba56b7dd2ea8306d49c25d999a1cc6d2"
     },
     {
       "path": "catalog/assets/time-in-motion/editable/Film.jsx",
@@ -2760,129 +2870,129 @@
       "sha256": "b416e9819cadc4e79cc2c93bb1474f2337fae3dbd307b39b7b8489f367b38672"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/3比4产品展示版/三维/源码/build_film.py",
+      "path": "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/build_film.py",
       "bytes": 8220,
       "sha256": "2aa1e6cc461f04328dcc1e0255df3d1089daa20a88bf4ec9ae7d9db16f4e237f"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/3比4产品展示版/三维/源码/product_photography.py",
+      "path": "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/product_photography.py",
       "bytes": 7624,
       "sha256": "3dd531fa975b4513f2d0546a11385ecca16d651efb103b7b60a3c9962235077c"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/3比4产品展示版/三维/源码/render_film.py",
+      "path": "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/render_film.py",
       "bytes": 3045,
       "sha256": "bcc5044fdb5ff9a0a73a5a450668a4e94d50a429375d2695f06d6b61de0f71ea"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/修订版/性能研究/profiles.py",
-      "bytes": 1750,
-      "sha256": "21f9f3a5754de0b2298a7b73de1e2c67e28ccaecfd3c5b28195878bc680da641"
-    },
-    {
-      "path": "catalog/assets/time-in-motion/production/project/修订版/源码/build_revision.py",
-      "bytes": 12122,
-      "sha256": "68e125a2809d3e8fd5b46b2a7804c0d40c2a20f4bebced12703ced2ca270205a"
-    },
-    {
-      "path": "catalog/assets/time-in-motion/production/project/修订版/源码/cinematography.py",
-      "bytes": 13468,
-      "sha256": "f1985ad73e62add64b454e472956139dae2221ea35e43d2d3c442da4542bc56c"
-    },
-    {
-      "path": "catalog/assets/time-in-motion/production/project/修订版/源码/geometry.py",
-      "bytes": 10768,
-      "sha256": "fdc7bd89bc79799c62f06db975b863840279cc12680b243d88602568528ece77"
-    },
-    {
-      "path": "catalog/assets/time-in-motion/production/project/修订版/源码/mechanics.py",
-      "bytes": 4575,
-      "sha256": "0485cfc846fbecb3ceeb97a4b5ad23cd270099c5cbd55ef00457cab6f388c6b5"
-    },
-    {
-      "path": "catalog/assets/time-in-motion/production/project/修订版/源码/screw_geometry.py",
-      "bytes": 9796,
-      "sha256": "c4fe9ba36370510d83c6862842f787e62159461471cb7ca7bbd750858b30d00f"
-    },
-    {
-      "path": "catalog/assets/time-in-motion/production/project/原始建模/源码/build.py",
-      "bytes": 13615,
-      "sha256": "90dc96cb07dec1f98582c982018d54f1876f5432ac9e364b3d66f8bdedf64780"
-    },
-    {
-      "path": "catalog/assets/time-in-motion/production/project/原始建模/源码/casework.py",
-      "bytes": 13831,
-      "sha256": "60643018c5162d89ab4c4cc20553adbfc120a6eca93385ace49fb45c7fbfd5d6"
-    },
-    {
-      "path": "catalog/assets/time-in-motion/production/project/原始建模/源码/movement.py",
-      "bytes": 24017,
-      "sha256": "b68615a92a6fd70570ec315600396da09ac7065175b55cee8554185384d5fd10"
-    },
-    {
-      "path": "catalog/assets/time-in-motion/production/project/横屏-MOTION-STUDY/三维素材/横屏陈列归位/源码/build_and_preview.py",
+      "path": "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/build_and_preview.py",
       "bytes": 12490,
       "sha256": "bd6b09c8f0374a5ee186bd341dcea0b5ea5f67a993cc767add8477331cebbce9"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/横屏-MOTION-STUDY/三维素材/横屏陈列归位/源码/compose_lines.py",
+      "path": "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/compose_lines.py",
       "bytes": 2743,
       "sha256": "a066b2984edc2801c25d3e45a9381d40ec815e7387f2d12adcf42aa4c662ca0f"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/横屏-MOTION-STUDY/三维素材/横屏陈列归位/源码/encode.py",
+      "path": "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/encode.py",
       "bytes": 4904,
       "sha256": "82e3688c4bde852b4198e84594893389a30b935f68c2101228ed76c7d1acfb0d"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/横屏-MOTION-STUDY/三维素材/横屏陈列归位/源码/project_lines.py",
+      "path": "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/project_lines.py",
       "bytes": 6193,
       "sha256": "f561f3aeab3021b11840fcbcb1177c032efc3fbac6f1181554087d0f2476c7ff"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/横屏-MOTION-STUDY/三维素材/横屏陈列归位/源码/verify_geometry.py",
+      "path": "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/verify_geometry.py",
       "bytes": 2867,
       "sha256": "f3598243d75423888344858e2a2be212b647a447a2cca0e4074691bb55e81747"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/横屏-MOTION-STUDY/三维素材/源码/return_mask.py",
+      "path": "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/return_mask.py",
       "bytes": 4500,
       "sha256": "f4bebf2dfaf7a084b01c0e985350c1b522acf26888fdce76c3116f05f82f389e"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/横屏-MOTION-STUDY/三维素材/源码/透明整表.py",
+      "path": "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/transparent-table.py",
       "bytes": 5504,
       "sha256": "415f48c692dbabeb8b594078a4895f78b530f9bed33201fc88072d8f66f5f427"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/竖屏图纸实体开场/素材/零件映射.json",
+      "path": "catalog/assets/time-in-motion/production/project/original-modeling/source/build.py",
+      "bytes": 13615,
+      "sha256": "90dc96cb07dec1f98582c982018d54f1876f5432ac9e364b3d66f8bdedf64780"
+    },
+    {
+      "path": "catalog/assets/time-in-motion/production/project/original-modeling/source/casework.py",
+      "bytes": 13831,
+      "sha256": "60643018c5162d89ab4c4cc20553adbfc120a6eca93385ace49fb45c7fbfd5d6"
+    },
+    {
+      "path": "catalog/assets/time-in-motion/production/project/original-modeling/source/movement.py",
+      "bytes": 24017,
+      "sha256": "b68615a92a6fd70570ec315600396da09ac7065175b55cee8554185384d5fd10"
+    },
+    {
+      "path": "catalog/assets/time-in-motion/production/project/portrait-blueprint-physical-opening/assets/part-mapping.json",
       "bytes": 394124,
       "sha256": "a60b4456eddf471745999dabf09b8e8b511964ef725aae2f70a83a8530bb2048"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/竖屏金属闪回版/三维/源码/build_lock.py",
+      "path": "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_lock.py",
       "bytes": 6600,
       "sha256": "df2011174bd9232fe42397077aafd0fdaa44e19a2a419a98dd95c41803365d43"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/竖屏金属闪回版/三维/源码/build_opening.py",
+      "path": "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_opening.py",
       "bytes": 12178,
       "sha256": "7ffb95a0ec5eb5f5886677de41d4f59f2f2d25dbae1e32f4486e9211d2c213d6"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/竖屏金属闪回版/三维/源码/build_structure_entry.py",
+      "path": "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_structure_entry.py",
       "bytes": 8503,
       "sha256": "7a21ab923b203831357db5d6c7a5c3347986dd580fb731201b122f35f9756eae"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/竖屏金属闪回版/三维/源码/common.py",
+      "path": "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/common.py",
       "bytes": 5979,
       "sha256": "f3e59cb496a2b06ab348de946c4449efe19563573fe51504ba09431e77e9331b"
     },
     {
-      "path": "catalog/assets/time-in-motion/production/project/竖屏金属闪回版/三维/源码/render_worker.py",
+      "path": "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/render_worker.py",
       "bytes": 10681,
       "sha256": "d08bf0017d599e4fc12a42e7843aaf02da44b25843c72dca5c17417332defc92"
+    },
+    {
+      "path": "catalog/assets/time-in-motion/production/project/revised-version/performance-research/profiles.py",
+      "bytes": 1750,
+      "sha256": "21f9f3a5754de0b2298a7b73de1e2c67e28ccaecfd3c5b28195878bc680da641"
+    },
+    {
+      "path": "catalog/assets/time-in-motion/production/project/revised-version/source/build_revision.py",
+      "bytes": 12122,
+      "sha256": "68e125a2809d3e8fd5b46b2a7804c0d40c2a20f4bebced12703ced2ca270205a"
+    },
+    {
+      "path": "catalog/assets/time-in-motion/production/project/revised-version/source/cinematography.py",
+      "bytes": 13468,
+      "sha256": "f1985ad73e62add64b454e472956139dae2221ea35e43d2d3c442da4542bc56c"
+    },
+    {
+      "path": "catalog/assets/time-in-motion/production/project/revised-version/source/geometry.py",
+      "bytes": 10768,
+      "sha256": "fdc7bd89bc79799c62f06db975b863840279cc12680b243d88602568528ece77"
+    },
+    {
+      "path": "catalog/assets/time-in-motion/production/project/revised-version/source/mechanics.py",
+      "bytes": 4575,
+      "sha256": "0485cfc846fbecb3ceeb97a4b5ad23cd270099c5cbd55ef00457cab6f388c6b5"
+    },
+    {
+      "path": "catalog/assets/time-in-motion/production/project/revised-version/source/screw_geometry.py",
+      "bytes": 9796,
+      "sha256": "c4fe9ba36370510d83c6862842f787e62159461471cb7ca7bbd750858b30d00f"
     },
     {
       "path": "catalog/assets/time-in-motion/verify-source.mjs",
@@ -3105,6 +3215,41 @@
       "sha256": "1fd05ae02f9be4a77534d9112804e417d63552a2fb6ead511436de81680196f0"
     },
     {
+      "path": "catalog/effects/intake-20261203-ai-costly.js",
+      "bytes": 113234,
+      "sha256": "ba3b3bf247c0e3f2b8828bc410702dabb14d79d50b8ac6bd3b1dffc34f1a4136"
+    },
+    {
+      "path": "catalog/effects/intake-20261203-boids-field-data.js",
+      "bytes": 5825819,
+      "sha256": "91907682636506a3752217d69923693152b3295c864a1d5434d00f3d53c39a6b"
+    },
+    {
+      "path": "catalog/effects/intake-20261203-boids-images.js",
+      "bytes": 298381,
+      "sha256": "b9ffeef1b69239fc262cc0d8bb580ee017544b1daf860be84bf83dd75cdead03"
+    },
+    {
+      "path": "catalog/effects/intake-20261203-boids-research-data.js",
+      "bytes": 505862,
+      "sha256": "cce1942619a4fdc1fd3f29d8e897063cb2d9318a5666c5ed8363961b0326f971"
+    },
+    {
+      "path": "catalog/effects/intake-20261203-boids.js",
+      "bytes": 85897,
+      "sha256": "f4d0d70332f0829a7132a5e68098cb44acd9cc0285445fefc83e7619a91c2c71"
+    },
+    {
+      "path": "catalog/effects/intake-20261203-codex6skill.js",
+      "bytes": 25382,
+      "sha256": "b872073127a4d01a0a1821351fe89c17c593498eafb501625f76b6acdf6d2187"
+    },
+    {
+      "path": "catalog/effects/intake-20261203-inference.js",
+      "bytes": 145397,
+      "sha256": "15e89256837faae9ab8fbc5ffb0560461ccc0ad35c5a86e532c43fe7850f4ba4"
+    },
+    {
       "path": "catalog/effects/kimi-illustrations.js",
       "bytes": 21764,
       "sha256": "3ee80e447baab9b3d4b35c51448a686cf6fae906feb66873bc1d2872f0e8ff87"
@@ -3216,8 +3361,8 @@
     },
     {
       "path": "catalog/effects/reel-extract.js",
-      "bytes": 352543,
-      "sha256": "4705d549e80202998cdff7e6e3c9e5b3089f9c7c03f55df483b54013a70573d6"
+      "bytes": 352531,
+      "sha256": "5e955b208649a0b7b79f53ee9be8fd973eb8a17541bc15cbf21016ffb5a29b2a"
     },
     {
       "path": "catalog/effects/reel-flat-gen.js",
@@ -3311,13 +3456,13 @@
     },
     {
       "path": "catalog/effects/scene-selfie-images.js",
-      "bytes": 4137788,
-      "sha256": "22b19fcdc706930e0a4be0d9e525d6f8de22d003fe132f742561b4dd7afa70eb"
+      "bytes": 4137798,
+      "sha256": "87a3bf0e6d746d26ac8aea621b11d70f82e19467596038c060bc0735c4d79af8"
     },
     {
       "path": "catalog/effects/scene-selfie.js",
-      "bytes": 118936,
-      "sha256": "ea694a49daaf3f6702589103807365758f3f99bbeeaf2db09ef416af686501e6"
+      "bytes": 118946,
+      "sha256": "e3978ea203ab3d2a1ab75ce51875f61c6741d8cf7a623f31ca854060ae4d3bf6"
     },
     {
       "path": "catalog/effects/scene-snow.js",
@@ -3421,8 +3566,8 @@
     },
     {
       "path": "catalog/export.js",
-      "bytes": 47892,
-      "sha256": "51ffc5d79bb5f4ba2b69b9bc2db06b686f502f963bbdfdd9c7adc014679d9ec2"
+      "bytes": 48008,
+      "sha256": "f97ce208198fce86d488fbe1ddd10f9b16a6706bd81489c0ea06b9931201c7fa"
     },
     {
       "path": "catalog/fonts/LXGWWenKai-Regular.woff2",
@@ -3475,9 +3620,24 @@
       "sha256": "61bdd20c0f526fc8ef9e63333720effe8c81a7f41bcd7f9c0780a47bcfa22721"
     },
     {
+      "path": "catalog/fonts/WiseHanSC-Bold.catalog.woff2",
+      "bytes": 748820,
+      "sha256": "cc03dd2ac46f70c76cdf52307dc380af5aaa5fcf8af5c4dcfa9c8df6392bedf4"
+    },
+    {
+      "path": "catalog/fonts/WiseHanSC-Light.catalog.woff2",
+      "bytes": 700956,
+      "sha256": "f3875bfce5a407ace5f1547c510d8d43ad5c9ba9df8c35dbfdfad3c49311a12c"
+    },
+    {
+      "path": "catalog/fonts/WiseHanSC-Regular.catalog.woff2",
+      "bytes": 724612,
+      "sha256": "a0551f4b599fc66d10389afbd773205a6242e17c04195582a75dedf908cb5d02"
+    },
+    {
       "path": "catalog/frame.css",
-      "bytes": 14009,
-      "sha256": "39f0d1f51923a3c71c1e64356aa127b255c73132f00accfe78cdab45e1f405e0"
+      "bytes": 13714,
+      "sha256": "5a6f19fa27ab309b348ff1fc953e1ac37b0c278fdee6b648b96811050b6f4049"
     },
     {
       "path": "catalog/history-data.js",
@@ -3496,18 +3656,18 @@
     },
     {
       "path": "catalog/layer-audit.json",
-      "bytes": 17436,
-      "sha256": "a66a1214fb6ddd8e87808015213712fbe1468bfd7d5e117c6bc5119c12da00e4"
+      "bytes": 16707,
+      "sha256": "f49dae82d9717d821db28defd0aacd6a5524f74a38782f674e1f54bbf42f132d"
     },
     {
       "path": "catalog/layer-fingerprints.json",
-      "bytes": 130,
-      "sha256": "dd5faac3556c8b88b34c5f7e2aef9583a38405b8f5a35578a063f8895a68ec66"
+      "bytes": 138,
+      "sha256": "aacd8a70557a66cd3c3b8b85014e523a42eb4ab6c180b062b0f3d24b454cd2fc"
     },
     {
       "path": "catalog/lazy.js",
-      "bytes": 5419,
-      "sha256": "fa089f8d28350534d2b657b39fa0cc7e57ba8853ac93dc661ecc6739c5f27b23"
+      "bytes": 5710,
+      "sha256": "47fb9f784f51a780de7a6343fc7493893e5a6f716120cdd3988d8ec3c7c6b1e9"
     },
     {
       "path": "catalog/matching.js",
@@ -3526,13 +3686,13 @@
     },
     {
       "path": "catalog/registry-data.js",
-      "bytes": 1818097,
-      "sha256": "f894722153ecea3fb9b30e590e25f7325052967d7a7069f5c48cb08fd58d994d"
+      "bytes": 1838698,
+      "sha256": "fa4a821832f676baceca3aadf16db2f9e4ff42ad879c3d745bc09793cf23469c"
     },
     {
       "path": "catalog/registry.json",
-      "bytes": 4136845,
-      "sha256": "7dd20348b14c9b8e76385cb4e8f53efbec5de40b02d0397530c198f71e79962b"
+      "bytes": 4589150,
+      "sha256": "740c89d2006a50745fee7b66dce510438e2fb878b36ea95eb3af2834b088b92b"
     },
     {
       "path": "catalog/related-preview.js",
@@ -3598,6 +3758,286 @@
       "path": "catalog/remotion/deepseek-review/theme.ts",
       "bytes": 3065,
       "sha256": "8f308664ed1edd70227e6f60fe73723829e49ba9166095ff48f73356137bec3d"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/catalog.js",
+      "bytes": 883,
+      "sha256": "f186169574b255ae06a684357a63e897ef256eae2daa9fe73cccc3a1696ac071"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/engine.js",
+      "bytes": 11622,
+      "sha256": "7cda78e7e40a466baf566e6eb8b56f91854dd8fc344f0e5576d1e7abc372ce2a"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+      "bytes": 1670,
+      "sha256": "23764b2ccb96f8694992316c15aa967f92d2bf6d1519ba2372e7e9ed99fad9f7"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/painter.js",
+      "bytes": 3982,
+      "sha256": "ba1e45efbc9945ce450c1b4eaf7c64725e973fe67e0f1b55502adc8fb21a33b4"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/scenes/a3.js",
+      "bytes": 2757,
+      "sha256": "5ddaff8deaa1983804721b46c81d63d12bd90b1d7b54ec1c22b17fc927f127c7"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/scenes/b2.js",
+      "bytes": 3806,
+      "sha256": "79ab54f0e97a46bcd4ccc69252e770f140071973f8a077499c378bf0b89935c6"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/scenes/b3.js",
+      "bytes": 3472,
+      "sha256": "3bb3bd50ae0ac640f22b157f763285a5dfd6f0fcd58f81947232ee10021a754a"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/scenes/b4.js",
+      "bytes": 4862,
+      "sha256": "b37f98c2638bfb79064192cfcd7f1b9ec08f744692b4d6d22c9a544375629ec3"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/scenes/c1.js",
+      "bytes": 13097,
+      "sha256": "755b24b9e18f1b7266ecb6fe4cf0bcd0b8781efd0053a0b0a4ca600049e00752"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/scenes/c5.js",
+      "bytes": 24203,
+      "sha256": "62ae45c99658e0edd415f09cee87184d287cde0d15f448b80acea12bf24a6118"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/scenes/e1.js",
+      "bytes": 5929,
+      "sha256": "b88080387161bc47e3407cc6a81652432879dc1c4176a34ead198f903f973515"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/scenes/e4.js",
+      "bytes": 3858,
+      "sha256": "64b44f153d1e4ff02a194662c4785375db7352ce4dac2a474e452f212780e4af"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/scenes/e6.js",
+      "bytes": 4859,
+      "sha256": "d8114a97700ea08cadeee043e95d1b9a345bc1d218fafdbab6868ffbbe50a6d5"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/scenes/e8.js",
+      "bytes": 8787,
+      "sha256": "4c6911f86bcddaf2bdb229efbf7b443c60639294d179b05078d0f5f2549c0bc9"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/scenes/e9.js",
+      "bytes": 4153,
+      "sha256": "81380b111343b1a8083091d82767041d1092ce27366773563f94ccb7fa48f6c9"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/scenes/f2.js",
+      "bytes": 7223,
+      "sha256": "f8b2854e23ccef7220e3012279c582ac9dcaa544475e4fd0ccf63951f489ae5f"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/scenes/index.js",
+      "bytes": 696,
+      "sha256": "d78679f345cbf80aa74e1689996d6fee104627a0155080ab8908578b289f5608"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/scenes/lines.js",
+      "bytes": 3457,
+      "sha256": "e06182a40ff41083a807fbc31e08b422f20431bdb5f2206a428cf1d079099afb"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/shots.js",
+      "bytes": 7944,
+      "sha256": "02f8eafe0c5a31ce70ee459b55a3292bbfcf5c56ecb3b38c6fb4f5d1a0fdb588"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/ai-costly/specs.js",
+      "bytes": 3928,
+      "sha256": "26ae413c76d87d2c49fdc31cc58e8f40a9a06ccf3cc9d677908a17c1a77bd8b0"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/boids/catalog.js",
+      "bytes": 830,
+      "sha256": "eb92eba8ee0fb5eeaccd916a9c82ad891a16e1e1014f8811526a91998e58aad5"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/boids/cine.js",
+      "bytes": 5156,
+      "sha256": "1eb7aa7e90bc9ebf3a7c6614b2a18cafdcacbb1dc3919fe85cea7223d8406ae5"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/boids/clock.js",
+      "bytes": 2530,
+      "sha256": "acd156dfbe7eb9a2ba3cdc1b6e1fa6d75b4bf53c0a87aea8d313d0fbe667817c"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/boids/draw.js",
+      "bytes": 8620,
+      "sha256": "786d8db64afeb572be194bf39d7d1bc38d23a733c868a18a63e493f4ab17fe47"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/boids/field.js",
+      "bytes": 17042,
+      "sha256": "430b8cde414a3cd0cd401b49effdcc7001528ffe384d7e75985ee8d6cb7bbe39"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/boids/finale.js",
+      "bytes": 28923,
+      "sha256": "a2193322cb720d8b21a3ef9d7a537161b276a172addbf4639380b796cd03cf7c"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/boids/index.jsx",
+      "bytes": 2559,
+      "sha256": "7b70963f15f5cc2dd42c9cf44a60cd6c714eb74f00e04c12ed5d5c28cb8f97ff"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/boids/neighbors.js",
+      "bytes": 5034,
+      "sha256": "aed9593de1e8829155fdd4133a69681a7754b14cd16520602f3ee38a4cc5522b"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/boids/painter.js",
+      "bytes": 9329,
+      "sha256": "6fd67bc8ef915cd5d32455d904a9c224e393e3171838d7b41872a4404b9efb58"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/boids/relay.js",
+      "bytes": 14542,
+      "sha256": "f412d6cccde1a66d41b6906ef30792f599f6bd06ca5651fb0300061b727bc207"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/boids/research.js",
+      "bytes": 41302,
+      "sha256": "e0d96d05943a0b828d78ff3c6be25b3e73c122899551bdad4542f6451dc5ebba"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/boids/rules.js",
+      "bytes": 13493,
+      "sha256": "efe709cd833ab0c92170094d66640ed93217518badd2251ea6f4d2dbe345500e"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/boids/specs.js",
+      "bytes": 4866,
+      "sha256": "8d40174fdf5bf0c0323a16159efa3cf753c6d8494c0f12b6d8b2f0fc434e817b"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/boids/tracks.js",
+      "bytes": 5867,
+      "sha256": "a377a174584571470863d93cd18b19c65eb41472b53005b798d8fadaae19e0ea"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/codex6skill/catalog.js",
+      "bytes": 791,
+      "sha256": "10668cd11dbdc024dd62e8c45e70769afa87c219efc1c8f5cc7fd26cd5bd6e1f"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/codex6skill/ch00.js",
+      "bytes": 13432,
+      "sha256": "7cb80649c6050eafb66cfffc253d8f9192b58a28a03f6f76660950389acd1262"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/codex6skill/ch03.js",
+      "bytes": 3344,
+      "sha256": "931764f37ee12ecb4401fd8590f2599f5ad2df19903ca0b346049033a677c46b"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/codex6skill/ch07.js",
+      "bytes": 9054,
+      "sha256": "d81f92b0f00ad24fce273861a2c82326983d87153c30f8fdbfadbefa92d97084"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/codex6skill/easing.js",
+      "bytes": 2516,
+      "sha256": "f0ab8d17e3efa42b88dea07612d475848f9f09537dc3b9386da8b819326f9a10"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/codex6skill/index.jsx",
+      "bytes": 1678,
+      "sha256": "35c5df4538bdebc79513bbada62278b92068e27a189bc6b345ea5f51bc0a2e4f"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/codex6skill/painter.js",
+      "bytes": 5572,
+      "sha256": "be641523a52181d0d2c05d527d1d68d3e4ecc83b9a243d553bb0c6f36a8d6a73"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/codex6skill/specs.js",
+      "bytes": 1953,
+      "sha256": "1663f7769d2591a6c8d236ecdda539f65e11a3ccbc8b84e91d6a69df9fd25d1d"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/inference/catalog.js",
+      "bytes": 705,
+      "sha256": "79d4e7eb90ec7452c13676e56623aa9c02df6d8ee4ffe049cc3fa08460034cde"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/inference/globals.js",
+      "bytes": 987,
+      "sha256": "be4f9650855654246ab27a305ee835a9059d46a91ee3e3277f484ed6feca95ee"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/inference/index.jsx",
+      "bytes": 1895,
+      "sha256": "60060290399162915d301d2404c8004caef460b3272aaec3acb461eccf6bb1c1"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/inference/painter.js",
+      "bytes": 6312,
+      "sha256": "a8a7aeff7db5b249c444845f69a90d3b7a4835853cc6aa3bfdde1515e3f4ac2d"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+      "bytes": 16958,
+      "sha256": "8e9a9d856529ce9b09268017f6310c1fd0dab9fe7a294c18e7af62ce88724294"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+      "bytes": 7737,
+      "sha256": "918f83927ea4c45479378044857cde4fe76653d0ef6807c645b1a1535bde8de4"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+      "bytes": 44947,
+      "sha256": "d6e3393105aeeb36166c9620d68607c6908b56d4edf911d474514ca0bece2062"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+      "bytes": 21444,
+      "sha256": "babee363d35c42cf33ceafab3eb26977476f0e8a9e460e0dd70192a02ff8de1e"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+      "bytes": 18678,
+      "sha256": "6a0f36d3d973b28f90cfb54b2279c0974b234166c13760e0a4eb72dccadd642f"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+      "bytes": 17087,
+      "sha256": "c8603fd7990239eb1045a56d77ab3dda0939880fad6e1c410b3ead87e0d4cff3"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+      "bytes": 12922,
+      "sha256": "2addf69b14ad47d9f5c8ba26484430e308f16c2e762647fd911520b18e9d8ce5"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+      "bytes": 31833,
+      "sha256": "0f25e3ce6352cdf0ca37f24176470e4ead683831de4b8841c482a67c0e124b97"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+      "bytes": 31821,
+      "sha256": "b382fe794e660399e7eaf3e2b0cc522c14954633f05d63c208b1546389ecade0"
+    },
+    {
+      "path": "catalog/remotion/intake-20261203/inference/specs.js",
+      "bytes": 9923,
+      "sha256": "ffc0df4176baf0e4d451b3ba112e6f174ad29e3cae2e1c9e98a1e2321ebbd910"
     },
     {
       "path": "catalog/remotion/knowledge-video/catalog.js",
@@ -3802,7 +4242,7 @@
     {
       "path": "catalog/remotion/reel-extract/nested-data.json",
       "bytes": 59435,
-      "sha256": "94b6a4f8d1f30b1f49e4a9298316a6d425329b85516b9e90ef5d8abd221c2517"
+      "sha256": "5f9bbf1629e52e7f3e9bc151d2430141b35023d050e1e1d1c2efe465757ff5f7"
     },
     {
       "path": "catalog/remotion/reel-extract/surfaces.js",
@@ -3851,8 +4291,8 @@
     },
     {
       "path": "catalog/remotion-sources.js",
-      "bytes": 3777441,
-      "sha256": "5d9e9fceedf5b84c4001fa1e603ca4316d79e1e3c4c4fbd587bb78c75f5d9e4c"
+      "bytes": 4382929,
+      "sha256": "aa48452aa72978ae9d1d97c2c49146fea71a921ad4b96b0e5d97cee366bc3e51"
     },
     {
       "path": "catalog/runtime.js",
@@ -3863,6 +4303,11 @@
       "path": "catalog/scenes.css",
       "bytes": 15419,
       "sha256": "e9115060ce1fe0283001383b70a4a93cbad47f5acc3acea49a8d4e54deba228c"
+    },
+    {
+      "path": "catalog/source-han-sans.css",
+      "bytes": 151083,
+      "sha256": "d7b7167e00b9fe80773bca81701616e7b42e507a85b1f6156694ac55ac5883ab"
     },
     {
       "path": "catalog/thumbnails.js",

@@ -5,9 +5,9 @@
 Understand a motion request, break it down, find matching references, and deliver existing source code with integration guidance. The AI using this skill designs captions, storyboards, colors, and the overall video; text animations, transitions, illustrations, and sequences are available to reuse as needed.
 
 <!-- catalog-counts:start -->
-目录有 320 个单个动作、98 个插画单图、54 个组合片段，共 472 项；数量由目录定义自动生成，详见 [目录统计](CATALOG-STATS.md)。
+目录有 334 个单个动作、98 个插画单图、54 个组合片段，共 486 项；数量由目录定义自动生成，详见 [目录统计](CATALOG-STATS.md)。
 
-The catalog contains 320 individual motions, 98 illustrations, and 54 sequences — 472 entries in total. Counts are generated from the catalog definition; see [catalog statistics](CATALOG-STATS.md).
+The catalog contains 334 individual motions, 98 illustrations, and 54 sequences — 486 entries in total. Counts are generated from the catalog definition; see [catalog statistics](CATALOG-STATS.md).
 <!-- catalog-counts:end -->
 
 ## 精选动效 / Featured motions
@@ -268,9 +268,9 @@ npm run publish:package -- /path/to/releases/wise-motion-<version>.tgz --dry-run
 npm run publish:package -- /path/to/releases/wise-motion-<version>.tgz
 ```
 
-发布脚本使用当前 npm 11 客户端向官方仓库发布，保留正常登录与网页身份验证，并压缩上传请求；仅压缩请求仍可能被仓库拒绝，必须控制实际发布包体积。三维制作原件与剪辑原媒体按清单单独准备，运行素材继续随 npm 提供。脚本要求包名称和版本与当前项目一致，并在联网前拒绝超过项目 200 MB 预算的包；这是项目控制体积的约定，不是 npm 官方限制。升级 npm 大版本后需先适配接口并运行 `npm run test:publish`，验证真实请求的压缩和包内容。试运行不会上架，正式发布仍需核对官方仓库的版本与包摘要。
+发布脚本使用当前 npm 11 客户端向官方仓库发布，保留正常登录与网页身份验证，并压缩上传请求；仅压缩请求仍可能被仓库拒绝，必须控制实际发布包体积。三维制作原件与剪辑原媒体按清单单独准备，运行素材继续随 npm 提供。脚本要求包名称和版本与当前项目一致，并在联网前拒绝超过项目 210 MB 预算的包；这是项目控制体积的约定，不是 npm 官方限制。升级 npm 大版本后需先适配接口并运行 `npm run test:publish`，验证真实请求的压缩和包内容。试运行不会上架，正式发布仍需核对官方仓库的版本与包摘要。
 
-The publishing script uses the current npm 11 client to publish to the official registry, preserves normal login and browser authentication, and compresses the upload request. Compression alone does not guarantee acceptance; the actual package size must stay under control. Original 3D production files and editing media are prepared separately according to their manifests, while runtime assets remain available through npm. The script requires the package name and version to match the current project and rejects packages over the project's 200 MB budget before connecting to the registry. This is a project budget, not an official npm limit. Before upgrading to a new npm major version, adapt the integration and run `npm run test:publish` to verify request compression and package contents. A dry run does not publish anything; after a real release, verify the version and package integrity against the official registry.
+The publishing script uses the current npm 11 client to publish to the official registry, preserves normal login and browser authentication, and compresses the upload request. Compression alone does not guarantee acceptance; the actual package size must stay under control. Original 3D production files and editing media are prepared separately according to their manifests, while runtime assets remain available through npm. The script requires the package name and version to match the current project and rejects packages over the project's 210 MB budget before connecting to the registry. This is a project budget, not an official npm limit. Before upgrading to a new npm major version, adapt the integration and run `npm run test:publish` to verify request compression and package contents. A dry run does not publish anything; after a real release, verify the version and package integrity against the official registry.
 
 ## 许可 / License
 

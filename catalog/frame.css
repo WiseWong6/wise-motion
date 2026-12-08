@@ -1,26 +1,7 @@
 /* Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0 */
-/* 思源黑体 Light、Regular、Bold：保留原名、完整字符与字体数据，仅压缩为网页格式。许可见 fonts/OFL.txt。 */
-@font-face {
-  font-family:"Source Han Sans SC";
-  font-style:normal;
-  font-weight:300;
-  font-display:swap;
-  src:url("fonts/SourceHanSansSC-Light.woff2") format("woff2");
-}
-@font-face {
-  font-family:"Source Han Sans SC";
-  font-style:normal;
-  font-weight:400;
-  font-display:swap;
-  src:url("fonts/SourceHanSansSC-Regular.woff2") format("woff2");
-}
-@font-face {
-  font-family:"Source Han Sans SC";
-  font-style:normal;
-  font-weight:700;
-  font-display:swap;
-  src:url("fonts/SourceHanSansSC-Bold.woff2") format("woff2");
-}
+/* 思源黑体 Light、Regular、Bold 在 source-han-sans.css 里登记（构建生成），须紧随本文件之后载入：
+   每个字重分目录用字子集与兜底的完整字体两段，按用字范围各管一段，目录用字先只载入子集。
+   完整字体保留原名、完整字符与字体数据，仅压缩为网页格式。许可见 fonts/OFL.txt。 */
 /* 所有英文与数字用 Oswald Bold。保留拉丁字符子集，未改字形，许可见 fonts/OFL-Oswald.txt。 */
 @font-face {
   font-family:"Oswald";

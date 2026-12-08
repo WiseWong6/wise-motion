@@ -2,7 +2,7 @@
   "scope": "仅组合动作保留原音效和配乐；源工程只读，运行只使用随包本地文件。",
   "files": [
     {
-      "file": "catalog/assets/composition-audio/ink/水墨微光.m4a",
+      "file": "catalog/assets/composition-audio/ink/ink-glimmer.m4a",
       "original": "/Users/wisewong/Documents/Developer/scenes/Rasengan/physics/hill-bubble-video/public/audio/水墨微光.m4a",
       "sha256": "474b802f67663e8094d6b5e607351f20723deb71b0e64701f024e1fa902c3620"
     },

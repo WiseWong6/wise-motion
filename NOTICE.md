@@ -45,7 +45,7 @@ Copyright © 2026 Wise Wong. 更新日期：2026 年 10 月 15 日。
 | 材料 | 作者或来源 | 使用范围与许可状态 | 详细记录 |
 | --- | --- | --- | --- |
 | 月貌数值（LunarNearside，北向上） | NASA / GSFC / Arizona State University | LROC 允许署名用于新闻及教育；非 PDS 归档图片的商业使用需事先许可，现有展示图取样未取得此许可。 | [原图下载](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/lunar-science/internal_resources/352/LunarNearside.jpeg?w=1024&h=1024&fit=clip)、[月貌来源与处理](catalog/assets/history-nature/SOURCE.json)、[LROC 使用条款](https://lroc.im-ldi.com/about/terms) |
-| 《小星星》古老旋律与独立排谱 | 法国传统旋律 Ah, vous dirai-je, maman；排谱及简单伴奏：Wise Motion | 古老旋律为公有领域；本项目重新绘制谱面与 44 个音符事件，按 Apache-2.0 提供。不复制现代编配、出版谱面、音乐字体或录音。《晴天》谱面及其音符数据已替换。 | [谱面、编配与软件来源](catalog/assets/particle-scenes/notes/assets/来源.md)、[莫扎特基金会的历史旋律记录](https://kv.mozarteum.at/de/work/zwolf-variationen-in-c-uber-4057) |
+| 《小星星》古老旋律与独立排谱 | 法国传统旋律 Ah, vous dirai-je, maman；排谱及简单伴奏：Wise Motion | 古老旋律为公有领域；本项目重新绘制谱面与 44 个音符事件，按 Apache-2.0 提供。不复制现代编配、出版谱面、音乐字体或录音。《晴天》谱面及其音符数据已替换。 | [谱面、编配与软件来源](catalog/assets/particle-scenes/notes/assets/sources.md)、[莫扎特基金会的历史旋律记录](https://kv.mozarteum.at/de/work/zwolf-variationen-in-c-uber-4057) |
 | 广东 21 市分区几何轮廓 | © OpenStreetMap contributors | 市界、海岸线及派生地图数据按 ODbL 1.0 提供；使用及再分发须保留署名与许可，公开使用的派生数据库按同一许可提供。 | [开放街图许可](https://www.openstreetmap.org/copyright)、[地图来源记录](vendor/guangdong-map/SOURCE.json)、[原许可](vendor/guangdong-map/ODbL-1.0.txt) |
 | 材质演变的书法笔画与片尾字形 | 颜真卿《宋拓多寶佛塔碑 冊》；国立故宫博物院，台北；动画处理：Wise Motion | “道”字直接描摹第二开左页“道樹萌牙”的原字，原页及描摹轮廓保留 CC BY 4.0 署名；灰度描边、去除细小杂点并等比缩放。一、二、三直接描摹同册第十开“一志”“春秋二時”“自三載”的完整原字，中段粒子与片尾共用这些轮廓，同样保留 CC BY 4.0 署名；英文、数字及 WISE MOTION 字标使用 Oswald Bold。 | [古帖与开放说明](https://digitalarchive.npm.gov.tw/Collection/Detail/1947?dep=P)、[原页、原字位置与处理说明](vendor/duobaota/README.md)、[生成记录](catalog/assets/material-evolution/SOURCE.json) |
 
@@ -68,6 +68,7 @@ NASA 月貌数值与下表中的 AI 生成月面图片是两份不同材料，�
 | 字体或字形 | 使用范围 | 许可与材料 |
 | --- | --- | --- |
 | 思源黑体 Light、Regular、Bold | 目录中文；保留原字体名称及完整字符，使用网页格式 | SIL OFL 1.1，见 [原许可](catalog/fonts/OFL.txt)。 |
+| 思源黑体分段登记与目录用字子集 Wise Han SC Light、Regular、Bold | 思源黑体每个字重按用字范围分两段：目录用字走子集（取自上一行的思源黑体，字形轮廓与度量未改，按 OFL 不沿用保留名「Source」），其余字走完整字体；目录页与逐帧画面因此先只载入子集 | SIL OFL 1.1，见 [原许可](catalog/fonts/OFL.txt)；[分段登记文件](catalog/source-han-sans.css) 与子集由 [构建脚本](scripts/build-font-segments.py) 从随包的完整字体生成。 |
 | Outfit Medium | 界面数字与生长化蝶字标；保留原字形轮廓 | SIL OFL 1.1，见 [原许可](catalog/fonts/OFL-Outfit.txt)。 |
 | Oswald Bold | 品牌文字、英文、数字、标题；包括 WISE MOTION、MOTION、CLAUDE 固定字标及材质演变片尾试样 | SIL OFL 1.1，见 [原许可](catalog/fonts/OFL-Oswald.txt)；固定字标由 [字标程序](scripts/build-brand-outlines.py) 及 [材质片字形程序](scripts/build-material-glyphs.py) 从随包字体生成。 |
 | 霞鹜文楷 | 水波文字与星月来信字形；保留原字体名称，使用网页格式 | SIL OFL 1.1，见 [原许可](catalog/fonts/OFL-Letter.txt)。 |
@@ -87,7 +88,7 @@ I.顏體字库及派生字形保留 GPL-2.0-or-later；自有提取程序采用 
 | Anime.js · Julian Garnier | 4.5.0；[来源记录](vendor/animejs/SOURCE.json) | 计时与速度曲线；随包程序未修改。 | [MIT](vendor/animejs/LICENSE.md) |
 | Heroicons · Tailwind Labs | 2.2.0；[来源记录](vendor/heroicons/SOURCE.json) | 界面及卡片图标；选用路径合并为普通脚本，路径未修改。 | [MIT](vendor/heroicons/LICENSE) |
 | Lucide Icons · Contributors；部分图标源自 Feather · Cole Bemis | 1.8.0；[来源记录](vendor/lucide/SOURCE.json) | 内联界面图标；调整尺寸、笔画与可访问属性，侧栏箭头为项目适配。 | [ISC 与 MIT 原声明](vendor/lucide/LICENSE) |
-| Three.js | 版本与原声明随音符绘制包保留 | 谱面动作的三维绘制；许可注释保留在离线程序中。 | MIT，见 [软件来源](catalog/assets/particle-scenes/notes/assets/来源.md)。 |
+| Three.js | 版本与原声明随音符绘制包保留 | 谱面动作的三维绘制；许可注释保留在离线程序中。 | MIT，见 [软件来源](catalog/assets/particle-scenes/notes/assets/sources.md)。 |
 
 Remotion、React 等视频复用依赖由目标工程安装，版本和接入方式见 [Remotion 制作说明](REMOTION.md)，许可按各依赖原条款执行。开发检查使用的 jsdom 及其依赖仅用于测试，不进入目录运行时；其许可随开发依赖保留。
 
@@ -95,13 +96,13 @@ Remotion、React 等视频复用依赖由目标工程安装，版本和接入方
 
 ## 本次迁入的自有场景
 
-蒲公英、驾车气球、小猫加工厂、深圳湾雪夜、海面上的夕阳、花落成蝶、星月来信、小葵自拍、雨伞返场和螺旋丸家族的绘制、数据与插画，由 Wise Wong 创作并确认用于本库。原文件、迁入素材及校验记录见 [原作与迁入记录](catalog/assets/scene-sources/原作与迁入记录.json)。原工程不参与运行。十八个完整组合保留已核对的原音效和配乐，声音、合成源码与时序见 [组合声音来源](catalog/assets/composition-audio/SOURCE.json)；独立动作和插画保持无声。
+蒲公英、驾车气球、小猫加工厂、深圳湾雪夜、海面上的夕阳、花落成蝶、星月来信、小葵自拍、雨伞返场和螺旋丸家族的绘制、数据与插画，由 Wise Wong 创作并确认用于本库。原文件、迁入素材及校验记录见 [原作与迁入记录](catalog/assets/scene-sources/original-migration-record.json)。原工程不参与运行。十八个完整组合保留已核对的原音效和配乐，声音、合成源码与时序见 [组合声音来源](catalog/assets/composition-audio/SOURCE.json)；独立动作和插画保持无声。
 
 第三方录音与音乐遵循各组原作说明及许可，程序的 Apache-2.0 许可不覆盖这些媒体。包括 Joth 的 CC0《JRPG Piano》、海浪录音的 CC BY 3.0、原猫叫与机械录音、星月来信的声音素材及《雨中曲》原演唱节选；具体署名、加工与来源保留在各组目录内。演进样片及水墨微光保留原合成代码。
 
 深圳湾雪夜保留 p5.js 1.9.4 的噪声子集及原许可全文（LGPL-2.1），见 [第三方来源与许可](catalog/assets/scene-sources/snow/THIRD-PARTY.json)；抽出为实例内函数，并将初始化随机数接入固定种子。乐曲事件用于画面变化，完整组合同步播放原曲。
 
-星月来信使用霞鹜文楷和马善政毛笔字体，保留 [文楷原许可](catalog/assets/scene-sources/letter/fonts/OFL-LXGWWenKai.txt) 与 [毛笔原许可](catalog/assets/scene-sources/letter/fonts/OFL-MaShanZheng.txt)。银河图片的原说明见 [素材来源](catalog/assets/scene-sources/letter/素材来源.md)。自拍图集为用户提供的自有原图，按原视角、足迹和透视映射复用。
+星月来信使用霞鹜文楷和马善政毛笔字体，保留 [文楷原许可](catalog/assets/scene-sources/letter/fonts/OFL-LXGWWenKai.txt) 与 [毛笔原许可](catalog/assets/scene-sources/letter/fonts/OFL-MaShanZheng.txt)。银河图片的原说明见 [素材来源](catalog/assets/scene-sources/letter/asset-source.md)。自拍图集为用户提供的自有原图，按原视角、足迹和透视映射复用。
 
 
 ## 介绍视频中的人物与图片动效
@@ -133,3 +134,15 @@ MECHANICAL PULSE v4.2 的18秒实景组合、菱形跨镜展开及六个动作�
 ## 知识库视频所选动作
 
 来自用户确认的向量与知识库最终工程。实际绘制代码、时间与固定随机种子按确认范围提取，来源校验见 [来源记录](catalog/assets/knowledge-video/SOURCE.json)。字体按 [得意黑 OFL](catalog/assets/knowledge-video/OFL-SmileySans.txt) 提供；空间点云保留 [上游署名](catalog/assets/knowledge-video/3D-Chladni-NOTICE.md) 与 [Apache 许可](catalog/assets/knowledge-video/3D-Chladni-Apache-2.0.txt)。用户头像属于示例素材，实际复用时可替换；论文结构图保留 Google 署名与 CC BY-SA 4.0，见 [图片来源](catalog/assets/knowledge-video/Transformer-CREDITS.md)。原工程配音未纳入。
+
+## 四部作品所选动作
+
+《什么是推理框架》所选动作来自用户确认的定稿工程。场景绘制模块、子镜取镜与时间映射按确认范围原样提取，改为只按当前秒求值，原工程只读；来源校验见 [来源记录](catalog/assets/intake-20261203/inference/SOURCE.json)。原工程配音、字幕与音效未纳入。
+
+《为什么你的 AI 又贵又难用》所选动作来自用户确认的 1.2 倍速定稿工程。页面结构、设计变量、动画引擎与旁白锚点按确认范围提取，镜头时间映射逐值摘自工程预览数据，来源校验见 [来源记录](catalog/assets/intake-20261203/ai-costly/SOURCE.json)。原工程字幕、配音、音效与旁白焦点条未纳入。
+
+《AI 必装的 6 个 Skill》所选动作来自用户确认的定稿工程。补间曲线按公式改写为只依赖当前帧的显式函数，不含 GSAP 程序；来源校验见 [来源记录](catalog/assets/intake-20261203/codex6skill/SOURCE.json)。前后对比的两张页面截图为用户自行生成的自有素材。涉及 GitHub 仓库页与产品会话截图的两段候选因第三方截图许可未核实，暂未收录。原工程配音、字幕与音效未纳入。
+
+《几万只鸟为什么能够一起转弯》所选动作来自用户确认的定稿工程。整群轨迹与研究段画面按确认范围逐帧烘焙，三泳道对照按原公式以固定种子实时计算，来源校验与烘焙口径见 [来源记录](catalog/assets/intake-20261203/boids/SOURCE.json)。开场海面夕阳照片由 Sebastian Voortman 拍摄，按 [Pexels 许可](catalog/assets/intake-20261203/boids/Pexels-license.txt) 使用并致谢；设备四层贴图与双机位贴图为用户自己的三维工程生成。论文照片与论文页截图因许可未核实未收录。原工程配音、字幕与音效未纳入。
+
+四部作品的得意黑字体与知识库视频素材共用同一份副本，不重复携带，按 [得意黑 OFL](catalog/assets/knowledge-video/OFL-SmileySans.txt) 提供；所用用户头像与本人形象属于示例素材，实际复用时可替换。Remotion、React 与所用素材遵循各自许可，见各批来源说明。

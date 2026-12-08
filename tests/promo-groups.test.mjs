@@ -7,6 +7,7 @@ import {createRequire} from 'node:module';
 import {runInNewContext} from 'node:vm';
 import {history,state} from '../scripts/history.mjs';
 import {environment,data,frameMarkup} from './helpers.mjs';
+import {readHistorySource} from './history-sources.mjs';
 
 const historical=await history(data);
 const crosswalk=JSON.parse(await readFile(state+'/crosswalk.json','utf8'));
@@ -26,7 +27,7 @@ const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
 const sourceFile='/Users/wisewong/Documents/Developer/wise-video/claude/video/main.js';
 const originalHash='95ea0f551d0fc406e8cd836f6428a076a760fd58690eead25a38a0e81686b0d2';
 const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-9,`${actual} != ${expected}`);
-const original=await readFile(sourceFile,'utf8');
+const original=await readHistorySource(sourceFile,'utf8');
 const sourceMath=original.slice(original.indexOf('const clamp ='),original.indexOf('const fi ='));
 const sourceEnvelopes=original.slice(original.indexOf('const IMPACTS ='),original.indexOf('// ---------- drawing helpers'));
 const sourceParticles=original.slice(original.indexOf('const NP ='),original.indexOf('let TA, TB, TC;'));
@@ -83,7 +84,7 @@ test('旧名称搜索直接找到两个正式动作，原工程及迁移证据�
     ['画面收缩关机转场','crt-collapse']
   ];
   for(const [query,id] of searches)assert.equal(rank(data,query)[0]?.effect.id,id,'旧名称没有命中正式动作：'+query);
-  const hash=createHash('sha256').update(await readFile(sourceFile)).digest('hex');
+  const hash=createHash('sha256').update(await readHistorySource(sourceFile)).digest('hex');
   assert.equal(hash,originalHash,'原工程被改动');
   assert.equal(evidence.find(e=>e.file===sourceFile).sha256,originalHash,'原来源证据被改写');
   for(const id of sourceIds){

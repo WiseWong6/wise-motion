@@ -9,10 +9,12 @@ import {JSDOM} from 'jsdom';
 import {environment,data,frameMarkup} from './helpers.mjs';
 import {history,state} from '../scripts/history.mjs';
 
-const record=JSON.parse(await readFile(new URL('../../../state/wise-motion/claude-floating-focus-20261002/extraction.json',import.meta.url),'utf8'));
-const source=await readFile(record.source_files[0].file,'utf8');
+// 私有提取记录只留在收录时的本机；没有它无法对照原作，显式跳过而不是当作通过。
+const record=await readFile(new URL('../../../state/wise-motion/claude-floating-focus-20261002/extraction.json',import.meta.url),'utf8').then(JSON.parse,error=>{if(error.code!=='ENOENT')throw error;});
+const local={skip:!record&&'本机没有收录时的私有提取记录'};
+const source=record?await readFile(record.source_files[0].file,'utf8'):'';
 const math=source.slice(source.indexOf('const clamp ='),source.indexOf('const fi ='));
-const original=runInNewContext(math+'\n({hash,E})');
+const original=record?runInNewContext(math+'\n({hash,E})'):{};
 const equations=source.slice(source.indexOf('const EQS ='),source.indexOf('const codeCv ='));
 const eqStart=source.indexOf('  if (k.eq) {'),eqEnd=source.indexOf('\n  ctx.save();',eqStart);
 const scene=source.slice(source.indexOf('function scene6(t)'),source.indexOf('// Scene 7'));
@@ -33,7 +35,7 @@ function sourceCamera(ms){
   return {camera:[...transforms[0].slice(1),transforms[1][1],...transforms[2].slice(1)],draws};
 }
 
-test('公式只提取原数学卡背景，十条内容、坐标、字号及透明度与原源码一致',async()=>{
+test('公式只提取原数学卡背景，十条内容、坐标、字号及透明度与原源码一致',local,async()=>{
   const env=await environment();
   try{
     const {w}=env,root=w.document.getElementById('root'),p=w.MotionRuntime.create(root,drift);
@@ -53,7 +55,7 @@ test('公式只提取原数学卡背景，十条内容、坐标、字号及透�
   }finally{env.close();}
 });
 
-test('公式跨轮次连续漂移，长时间仍在回收范围，拖回可复现且不创建额外节点',async()=>{
+test('公式跨轮次连续漂移，长时间仍在回收范围，拖回可复现且不创建额外节点',local,async()=>{
   const env=await environment();
   try{
     const {w}=env,root=w.document.getElementById('root'),p=w.MotionRuntime.create(root,drift);
@@ -71,7 +73,7 @@ test('公式跨轮次连续漂移，长时间仍在回收范围，拖回可复�
   }finally{env.close();}
 });
 
-test('图块墙的布局、镜头变换与原函数一致，内部图形持续到局部三点一秒',async()=>{
+test('图块墙的布局、镜头变换与原函数一致，内部图形持续到局部三点一秒',local,async()=>{
   const env=await environment();
   try{
     const {w}=env,root=w.document.getElementById('root'),p=w.MotionRuntime.create(root,wall);
@@ -93,7 +95,7 @@ test('图块墙的布局、镜头变换与原函数一致，内部图形持续�
   }finally{env.close();}
 });
 
-test('两条历史入口去重、搜索和旧书签指向正式动作，原工程未改，导出能独立加载',async()=>{
+test('两条历史入口去重、搜索和旧书签指向正式动作，原工程未改，导出能独立加载',local,async()=>{
   const historical=await history(data),cross=JSON.parse(await readFile(state+'/crosswalk.json','utf8'));
   const {rank}=createRequire(import.meta.url)('../catalog/matching.js');
   for(const [id,e] of [['promo-kinetic-cards',drift],['promo-grid-zoom',wall]]){

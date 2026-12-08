@@ -2,7 +2,7 @@
 // 顺序与原目录一致；不载入目录、播放器或交互控制，所有画面时间由父组件传入。
 import {FRAME_SCRIPTS} from './frame-scripts.mjs';
 export {FRAME_SCRIPTS};
-export const FRAME_STYLES = Object.freeze(['catalog/scenes.css', 'catalog/frame.css', 'catalog/history.css', 'catalog/book-controls.css']);
+export const FRAME_STYLES = Object.freeze(['catalog/scenes.css', 'catalog/frame.css', 'catalog/source-han-sans.css', 'catalog/history.css', 'catalog/book-controls.css']);
 // 未指定条目时保留完整加载，供基准检查和兼容调用使用。
 // 指定条目只加载它声明的真实依赖；不能靠整套目录掩盖漏报的依赖。
 export function frameScriptsFor(definition) {

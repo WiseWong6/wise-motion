@@ -1087,7 +1087,7 @@
     },
     {
       "source": "catalog/assets/scene-sources/selfie/小葵原设定补充视角.png",
-      "target": "catalog/assets/scene-sources/selfie/小葵原设定补充视角.webp",
+      "target": "catalog/assets/scene-sources/selfie/xiaokui-setting-extra-view.webp",
       "original_bytes": 621247,
       "bytes": 388740,
       "original_sha256": "5fd431c67dc21aa9e64b9fc49cdee18e181918c40be15f6c36287034c4406000",
@@ -1100,7 +1100,7 @@
     },
     {
       "source": "catalog/assets/scene-sources/selfie/小葵朝右下.png",
-      "target": "catalog/assets/scene-sources/selfie/小葵朝右下.webp",
+      "target": "catalog/assets/scene-sources/selfie/xiaokui-facing-br.webp",
       "original_bytes": 637183,
       "bytes": 365288,
       "original_sha256": "cf88037a03984fdc7b0ead6243a019979acdc4a53ed4501aef7d93d7c931d594",
@@ -1113,7 +1113,7 @@
     },
     {
       "source": "catalog/assets/scene-sources/selfie/小葵朝左上.png",
-      "target": "catalog/assets/scene-sources/selfie/小葵朝左上.webp",
+      "target": "catalog/assets/scene-sources/selfie/xiaokui-facing-tl.webp",
       "original_bytes": 478095,
       "bytes": 278962,
       "original_sha256": "aedcd726d2771e2985e177c1d3b2472e72c43ada62de7b76e808453ebb02fe10",
@@ -1126,7 +1126,7 @@
     },
     {
       "source": "catalog/assets/scene-sources/selfie/小葵转身与低头.png",
-      "target": "catalog/assets/scene-sources/selfie/小葵转身与低头.webp",
+      "target": "catalog/assets/scene-sources/selfie/xiaokui-turn-and-lower-head.webp",
       "original_bytes": 580013,
       "bytes": 350936,
       "original_sha256": "58f1ad511e2de091bd8c75292ccb8ceb0f916d9060f47fb3b51d915206ed8162",
@@ -1139,7 +1139,7 @@
     },
     {
       "source": "catalog/assets/scene-sources/selfie/我的自拍.png",
-      "target": "catalog/assets/scene-sources/selfie/我的自拍.webp",
+      "target": "catalog/assets/scene-sources/selfie/my-selfie.webp",
       "original_bytes": 1365409,
       "bytes": 864714,
       "original_sha256": "da7f34ec64757200b5941202872a0080e3e02ea164adf18db31ca610ce1496c0",
@@ -1152,7 +1152,7 @@
     },
     {
       "source": "catalog/assets/scene-sources/selfie/手机与人物.png",
-      "target": "catalog/assets/scene-sources/selfie/手机与人物.webp",
+      "target": "catalog/assets/scene-sources/selfie/phone-and-character.webp",
       "original_bytes": 1314533,
       "bytes": 854208,
       "original_sha256": "e91a89281081ccdf17761d2344dbc075ae02d9c98baeebee16533379cfac16d4",

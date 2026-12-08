@@ -42,7 +42,7 @@
 - 目录播放器共用已载入的 `registry-data.js`，不再内嵌一份完整目录；单独使用浏览器播放器的页面也必须先载入该数据文件，独立 Remotion 组件仍自带定义。播放条和目录选中状态只在数值改变时写入。缩略图滚出预备范围后取消未开始的绘制；离开列表的缓存同时受 128 张与 64 MiB 画布像素预算约束，调整尺寸时先集中读取尺寸，再统一更新缩放。
 - 源码交付入口是 `scripts/show.mjs`、`scripts/export.mjs` 与 [快速上手](quickstart.md)。快速上手速选表里的条目必须保持在目录内且不是插画（`tests/source-delivery.test.mjs` 检查）；改名或删除条目时同步修改。
 - 权威定义为 `catalog/registry.json`；页面数据、轻量索引和逐项说明均由 `npm run build` 同时生成目录数据和 Remotion 播放器，修改定义后一起生成和检查，避免两套描述。
-- 目录交互样式放在 `catalog/app.css`；目录与动效共用的字体、主题和基础规则放在 `catalog/frame.css`。透明审计覆盖实际绘制依赖，接入见 [快速上手](quickstart.md) 的“内容与透明背景”；`catalog/layer-fingerprints.json` 由构建生成，不能手填或用它替代重新取证。
+- 目录交互样式放在 `catalog/app.css`；目录与动效共用的主题和基础规则放在 `catalog/frame.css`；思源黑体的 `@font-face` 在 `catalog/source-han-sans.css`（构建生成：目录用字子集与兜底的完整字体按用字范围分段），须紧随其后载入。透明审计覆盖实际绘制依赖，接入见 [快速上手](quickstart.md) 的“内容与透明背景”；`catalog/layer-fingerprints.json` 由构建生成，不能手填或用它替代重新取证。
 - 每项提供非空的 `recommendation`，说明适用关系及与相近条目的取舍；它用于检索理由，不以名称或泛泛形容代替。结构检查发现缺项即失败。数量以目录定义为唯一来源，README 概览和 `CATALOG-STATS.md` 自动生成。
 - 标准动作、插画和组合的数量以当前目录数据为准。原作引用保留在历史来源记录中，子动作抽取不等于完整原作封装；文稿需分开处理内容单位、入退场、清晰停留和讲述节拍。日常构建与检索不依赖私有历史档案；档案单独通过 `npm run build:history` 生成、`npm run check:history` 核对。
 - 插画允许保留自身动作；带动作的插画在 `actions` 中关联动作目录条目，相同运动方式优先使用已有动作的示例，并通过 `action_variants` 指向准确示例。缺少的动作独立登记，与插画通过 `source.factory` 共用实际绘制，不复制实现、不强制静态化；静态主体不虚构动作。预览、缩略图和复制输出均按所选示例的绘制入口、时长、素材与配色执行。

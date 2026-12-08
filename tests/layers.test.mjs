@@ -21,8 +21,9 @@ test('透明开关默认页面不变；仅清理外壳且不重写主题色位',
  assert.equal(layerStatus(resolveEffect('particle-word')),'own-background');
 });
 // 合成审计记录只验证检查分支，不作为画面取证，也不写回权威记录。
+// 条目有示例时审计记录认的是示例标识（原有画面为 original），不是空值。
 function auditFixture(){
- const results=['word-focus'].map(id=>({id,variant:null,status:'overlay-ok',fingerprint:layerFingerprint(resolveEffect(id))}));
+ const results=['word-focus'].map(id=>({id,variant:resolveEffect(id).variant_id||null,status:'overlay-ok',fingerprint:layerFingerprint(resolveEffect(id))}));
  return {version:LAYER_AUDIT_VERSION,results};
 }
 async function componentWithAudit(report,fingerprints){
@@ -39,11 +40,14 @@ test('组件拒绝过期记录、未获准条目和改写后的绘制定义',asy
  const report=auditFixture(),fingerprints=verifiedLayerFingerprints({report});
  const render=await componentWithAudit(report,fingerprints),definition=resolveEffect('word-focus');
  assert.match(render({effectId:definition.id,content:{words:['新的','文字','内容']}}),/<iframe/);
+ // 条目有示例时，组件会按示例清单把被改写的字段还原；这里核对的是「交进来的定义原样绘制」，
+ // 所以改写用的定义去掉示例清单，让被改的字段就是实际绘制的字段。
+ const standalone=({variants,variant_id,variant_name,...rest})=>rest;
  for(const changed of [
-  {...resolveEffect('particle-word'),layer:'overlay-ok'},
-  {...definition,source:{...definition.source,path:'catalog/effects/word-slam.js'}},
-  {...definition,duration_ms:100},
-  {...definition,content:{unsupported:'不能跳过内容检查'}},
+  {...standalone(resolveEffect('particle-word')),layer:'overlay-ok'},
+  {...standalone(definition),source:{...definition.source,path:'catalog/effects/word-slam.js'}},
+  {...standalone(definition),duration_ms:100},
+  {...standalone(definition),content:{unsupported:'不能跳过内容检查'}},
  ]){
   assert.equal(auditedLayerStatus(changed,fingerprints.fingerprints[layerKey(changed)],report),'own-background');
   assert.throws(()=>render({definition:changed}));
@@ -69,7 +73,7 @@ test('目录按钮与无关绘制器清单不影响审计，绘制、字体和�
  const definition=resolveEffect('word-focus'),before=layerFingerprint(definition),read=file=>readFileSync(new URL('../'+file,import.meta.url));
  const changed=target=>layerFingerprint(definition,file=>file===target?Buffer.concat([read(file),Buffer.from('\n/* changed */')]):read(file));
  for(const file of ['catalog/app.css','remotion/frame-scripts.mjs'])assert.equal(changed(file),before,file);
- for(const file of ['catalog/frame.css','catalog/scenes.css','catalog/effects/attention.js','catalog/fonts/Oswald-Bold.woff2','remotion/frame-document.mjs','remotion/index.jsx','remotion/clock.mjs','remotion/layer-policy.mjs'])assert.notEqual(changed(file),before,file);
+ for(const file of ['catalog/frame.css','catalog/source-han-sans.css','catalog/scenes.css','catalog/effects/attention.js','catalog/fonts/Oswald-Bold.woff2','catalog/fonts/WiseHanSC-Regular.catalog.woff2','remotion/frame-document.mjs','remotion/index.jsx','remotion/clock.mjs','remotion/layer-policy.mjs'])assert.notEqual(changed(file),before,file);
 });
 
 test('提示词说明不影响已取证的透明资格，绘制参数和样式仍须重新验证',()=>{

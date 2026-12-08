@@ -219,11 +219,18 @@ var FRAME_SCRIPTS = Object.freeze([
   "catalog/effects/aboutlove.js",
   "catalog/effects/lego-kingdom.js",
   "catalog/effects/deepseek-review.js",
-  "catalog/effects/knowledge-video.js"
+  "catalog/effects/knowledge-video.js",
+  "catalog/effects/intake-20261203-codex6skill.js",
+  "catalog/effects/intake-20261203-inference.js",
+  "catalog/effects/intake-20261203-ai-costly.js",
+  "catalog/effects/intake-20261203-boids-field-data.js",
+  "catalog/effects/intake-20261203-boids-research-data.js",
+  "catalog/effects/intake-20261203-boids-images.js",
+  "catalog/effects/intake-20261203-boids.js"
 ]);
 
 // remotion/frame-document.mjs
-var FRAME_STYLES = Object.freeze(["catalog/scenes.css", "catalog/frame.css", "catalog/history.css", "catalog/book-controls.css"]);
+var FRAME_STYLES = Object.freeze(["catalog/scenes.css", "catalog/frame.css", "catalog/source-han-sans.css", "catalog/history.css", "catalog/book-controls.css"]);
 function frameScriptsFor(definition) {
   if (!definition) return FRAME_SCRIPTS;
   const source = definition.source;
@@ -1933,7 +1940,156 @@ var registry_default = {
           "\u8FD9\u91CC t \u4E3A\u5F53\u524D\u52A8\u4F5C\u79D2\u6570\uFF0C\u64AD\u653E\u901F\u5EA61\u65F6\u7B49\u4E8E\u64AD\u653E\u79D2\u6570\uFF1B\u5F53\u524D t \u76F4\u63A5\u4F20\u7ED9\u5DE5\u5382\uFF1B\u5185\u90E8\u53E6\u6709\u5C40\u90E8\u8BBE\u8BA1\u65F6\u949F\u6216\u5F52\u4E00\u8FDB\u5EA6\u65F6\uFF0C\u6309\u7EC6\u8282\u4E2D\u7684\u6620\u5C04\u6C42\u503C\u3002\u5FAA\u73AF\u52A8\u4F5C\u7684 t \u662F\u5468\u671F\u5185\u79D2\u6570\uFF0C\u6301\u7EED\u4F4D\u79FB\u53E6\u7528\u4ECE\u64AD\u653E\u5F00\u59CB\u7D2F\u8BA1\u7684\u79D2\u6570\u63A8\u8FDB\uFF1B\u5468\u671F\u7ED3\u675F\u7EE7\u7EED\u4E0B\u4E00\u8F6E\u3002",
           "\u56DB\u5F20\u5361\u7247\u4F5C\u4E3A\u4E00\u4E2A496\u50CF\u7D20\u5468\u671F\uFF0C\u8FDE\u7EED\u590D\u5236\u4E09\u904D\uFF1B\u6574\u4E2A\u6761\u5E26\u5728\u4E00\u5468\u671F\u5185\u5411\u5DE6\u5E73\u79FB496\u50CF\u7D20\uFF0C\u63A5\u7EED\u526F\u672C\u65F6\u53EF\u89C1\u5185\u5BB9\u4E0E\u95F4\u8DDD\u8FDE\u7EED\u3002\u4E0D\u8981\u9010\u5F20\u5207\u6362\u6216\u8BA9\u6BCF\u8F6E\u91CD\u65B0\u5165\u573A\u3002"
         ]
-      }
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u4E00\u5217\u8FDE\u7EED\u5185\u5BB9\u5300\u901F\u79FB\u52A8\uFF0C\u9996\u5C3E\u76F8\u63A5\u3002",
+          duration_ms: 6e3,
+          preview_ms: 2880,
+          source: {
+            path: "catalog/effects/continuous.js",
+            factory: "seamless-scroll",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "boids-reel",
+          label: "\u80F6\u5377\u8FDE\u62CD\u9010\u683C\u8F93\u9001",
+          duration_ms: 4510,
+          preview_ms: 3e3,
+          summary: "\u4E00\u6761\u8D1F\u7247\u80F6\u5377\u659C\u7740\u6A2A\u8F93\u9001\uFF0C\u6BCF\u683C\u662F\u540C\u4E00\u7FA4\u9E1F\u4E0D\u540C\u77AC\u95F4\u7684\u9AD8\u901F\u8FDE\u62CD\uFF1A\u5E95\u7247\u94F6\u7070\u6E10\u53D8\u3001\u9897\u7C92\u6309\u683C\u7FFB\u8F6C\uFF0C\u6BCF\u683C\u9886\u98DE\u7684\u9E1F\u70B9\u6210\u6A59\u8272\u4E14\u9010\u683C\u6362\u4EBA\uFF0C\u5148\u6162\u9001\u540E\u52A0\u901F\u62C9\u8FC7\u4E00\u4E32\u3002",
+          purpose: "\u300C\u9AD8\u901F\u6444\u5F71\u62C6\u89E3\u77AC\u65F6\u52A8\u4F5C\u300D\u7684\u5B9E\u7269\u9690\u55BB\uFF0C\u4E5F\u9002\u5408\u56DE\u5FC6/\u6863\u6848\u8BED\u6C14\u3002",
+          objects: "\u8D1F\u7247\u80F6\u5377\u3001\u8F93\u7247\u5B54\u3001\u8FDE\u62CD\u683C\u5B50\u3001\u9010\u683C\u6362\u4EBA\u7684\u6A59\u8272\u9886\u98DE\u9E1F",
+          phases: [
+            "\u80F6\u5377\u9001\u5165\uFF0C\u7B2C\u4E00\u683C\u663E\u5F71\u3002",
+            "\u80F6\u5377\u9010\u683C\u8F93\u9001\uFF0C\u9886\u98DE\u9E1F\u9010\u683C\u6362\u4EBA\u70B9\u6A59\u3002",
+            "\u52A0\u901F\u62C9\u8FC7\u4E00\u4E32\u683C\u5B50\u540E\u9000\u573A\u3002"
+          ],
+          retain: "\u4FDD\u7559\u8F93\u7247\u5B54\u3001\u94F6\u76D0\u6E10\u53D8\u3001\u9897\u7C92\uFF08\u6309\u683C\u7FFB\u8F6C\u590D\u7528\u56FA\u5B9A LCG \u79CD\u5B50 9327\uFF09\u3001\u9010\u683C\u6362\u76F8\u4E0E\u6A59\u8272\u9886\u98DE\u9E1F\u3002",
+          avoid: "\u4E0D\u5E26\u524D\u540E\u89E3\u8BF4\u955C\u5934\u4E0E\u5B57\u5E55\uFF1B\u6BCF\u683C\u753B\u5E03\u7F13\u5B58\u6309\u9700\u751F\u6210\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 4.51 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u300C\u9AD8\u901F\u6444\u5F71\u62C6\u89E3\u77AC\u65F6\u52A8\u4F5C\u300D\u4E0E\u6863\u6848\u8BED\u6C14\uFF1A\u9010\u683C\u6362\u76F8\u3001\u9886\u98DE\u9E1F\u9010\u683C\u53D8\u5316\u8BA9\u300C\u6CA1\u6709\u9886\u5934\u9E1F\u3001\u53EA\u6709\u8F6E\u6362\u7684\u9886\u5148\u8005\u300D\u4E00\u773C\u770B\u61C2\u3002\u5BF9\u5411\u6EDA\u52A8\u4E0E\u80F6\u7247\u7EB9\u7406\u5DF2\u6709\uFF0C\u672C\u6761\u6BCF\u683C\u662F\u72EC\u7ACB\u6784\u56FE\u7684\u8FDE\u62CD\u753B\u9762\uFF1B\u5185\u5BB9\u6761\u5E26\u6EDA\u52A8\u7528\u5DF2\u6709\u6761\u76EE\uFF0C\u5217\u5907\u9009\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u68460\u3001120\u30011080\u3001860\u7B49\u6BD4\u53D6\u666F\uFF1B\u6DF1\u7070\u821E\u53F0\u5E95\u3001\u94F6\u7070\u8D1F\u7247\u4E0E\u6A59\u8272\u9886\u98DE\u9E1F\u3002",
+            objects: "\u8D1F\u7247\u80F6\u5377\u3001\u8F93\u7247\u5B54\u3001\u8FDE\u62CD\u683C\u5B50\u3001\u9010\u683C\u6362\u4EBA\u7684\u6A59\u8272\u9886\u98DE\u9E1F",
+            phases: [
+              "\u80F6\u5377\u9001\u5165\uFF0C\u7B2C\u4E00\u683C\u663E\u5F71\u3002",
+              "\u80F6\u5377\u9010\u683C\u8F93\u9001\uFF0C\u9886\u98DE\u9E1F\u9010\u683C\u6362\u4EBA\u70B9\u6A59\u3002",
+              "\u52A0\u901F\u62C9\u8FC7\u4E00\u4E32\u683C\u5B50\u540E\u9000\u573A\u3002"
+            ],
+            retain: "\u4FDD\u7559\u8F93\u7247\u5B54\u3001\u94F6\u76D0\u6E10\u53D8\u3001\u9897\u7C92\uFF08\u6309\u683C\u7FFB\u8F6C\u590D\u7528\u56FA\u5B9A LCG \u79CD\u5B50 9327\uFF09\u3001\u9010\u683C\u6362\u76F8\u4E0E\u6A59\u8272\u9886\u98DE\u9E1F\u3002",
+            avoid: "\u4E0D\u5E26\u524D\u540E\u89E3\u8BF4\u955C\u5934\u4E0E\u5B57\u5E55\uFF1B\u6BCF\u683C\u753B\u5E03\u7F13\u5B58\u6309\u9700\u751F\u6210\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 9.34 \u79D2\uFF08\u6E90\u7EA6 12.1 \u79D2\uFF09\uFF0C\u5230 4.51 \u79D2\uFF08\u6E90\u7EA6 16.31 \u79D2\uFF09\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u8F93\u7247\u5B54\u3001\u94F6\u76D0\u6E10\u53D8\u3001\u9897\u7C92\u7FFB\u8F6C\u3001\u9010\u683C\u6362\u76F8\u4E0E\u6A59\u8272\u9886\u98DE\u9E1F\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "boids-reel",
+            dependencies: [
+              "catalog/effects/intake-20261203-boids-images.js",
+              "catalog/effects/intake-20261203-boids-field-data.js"
+            ],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+              "catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+              "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u6309\u683C\u79BB\u5C4F\u7F13\u5B58\u3001\u56FA\u5B9A LCG \u79CD\u5B50\u9897\u7C92\u4E0E\u80F6\u5377\u8F93\u9001\uFF1B\u6BCF\u683C\u9E1F\u4F4D\u6765\u81EA\u539F\u5DE5\u7A0B 30Hz \u8F68\u8FF9\u7684\u5BF9\u5E94\u77AC\u95F4\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1080,
+              height: 860,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+                  bytes: 30706,
+                  sha256: "77757cf0b3c877729537d0b394aca0458c42eabed94eccef1d60c4c85e952a04"
+                },
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                },
+                {
+                  source: "catalog/effects/intake-20261203-boids-field-data.js",
+                  target: "public/catalog/effects/intake-20261203-boids-field-data.js",
+                  bytes: 5825819,
+                  sha256: "91907682636506a3752217d69923693152b3295c864a1d5434d00f3d53c39a6b"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            }
+          },
+          assumptions: "\u6BCF\u683C\u53D6\u81EA\u56FA\u5B9A\u8FDE\u62CD\u65F6\u523B\uFF0810.55 \u52A0\u5E27\u4E58 0.78 \u79D2\uFF09\uFF1B\u9897\u7C92\u4E3A\u56FA\u5B9A LCG \u79CD\u5B50 9327\uFF0C\u6309\u683C\u7FFB\u8F6C\u590D\u7528\uFF1B\u683C\u753B\u5E03\u7F13\u5B58\u6309\u9700\u751F\u6210\u3002"
+        }
+      ]
     },
     {
       kind: "action",
@@ -3896,7 +4052,140 @@ var registry_default = {
           "\u8FD9\u91CC t \u4E3A\u52A8\u4F5C\u79D2\u6570\uFF08\u64AD\u653E\u901F\u5EA61\u65F6\u7B49\u4E8E\u64AD\u653E\u79D2\u6570\uFF09\uFF1B\u8BBE\u8BA1\u65F6\u949F u=0.2+1.922244\xD7\u9650\u5236\u52300\u81F31\u7684((t\u22120.15)/1.8)\uFF0C\u5355\u4F4D\u4E3A\u79D2\u3002\u4E0B\u5217\u6807\u660E u \u7684\u9636\u6BB5\u4F7F\u7528\u8BBE\u8BA1\u65F6\u949F\uFF0C\u4E0D\u662F\u5B9E\u9645\u64AD\u653E\u65F6\u957F\uFF1B\u5F52\u4E00\u8FDB\u5EA6 p=u/3\u3002\u8BBE\u8BA1\u65F6\u949F\u5728\u4E24\u7AEF\u94B3\u4F4F\uFF0C\u4E0D\u9760\u4E0A\u4E00\u5E27\u4FDD\u7559\u72B6\u6001\u3002",
           "\u8BBE\u8BA1\u65F6\u949F\u7B2Ci\u8BCDu=0.2+0.560748i\u79D2\u5F00\u59CB\u75280.16\u79D2\u53D8\u6A59\uFF1B\u665A0.1\u79D2\u5DE6\u5230\u53F3\u7ED8\u4E0B\u5212\u7EBF\uFF0C\u75280.22\u79D2\u4F38\u5C55\u3002\u4E0B\u8BCD\u8D77\u52A8\u540E\uFF0C\u524D\u8BCD\u75280.24\u79D2\u6062\u590D\u6696\u767D\uFF0C\u5176\u4E0B\u5212\u7EBF\u7A0D\u540E\u6DE1\u51FA\uFF1B\u8BCD\u7684\u4F4D\u7F6E\u4E0D\u52A8\u3002"
         ]
-      }
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u8BCD\u8BED\u4F9D\u6B21\u53D8\u7EA2\u3001\u753B\u51FA\u4E0B\u5212\u7EBF\uFF0C\u518D\u6062\u590D\u539F\u6765\u7684\u989C\u8272\u3002",
+          duration_ms: 2400,
+          preview_ms: 993,
+          source: {
+            path: "catalog/effects/attention.js",
+            factory: "word-focus",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "boids-gloss",
+          label: "\u6587\u732E\u5212\u7EBF\u5E26\u51FA\u8BD1\u6CE8",
+          duration_ms: 1310,
+          preview_ms: 730,
+          summary: "\u8BBA\u6587\u5361\u7247\u5FAE\u5FAE\u4E0A\u6D6E\u5B9A\u4F4D\uFF0C\u6A59\u8272\u5212\u7EBF\u6CBF\u7ED3\u8BBA\u53E5\u5173\u952E\u8BCD\u4ECE\u5DE6\u5230\u53F3\u753B\u51FA\uFF0C\u968F\u540E\u5361\u4E0B\u7EC6\u7EBF\u6A2A\u5F00\uFF0C\u4E2D\u6587\u8BD1\u6CE8\u9010\u5B57\u6D6E\u73B0\u3002",
+          purpose: "\u8BB2\u6587\u732E\u65F6\u7684\u6807\u51C6\u52A8\u4F5C\uFF1A\u5212\u7EBF\u6307\u5B9A\u539F\u6587\u63AA\u8F9E\u3001\u8BD1\u6CE8\u7ED9\u4E2D\u6587\u5BF9\u5E94\u3002",
+          objects: "\u8BBA\u6587\u5361\u7247\u3001\u6A59\u8272\u5212\u7EBF\u3001\u7EC6\u7EBF\u4E0E\u8BD1\u6CE8",
+          phases: [
+            "\u8BBA\u6587\u5361\u7247\u4E0A\u6D6E\u5B9A\u4F4D\u3002",
+            "\u6A59\u8272\u5212\u7EBF\u6CBF\u7ED3\u8BBA\u53E5\u5173\u952E\u8BCD\u753B\u51FA\u3002",
+            "\u5361\u4E0B\u7EC6\u7EBF\u6A2A\u5F00\uFF0C\u8BD1\u6CE8\u6D6E\u73B0\u7ACB\u7A33\u3002"
+          ],
+          retain: "\u4FDD\u7559\u5212\u7EBF\u7684\u4E66\u5199\u8282\u594F\uFF08\u6309 measureText \u5B9E\u6D4B\u5B9A\u4F4D\uFF09\u4E0E\u4E24\u7EA7\u6587\u5B57\u3002",
+          avoid: "\u4E0D\u5E26\u4E0A\u65B9\u4E24\u5F20\u7167\u7247\uFF08\u7F57\u9A6C\u690B\u9E1F\u8BBA\u6587\u56FE\uFF0C\u8BB8\u53EF\u672A\u6838\u5B9E\uFF09\u4E0E\u5B57\u5E55\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 1.31 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u8BB2\u6587\u732E\uFF1A\u5212\u7EBF\u6307\u5B9A\u539F\u6587\u63AA\u8F9E\u3001\u8BD1\u6CE8\u7ED9\u4E2D\u6587\u5BF9\u5E94\uFF0C\u4E24\u6B65\u8282\u62CD\u5E72\u51C0\u3002\u8BCD\u8BED\u5212\u7EBF\u5F3A\u8C03\u4E0E\u5F15\u7EBF\u6807\u6CE8\u5DF2\u6709\uFF0C\u672C\u6761\u7684\u5212\u7EBF\u6309\u5B9E\u9645\u6392\u7248 measureText \u5B9A\u4F4D\u5728\u91CD\u7ED8\u5361\u7247\u4E0A\u3001\u8BD1\u6CE8\u5E26\u7EC6\u7EBF\u5728\u5361\u5916\u6D6E\u73B0\uFF1B\u6587\u5B57\u5185\u5F3A\u8C03\u7528\u5DF2\u6709\u6761\u76EE\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u6846100\u3001600\u3001880\u3001440\u7B49\u6BD4\u53D6\u666F\uFF1B\u6D45\u8272\u5DE5\u4F5C\u5BA4\u5E95\u3001\u767D\u5361\u4E0E\u6A59\u8272\u5212\u7EBF\u3002",
+            objects: "\u8BBA\u6587\u5361\u7247\u3001\u6A59\u8272\u5212\u7EBF\u3001\u7EC6\u7EBF\u4E0E\u8BD1\u6CE8",
+            phases: [
+              "\u8BBA\u6587\u5361\u7247\u4E0A\u6D6E\u5B9A\u4F4D\u3002",
+              "\u6A59\u8272\u5212\u7EBF\u6CBF\u7ED3\u8BBA\u53E5\u5173\u952E\u8BCD\u753B\u51FA\u3002",
+              "\u5361\u4E0B\u7EC6\u7EBF\u6A2A\u5F00\uFF0C\u8BD1\u6CE8\u6D6E\u73B0\u7ACB\u7A33\u3002"
+            ],
+            retain: "\u4FDD\u7559\u5212\u7EBF\u7684\u4E66\u5199\u8282\u594F\uFF08\u6309 measureText \u5B9E\u6D4B\u5B9A\u4F4D\uFF09\u4E0E\u4E24\u7EA7\u6587\u5B57\u3002",
+            avoid: "\u4E0D\u5E26\u4E0A\u65B9\u4E24\u5F20\u7167\u7247\uFF08\u7F57\u9A6C\u690B\u9E1F\u8BBA\u6587\u56FE\uFF0C\u8BB8\u53EF\u672A\u6838\u5B9E\uFF09\u4E0E\u5B57\u5E55\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 139.53 \u79D2\uFF08\u6E90\u7EA6 144.8 \u79D2\uFF09\uFF0C\u5230 1.31 \u79D2\uFF08\u6E90\u7EA6 146.6 \u79D2\uFF09\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u5212\u7EBF\u7684\u4E66\u5199\u8282\u594F\u4E0E\u5361\u5916\u8BD1\u6CE8\u4E24\u7EA7\u6587\u5B57\uFF1B\u4E0D\u542B\u7167\u7247\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "boids-gloss",
+            dependencies: [],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559PNAS \u5361\u4E0A\u6D6E\u4E0E measureText \u5B9A\u4F4D\u5212\u7EBF\uFF08\u5361\u7247\u4E3A\u91CD\u7ED8\uFF0C\u65E0\u56FE\u7247\u4F9D\u8D56\uFF09\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 880,
+              height: 440,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            }
+          },
+          assumptions: "\u5361\u7247\u4E3A\u91CD\u7ED8\u3001\u4E0D\u542B\u7167\u7247\uFF1B\u5212\u7EBF\u4F4D\u7F6E\u6309 measureText \u5B9E\u6D4B\u5B9A\u4F4D\uFF0C\u5B57\u4F53\u73AF\u5883\u4E0D\u540C\u65F6\u5DE6\u53F3\u8FB9\u754C\u7565\u6709\u504F\u5DEE\u3002",
+          content_slots: [],
+          layer: "own-background"
+        }
+      ]
     },
     {
       id: "focus-zoom",
@@ -3994,7 +4283,143 @@ var registry_default = {
           "\u8FD9\u91CC t \u4E3A\u52A8\u4F5C\u79D2\u6570\uFF08\u64AD\u653E\u901F\u5EA61\u65F6\u7B49\u4E8E\u64AD\u653E\u79D2\u6570\uFF09\uFF1B\u8BBE\u8BA1\u65F6\u949F u=0.6+1.6\xD7\u9650\u5236\u52300\u81F31\u7684((t\u22120.15)/0.6)\uFF0C\u5355\u4F4D\u4E3A\u79D2\u3002\u4E0B\u5217\u6807\u660E u \u7684\u9636\u6BB5\u4F7F\u7528\u8BBE\u8BA1\u65F6\u949F\uFF0C\u4E0D\u662F\u5B9E\u9645\u64AD\u653E\u65F6\u957F\uFF1B\u5F52\u4E00\u8FDB\u5EA6 p=u/2.6\u3002\u8BBE\u8BA1\u65F6\u949F\u5728\u4E24\u7AEF\u94B3\u4F4F\uFF0C\u4E0D\u9760\u4E0A\u4E00\u5E27\u4FDD\u7559\u72B6\u6001\u3002",
           "\u8BBE\u8BA1\u65F6\u949Fu=0.6\u81F32.2\u79D2\uFF0C\u4E2D\u95F4\u5361\u653E\u5927\u52301.38\u500D\uFF1B\u5DE6\u53F3\u5361\u7F29\u81F30.92\u500D\u3001\u900F\u660E\u5EA6\u964D\u81F30.42\u5E76\u5206\u522B\u5916\u79FB18\u50CF\u7D20\uFF1B\u7126\u70B9\u59CB\u7EC8\u662F\u540C\u4E00\u4E2D\u95F4\u5361\uFF0C\u80CC\u666F\u4E0E\u955C\u5934\u4E0D\u79FB\u52A8\u3002"
         ]
-      }
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u9009\u4E2D\u7684\u5185\u5BB9\u9760\u8FD1\u89C6\u7EBF\uFF0C\u5176\u4ED6\u5185\u5BB9\u9000\u5230\u80CC\u666F\u3002",
+          duration_ms: 1200,
+          preview_ms: 645,
+          source: {
+            path: "catalog/effects/attention.js",
+            factory: "focus-zoom",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "ai-costly-char-sea",
+          label: "\u5B57\u6D77\u63A8\u8FD1\u627E\u91CD\u70B9",
+          duration_ms: 3230,
+          preview_ms: 760,
+          summary: "\u4E0A\u5343\u4E2A\u7070\u8272\u6C49\u5B57\u94FA\u6EE1\u753B\u677F\u5F62\u6210\u5B57\u6D77\uFF0C\u955C\u5934\u8FDE\u5B57\u5E26\u683C\u63A8\u8FD1 0.66\u21922.2 \u500D\uFF0C\u5BF9\u51C6\u5176\u4E2D\u516D\u4E2A\u9EC4\u5E95\u9AD8\u4EAE\u5B57\u300C\u56DE\u7B54\u7B80\u77ED\u4E00\u70B9\u300D\uFF0C\u968F\u540E\u6574\u5757\u5B57\u6D77\u7F29\u5C0F\u8BA9\u4F4D\uFF0C\u6D6E\u51FA\u65B0\u63D0\u95EE\u4E0E\u957F\u56DE\u590D\u3002",
+          purpose: "\u8868\u8FBE\u300C\u5927\u6D77\u635E\u9488/\u5728\u957F\u6587\u672C\u91CC\u627E\u91CD\u70B9\u300D\uFF1B\u5B57\u6D77\u5185\u5BB9\u3001\u9488\u8BCD\u4E0E\u6536\u5C3E\u5361\u7247\u90FD\u662F\u53EF\u6362\u53C2\u6570\u3002",
+          objects: "\u4E0A\u5343\u5B57\u6C49\u5B57\u5B57\u6D77\u3001\u9EC4\u5E95\u9AD8\u4EAE\u8BCD\u3001\u6536\u5C3E\u63D0\u95EE\u6C14\u6CE1\u4E0E\u957F\u56DE\u590D\u5361",
+          phases: [
+            "\u5B57\u6D77\u94FA\u6EE1\u753B\u677F\uFF0C\u9AD8\u4EAE\u8BCD\u5DF2\u5728\u5176\u4E2D\u3002",
+            "\u955C\u5934\u8FDE\u5B57\u5E26\u683C\u63A8\u8FD1\uFF0C\u5BF9\u51C6\u9EC4\u5E95\u9AD8\u4EAE\u8BCD\u3002",
+            "\u6574\u5757\u5B57\u6D77\u7F29\u5C0F\u8BA9\u4F4D\uFF0C\u65B0\u63D0\u95EE\u6C14\u6CE1\u4E0E\u957F\u56DE\u590D\u5361\u7247\u6D6E\u51FA\u3002"
+          ],
+          retain: "\u9AD8\u4EAE\u8BCD\u5728\u63A8\u8FD1\u524D\u5DF2\u5B58\u5728\uFF08\u4E0D\u662F\u63A8\u8FD1\u540E\u624D\u9AD8\u4EAE\uFF09\uFF1B\u63A8\u8FD1\u8FDE\u5B57\u5E26\u683C\u6574\u4F53\u53D8\u6362\u3002",
+          avoid: "\u4E0D\u5728\u63A8\u8FD1\u540E\u624D\u9AD8\u4EAE\uFF1B\u53EA\u9700\u673A\u5236\u65F6\u53EF\u622A\u5230\u7F29\u5C0F\u5B8C\u6210\uFF0C\u4E0D\u5E26\u6536\u5C3E\u4E24\u5F20\u5361\u7684\u8BB2\u8FF0\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 3.23 \u79D2\u3002",
+          recommendation: "\u63A8\u8FD1\u5230\u9AD8\u4EAE\u5B57\u4E0E\u653E\u5927\u805A\u7126\u3001\u56FE\u5757\u63A8\u8FD1\u540C\u673A\u5236\uFF1B\u5B57\u6D77\u662F\u7D20\u6750\u4E0D\u662F\u52A8\u4F5C\uFF0C\u4F46\u6D77\u91CF\u6C49\u5B57\u7684\u5BC6\u5EA6\u8D28\u611F\u5728\u5E93\u91CC\u6CA1\u6709\u5148\u4F8B\uFF0C\u4F5C\u4E3A\u653E\u5927\u805A\u7126\u7684\u793A\u4F8B\u4FDD\u7559\u3002\u9700\u8981\u666E\u901A\u5185\u5BB9\u7684\u805A\u7126\u65F6\u7528\u653E\u5927\u805A\u7126\u672C\u4F53\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309 40,240,1000,860 \u7B49\u6BD4\u53D6\u666F\uFF1B\u7070\u5B57\u5B57\u6D77\u3001\u9EC4\u5E95\u9ED1\u5B57\u9AD8\u4EAE\u8BCD\u3001\u767D\u5361\u6536\u5C3E\u3002",
+            objects: "\u4E0A\u5343\u5B57\u6C49\u5B57\u5B57\u6D77\u3001\u9EC4\u5E95\u9AD8\u4EAE\u8BCD\u3001\u6536\u5C3E\u63D0\u95EE\u6C14\u6CE1\u4E0E\u957F\u56DE\u590D\u5361",
+            retain: "\u9AD8\u4EAE\u8BCD\u5728\u63A8\u8FD1\u524D\u5DF2\u5B58\u5728\uFF08\u4E0D\u662F\u63A8\u8FD1\u540E\u624D\u9AD8\u4EAE\uFF09\uFF1B\u63A8\u8FD1\u8FDE\u5B57\u5E26\u683C\u6574\u4F53\u53D8\u6362\u3002",
+            phases: [
+              "\u5B57\u6D77\u94FA\u6EE1\u753B\u677F\uFF0C\u9AD8\u4EAE\u8BCD\u5DF2\u5728\u5176\u4E2D\u3002",
+              "\u955C\u5934\u8FDE\u5B57\u5E26\u683C\u63A8\u8FD1\uFF0C\u5BF9\u51C6\u9EC4\u5E95\u9AD8\u4EAE\u8BCD\u3002",
+              "\u6574\u5757\u5B57\u6D77\u7F29\u5C0F\u8BA9\u4F4D\uFF0C\u65B0\u63D0\u95EE\u6C14\u6CE1\u4E0E\u957F\u56DE\u590D\u5361\u7247\u6D6E\u51FA\u3002"
+            ],
+            avoid: "\u4E0D\u5728\u63A8\u8FD1\u540E\u624D\u9AD8\u4EAE\uFF1B\u53EA\u9700\u673A\u5236\u65F6\u53EF\u622A\u5230\u7F29\u5C0F\u5B8C\u6210\uFF0C\u4E0D\u5E26\u6536\u5C3E\u4E24\u5F20\u5361\u7684\u8BB2\u8FF0\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u6309\u955C\u5934\u6620\u5C04\u6362\u6210\u9875\u5185\u52A8\u753B\u79D2\uFF08\u6210\u7247 39.84\u201343.07 \u79D2\uFF0C\u5230\u6BB5\u5C3E\u4FDD\u6301\uFF09\u3002",
+              "\u9AD8\u4EAE\u8BCD\u5728\u63A8\u8FD1\u524D\u5DF2\u5B58\u5728\uFF08\u4E0D\u662F\u63A8\u8FD1\u540E\u624D\u9AD8\u4EAE\uFF09\uFF1B\u63A8\u8FD1\u8FDE\u5B57\u5E26\u683C\u6574\u4F53\u53D8\u6362\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-ai-costly.js",
+            factory: "ai-costly-char-sea",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/ai-costly/README.md",
+              "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+              "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4E3A\u4EC0\u4E48\u4F60\u7684 AI \u53C8\u8D35\u53C8\u96BE\u7528\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u539F DOM \u7ED3\u6784\u3001v16 \u8BBE\u8BA1\u53D8\u91CF\u3001\u52A8\u753B\u5F15\u64CE\uFF08\u5165\u573A\u9879\u3001\u5C45\u4E2D\u504F\u79FB\u3001\u9010\u5E27\u6C42\u503C\uFF09\u3001\u65C1\u767D\u951A\u70B9\u4E0E\u7F13\u52A8\uFF1B\u65F6\u95F4\u6539\u4E3A\u6309\u955C\u5934\u6620\u5C04\u4ECE\u5F53\u524D\u64AD\u653E\u79D2\u76F4\u63A5\u6C42\u503C\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+              export_name: "WiseAiCostlyMotion",
+              package_name: "wise-ai-costly-motion",
+              files: [
+                "catalog/remotion/intake-20261203/ai-costly/specs.js",
+                "catalog/remotion/intake-20261203/ai-costly/engine.js",
+                "catalog/remotion/intake-20261203/ai-costly/shots.js",
+                "catalog/remotion/intake-20261203/ai-costly/painter.js",
+                "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/index.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/lines.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/a3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b2.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c5.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e6.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e8.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e9.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/f2.js",
+                "catalog/assets/intake-20261203/ai-costly/README.md",
+                "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+                "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 40,
+              height: 240,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/ai-costly/verify-source.mjs"
+              }
+            }
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u5B57\u6D77\u4E3A\u539F\u5DE5\u7A0B\u6392\u5E03\u7684\u56FA\u5B9A\u5B57\u8868\uFF0C\u9AD8\u4EAE\u8BCD\u4E0E\u6536\u5C3E\u6587\u6848\u53EF\u5728\u573A\u666F\u6A21\u5757\u5185\u7F16\u8F91\u3002"
+        }
+      ]
     },
     {
       id: "shape-morph",
@@ -5381,6 +5806,127 @@ var registry_default = {
           },
           requires_preparation: true,
           assumptions: "\u9ED8\u8BA4\u793A\u4F8B\u4FDD\u7559\u539F\u6210\u7247\u5BF9\u5E94\u7247\u6BB5\uFF1B\u52A8\u4F5C\u7684\u51E0\u4F55\u3001\u65F6\u5E8F\u548C\u72B6\u6001\u51FD\u6570\u53EF\u72EC\u7ACB\u7528\u4E8E\u81EA\u5DF1\u7684\u56FE\u7247\u6216\u89C6\u9891\u3002"
+        },
+        {
+          id: "codex6skill-compare",
+          label: "\u7AD6\u6746\u64E6\u9664\u524D\u540E\u5BF9\u6BD4",
+          duration_ms: 2e3,
+          preview_ms: 850,
+          summary: "\u540C\u4E00\u673A\u4F4D\u7684\u300C\u6539\u9020\u524D\u300D\u9875\u9762\u6EE1\u5E45\u505C\u7559\u5E76\u7F13\u6162\u63A8\u8FD1\uFF0C\u6A59\u8272\u7AD6\u64E6\u9664\u6746\u4ECE\u5DE6\u7F18\u51FA\u73B0\u540E\u5300\u52A0\u901F\u626B\u5230\u53F3\u7F18\uFF0C\u626B\u8FC7\u4E4B\u5904\u63ED\u793A\u300C\u6539\u9020\u540E\u300D\u7248\u672C\uFF0C\u5DE6\u53F3\u72B6\u6001\u7B7E\u968F\u64E6\u9664\u8FB9\u6539\u53D8\u3002",
+          purpose: "\u9002\u5408\u8BBE\u8BA1\u4F18\u5316\u7C7B\u5185\u5BB9\u7684 before/after \u5BF9\u6BD4\uFF1A\u64E6\u9664\u5168\u7A0B\u4EFB\u610F\u65F6\u523B\u90FD\u80FD\u9010\u50CF\u7D20\u5BF9\u6BD4\u3002",
+          objects: "\u540C\u5C3A\u5BF8\u524D\u540E\u4E24\u5C42\u9875\u9762\u622A\u56FE\u3001\u6A59\u8272\u7AD6\u64E6\u9664\u6746\u4E0E\u4E24\u679A\u72B6\u6001\u7B7E",
+          phases: [
+            "\u524D\u6001\u6EE1\u5E45\u505C\u7559\u5E76\u7F13\u6162\u63A8\u8FD1\uFF0C\u4EA4\u4EE3\u300C\u4E4B\u524D\u300D\u3002",
+            "\u64E6\u9664\u6746\u51FA\u73B0\u540E 1.30 \u79D2\u5300\u52A0\u901F\u626B\u8FC7\uFF0Cclip-path \u540C\u6B65\u63ED\u793A\u540E\u6001\u3002",
+            "\u6746\u6DE1\u51FA\uFF0C\u540E\u6001\u4FDD\u6301\u7F13\u6162\u63A8\u8FD1\u3002"
+          ],
+          retain: "clip-path inset \u4E0E\u7AD6\u6746\u5171\u7528\u7684\u5355\u53C2\u6570\u8FDB\u5EA6\u3001power2.inOut \u52A0\u51CF\u901F\u4E0E\u72B6\u6001\u7B7E\u9489\u89D2\u3002",
+          avoid: "\u4E0D\u8BA9\u4E24\u5C42\u9519\u4F4D\u6216\u7F29\u653E\u4E0D\u4E00\u81F4\uFF0C\u4E0D\u5220\u64E6\u9664\u6746\uFF0C\u4E0D\u628A\u72B6\u6001\u7B7E\u505A\u6210\u968F\u64E6\u9664\u79FB\u52A8\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 2 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u540C\u673A\u4F4D before/after \u5BF9\u6BD4\uFF1A\u64E6\u9664\u6746\u662F\u663E\u6027\u65F6\u95F4\u6307\u9488\uFF0C\u8FC7\u7A0B\u53EF\u9010\u50CF\u7D20\u5BF9\u6BD4\uFF0C\u72B6\u6001\u7B7E\u9489\u5728\u753B\u9762\u89D2\u4E0A\u4EA4\u4EE3\u611F\u5F3A\u3002\u5BBF\u4E3B\u6761\u76EE wipe \u7684\u9ED8\u8BA4\u793A\u4F8B\u662F\u4E24\u5E45\u4E0D\u540C\u573A\u666F\u7684\u4EA4\u63A5\u8F6C\u573A\uFF1B\u4E0D\u6362\u573A\u666F\u3001\u53EA\u6362\u7248\u672C\u7684\u5BF9\u6BD4\u5C55\u793A\u7528\u672C\u793A\u4F8B\u3002\u4F7F\u7528\u524D\u63D0\u662F\u524D\u540E\u4E24\u7248\u540C\u5C3A\u5BF8\u540C\u673A\u4F4D\uFF0C\u6362\u9898\u6750\u9700\u91CD\u65B0\u914D\u5BF9\u7D20\u6750\u3002",
+          assumptions: "\u524D\u540E\u4E24\u7248\u622A\u56FE\uFF08before_slop.png \u4E0E after_hero.png\uFF09\u4E3A\u7528\u6237\u81EA\u5DF1\u5DE5\u7A0B\u751F\u6210\u7684\u6539\u7248\u5BF9\u6BD4\u56FE\uFF0C\u6362\u9898\u6750\u8981\u91CD\u65B0\u914D\u5BF9\u540C\u673A\u4F4D\u7D20\u6750\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          reproduction: {
+            objects: "\u540C\u5C3A\u5BF8\u524D\u540E\u4E24\u5C42\u9875\u9762\u622A\u56FE\u3001\u6A59\u8272\u7AD6\u64E6\u9664\u6746\u4E0E\u4E24\u679A\u72B6\u6001\u7B7E",
+            presentation: "1920\xD71080 \u6E90\u753B\u5E03\uFF0C\u53D6\u666F 190,55,1540,874 \u7B49\u6BD4\u7F29\u653E\uFF1B1472\xD7828 \u5BF9\u4F4D\u89C6\u7A97\u3001\u6D45\u7C73\u5E95\u3001\u6A59\u6746\u3001\u5F97\u610F\u9ED1\u72B6\u6001\u7B7E\u3002",
+            phases: [
+              "\u524D\u6001\u6EE1\u5E45\u505C\u7559\u5E76\u7F13\u6162\u63A8\u8FD1\uFF0C\u4EA4\u4EE3\u300C\u4E4B\u524D\u300D\u3002",
+              "\u64E6\u9664\u6746\u51FA\u73B0\u540E 1.30 \u79D2\u5300\u52A0\u901F\u626B\u8FC7\uFF0Cclip-path \u540C\u6B65\u63ED\u793A\u540E\u6001\u3002",
+              "\u6746\u6DE1\u51FA\uFF0C\u540E\u6001\u4FDD\u6301\u7F13\u6162\u63A8\u8FD1\u3002"
+            ],
+            avoid: "\u4E0D\u8BA9\u4E24\u5C42\u9519\u4F4D\u6216\u7F29\u653E\u4E0D\u4E00\u81F4\uFF0C\u4E0D\u5220\u64E6\u9664\u6746\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 81.43 \u79D2\uFF08ch03 \u7AE0\u5185 10.70 \u79D2\uFF09\uFF1B\u5230 83.43 \u79D2\u4FDD\u6301\u3002",
+              "\u89C6\u7A97\u6301\u7EED\u7F13\u6162\u63A8\u8FD1\uFF081.018 \u5230 1.036\uFF09\uFF1B\u64E6\u9664\u6746\u4E0E clip-path \u5728 10.91 \u79D2\u8D77\u5171\u7528 1.30 \u79D2 power2.inOut \u8FDB\u5EA6\uFF1B\u6746 12.39 \u79D2\u6DE1\u51FA\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ],
+            retain: "clip-path inset \u4E0E\u7AD6\u6746\u5171\u7528\u7684\u5355\u53C2\u6570\u8FDB\u5EA6\u3001power2.inOut \u52A0\u51CF\u901F\u4E0E\u72B6\u6001\u7B7E\u9489\u89D2\u3002"
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-codex6skill.js",
+            factory: "codex6skill-compare",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/codex6skill/README.md",
+              "catalog/assets/intake-20261203/codex6skill/SOURCE.json",
+              "catalog/assets/intake-20261203/codex6skill/verify-source.mjs",
+              "catalog/assets/intake-20261203/codex6skill/before_slop.png",
+              "catalog/assets/intake-20261203/codex6skill/after_hero.png",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300AAI \u5FC5\u88C5\u7684 6 \u4E2A Skill\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u4E0E\u65F6\u95F4\u7EBF\uFF0CGSAP \u8865\u95F4\u9010\u6761\u6362\u7B97\u4E3A\u53EA\u4F9D\u8D56\u4F20\u5165\u79D2\u6570\u7684\u663E\u5F0F\u51FD\u6570\u3002\u4FDD\u7559\u539F\u5BF9\u4F4D\u89C6\u7A97\u3001clip-path \u63ED\u793A\u4E0E\u72B6\u6001\u7B7E\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/codex6skill/index.jsx",
+              export_name: "WiseSkillMotion",
+              package_name: "wise-skill-motion",
+              files: [
+                "catalog/remotion/intake-20261203/codex6skill/specs.js",
+                "catalog/remotion/intake-20261203/codex6skill/easing.js",
+                "catalog/remotion/intake-20261203/codex6skill/painter.js",
+                "catalog/remotion/intake-20261203/codex6skill/index.jsx",
+                "catalog/remotion/intake-20261203/codex6skill/ch00.js",
+                "catalog/remotion/intake-20261203/codex6skill/ch03.js",
+                "catalog/remotion/intake-20261203/codex6skill/ch07.js",
+                "catalog/assets/intake-20261203/codex6skill/README.md",
+                "catalog/assets/intake-20261203/codex6skill/SOURCE.json",
+                "catalog/assets/intake-20261203/codex6skill/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1540,
+              height: 874,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u524D\u540E\u4E24\u7248\u622A\u56FE\u4E3A\u7528\u6237\u81EA\u6709\u6539\u7248\u5BF9\u6BD4\u7D20\u6750\u968F\u5305\u63D0\u4F9B\uFF1B\u5B57\u4F53\u5F15\u7528\u5E93\u5185\u5F97\u610F\u9ED1\u526F\u672C\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/intake-20261203/codex6skill/before_slop.png",
+                  target: "public/catalog/assets/intake-20261203/codex6skill/before_slop.png",
+                  bytes: 575744,
+                  sha256: "1a43d70930dc9803604fe61315625afeaf79b5f7f58c12985cca20e8dfb74943"
+                },
+                {
+                  source: "catalog/assets/intake-20261203/codex6skill/after_hero.png",
+                  target: "public/catalog/assets/intake-20261203/codex6skill/after_hero.png",
+                  bytes: 698769,
+                  sha256: "159a255cd6553cbc3db69202369f4368ed02390e0a9d2b39f5ec3b5509c9c783"
+                },
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/codex6skill/verify-source.mjs"
+              }
+            }
+          }
         }
       ]
     },
@@ -10495,6 +11041,118 @@ var registry_default = {
               "\u72EC\u7ACB\u7247\u6BB5\u88C1\u51FA\u539FEngine\u5F53\u524D\u8F93\u51FA\u7B2C52..64\u5E27\uFF0C\u517113\u5E27\uFF0C\u91C7\u7528f=(\u5C40\u90E8\u8F93\u51FA\u5E27+52)\xD7113/64\uFF1B\u4FDD\u7559\u7B2C91..96\u8BBE\u8BA1\u5E27\u663E\u73B0\u3002\u8D77\u70B9540,947\uFF0C\u7ECFy987\u5206\u6D41\u81F3x310\u6216770\uFF0C\u7EC8\u70B9y1035\u3002\u6BCF\u4FA73\u7C92\uFF0C12\xD712\uFF1B\u76F8\u4F4D\u504F\u7F6En/3+side\xD70.12\uFF0C\u6BCF\u8BBE\u8BA1\u5E27\u63A8\u8FDB0.065\u5468\uFF0C\u6B63\u5F26\u900F\u660E\u5EA6\u3002\u5305\u542B\u6E90\u4E0B\u65B9KINGDOM/CASTLES\u4E24\u4E2A\u516B\u51F8\u70B9\u8F93\u51FA\u79EF\u6728\uFF0C\u4FDD\u7559\u539F\u6587\u5B57\u3001439\xD7110\u5C3A\u5BF8\u30011038\u7EB5\u5750\u6807\u4E0E\u5171\u540C\u65F6\u95F4\uFF1B\u4E0D\u589E\u52A0\u8D77\u70B9\u6846\u3002\u5B8C\u6574\u7B49\u5F85\u4E0E\u4EA4\u63A5\u8282\u594F\u89C1\u77E9\u9635\u626B\u63CF\u4E0E\u5206\u6D41\u7EC4\u5408\u3002"
             ]
           }
+        },
+        {
+          id: "inference-trunk",
+          label: "\u5E72\u7EBF\u5206\u6210\u4E09\u6761\u5149\u8DEF",
+          summary: "\u4E00\u6761\u767D\u8272\u53D1\u5149\u5E72\u7EBF\u4ECE\u5DE6\u8282\u70B9\u5411\u53F3\u4F38\u51FA\uFF0C\u5230\u8FBE\u5206\u53C9\u70B9\u540E\u6563\u5F00\u6210\u4E0A\u4E2D\u4E0B\u4E09\u675F\u7EC6\u4E1D\uFF0C\u5F2F\u5F27\u5206\u522B\u722C\u5411\u4E09\u4E2A\u7AEF\u70B9\uFF0C\u7AEF\u70B9\u4F9D\u6B21\u4EAE\u8D77\u5F69\u8272\u8282\u70B9\u5E76\u6302\u51FA\u300C\u4E00\uFF0F\u4E8C\uFF0F\u4E09\u300D\u7F16\u53F7\u4E0E\u8BF4\u660E\uFF0C\u4E1D\u4E0A\u6709\u5149\u70B9\u6301\u7EED\u5411\u4E0B\u6E38\u52A8\u3002",
+          duration_ms: 2720,
+          preview_ms: 1140,
+          objects: "\u53D1\u5149\u5E72\u7EBF\u3001\u4E09\u675F\u7EC6\u4E1D\u3001\u4E09\u4E2A\u7AEF\u70B9\u8282\u70B9\u4E0E\u7F16\u53F7",
+          phases: [
+            "\u767D\u8272\u5E72\u7EBF\u4ECE\u5DE6\u8282\u70B9\u5411\u53F3\u5192\u5934\u751F\u957F\u3002",
+            "\u5E72\u7EBF\u6563\u5F00\u6210\u4E09\u675F\u7EC6\u4E1D\uFF0C\u9519\u5CF0\u722C\u5411\u4E09\u4E2A\u7AEF\u70B9\u3002",
+            "\u7AEF\u70B9\u4F9D\u6B21\u4EAE\u8D77\u5F69\u8272\u8282\u70B9\u5E76\u6302\u7F16\u53F7\u8BF4\u660E\uFF0C\u4E1D\u4E0A\u5149\u70B9\u6301\u7EED\u6D41\u52A8\u3002"
+          ],
+          retain: "\u4FDD\u7559\u4E1D\u675F\u751F\u957F\u7684\u5148\u540E\u9519\u5CF0\u3001\u7AEF\u70B9\u4EAE\u8D77\u7684\u7B49\u5F85\u4E0E\u4E1D\u675F\u7684\u6CE2\u6D6A\u6446\u52A8\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E09\u6761\u8DEF\u7684\u540D\u76EE\u662F\u672C\u7247\u5185\u5BB9\uFF0C\u6362\u5185\u5BB9\u65F6\u7AEF\u70B9\u6587\u6848\u9700\u91CD\u6392\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 2.72 \u79D2\u3002",
+          recommendation: "\u6811\u4E00\u5F00\u59CB\u5C31\u5168\u5728\u7684\u5E38\u9A7B\u5206\u6D41\u7528\u9ED8\u8BA4\u753B\u9762\uFF1B\u9700\u8981\u300C\u5148\u753B\u5E72\u3001\u518D\u6574\u4F53\u957F\u51FA\u591A\u4E1D\u675F\u3001\u540E\u4EAE\u7AEF\u70B9\u300D\u7684\u4E09\u6BB5\u751F\u957F\u4E0E\u6CE2\u6D6A\u6446\u52A8\u7684\u751F\u547D\u611F\u65F6\u9009\u8FD9\u4E2A\u793A\u4F8B\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F430\u3001140\u3001990\u3001990\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u767D\u8272\u5E72\u7EBF\u3001\u9752\u7EFF\u4E0E\u91D1\u8272\u4E1D\u675F\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+            objects: "\u53D1\u5149\u5E72\u7EBF\u3001\u4E09\u675F\u7EC6\u4E1D\u3001\u4E09\u4E2A\u7AEF\u70B9\u8282\u70B9\u4E0E\u7F16\u53F7",
+            retain: "\u4FDD\u7559\u4E1D\u675F\u751F\u957F\u7684\u5148\u540E\u9519\u5CF0\u3001\u7AEF\u70B9\u4EAE\u8D77\u7684\u7B49\u5F85\u4E0E\u4E1D\u675F\u7684\u6CE2\u6D6A\u6446\u52A8\u3002",
+            phases: [
+              "\u767D\u8272\u5E72\u7EBF\u4ECE\u5DE6\u8282\u70B9\u5411\u53F3\u5192\u5934\u751F\u957F\u3002",
+              "\u5E72\u7EBF\u6563\u5F00\u6210\u4E09\u675F\u7EC6\u4E1D\uFF0C\u9519\u5CF0\u722C\u5411\u4E09\u4E2A\u7AEF\u70B9\u3002",
+              "\u7AEF\u70B9\u4F9D\u6B21\u4EAE\u8D77\u5F69\u8272\u8282\u70B9\u5E76\u6302\u7F16\u53F7\u8BF4\u660E\uFF0C\u4E1D\u4E0A\u5149\u70B9\u6301\u7EED\u6D41\u52A8\u3002"
+            ],
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u6362\u5185\u5BB9\u65F6\u7AEF\u70B9\u6587\u6848\u9700\u91CD\u6392\u3002",
+            details: [
+              "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 80.85 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 83.57 \u79D2\u4FDD\u6301\u3002",
+              "\u4FDD\u7559 90 \u6839\u56FA\u5B9A\u79CD\u5B50\uFF08rng(61)\uFF09\u7EA4\u7EF4\u3001\u4E09\u675F\u751F\u957F\u9519\u5CF0\u4E0E\u7AEF\u70B9\u4F9D\u6B21\u70B9\u4EAE\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-inference.js",
+            factory: "inference-trunk",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/inference/README.md",
+              "catalog/assets/intake-20261203/inference/SOURCE.json",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/inference/index.jsx",
+              export_name: "WiseInferenceMotion",
+              package_name: "wise-inference-motion",
+              files: [
+                "catalog/remotion/intake-20261203/inference/specs.js",
+                "catalog/remotion/intake-20261203/inference/painter.js",
+                "catalog/remotion/intake-20261203/inference/globals.js",
+                "catalog/remotion/intake-20261203/inference/index.jsx",
+                "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+                "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+                "catalog/assets/intake-20261203/inference/README.md",
+                "catalog/assets/intake-20261203/inference/SOURCE.json",
+                "catalog/assets/intake-20261203/inference/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 990,
+              height: 990,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+              }
+            }
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u4E09\u6761\u8DEF\u7684\u540D\u76EE\u662F\u672C\u7247\u5185\u5BB9\u3002",
+          purpose: "\u4E00\u6761\u767D\u8272\u53D1\u5149\u5E72\u7EBF\u4ECE\u5DE6\u8282\u70B9\u5411\u53F3\u4F38\u51FA\uFF0C\u5230\u8FBE\u5206\u53C9\u70B9\u540E\u6563\u5F00\u6210\u4E0A\u4E2D\u4E0B\u4E09\u675F\u7EC6\u4E1D\uFF0C\u5F2F\u5F27\u5206\u522B\u722C\u5411\u4E09\u4E2A\u7AEF\u70B9\uFF0C\u7AEF\u70B9\u4F9D\u6B21\u4EAE\u8D77\u5F69\u8272\u8282\u70B9\u5E76\u6302\u51FA\u300C\u4E00\uFF0F\u4E8C\uFF0F\u4E09\u300D\u7F16\u53F7\u4E0E\u8BF4\u660E\uFF0C\u4E1D\u4E0A\u6709\u5149\u70B9\u6301\u7EED\u5411\u4E0B\u6E38\u52A8\u3002"
         }
       ]
     },
@@ -10588,7 +11246,143 @@ var registry_default = {
         ]
       },
       layer: "own-background",
-      aboutlove: null
+      aboutlove: null,
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u56FE\u6807\u5899\u6210\u7EC4\u663E\u73B0\u540E\u5300\u901F\u4E0A\u79FB\uFF0C\u540E\u7EED\u56FE\u6807\u4ECE\u5E95\u90E8\u63A5\u5165\u3002",
+          duration_ms: 2400,
+          preview_ms: 1548,
+          source: {
+            path: "catalog/effects/history-patterns.js",
+            factory: "vertical-feed",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "ai-costly-overflow",
+          label: "\u6EE1\u69FD\u4E0A\u6EDA\u9876\u90E8\u6E10\u9690",
+          duration_ms: 1770,
+          preview_ms: 540,
+          summary: "\u585E\u6EE1\u7684\u6C34\u69FD\u6574\u4F53\u4E0A\u6EDA\uFF0C\u9876\u5C42\u65E7\u5185\u5BB9\u5728\u5F00\u53E3\u5904\u88AB\u6E10\u53D8\u906E\u7F69\u541E\u6389\uFF0C\u8BFB\u6570\u9876\u5230 100%\uFF0C\u5DE6\u4FA7\u6D6E\u51FA\u300C\u770B\u4E0D\u89C1\u300D\u3002",
+          purpose: "\u8868\u8FBE\u4E0A\u4E0B\u6587\u8D85\u9650\u7684\u540E\u679C\uFF1A\u65E7\u5185\u5BB9\u88AB\u79FB\u51FA\u3001\u6A21\u578B\u770B\u4E0D\u89C1\u4E86\u3002",
+          objects: "\u585E\u6EE1\u7684\u4E94\u5C42\u4EE5\u4E0A\u6C34\u69FD\u3001\u5F00\u53E3\u6E10\u53D8\u906E\u7F69\u3001100% \u8BFB\u6570\u4E0E\u300C\u770B\u4E0D\u89C1\u300D\u8BF4\u660E",
+          phases: [
+            "\u6EE1\u69FD\u9759\u7F6E\uFF0C\u8BFB\u6570\u505C\u5728\u9AD8\u4F4D\u3002",
+            "\u6574\u69FD\u5185\u5BB9\u4E0A\u6EDA\uFF0C\u9876\u5C42\u65E7\u5185\u5BB9\u5728\u5F00\u53E3\u5904\u88AB 70px \u6E10\u53D8\u906E\u7F69\u541E\u6389\u3002",
+            "\u8BFB\u6570\u9876\u5230 100%\uFF0C\u65C1\u8FB9\u6D6E\u51FA\u300C\u770B\u4E0D\u89C1\u300D\u3002"
+          ],
+          retain: "70px \u6E10\u53D8\u906E\u7F69\u7684\u6DE1\u51FA\u8FB9\u754C\u662F\u300C\u770B\u4E0D\u89C1\u300D\u7684\u89C6\u89C9\u672C\u4F53\uFF1B\u4E0A\u6EDA\u8DDD\u79BB\u4E0E\u8BFB\u6570\u540C\u6E90\u3002",
+          avoid: "\u4E0D\u628A\u6E10\u53D8\u906E\u7F69\u6539\u6210\u786C\u88C1\u5207\uFF0C\u4E0D\u5E26\u6CE8\u6EE1\u6BB5\uFF08\u90A3\u662F\u53E6\u4E00\u6761\u793A\u4F8B\uFF09\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 1.77 \u79D2\u3002",
+          recommendation: "\u5411\u4E0A\u6EDA\u52A8\u4E0E\u9010\u5C42\u957F\u9AD8\u5E93\u91CC\u5DF2\u6709\uFF1B\u672C\u6761\u4F5C\u4E3A\u8FDE\u7EED\u5411\u4E0A\u6EDA\u52A8\u7684\u793A\u4F8B\uFF0C\u589E\u91CF\u5728\u9876\u90E8\u6E10\u9690\u541E\u6389\u65E7\u5185\u5BB9\u3001\u8BFB\u6570\u9876\u6EE1\u3002\u8BB2\u6EA2\u51FA\u5931\u5FC6\u3001\u4E0A\u4E0B\u6587\u8D85\u9650\u7528\u5B83\uFF1B\u4E0E\u300C\u6C34\u69FD\u4E94\u5C42\u4F9D\u6B21\u6CE8\u6EE1\u300D\u8854\u63A5\u6210\u300C\u88C5\u6EE1\u2192\u6EA2\u51FA\u300D\u7684\u56E0\u679C\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309 40,170,960,900 \u7B49\u6BD4\u53D6\u666F\uFF1B\u767D\u8272\u6C34\u69FD\u3001\u9876\u5C42\u6E10\u53D8\u906E\u7F69\u3001\u7EA2\u8272 100% \u4E0E\u300C\u770B\u4E0D\u89C1\u300D\u3002",
+            objects: "\u585E\u6EE1\u7684\u4E94\u5C42\u4EE5\u4E0A\u6C34\u69FD\u3001\u5F00\u53E3\u6E10\u53D8\u906E\u7F69\u3001100% \u8BFB\u6570\u4E0E\u300C\u770B\u4E0D\u89C1\u300D\u8BF4\u660E",
+            retain: "70px \u6E10\u53D8\u906E\u7F69\u7684\u6DE1\u51FA\u8FB9\u754C\u662F\u300C\u770B\u4E0D\u89C1\u300D\u7684\u89C6\u89C9\u672C\u4F53\uFF1B\u4E0A\u6EDA\u8DDD\u79BB\u4E0E\u8BFB\u6570\u540C\u6E90\u3002",
+            phases: [
+              "\u6EE1\u69FD\u9759\u7F6E\uFF0C\u8BFB\u6570\u505C\u5728\u9AD8\u4F4D\u3002",
+              "\u6574\u69FD\u5185\u5BB9\u4E0A\u6EDA\uFF0C\u9876\u5C42\u65E7\u5185\u5BB9\u5728\u5F00\u53E3\u5904\u88AB 70px \u6E10\u53D8\u906E\u7F69\u541E\u6389\u3002",
+              "\u8BFB\u6570\u9876\u5230 100%\uFF0C\u65C1\u8FB9\u6D6E\u51FA\u300C\u770B\u4E0D\u89C1\u300D\u3002"
+            ],
+            avoid: "\u4E0D\u628A\u6E10\u53D8\u906E\u7F69\u6539\u6210\u786C\u88C1\u5207\uFF0C\u4E0D\u5E26\u6CE8\u6EE1\u6BB5\uFF08\u90A3\u662F\u53E6\u4E00\u6761\u793A\u4F8B\uFF09\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u6309\u955C\u5934\u6620\u5C04\u6362\u6210\u9875\u5185\u52A8\u753B\u79D2\uFF08\u6210\u7247 24.8\u201326.57 \u79D2\uFF0C\u5230\u6BB5\u5C3E\u4FDD\u6301\uFF09\u3002",
+              "70px \u6E10\u53D8\u906E\u7F69\u7684\u6DE1\u51FA\u8FB9\u754C\u662F\u300C\u770B\u4E0D\u89C1\u300D\u7684\u89C6\u89C9\u672C\u4F53\uFF1B\u4E0A\u6EDA\u8DDD\u79BB\u4E0E\u8BFB\u6570\u540C\u6E90\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-ai-costly.js",
+            factory: "ai-costly-overflow",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/ai-costly/README.md",
+              "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+              "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4E3A\u4EC0\u4E48\u4F60\u7684 AI \u53C8\u8D35\u53C8\u96BE\u7528\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u539F DOM \u7ED3\u6784\u3001v16 \u8BBE\u8BA1\u53D8\u91CF\u3001\u52A8\u753B\u5F15\u64CE\uFF08\u5165\u573A\u9879\u3001\u5C45\u4E2D\u504F\u79FB\u3001\u9010\u5E27\u6C42\u503C\uFF09\u3001\u65C1\u767D\u951A\u70B9\u4E0E\u7F13\u52A8\uFF1B\u65F6\u95F4\u6539\u4E3A\u6309\u955C\u5934\u6620\u5C04\u4ECE\u5F53\u524D\u64AD\u653E\u79D2\u76F4\u63A5\u6C42\u503C\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+              export_name: "WiseAiCostlyMotion",
+              package_name: "wise-ai-costly-motion",
+              files: [
+                "catalog/remotion/intake-20261203/ai-costly/specs.js",
+                "catalog/remotion/intake-20261203/ai-costly/engine.js",
+                "catalog/remotion/intake-20261203/ai-costly/shots.js",
+                "catalog/remotion/intake-20261203/ai-costly/painter.js",
+                "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/index.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/lines.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/a3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b2.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c5.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e6.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e8.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e9.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/f2.js",
+                "catalog/assets/intake-20261203/ai-costly/README.md",
+                "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+                "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 40,
+              height: 170,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/ai-costly/verify-source.mjs"
+              }
+            }
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u5C42\u540D\u4E0E\u8BF4\u660E\u6587\u5B57\u4E3A\u539F\u5DE5\u7A0B\u7684\u56FA\u5B9A\u8BB2\u89E3\u793A\u4F8B\uFF0C\u53EF\u5728\u573A\u666F\u6A21\u5757\u5185\u7F16\u8F91\u3002"
+        }
+      ]
     },
     {
       id: "scroll-brake",
@@ -10674,7 +11468,136 @@ var registry_default = {
           "\u8FD9\u91CC t \u4E3A\u52A8\u4F5C\u79D2\u6570\uFF08\u64AD\u653E\u901F\u5EA61\u65F6\u7B49\u4E8E\u64AD\u653E\u79D2\u6570\uFF09\uFF1B\u8BBE\u8BA1\u65F6\u949F u=0+3.4\xD7\u9650\u5236\u52300\u81F31\u7684((t\u22120.15)/1.8)\uFF0C\u5355\u4F4D\u4E3A\u79D2\u3002\u4E0B\u5217\u6807\u660E u \u7684\u9636\u6BB5\u4F7F\u7528\u8BBE\u8BA1\u65F6\u949F\uFF0C\u4E0D\u662F\u5B9E\u9645\u64AD\u653E\u65F6\u957F\uFF1B\u5F52\u4E00\u8FDB\u5EA6 p=u/4\u3002\u8BBE\u8BA1\u65F6\u949F\u5728\u4E24\u7AEF\u94B3\u4F4F\uFF0C\u4E0D\u9760\u4E0A\u4E00\u5E27\u4FDD\u7559\u72B6\u6001\u3002",
           "\u6761\u5E26\u521D\u59CB\u4F7F\u7B2C\u4E00\u5361\u4E2D\u5FC3\u5BF9\u9F50x=320\uFF0C\u524Dp=0.45\u5300\u901F\uFF0Cp=0.45\u81F30.85\u901F\u5EA6\u7EBF\u6027\u51CF\u52300\uFF0C\u603B\u4F4D\u79FB\u5411\u5DE6300\uFF1B\u7EC8\u6001\u7B2C\u4E09\u5361\u4E2D\u5FC3\u5BF9\u9F50\u53C2\u8003\u7EBF\u3002\u4FDD\u6301\u4F4D\u79FB\u4E0E\u901F\u5EA6\u8FDE\u7EED\uFF0C\u4E0D\u7528\u6DE1\u5165\u66FF\u6362\u9009\u4E2D\u5361\u3002"
         ]
-      }
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u524D\u6BB5\u5300\u901F\u6EDA\u52A8\uFF0C\u540E\u6BB5\u9010\u6E10\u51CF\u901F\u5230\u6307\u5B9A\u5361\u7247\u3002",
+          duration_ms: 2400,
+          preview_ms: 1548,
+          source: {
+            path: "catalog/effects/history-patterns.js",
+            factory: "scroll-brake",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "inference-wheel",
+          label: "\u8F6C\u76D8\u51CF\u901F\u505C\u5728\u6247\u533A",
+          summary: "\u4E94\u6247\u6982\u7387\u8F6C\u76D8\u4ECE\u5FEB\u5230\u6162\u65CB\u8F6C\u51CF\u901F\uFF0C\u6307\u9488\u505C\u5728\u6700\u5927\u91D1\u6247\u4E2D\u592E\uFF0C\u6247\u9762\u4EAE\u8D77\u4E00\u62CD\uFF0C\u53E5\u5B50\u672B\u5C3E\u663E\u5F71\u51FA\u91D1\u8272\u8BCD\uFF0C\u76D8\u7F18\u7C92\u5B50\u6E10\u6E10\u5B89\u9759\u3002",
+          duration_ms: 2030,
+          preview_ms: 1220,
+          objects: "\u4E94\u6247\u6982\u7387\u8F6C\u76D8\u3001\u6307\u9488\u3001\u76D8\u7F18\u7C92\u5B50\u3001\u53E5\u5C3E\u663E\u5F71\u8BCD",
+          phases: [
+            "\u8F6C\u76D8\u4ECE\u5FEB\u5230\u6162\u65CB\u8F6C\u51CF\u901F\uFF0C\u6247\u9762\u6750\u8D28\u6D41\u8F6C\u3002",
+            "\u6307\u9488\u505C\u5728\u6700\u5927\u91D1\u6247\u4E2D\u592E\uFF0C\u6247\u9762\u4EAE\u8D77\u4E00\u62CD\u3002",
+            "\u53E5\u5B50\u672B\u5C3E\u663E\u5F71\u51FA\u91D1\u8272\u8BCD\uFF0C\u76D8\u7F18\u7C92\u5B50\u5B89\u9759\u4E0B\u6765\u3002"
+          ],
+          retain: "\u4FDD\u7559\u51CF\u901F\u7684\u7F13\u51FA\u66F2\u7EBF\uFF08\u65E0\u56DE\u6446\uFF09\u3001\u505C\u70B9\u7531\u76EE\u6807\u6247\u533A\u53CD\u63A8\u4E0E\u505C\u540E\u4E00\u62CD\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u6982\u7387 0.62 \u7B49\u4E3A\u793A\u610F\uFF08\u539F\u9875 foot \u5DF2\u6CE8\u660E\uFF09\uFF1B\u4E0D\u52A0\u56DE\u6446\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 2.03 \u79D2\u3002",
+          recommendation: "\u8F6C\u76D8\u51CF\u901F\u505C\u5728\u6247\u533A\u4E0E\u6EDA\u52A8\u51CF\u901F\u505C\u4F4F\u540C\u673A\u5236\uFF1A\u9700\u8981\u65CB\u8F6C\u76D8\u9762\u3001\u505C\u70B9\u7531\u76EE\u6807\u6247\u533A\u53CD\u63A8\u3001\u505C\u540E\u6247\u533A\u70B9\u4EAE\u4E0E\u8BCD\u663E\u5F71\u65F6\u9009\u8FD9\u4E2A\u793A\u4F8B\uFF1B\u76F4\u7EBF\u5361\u7247\u51CF\u901F\u4ECD\u7528\u539F\u9ED8\u8BA4\u753B\u9762\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F480\u3001100\u3001920\u30011090\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u6696\u91D1\u6247\u9762\u4E0E\u94F6\u7070\u6697\u6247\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+            objects: "\u4E94\u6247\u6982\u7387\u8F6C\u76D8\u3001\u6307\u9488\u3001\u76D8\u7F18\u7C92\u5B50\u3001\u53E5\u5C3E\u663E\u5F71\u8BCD",
+            retain: "\u4FDD\u7559\u51CF\u901F\u7684\u7F13\u51FA\u66F2\u7EBF\uFF08\u65E0\u56DE\u6446\uFF09\u3001\u505C\u70B9\u7531\u76EE\u6807\u6247\u533A\u53CD\u63A8\u4E0E\u505C\u540E\u4E00\u62CD\u3002",
+            phases: [
+              "\u8F6C\u76D8\u4ECE\u5FEB\u5230\u6162\u65CB\u8F6C\u51CF\u901F\uFF0C\u6247\u9762\u6750\u8D28\u6D41\u8F6C\u3002",
+              "\u6307\u9488\u505C\u5728\u6700\u5927\u91D1\u6247\u4E2D\u592E\uFF0C\u6247\u9762\u4EAE\u8D77\u4E00\u62CD\u3002",
+              "\u53E5\u5B50\u672B\u5C3E\u663E\u5F71\u51FA\u91D1\u8272\u8BCD\uFF0C\u76D8\u7F18\u7C92\u5B50\u5B89\u9759\u4E0B\u6765\u3002"
+            ],
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u52A0\u56DE\u6446\u3002",
+            details: [
+              "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 200.73 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 202.76 \u79D2\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u51CF\u901F\u7F13\u51FA\u3001\u76EE\u6807\u6247\u533A\u53CD\u63A8\u7684\u505C\u70B9\u3001\u6247\u9762\u70B9\u4EAE\u4E0E\u53E5\u5C3E\u663E\u5F71\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-inference.js",
+            factory: "inference-wheel",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/inference/README.md",
+              "catalog/assets/intake-20261203/inference/SOURCE.json",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/inference/index.jsx",
+              export_name: "WiseInferenceMotion",
+              package_name: "wise-inference-motion",
+              files: [
+                "catalog/remotion/intake-20261203/inference/specs.js",
+                "catalog/remotion/intake-20261203/inference/painter.js",
+                "catalog/remotion/intake-20261203/inference/globals.js",
+                "catalog/remotion/intake-20261203/inference/index.jsx",
+                "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+                "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+                "catalog/assets/intake-20261203/inference/README.md",
+                "catalog/assets/intake-20261203/inference/SOURCE.json",
+                "catalog/assets/intake-20261203/inference/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 920,
+              height: 1090,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+              }
+            }
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u6982\u7387 0.62 \u7B49\u4E3A\u793A\u610F\u503C\uFF0C\u53E5\u5B50\u5185\u5BB9\u662F\u793A\u4F8B\u6587\u672C\u3002",
+          purpose: "\u4E94\u6247\u6982\u7387\u8F6C\u76D8\u4ECE\u5FEB\u5230\u6162\u65CB\u8F6C\u51CF\u901F\uFF0C\u6307\u9488\u505C\u5728\u6700\u5927\u91D1\u6247\u4E2D\u592E\uFF0C\u6247\u9762\u4EAE\u8D77\u4E00\u62CD\uFF0C\u53E5\u5B50\u672B\u5C3E\u663E\u5F71\u51FA\u91D1\u8272\u8BCD\uFF0C\u76D8\u7F18\u7C92\u5B50\u6E10\u6E10\u5B89\u9759\u3002"
+        }
+      ]
     },
     {
       id: "dwell-carousel",
@@ -10764,7 +11687,143 @@ var registry_default = {
           "\u8FD9\u91CC t \u4E3A\u52A8\u4F5C\u79D2\u6570\uFF08\u64AD\u653E\u901F\u5EA61\u65F6\u7B49\u4E8E\u64AD\u653E\u79D2\u6570\uFF09\uFF1B\u8BBE\u8BA1\u65F6\u949F u=0+4.8\xD7\u9650\u5236\u52300\u81F31\u7684((t\u22120.15)/1.8)\uFF0C\u5355\u4F4D\u4E3A\u79D2\u3002\u4E0B\u5217\u6807\u660E u \u7684\u9636\u6BB5\u4F7F\u7528\u8BBE\u8BA1\u65F6\u949F\uFF0C\u4E0D\u662F\u5B9E\u9645\u64AD\u653E\u65F6\u957F\uFF1B\u5F52\u4E00\u8FDB\u5EA6 p=u/6\u3002\u8BBE\u8BA1\u65F6\u949F\u5728\u4E24\u7AEF\u94B3\u4F4F\uFF0C\u4E0D\u9760\u4E0A\u4E00\u5E27\u4FDD\u7559\u72B6\u6001\u3002",
           "p<0.25\u4FDD\u6301\u95EE\u9898\uFF1B0.25\u81F30.4\u5411\u5DE6\u79FB280\uFF1B0.4\u81F30.65\u4FDD\u6301\u505A\u6CD5\uFF1B0.65\u81F30.8\u518D\u5DE6\u79FB280\uFF1B\u4E4B\u540E\u4FDD\u6301\u7ED3\u679C\u3002\u6ED1\u52A8\u7A97\u53E3\u77ED\u3001\u8BB2\u8FF0\u505C\u7559\u957F\uFF0C\u4E0D\u6539\u4E3A\u8FDE\u7EED\u5300\u901F\u6EDA\u52A8\u3002"
         ]
-      }
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u6BCF\u9879\u5B8C\u6574\u505C\u7559\uFF0C\u518D\u79FB\u52A8\u4E00\u683C\u4EA4\u7ED9\u4E0B\u4E00\u9879\u9605\u8BFB\u3002",
+          duration_ms: 2400,
+          preview_ms: 1635,
+          source: {
+            path: "catalog/effects/history-patterns.js",
+            factory: "dwell-carousel",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "ai-costly-desk",
+          label: "\u684C\u9762\u5361\u7247\u4F9D\u6B21\u9012\u8865",
+          duration_ms: 2660,
+          preview_ms: 1220,
+          summary: "\u684C\u9762\u516D\u5F20\u8D44\u6599\u5361\u5148\u88AB\u65B0\u5361\u8F7B\u8F7B\u62F1\u52A8\uFF0C\u968F\u540E\u6700\u5DE6\u7684\u300C\u9700\u6C42\u6587\u6863\u300D\u5411\u5DE6\u4E0B\u6ED1\u51FA\u65CB\u8F6C\u6D88\u5931\uFF0C\u5176\u4F59\u4E94\u5F20\u4F9D\u6B21\u7EE7\u627F\u524D\u4E00\u5F20\u7684\u4F4D\u7F6E\u5DE6\u79FB\u4E00\u683C\uFF0C\u9EC4\u5361\u300C\u5468\u62A5 v2\u300D\u653E\u5927\u8865\u8FDB\u961F\u5C3E\u3002",
+          purpose: "\u8868\u8FBE\u300C\u79FB\u51FA\u6700\u65E7\u7684\u3001\u540E\u9762\u7684\u4F9D\u6B21\u8865\u4F4D\u300D\u7684\u961F\u5217\u6DD8\u6C70\uFF1B\u6BD4\u5355\u72EC\u5220\u9664\u591A\u4E00\u5C42\u4F4D\u7F6E\u7EE7\u627F\u3002",
+          objects: "\u516D\u5F20\u8D44\u6599\u5361\u3001\u6728\u8D28\u684C\u9762\u3001\u53F3\u4E0B\u5165\u5217\u7684\u9EC4\u5361",
+          phases: [
+            "\u516D\u5F20\u8D44\u6599\u5361\u6392\u5F00\uFF0C\u65B0\u5361\u4ECE\u53F3\u4FA7\u5165\u573A\u8F7B\u8F7B\u62F1\u52A8\u5168\u684C\u3002",
+            "\u6700\u5DE6\u7684\u300C\u9700\u6C42\u6587\u6863\u300D\u5411\u5DE6\u4E0B\u6ED1\u51FA\u65CB\u8F6C\u6D88\u5931\u3002",
+            "\u5176\u4F59\u4E94\u5F20\u4F9D\u6B21\u7EE7\u627F\u524D\u4E00\u5F20\u7684\u4F4D\u7F6E\u5DE6\u79FB\u4E00\u683C\uFF0C\u9EC4\u5361\u653E\u5927\u8865\u8FDB\u961F\u5C3E\u3002"
+          ],
+          retain: "\u65E7\u5361\u65CB 32\xB0 \u6ED1\u51FA\u7684\u968F\u610F\u611F\u3001\u6B63\u5F26\u6643\u52A8 18px \u7684\u94FA\u57AB\u4E0E\u9010\u5F20\u4F4D\u7F6E\u7EE7\u627F\u94FE\u3002",
+          avoid: "\u4E0D\u5220\u6389\u62F1\u52A8\u94FA\u57AB\uFF0C\u4E0D\u628A\u94FE\u5F0F\u524D\u79FB\u6539\u6210\u540C\u65F6\u5E73\u79FB\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 2.66 \u79D2\u3002",
+          recommendation: "\u505C\u7559\u8F6E\u64AD\u5DF2\u542B\u79FB\u52A8\u4E00\u683C\u4EA4\u7ED9\u4E0B\u4E00\u9879\uFF1B\u672C\u6761\u4F5C\u4E3A\u5176\u793A\u4F8B\uFF0C\u589E\u91CF\u5728\u6700\u65E7\u5361\u6ED1\u51FA\u3001\u5176\u4F59\u4F9D\u6B21\u7EE7\u627F\u4F4D\u7F6E\u3001\u65B0\u5361\u653E\u5927\u5165\u5217\u3002\u8BB2\u961F\u5217\u6DD8\u6C70\u3001LRU\u3001\u684C\u9762\u6BD4\u55BB\u7528\u5B83\uFF0C\u5355\u7EAF\u9010\u9879\u505C\u7559\u9605\u8BFB\u7528\u505C\u7559\u8F6E\u64AD\u672C\u4F53\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309 40,190,1040,970 \u7B49\u6BD4\u53D6\u666F\uFF1B\u6728\u8D28\u684C\u9762\u3001\u767D\u5361\u58A8\u8FB9\u3001\u9EC4\u5361\u5165\u5217\uFF0C\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+            objects: "\u516D\u5F20\u8D44\u6599\u5361\u3001\u6728\u8D28\u684C\u9762\u3001\u53F3\u4E0B\u5165\u5217\u7684\u9EC4\u5361",
+            retain: "\u65E7\u5361\u65CB 32\xB0 \u6ED1\u51FA\u7684\u968F\u610F\u611F\u3001\u6B63\u5F26\u6643\u52A8 18px \u7684\u94FA\u57AB\u4E0E\u9010\u5F20\u4F4D\u7F6E\u7EE7\u627F\u94FE\u3002",
+            phases: [
+              "\u516D\u5F20\u8D44\u6599\u5361\u6392\u5F00\uFF0C\u65B0\u5361\u4ECE\u53F3\u4FA7\u5165\u573A\u8F7B\u8F7B\u62F1\u52A8\u5168\u684C\u3002",
+              "\u6700\u5DE6\u7684\u300C\u9700\u6C42\u6587\u6863\u300D\u5411\u5DE6\u4E0B\u6ED1\u51FA\u65CB\u8F6C\u6D88\u5931\u3002",
+              "\u5176\u4F59\u4E94\u5F20\u4F9D\u6B21\u7EE7\u627F\u524D\u4E00\u5F20\u7684\u4F4D\u7F6E\u5DE6\u79FB\u4E00\u683C\uFF0C\u9EC4\u5361\u653E\u5927\u8865\u8FDB\u961F\u5C3E\u3002"
+            ],
+            avoid: "\u4E0D\u5220\u6389\u62F1\u52A8\u94FA\u57AB\uFF0C\u4E0D\u628A\u94FE\u5F0F\u524D\u79FB\u6539\u6210\u540C\u65F6\u5E73\u79FB\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u6309\u955C\u5934\u6620\u5C04\u6362\u6210\u9875\u5185\u52A8\u753B\u79D2\uFF08\u6210\u7247 30.24\u201332.9 \u79D2\uFF0C\u5230\u6BB5\u5C3E\u4FDD\u6301\uFF09\u3002",
+              "\u65E7\u5361\u65CB 32\xB0 \u6ED1\u51FA\u7684\u968F\u610F\u611F\u3001\u6B63\u5F26\u6643\u52A8 18px \u7684\u94FA\u57AB\u4E0E\u9010\u5F20\u4F4D\u7F6E\u7EE7\u627F\u94FE\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-ai-costly.js",
+            factory: "ai-costly-desk",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/ai-costly/README.md",
+              "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+              "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4E3A\u4EC0\u4E48\u4F60\u7684 AI \u53C8\u8D35\u53C8\u96BE\u7528\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u539F DOM \u7ED3\u6784\u3001v16 \u8BBE\u8BA1\u53D8\u91CF\u3001\u52A8\u753B\u5F15\u64CE\uFF08\u5165\u573A\u9879\u3001\u5C45\u4E2D\u504F\u79FB\u3001\u9010\u5E27\u6C42\u503C\uFF09\u3001\u65C1\u767D\u951A\u70B9\u4E0E\u7F13\u52A8\uFF1B\u65F6\u95F4\u6539\u4E3A\u6309\u955C\u5934\u6620\u5C04\u4ECE\u5F53\u524D\u64AD\u653E\u79D2\u76F4\u63A5\u6C42\u503C\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+              export_name: "WiseAiCostlyMotion",
+              package_name: "wise-ai-costly-motion",
+              files: [
+                "catalog/remotion/intake-20261203/ai-costly/specs.js",
+                "catalog/remotion/intake-20261203/ai-costly/engine.js",
+                "catalog/remotion/intake-20261203/ai-costly/shots.js",
+                "catalog/remotion/intake-20261203/ai-costly/painter.js",
+                "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/index.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/lines.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/a3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b2.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c5.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e6.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e8.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e9.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/f2.js",
+                "catalog/assets/intake-20261203/ai-costly/README.md",
+                "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+                "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 40,
+              height: 190,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/ai-costly/verify-source.mjs"
+              }
+            }
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u5361\u7247\u6807\u7B7E\u4E3A\u539F\u5DE5\u7A0B\u7684\u56FA\u5B9A\u8BB2\u89E3\u793A\u4F8B\uFF0C\u53EF\u5728\u573A\u666F\u6A21\u5757\u5185\u7F16\u8F91\u3002"
+        }
+      ]
     },
     {
       id: "progress-readout",
@@ -16384,7 +17443,150 @@ var registry_default = {
           "\u8FD9\u91CC t \u4E3A\u52A8\u4F5C\u79D2\u6570\uFF08\u64AD\u653E\u901F\u5EA61\u65F6\u7B49\u4E8E\u64AD\u653E\u79D2\u6570\uFF09\uFF1B\u8BBE\u8BA1\u65F6\u949F u=0.6+2.4\xD7\u9650\u5236\u52300\u81F31\u7684((t\u22120.15)/0.6)\uFF0C\u5355\u4F4D\u4E3A\u79D2\u3002\u4E0B\u5217\u6807\u660E u \u7684\u9636\u6BB5\u4F7F\u7528\u8BBE\u8BA1\u65F6\u949F\uFF0C\u4E0D\u662F\u5B9E\u9645\u64AD\u653E\u65F6\u957F\uFF1B\u5F52\u4E00\u8FDB\u5EA6 p=u/4\u3002\u8BBE\u8BA1\u65F6\u949F\u5728\u4E24\u7AEF\u94B3\u4F4F\uFF0C\u4E0D\u9760\u4E0A\u4E00\u5E27\u4FDD\u7559\u72B6\u6001\u3002",
           "p=0.15\u81F30.75\u4E2D\u95F4\u5361\u4FDD\u6301\u5168\u4EAE\uFF0C\u4E24\u4FA7\u56DB\u5361\u900F\u660E\u5EA6\u9010\u6E10\u964D\u52300.18\uFF1B\u6240\u6709\u5361\u5C3A\u5BF8\u548C\u4F4D\u7F6E\u56FA\u5B9A\u3002\u53EA\u901A\u8FC7\u538B\u6697\u5468\u56F4\u7A81\u51FA\u4E2D\u95F4\uFF0C\u4E0D\u63A8\u8FD1\u6216\u589E\u52A0\u5149\u6655\u3002"
         ]
-      }
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u4E3B\u4F53\u4FDD\u6301\u6E05\u6670\uFF0C\u5468\u56F4\u5185\u5BB9\u964D\u4F4E\u5BF9\u6BD4\u8BA9\u51FA\u9605\u8BFB\u91CD\u70B9\u3002",
+          duration_ms: 1200,
+          preview_ms: 660,
+          source: {
+            path: "catalog/effects/history-patterns.js",
+            factory: "dim-focus",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "boids-split",
+          label: "\u4E00\u7FA4\u9E1F\u6F14\u4E24\u79CD\u98DE\u6563",
+          duration_ms: 3460,
+          preview_ms: 2750,
+          summary: "\u628A\u9E1F\u7FA4\u538B\u6697\uFF0C\u524D\u666F\u6311\u51FA\u7684\u51E0\u53EA\u6309\u5047\u60F3\u8DEF\u5F84\u6F14\u51FA\uFF1A\u5148\u88AB\u6324\u538B\u5F39\u5F00\uFF0C\u649E\u51FA\u4E24\u9053\u692D\u5706\u51B2\u51FB\u73AF\uFF0C\u518D\u5404\u81EA\u6CBF\u5E26\u5C3E\u8FF9\u7684\u5F27\u7EBF\u98DE\u6563\uFF0C\u7EBF\u662F\u5B83\u4EEC\u81EA\u5DF1\u521A\u8D70\u7684\u8DEF\u3002",
+          purpose: "\u300C\u5047\u8BBE\u5B83\u4F1A\u6563\u4F1A\u600E\u6837\u300D\u7684\u60F3\u8C61\u6F14\u793A\u6CD5\uFF0C\u9002\u5408\u8BB2\u53CD\u4E8B\u5B9E\u3001\u98CE\u9669\u63A8\u6F14\u3001\u4E24\u79CD\u7ED3\u5C40\u5BF9\u6BD4\u3002",
+          objects: "\u538B\u6697\u7684\u9E1F\u7FA4\u3001\u524D\u666F\u5047\u60F3\u9E1F\u3001\u5F27\u7EBF\u5C3E\u8FF9\u3001\u51B2\u51FB\u692D\u5706\u73AF",
+          phases: [
+            "\u9E1F\u7FA4\u538B\u6697\uFF0C\u524D\u666F\u51E0\u53EA\u5047\u60F3\u9E1F\u663E\u5F62\u3002",
+            "\u5047\u60F3\u9E1F\u88AB\u6324\u538B\u5F39\u5F00\uFF0C\u649E\u51FA\u692D\u5706\u51B2\u51FB\u73AF\u3002",
+            "\u5047\u60F3\u9E1F\u6CBF\u5E26\u5C3E\u8FF9\u7684\u5F27\u7EBF\u98DE\u6563\u3002"
+          ],
+          retain: "\u4FDD\u7559\u538B\u6697\u80CC\u666F\u3001\u5047\u60F3\u5F27\u7EBF\u5C3E\u8FF9\u3001\u51B2\u51FB\u692D\u5706\u73AF\uFF1B\u5047\u60F3\u8DEF\u5F84\u662F\u6392\u7EC3\u597D\u7684\u53C2\u6570\u66F2\u7EBF\uFF08escapeFlights \u8868\uFF09\u3002",
+          avoid: "\u4E0D\u5E26\u90BB\u63A5\u8FDE\u7EBF\u4E0E\u534A\u5F84\u5708\uFF08\u4E0A\u4E00\u52A8\u4F5C\u7684\u5143\u7D20\uFF09\u4E0E\u5B57\u5E55\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 3.46 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u8BB2\u53CD\u4E8B\u5B9E\u3001\u98CE\u9669\u63A8\u6F14\u3001\u4E24\u79CD\u7ED3\u5C40\u5BF9\u6BD4\uFF1A\u771F\u9E1F\u505A\u5047\u60F3\u52A8\u4F5C\u3001\u80CC\u666F\u538B\u6697\u533A\u5206\u73B0\u5B9E\u4E0E\u5047\u8BBE\u3002\u538B\u6697\u3001\u6CBF\u5F27\u7EBF\u5E26\u5C3E\u8FF9\u98DE\u6563\u5DF2\u6709\uFF0C\u672C\u6761\u7684\u589E\u91CF\u5728\u771F\u9E1F\u6F14\u5047\u60F3\u52A8\u4F5C\u4E0E\u51B2\u51FB\u692D\u5706\u73AF\uFF1B\u53EA\u505A\u4E3B\u6B21\u538B\u6697\u7528\u5DF2\u6709\u6761\u76EE\uFF0C\u5217\u5907\u9009\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u68460\u300160\u30011080\u3001880\u7B49\u6BD4\u53D6\u666F\uFF1B\u5915\u9633\u6D77\u9762\u538B\u6697\u3001\u58A8\u8272\u5047\u60F3\u9E1F\u4E0E\u6696\u767D\u5C3E\u8FF9\u3002",
+            objects: "\u538B\u6697\u7684\u9E1F\u7FA4\u3001\u524D\u666F\u5047\u60F3\u9E1F\u3001\u5F27\u7EBF\u5C3E\u8FF9\u3001\u51B2\u51FB\u692D\u5706\u73AF",
+            phases: [
+              "\u9E1F\u7FA4\u538B\u6697\uFF0C\u524D\u666F\u51E0\u53EA\u5047\u60F3\u9E1F\u663E\u5F62\u3002",
+              "\u5047\u60F3\u9E1F\u88AB\u6324\u538B\u5F39\u5F00\uFF0C\u649E\u51FA\u692D\u5706\u51B2\u51FB\u73AF\u3002",
+              "\u5047\u60F3\u9E1F\u6CBF\u5E26\u5C3E\u8FF9\u7684\u5F27\u7EBF\u98DE\u6563\u3002"
+            ],
+            retain: "\u4FDD\u7559\u538B\u6697\u80CC\u666F\u3001\u5047\u60F3\u5F27\u7EBF\u5C3E\u8FF9\u3001\u51B2\u51FB\u692D\u5706\u73AF\uFF1B\u5047\u60F3\u8DEF\u5F84\u662F\u6392\u7EC3\u597D\u7684\u53C2\u6570\u66F2\u7EBF\uFF08escapeFlights \u8868\uFF09\u3002",
+            avoid: "\u4E0D\u5E26\u90BB\u63A5\u8FDE\u7EBF\u4E0E\u534A\u5F84\u5708\uFF08\u4E0A\u4E00\u52A8\u4F5C\u7684\u5143\u7D20\uFF09\u4E0E\u5B57\u5E55\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 25.22 \u79D2\uFF08\u6E90\u7EA6 27.25 \u79D2\uFF09\uFF0C\u5230 3.46 \u79D2\uFF08\u6E90 30.45 \u79D2\uFF09\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u538B\u6697\u80CC\u666F\u3001\u5047\u60F3\u5F27\u7EBF\u5C3E\u8FF9\u4E0E\u51B2\u51FB\u692D\u5706\u73AF\uFF1B\u5047\u60F3\u8DEF\u5F84\u4E3A\u6392\u7EC3\u53C2\u6570\u66F2\u7EBF\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "boids-split",
+            dependencies: [
+              "catalog/effects/intake-20261203-boids-images.js",
+              "catalog/effects/intake-20261203-boids-field-data.js"
+            ],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+              "catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+              "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u9009\u89D2\u7F13\u5B58\uFF0827.765 \u79D2\u5FEB\u7167\u56FA\u5B9A\u9009\u9E1F\uFF09\u3001\u5047\u60F3\u53C2\u6570\u66F2\u7EBF\u3001\u5C3E\u8FF9\u4E0E\u51B2\u51FB\u692D\u5706\uFF1B\u4F4D\u7F6E\u6765\u81EA\u539F\u5DE5\u7A0B 30Hz \u8F68\u8FF9\u6309\u7247\u6BB5\u7A97\u53E3\u70D8\u7119\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1080,
+              height: 880,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+                  bytes: 30706,
+                  sha256: "77757cf0b3c877729537d0b394aca0458c42eabed94eccef1d60c4c85e952a04"
+                },
+                {
+                  source: "catalog/effects/intake-20261203-boids-field-data.js",
+                  target: "public/catalog/effects/intake-20261203-boids-field-data.js",
+                  bytes: 5825819,
+                  sha256: "91907682636506a3752217d69923693152b3295c864a1d5434d00f3d53c39a6b"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            }
+          },
+          assumptions: "\u5047\u60F3\u8DEF\u5F84\u662F\u6392\u7EC3\u597D\u7684\u53C2\u6570\u66F2\u7EBF\uFF08escapeFlights \u8868\uFF09\u800C\u975E\u4EFF\u771F\u7ED3\u679C\uFF1B\u524D\u666F\u9009\u9E1F\u56FA\u5B9A\u81EA\u6E90 27.765 \u79D2\u5FEB\u7167\uFF0C\u6536\u5F55\u6309\u56FA\u5B9A\u9009\u89D2\u3002"
+        }
+      ]
     },
     {
       id: "staged-build",
@@ -16471,7 +17673,143 @@ var registry_default = {
           "\u8FD9\u91CC t \u4E3A\u52A8\u4F5C\u79D2\u6570\uFF08\u64AD\u653E\u901F\u5EA61\u65F6\u7B49\u4E8E\u64AD\u653E\u79D2\u6570\uFF09\uFF1B\u8BBE\u8BA1\u65F6\u949F u=0.32+2.4\xD7\u9650\u5236\u52300\u81F31\u7684((t\u22120.15)/1.8)\uFF0C\u5355\u4F4D\u4E3A\u79D2\u3002\u4E0B\u5217\u6807\u660E u \u7684\u9636\u6BB5\u4F7F\u7528\u8BBE\u8BA1\u65F6\u949F\uFF0C\u4E0D\u662F\u5B9E\u9645\u64AD\u653E\u65F6\u957F\uFF1B\u5F52\u4E00\u8FDB\u5EA6 p=u/4\u3002\u8BBE\u8BA1\u65F6\u949F\u5728\u4E24\u7AEF\u94B3\u4F4F\uFF0C\u4E0D\u9760\u4E0A\u4E00\u5E27\u4FDD\u7559\u72B6\u6001\u3002",
           "\u7B2Ci\u5C42p=0.08+0.22i\u81F30.24+0.22i\uFF0C\u7531\u4E0B\u65B98\u50CF\u7D20\u6DE1\u5165\uFF1B\u5DF2\u51FA\u73B0\u7684\u5C42\u4FDD\u6301\u3002\u65B0\u5C42\u8FDB\u5165\u65F6\u4E0A\u4E00\u5C42\u6A59\u8272\u7EC6\u8FB9\u548C\u6570\u5B57\u6062\u590D\u7070\u8272\uFF0C\u8FDE\u63A5\u7EBF\u968F\u4E0B\u4E00\u5C42\u63CF\u51FA\uFF1B\u91CD\u70B9\u987A\u7740\u540C\u4E00\u8F74\u9010\u5C42\u4E0B\u79FB\u3002"
         ]
-      }
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u5728\u540C\u4E00\u7248\u9762\u9010\u5C42\u52A0\u5165\u4FE1\u606F\uFF0C\u5DF2\u89E3\u91CA\u5185\u5BB9\u4FDD\u7559\u4F5C\u4E3A\u540E\u7EED\u4F9D\u636E\u3002",
+          duration_ms: 2400,
+          preview_ms: 1890,
+          source: {
+            path: "catalog/effects/history-patterns.js",
+            factory: "staged-build",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "ai-costly-fill",
+          label: "\u6C34\u69FD\u4E94\u5C42\u4F9D\u6B21\u6CE8\u6EE1",
+          duration_ms: 3970,
+          preview_ms: 1720,
+          summary: "\u5DE6\u4FA7\u56DB\u5F20\u6765\u6E90\u5361\u4F9D\u6B21\u98DE\u5165\u540E\uFF0C\u6C34\u69FD\u5185\u300C\u7CFB\u7EDF\u63D0\u793A\u8BCD/\u4F60\u8BF4\u7684\u8BDD/\u5DE5\u5177/\u6280\u80FD/\u56DE\u7B54\u300D\u4E94\u5C42\u81EA\u4E0B\u800C\u4E0A\u4F9D\u6B21\u957F\u9AD8\uFF0C\u53F3\u4E0A\u89D2\u300C\u5DF2\u7528 n%\u300D\u968F\u4E4B\u8DF3\u52A8\u5230 86%\u3002",
+          purpose: "\u8868\u8FBE\u4E0A\u4E0B\u6587\u7A97\u53E3\u7684\u6784\u6210\uFF1A\u5148\u770B\u6BCF\u5C42\u662F\u4EC0\u4E48\u3001\u5404\u5360\u591A\u5C11\u3002",
+          objects: "\u56DB\u5F20\u6765\u6E90\u5361\u3001\u4E94\u5C42\u6C34\u69FD\u3001\u53F3\u4E0A\u89D2\u5DF2\u7528\u8BFB\u6570",
+          phases: [
+            "\u6C34\u69FD\u5F00\u53E3\u843D\u5B9A\uFF0C\u6765\u6E90\u5361\u9010\u5F20\u98DE\u5165\u3002",
+            "\u4E94\u5C42\u5185\u5BB9\u81EA\u4E0B\u800C\u4E0A\u4F9D\u6B21\u957F\u9AD8\u3002",
+            "\u8BFB\u6570\u968F\u5C42\u9AD8\u8DF3\u52A8\uFF0C\u505C\u5728 86% \u4E0A\u4E0B\u3002"
+          ],
+          retain: "\u5C42\u9AD8\u4E0E\u8BFB\u6570\u540C\u6E90\uFF1B\u6BCF\u5C42\u957F\u9AD8\u6309\u540C\u4E00\u7F13\u52A8\u9519\u62CD\u8FDB\u884C\u3002",
+          avoid: "\u4E0D\u8BA9\u5404\u5C42\u540C\u65F6\u957F\u9AD8\uFF0C\u4E0D\u628A\u8BFB\u6570\u4E0E\u5C42\u9AD8\u8131\u94A9\uFF1B\u4E0D\u5E26\u5DE6\u4FA7\u6765\u6E90\u5361\u4E4B\u5916\u7684\u573A\u666F\u7248\u9762\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 3.97 \u79D2\u3002",
+          recommendation: "\u9010\u5C42\u957F\u9AD8\u4E0E\u5411\u4E0A\u6EDA\u52A8\u5E93\u91CC\u5DF2\u6709\uFF1B\u672C\u6761\u4E0E\u300C\u6EE1\u69FD\u4E0A\u6EDA\u9876\u90E8\u6E10\u9690\u300D\uFF08\u8FDE\u7EED\u5411\u4E0A\u6EDA\u52A8\u7684\u65B0\u793A\u4F8B\uFF09\u5408\u8D77\u6765\u8BB2\u300C\u5148\u770B\u6784\u6210\u3001\u518D\u770B\u540E\u679C\u300D\u3002\u8BB2\u6784\u6210\u6CE8\u6EE1\u7528\u8FD9\u6761\uFF0C\u8BB2\u6EA2\u51FA\u5931\u5FC6\u7528\u6EE1\u69FD\u4E0A\u6EDA\uFF1B\u672C\u6761\u662F\u5206\u5C42\u957F\u9AD8\u5E26\u4E00\u4E2A\u767E\u5206\u6BD4\u8BFB\u6570\uFF0C\u4E0D\u662F\u8FDB\u5EA6\u6761\u586B\u5145\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309 40,170,960,900 \u7B49\u6BD4\u53D6\u666F\uFF1B\u767D\u8272\u6C34\u69FD\u3001\u58A8\u8272/\u9EC4/\u6DF1\u7070/\u6D45\u9EC4\u5206\u5C42\u3001\u5DE6\u5217\u6D45\u8272\u6765\u6E90\u5361\u3002",
+            objects: "\u56DB\u5F20\u6765\u6E90\u5361\u3001\u4E94\u5C42\u6C34\u69FD\u3001\u53F3\u4E0A\u89D2\u5DF2\u7528\u8BFB\u6570",
+            retain: "\u5C42\u9AD8\u4E0E\u8BFB\u6570\u540C\u6E90\uFF1B\u6BCF\u5C42\u957F\u9AD8\u6309\u540C\u4E00\u7F13\u52A8\u9519\u62CD\u8FDB\u884C\u3002",
+            phases: [
+              "\u6C34\u69FD\u5F00\u53E3\u843D\u5B9A\uFF0C\u6765\u6E90\u5361\u9010\u5F20\u98DE\u5165\u3002",
+              "\u4E94\u5C42\u5185\u5BB9\u81EA\u4E0B\u800C\u4E0A\u4F9D\u6B21\u957F\u9AD8\u3002",
+              "\u8BFB\u6570\u968F\u5C42\u9AD8\u8DF3\u52A8\uFF0C\u505C\u5728 86% \u4E0A\u4E0B\u3002"
+            ],
+            avoid: "\u4E0D\u8BA9\u5404\u5C42\u540C\u65F6\u957F\u9AD8\uFF0C\u4E0D\u628A\u8BFB\u6570\u4E0E\u5C42\u9AD8\u8131\u94A9\uFF1B\u4E0D\u5E26\u5DE6\u4FA7\u6765\u6E90\u5361\u4E4B\u5916\u7684\u573A\u666F\u7248\u9762\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u6309\u955C\u5934\u6620\u5C04\u6362\u6210\u9875\u5185\u52A8\u753B\u79D2\uFF08\u6210\u7247 19.36\u201323.33 \u79D2\uFF0C\u5230\u6BB5\u5C3E\u4FDD\u6301\uFF09\u3002",
+              "\u5C42\u9AD8\u4E0E\u8BFB\u6570\u540C\u6E90\uFF1B\u6BCF\u5C42\u957F\u9AD8\u6309\u540C\u4E00\u7F13\u52A8\u9519\u62CD\u8FDB\u884C\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-ai-costly.js",
+            factory: "ai-costly-fill",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/ai-costly/README.md",
+              "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+              "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4E3A\u4EC0\u4E48\u4F60\u7684 AI \u53C8\u8D35\u53C8\u96BE\u7528\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u539F DOM \u7ED3\u6784\u3001v16 \u8BBE\u8BA1\u53D8\u91CF\u3001\u52A8\u753B\u5F15\u64CE\uFF08\u5165\u573A\u9879\u3001\u5C45\u4E2D\u504F\u79FB\u3001\u9010\u5E27\u6C42\u503C\uFF09\u3001\u65C1\u767D\u951A\u70B9\u4E0E\u7F13\u52A8\uFF1B\u65F6\u95F4\u6539\u4E3A\u6309\u955C\u5934\u6620\u5C04\u4ECE\u5F53\u524D\u64AD\u653E\u79D2\u76F4\u63A5\u6C42\u503C\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+              export_name: "WiseAiCostlyMotion",
+              package_name: "wise-ai-costly-motion",
+              files: [
+                "catalog/remotion/intake-20261203/ai-costly/specs.js",
+                "catalog/remotion/intake-20261203/ai-costly/engine.js",
+                "catalog/remotion/intake-20261203/ai-costly/shots.js",
+                "catalog/remotion/intake-20261203/ai-costly/painter.js",
+                "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/index.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/lines.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/a3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b2.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c5.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e6.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e8.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e9.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/f2.js",
+                "catalog/assets/intake-20261203/ai-costly/README.md",
+                "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+                "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 40,
+              height: 170,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/ai-costly/verify-source.mjs"
+              }
+            }
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u5C42\u540D\u4E0E\u6765\u6E90\u5361\u6587\u5B57\u4E3A\u539F\u5DE5\u7A0B\u7684\u56FA\u5B9A\u8BB2\u89E3\u793A\u4F8B\uFF0C\u53EF\u5728\u573A\u666F\u6A21\u5757\u5185\u7F16\u8F91\u3002"
+        }
+      ]
     },
     {
       id: "word-cloud-lift",
@@ -17822,7 +19160,143 @@ var registry_default = {
           "\u8FD9\u91CC t \u4E3A\u52A8\u4F5C\u79D2\u6570\uFF08\u64AD\u653E\u901F\u5EA61\u65F6\u7B49\u4E8E\u64AD\u653E\u79D2\u6570\uFF09\uFF1B\u8BBE\u8BA1\u65F6\u949F u=0+3\xD7\u9650\u5236\u52300\u81F31\u7684((t\u22120.15)/1.8)\uFF0C\u5355\u4F4D\u4E3A\u79D2\u3002\u4E0B\u5217\u6807\u660E u \u7684\u9636\u6BB5\u4F7F\u7528\u8BBE\u8BA1\u65F6\u949F\uFF0C\u4E0D\u662F\u5B9E\u9645\u64AD\u653E\u65F6\u957F\uFF1B\u5F52\u4E00\u8FDB\u5EA6 p=u/3\u3002\u8BBE\u8BA1\u65F6\u949F\u5728\u4E24\u7AEF\u94B3\u4F4F\uFF0C\u4E0D\u9760\u4E0A\u4E00\u5E27\u4FDD\u7559\u72B6\u6001\u3002",
           "\u540C\u4E00\u7EBF\u6027p\u9A71\u52A8\u987A\u65F6\u9488360\u5EA6\u6307\u9488\u3001\u5F27\u7EBF\u548C\u5DF2\u626B\u8FC7\u6247\u9762\u3002\u6570\u5B57\u4E3A\u5411\u4E0A\u53D6\u6574\u768460\xD7(1\u2212p)\uFF0C\u4ECE60\u51CF\u81F300\uFF0C\u6570\u5B57\u4E2D\u7684\u79D2\u662F\u793A\u4F8B\u503C\uFF0C\u4E0D\u4EE3\u8868\u7247\u957F60\u79D2\uFF1B\u672B\u6001\u6EE1\u5706\u6247\u9762\u4E0E\u6574\u5708\u8F6E\u5ED3\u95ED\u5408\u3002"
         ]
-      }
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u4FDD\u7559\u539F\u8868\u76D8\u53CC\u5708\u3001\u4E00\u767E\u4E8C\u5341\u683C\u523B\u5EA6\u3001\u6392\u7EBF\u6247\u533A\u3001\u7EC6\u9488\u548C\u4E2D\u592E\u8BFB\u79D2\u3002",
+          duration_ms: 2400,
+          preview_ms: 1410,
+          source: {
+            path: "catalog/effects/data-motion.js",
+            factory: "countdown-dial",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "ai-costly-clock",
+          label: "\u65F6\u949F\u5FEB\u8F6C\u753B\u5F27",
+          duration_ms: 4140,
+          preview_ms: 1710,
+          summary: "\u8868\u76D8\u65F6\u9488\u5206\u9488\u4ECE 13:00 \u8FDE\u7EED\u5FEB\u8F6C\u5230 18:00\uFF0C\u5206\u9488\u6BCF\u79D2\u6574\u5708\u3001\u65F6\u9488\u7F13\u6B65\u8D70\uFF0C\u4E24\u9488\u4E4B\u95F4\u7684\u9EC4\u8272\u6247\u5F62\u968F\u89D2\u5EA6\u6491\u5F00\uFF0C\u4E0B\u65B9\u6570\u5B57\u65F6\u95F4\u540C\u6B65\u8DF3\u5B57\uFF0C\u53F3\u4FA7\u4E8B\u4EF6\u6309\u8BB2\u8FF0\u9519\u62CD\u6ED1\u5165\uFF0C\u300C\u2713 \u9009\u5B9A A\u300D\u6700\u540E\u5F39\u51FA\u3002",
+          purpose: "\u628A\u300C\u4E00\u4E0B\u5348/\u6570\u5C0F\u65F6\u300D\u7684\u8017\u65F6\u53D8\u6210\u9762\u79EF\u4E0E\u8DF3\u5B57\uFF1B\u9002\u5408\u53CD\u590D\u8BA8\u8BBA\u4E86\u5F88\u4E45\u7684\u94FA\u57AB\u955C\u5934\u3002",
+          objects: "\u523B\u5EA6\u8868\u76D8\u3001\u53CC\u9488\u3001\u9EC4\u8272\u6247\u5F62\u5F27\u3001\u8DF3\u5B57\u65F6\u95F4\u3001\u56DB\u6761\u4E8B\u4EF6\u4E0E\u300C\u9009\u5B9A A\u300D",
+          phases: [
+            "\u8868\u76D8\u5165\u573A\u5B8C\u6210\uFF0C\u505C\u5728 13:00\u3002",
+            "\u53CC\u9488\u8FDE\u7EED\u5FEB\u8F6C\uFF0C\u9EC4\u8272\u6247\u5F62\u968F\u89D2\u5EA6\u6491\u5F00\uFF0C\u6570\u5B57\u8DF3\u5B57\uFF0C\u4E8B\u4EF6\u9010\u6761\u6ED1\u5165\u3002",
+            "\u5230 18:00 \u6247\u5F62\u95ED\u5408\uFF0C\u300C\u2713 \u9009\u5B9A A\u300D\u5F39\u51FA\u3002"
+          ],
+          retain: "\u5206\u9488\u6BCF\u79D2\u6574\u5708\u7684\u5938\u5F20\u8282\u594F\uFF1B\u6247\u5F62\u3001\u53CC\u9488\u4E0E\u8DF3\u5B57\u540C\u6E90\u3002",
+          avoid: "\u4E0D\u6539\u6210\u5012\u8BA1\u65F6\u8BFB\u79D2\uFF1B\u4E8B\u4EF6\u6ED1\u5165\u4E0E\u300C\u9009\u5B9A A\u300D\u5C5E\u4E8E\u540C\u6BB5\u8BB2\u8FF0\uFF0C\u622A\u5230\u8DF3\u5B57\u4E5F\u6210\u7ACB\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 4.14 \u79D2\u3002",
+          recommendation: "\u6307\u9488\u5FEB\u8F6C\u52A0\u6247\u5F62\u5F27\uFF0C\u4E0E\u8868\u76D8\u5012\u8BA1\u65F6\u3001\u4EEA\u8868\u6307\u9488\u626B\u503C\u540C\u65CF\uFF1B\u672C\u6761\u4F5C\u4E3A\u8868\u76D8\u5012\u8BA1\u65F6\u7684\u793A\u4F8B\uFF0C\u4FDD\u7559\u300C\u53CC\u9488\u5FEB\u8F6C+\u9EC4\u5F27\u6491\u5F00+\u8DF3\u5B57\u300D\u7684\u65E5\u5386\u65F6\u5EF6\u5F62\u6001\u3002\u8BB2\u300C\u53CD\u590D\u8BA8\u8BBA\u4E86\u5F88\u4E45\u300D\u7684\u94FA\u57AB\u7528\u5B83\uFF0C\u9759\u6001\u76D8\u9762\u8BFB\u79D2\u7528\u8868\u76D8\u5012\u8BA1\u65F6\u672C\u4F53\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309 30,180,1000,950 \u7B49\u6BD4\u53D6\u666F\uFF1B\u767D\u76D8\u58A8\u9488\u3001\u6D45\u9EC4\u6247\u5F62\u3001\u7EA2\u8272\u5206\u9488\u4E0E\u9EC4\u8272\u300C\u9009\u5B9A A\u300D\u3002",
+            objects: "\u523B\u5EA6\u8868\u76D8\u3001\u53CC\u9488\u3001\u9EC4\u8272\u6247\u5F62\u5F27\u3001\u8DF3\u5B57\u65F6\u95F4\u3001\u56DB\u6761\u4E8B\u4EF6\u4E0E\u300C\u9009\u5B9A A\u300D",
+            retain: "\u5206\u9488\u6BCF\u79D2\u6574\u5708\u7684\u5938\u5F20\u8282\u594F\uFF1B\u6247\u5F62\u3001\u53CC\u9488\u4E0E\u8DF3\u5B57\u540C\u6E90\u3002",
+            phases: [
+              "\u8868\u76D8\u5165\u573A\u5B8C\u6210\uFF0C\u505C\u5728 13:00\u3002",
+              "\u53CC\u9488\u8FDE\u7EED\u5FEB\u8F6C\uFF0C\u9EC4\u8272\u6247\u5F62\u968F\u89D2\u5EA6\u6491\u5F00\uFF0C\u6570\u5B57\u8DF3\u5B57\uFF0C\u4E8B\u4EF6\u9010\u6761\u6ED1\u5165\u3002",
+              "\u5230 18:00 \u6247\u5F62\u95ED\u5408\uFF0C\u300C\u2713 \u9009\u5B9A A\u300D\u5F39\u51FA\u3002"
+            ],
+            avoid: "\u4E0D\u6539\u6210\u5012\u8BA1\u65F6\u8BFB\u79D2\uFF1B\u4E8B\u4EF6\u6ED1\u5165\u4E0E\u300C\u9009\u5B9A A\u300D\u5C5E\u4E8E\u540C\u6BB5\u8BB2\u8FF0\uFF0C\u622A\u5230\u8DF3\u5B57\u4E5F\u6210\u7ACB\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u6309\u955C\u5934\u6620\u5C04\u6362\u6210\u9875\u5185\u52A8\u753B\u79D2\uFF08\u6210\u7247 69.57\u201373.71 \u79D2\uFF0C\u5230\u6BB5\u5C3E\u4FDD\u6301\uFF09\u3002",
+              "\u5206\u9488\u6BCF\u79D2\u6574\u5708\u7684\u5938\u5F20\u8282\u594F\uFF1B\u6247\u5F62\u3001\u53CC\u9488\u4E0E\u8DF3\u5B57\u540C\u6E90\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-ai-costly.js",
+            factory: "ai-costly-clock",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/ai-costly/README.md",
+              "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+              "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4E3A\u4EC0\u4E48\u4F60\u7684 AI \u53C8\u8D35\u53C8\u96BE\u7528\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u539F DOM \u7ED3\u6784\u3001v16 \u8BBE\u8BA1\u53D8\u91CF\u3001\u52A8\u753B\u5F15\u64CE\uFF08\u5165\u573A\u9879\u3001\u5C45\u4E2D\u504F\u79FB\u3001\u9010\u5E27\u6C42\u503C\uFF09\u3001\u65C1\u767D\u951A\u70B9\u4E0E\u7F13\u52A8\uFF1B\u65F6\u95F4\u6539\u4E3A\u6309\u955C\u5934\u6620\u5C04\u4ECE\u5F53\u524D\u64AD\u653E\u79D2\u76F4\u63A5\u6C42\u503C\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+              export_name: "WiseAiCostlyMotion",
+              package_name: "wise-ai-costly-motion",
+              files: [
+                "catalog/remotion/intake-20261203/ai-costly/specs.js",
+                "catalog/remotion/intake-20261203/ai-costly/engine.js",
+                "catalog/remotion/intake-20261203/ai-costly/shots.js",
+                "catalog/remotion/intake-20261203/ai-costly/painter.js",
+                "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/index.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/lines.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/a3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b2.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c5.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e6.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e8.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e9.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/f2.js",
+                "catalog/assets/intake-20261203/ai-costly/README.md",
+                "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+                "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 30,
+              height: 180,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/ai-costly/verify-source.mjs"
+              }
+            }
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u4E8B\u4EF6\u6587\u6848\u4E3A\u539F\u5DE5\u7A0B\u56FA\u5B9A\u8BB2\u89E3\u793A\u4F8B\uFF0C\u53EF\u5728\u573A\u666F\u6A21\u5757\u5185\u7F16\u8F91\u3002"
+        }
+      ]
     },
     {
       id: "cylinder-drum",
@@ -19345,7 +20819,137 @@ var registry_default = {
           "\u8FD9\u91CC t \u4E3A\u52A8\u4F5C\u79D2\u6570\uFF08\u64AD\u653E\u901F\u5EA61\u65F6\u7B49\u4E8E\u64AD\u653E\u79D2\u6570\uFF09\uFF1B\u8BBE\u8BA1\u65F6\u949F u=0.3+1.9\xD7\u9650\u5236\u52300\u81F31\u7684((t\u22120.15)/1.8)\uFF0C\u5355\u4F4D\u4E3A\u79D2\u3002\u4E0B\u5217\u6807\u660E u \u7684\u9636\u6BB5\u4F7F\u7528\u8BBE\u8BA1\u65F6\u949F\uFF0C\u4E0D\u662F\u5B9E\u9645\u64AD\u653E\u65F6\u957F\uFF1B\u5F52\u4E00\u8FDB\u5EA6 p=u/3\u3002\u8BBE\u8BA1\u65F6\u949F\u5728\u4E24\u7AEF\u94B3\u4F4F\uFF0C\u4E0D\u9760\u4E0A\u4E00\u5E27\u4FDD\u7559\u72B6\u6001\u3002",
           "\u8BBE\u8BA1\u65F6\u949Fu=p\xD73\u79D2\uFF1B\u7070\u5E95\u7EBF0.3\u81F31.2\u79D2\u5EFA\u7ACB\uFF0C\u8282\u70B9\u4ECE0.5+0.1i\u8D77\u75280.4\u79D2\u9010\u4E2A\u8F7B\u5F39\u663E\u73B0\uFF1B\u6696\u767D\u524D\u8FDB\u7EBF0.8\u81F32.2\u79D2\u4ECE\u5DE6\u5230\u53F3\u63A8\u8FDB\u3002\u524D\u8FDB\u7EBF\u8D8A\u8FC7\u8282\u70B9\u624D\u586B\u5165\u5BF9\u5E94\u989C\u8272\uFF0C\u6587\u5B57\u4E0E\u8282\u70B9\u4E00\u8D77\u7F29\u653E\uFF0C\u66FF\u6362\u6587\u6848\u6CBF\u7528\u5B9E\u9645\u69FD\u503C\u3002"
         ]
-      }
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u7EC6\u5E95\u7EBF\u5C55\u5F00\uFF0C\u4E03\u4E2A\u5F69\u8272\u5E74\u4EFD\u8282\u70B9\u4F9D\u6B21\u8F7B\u5F39\u51FA\u73B0\uFF0C\u6696\u767D\u8FDB\u5EA6\u7EBF\u6CBF\u7EBF\u63A8\u8FDB\u5E76\u70B9\u4EAE\u8282\u70B9\u3002",
+          duration_ms: 2400,
+          preview_ms: 2175,
+          source: {
+            path: "catalog/effects/data-motion.js",
+            factory: "timeline-progress",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "inference-journey",
+          label: "\u5149\u70B9\u8FC7\u7AD9\u70B9\u4EAE\u65C5\u7A0B",
+          summary: "\u4E00\u679A\u91D1\u8272\u5F57\u661F\u62D6\u7740\u6E10\u9690\u5C3E\u8FF9\u6CBF\u5927\u632F\u5E45\u6CE2\u6D6A\u4E3B\u8F68\u8FF9\u4E0A\u884C\uFF0C\u9014\u7ECF\u6574\u7406\u3001\u5206\u8BCD\u3001\u8C03\u5EA6\u3001\u9884\u586B\u5145\u3001\u89E3\u7801\u3001\u91C7\u6837\u8F93\u51FA\u516D\u7AD9\u9010\u4E2A\u70B9\u4EAE\u5E76\u5F39\u51FA\u4E00\u5708\u5149\u6655\uFF0C\u8F68\u8FF9\u4E0B\u65B9\u7EC6\u4E1D\u675F\u968F\u6CE2\u52A8\u547C\u5438\u3002",
+          duration_ms: 7850,
+          preview_ms: 4050,
+          objects: "\u6CE2\u6D6A\u4E3B\u8F68\u8FF9\u3001\u91D1\u8272\u5F57\u661F\u3001\u516D\u4E2A\u7AD9\u70B9\u3001\u5E76\u53D1\u7EC6\u4E1D\u675F",
+          phases: [
+            "\u5F57\u661F\u4ECE\u300C\u4F60\u7684\u4E00\u53E5\u8BDD\u300D\u51FA\u53D1\uFF0C\u5C3E\u8FF9\u6CBF\u4E3B\u8F68\u8FF9\u6E10\u9690\u3002",
+            "\u9014\u7ECF\u516D\u7AD9\u9010\u4E2A\u70B9\u4EAE\u5E76\u5F39\u51FA\u4E00\u5708\u5149\u6655\u3002",
+            "\u5F57\u661F\u62B5\u8FBE\u300C\u56DE\u7B54\u300D\uFF0C\u7EC6\u4E1D\u675F\u7EE7\u7EED\u968F\u6CE2\u52A8\u547C\u5438\u3002"
+          ],
+          retain: "\u4FDD\u7559\u516D\u7AD9\u70B9\u4EAE\u7684\u5F39\u73AF\u3001\u5F57\u661F\u5C3E\u8FF9\u4E0E\u4E1D\u675F\u7684\u6301\u7EED\u6CE2\u52A8\uFF1B\u4E0D\u5E26\u7247\u5C3E\u4EBA\u7269\u4E0E\u56FE\u6807\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u7AD9\u70B9\u540D\u662F\u672C\u7247\u76EE\u5F55\uFF0C\u6362\u4E3B\u9898\u9700\u6362\u6587\u6848\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 7.85 \u79D2\u3002",
+          recommendation: "\u76F4\u7EBF\u5E74\u4EE3\u8F74\u70B9\u4EAE\u70B9\u7528\u9ED8\u8BA4\u753B\u9762\uFF1B\u9700\u8981\u6B63\u5F26\u5927\u6CE2\u6D6A\u8F68\u8FF9\u3001\u516D\u7AD9\u63A5\u529B\u4E0E\u5E76\u53D1\u7EC6\u4E1D\u675F\u7684\u7EC4\u5408\u7F16\u6392\u65F6\u9009\u8FD9\u4E2A\u793A\u4F8B\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F440\u3001130\u30011000\u30011050\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u91D1\u8272\u5F57\u661F\u4E0E\u94F6\u767D\u7EC6\u4E1D\u675F\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+            objects: "\u6CE2\u6D6A\u4E3B\u8F68\u8FF9\u3001\u91D1\u8272\u5F57\u661F\u3001\u516D\u4E2A\u7AD9\u70B9\u3001\u5E76\u53D1\u7EC6\u4E1D\u675F",
+            retain: "\u4FDD\u7559\u516D\u7AD9\u70B9\u4EAE\u7684\u5F39\u73AF\u3001\u5F57\u661F\u5C3E\u8FF9\u4E0E\u4E1D\u675F\u7684\u6301\u7EED\u6CE2\u52A8\u3002",
+            phases: [
+              "\u5F57\u661F\u4ECE\u300C\u4F60\u7684\u4E00\u53E5\u8BDD\u300D\u51FA\u53D1\uFF0C\u5C3E\u8FF9\u6CBF\u4E3B\u8F68\u8FF9\u6E10\u9690\u3002",
+              "\u9014\u7ECF\u516D\u7AD9\u9010\u4E2A\u70B9\u4EAE\u5E76\u5F39\u51FA\u4E00\u5708\u5149\u6655\u3002",
+              "\u5F57\u661F\u62B5\u8FBE\u300C\u56DE\u7B54\u300D\uFF0C\u7EC6\u4E1D\u675F\u7EE7\u7EED\u968F\u6CE2\u52A8\u547C\u5438\u3002"
+            ],
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u5E26\u7247\u5C3E\u4EBA\u7269\u4E0E\u56FE\u6807\u3002",
+            details: [
+              "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 210.45 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 218.3 \u79D2\u4FDD\u6301\u3002",
+              "\u4FDD\u7559 60 \u6839\u56FA\u5B9A\u79CD\u5B50\uFF08rng(13)\uFF09\u7EC6\u4E1D\u675F\u3001\u516D\u7AD9\u70B9\u4EAE\u5F39\u73AF\u4E0E\u5F57\u661F\u5C3E\u8FF9\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-inference.js",
+            factory: "inference-journey",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/inference/README.md",
+              "catalog/assets/intake-20261203/inference/SOURCE.json",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/inference/index.jsx",
+              export_name: "WiseInferenceMotion",
+              package_name: "wise-inference-motion",
+              files: [
+                "catalog/remotion/intake-20261203/inference/specs.js",
+                "catalog/remotion/intake-20261203/inference/painter.js",
+                "catalog/remotion/intake-20261203/inference/globals.js",
+                "catalog/remotion/intake-20261203/inference/index.jsx",
+                "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+                "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+                "catalog/assets/intake-20261203/inference/README.md",
+                "catalog/assets/intake-20261203/inference/SOURCE.json",
+                "catalog/assets/intake-20261203/inference/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1e3,
+              height: 1050,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+              }
+            }
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u7AD9\u70B9\u540D\u662F\u672C\u7247\u76EE\u5F55\uFF0C\u6362\u4E3B\u9898\u9700\u6362\u6587\u6848\u3002",
+          purpose: "\u4E00\u679A\u91D1\u8272\u5F57\u661F\u62D6\u7740\u6E10\u9690\u5C3E\u8FF9\u6CBF\u5927\u632F\u5E45\u6CE2\u6D6A\u4E3B\u8F68\u8FF9\u4E0A\u884C\uFF0C\u9014\u7ECF\u6574\u7406\u3001\u5206\u8BCD\u3001\u8C03\u5EA6\u3001\u9884\u586B\u5145\u3001\u89E3\u7801\u3001\u91C7\u6837\u8F93\u51FA\u516D\u7AD9\u9010\u4E2A\u70B9\u4EAE\u5E76\u5F39\u51FA\u4E00\u5708\u5149\u6655\uFF0C\u8F68\u8FF9\u4E0B\u65B9\u7EC6\u4E1D\u675F\u968F\u6CE2\u52A8\u547C\u5438\u3002",
+          content_slots: []
+        }
+      ]
     },
     {
       id: "dimension-line",
@@ -27853,7 +29457,143 @@ var registry_default = {
           "\u8FD9\u91CC t \u4E3A\u5F53\u524D\u52A8\u4F5C\u79D2\u6570\uFF0C\u64AD\u653E\u901F\u5EA61\u65F6\u7B49\u4E8E\u64AD\u653E\u79D2\u6570\uFF1B\u5F53\u524D t \u76F4\u63A5\u4F20\u7ED9\u5DE5\u5382\uFF1B\u5185\u90E8\u53E6\u6709\u5C40\u90E8\u8BBE\u8BA1\u65F6\u949F\u6216\u5F52\u4E00\u8FDB\u5EA6\u65F6\uFF0C\u6309\u7EC6\u8282\u4E2D\u7684\u6620\u5C04\u6C42\u503C\u3002\u64AD\u653E\u5230\u52A8\u4F5C\u672B\u7AEF\u540E\u4FDD\u7559\u8BE5\u672B\u7AEF\u753B\u9762\u3002",
           "\u7B2Ci\u83F1\u5F62u=0.9+0.025i\u81F31.25+0.025i\u79D2\u56DE\u5F39\u663E\u73B0\uFF1B1\u79D2\u540E\u6E38\u6807\u6309\u4E24\u8BBE\u8BA1\u79D2\u5468\u671F\u4ECE\u5DE6\u5411\u53F3\u626B\u63CF\u3002\u6E38\u6807\u9760\u8FD1\u83F1\u5F62\u65F6\u53D8\u767D\u5E76\u653E\u59271.5\u500D\uFF0C\u79BB\u5F00\u5C31\u590D\u539F\uFF1B\u4E0D\u8BA9\u83F1\u5F62\u8DDF\u6E38\u6807\u5E73\u79FB\u6216\u6539\u53D8\u539F\u4E94\u884C\u9519\u4F4D\u3002"
         ]
-      }
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u4E94\u884C\u5F69\u8272\u5173\u952E\u5E27\u9010\u4E2A\u5F39\u51FA\uFF0C\u84DD\u8272\u6E38\u6807\u5411\u53F3\u5FAA\u73AF\u626B\u63CF\uFF0C\u9760\u8FD1\u7684\u5173\u952E\u5E27\u53D8\u767D\u5E76\u653E\u5927\u3002",
+          duration_ms: 6200,
+          preview_ms: 1750,
+          source: {
+            path: "catalog/effects/reel-grit-key.js",
+            factory: "timeline-keyframe-playhead",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "ai-costly-scan",
+          label: "\u626B\u63CF\u6846\u9010\u683C\u70B9\u4EAE",
+          duration_ms: 1860,
+          preview_ms: 990,
+          summary: "\u6BCF\u8F6E\u5BF9\u8BDD\u4E00\u884C\u5C0F\u65B9\u5757\uFF0C\u7EA2\u6846\u626B\u63CF\u7247\u4ECE\u5934\u5230\u5C3E\u63A0\u8FC7\uFF0C\u8D70\u8FC7\u7684\u683C\u5B50\u4F9D\u6B21\u586B\u4E0A\u5185\u5BB9\u8272\uFF0C\u884C\u5C3E\u300C\u5DF2\u8BFB n k\u300D\u540C\u6B65\u6EDA\u52A8\uFF0C\u4E24\u4F4D\u6570\u5B57\u6EDA\u8F6E\u8DDF\u8FDB\u5230 21\u3002",
+          purpose: "\u8868\u8FBE\u300C\u9010\u9879\u5168\u91CF\u8BFB\u53D6\u300D\u7684\u8FC7\u7A0B\u611F\uFF1A\u626B\u63CF\u3001\u67D3\u8272\u3001\u8BFB\u6570\u4E09\u8005\u540C\u6E90\u3002",
+          objects: "\u4E09\u8F6E\u65B9\u5757\u884C\u3001\u7EA2\u6846\u626B\u63CF\u7247\u3001\u884C\u5C3E\u5DF2\u8BFB\u8BA1\u6570\u4E0E\u4E24\u4F4D\u6570\u5B57\u6EDA\u8F6E",
+          phases: [
+            "\u7B2C 1 \u8F6E\u65B9\u5757\u884C\u5165\u573A\u843D\u5B9A\u3002",
+            "\u7EA2\u6846\u626B\u63CF\u7247\u63A0\u8FC7\uFF0C\u8D70\u8FC7\u7684\u683C\u5B50\u4F9D\u6B21\u586B\u8272\uFF0C\u884C\u5C3E\u8BA1\u6570\u540C\u6B65\u6EDA\u52A8\u3002",
+            "\u4E0B\u4E00\u8F6E\u884C\u5165\u573A\uFF0C\u626B\u63CF\u8D8A\u6765\u8D8A\u957F\uFF0C\u6570\u5B57\u6EDA\u8F6E\u8DDF\u8FDB\u3002"
+          ],
+          retain: "\u626B\u63CF\u7247\u6070\u597D\u538B\u5728\u5F53\u524D\u683C\u5B50\u4E0A\u7684\u8D34\u5408\u6CD5\u4E0E\u8BA1\u6570\u4E2D\u9014\u7684\u8DF3\u52A8\u3002",
+          avoid: "\u4E0D\u6539\u6210\u5F80\u8FD4\u626B\u63CF\uFF0C\u4E0D\u5E26\u4E09\u8F6E\u626B\u63CF\u7684\u540E\u6BB5\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 1.86 \u79D2\u3002",
+          recommendation: "\u626B\u63CF\u6846\u8D70\u8FC7\u3001\u683C\u5B50\u4F9D\u6B21\u67D3\u8272\uFF0C\u4E0E\u77E9\u9635\u9010\u884C\u626B\u63CF\u3001\u6E38\u6807\u626B\u8FC7\u8282\u70B9\u540C\u673A\u5236\uFF1B\u672C\u6761\u4F5C\u4E3A\u6E38\u6807\u626B\u8FC7\u8282\u70B9\u7684\u793A\u4F8B\uFF0C\u4FDD\u7559\u300C\u626B\u63CF\u6846\u67D3\u8272+\u8BFB\u6570\u300D\u7684\u591A\u884C\u9012\u589E\u5F62\u6001\u3002\u8BB2\u91CD\u590D\u8BFB\u53D6\u3001\u5168\u91CF\u626B\u63CF\u3001\u904D\u5386\u6210\u672C\u7528\u5B83\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309 40,170,1000,920 \u7B49\u6BD4\u53D6\u666F\uFF1B\u7C73\u8272\u683C\u5B50\u586B\u5185\u5BB9\u8272\u3001\u7EA2\u6846\u626B\u63CF\u7247\u3001\u7EA2\u8272\u5927\u8BFB\u6570\u6EDA\u8F6E\u3002",
+            objects: "\u4E09\u8F6E\u65B9\u5757\u884C\u3001\u7EA2\u6846\u626B\u63CF\u7247\u3001\u884C\u5C3E\u5DF2\u8BFB\u8BA1\u6570\u4E0E\u4E24\u4F4D\u6570\u5B57\u6EDA\u8F6E",
+            retain: "\u626B\u63CF\u7247\u6070\u597D\u538B\u5728\u5F53\u524D\u683C\u5B50\u4E0A\u7684\u8D34\u5408\u6CD5\u4E0E\u8BA1\u6570\u4E2D\u9014\u7684\u8DF3\u52A8\u3002",
+            phases: [
+              "\u7B2C 1 \u8F6E\u65B9\u5757\u884C\u5165\u573A\u843D\u5B9A\u3002",
+              "\u7EA2\u6846\u626B\u63CF\u7247\u63A0\u8FC7\uFF0C\u8D70\u8FC7\u7684\u683C\u5B50\u4F9D\u6B21\u586B\u8272\uFF0C\u884C\u5C3E\u8BA1\u6570\u540C\u6B65\u6EDA\u52A8\u3002",
+              "\u4E0B\u4E00\u8F6E\u884C\u5165\u573A\uFF0C\u626B\u63CF\u8D8A\u6765\u8D8A\u957F\uFF0C\u6570\u5B57\u6EDA\u8F6E\u8DDF\u8FDB\u3002"
+            ],
+            avoid: "\u4E0D\u6539\u6210\u5F80\u8FD4\u626B\u63CF\uFF0C\u4E0D\u5E26\u4E09\u8F6E\u626B\u63CF\u7684\u540E\u6BB5\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u6309\u955C\u5934\u6620\u5C04\u6362\u6210\u9875\u5185\u52A8\u753B\u79D2\uFF08\u6210\u7247 33.34\u201335.2 \u79D2\uFF0C\u5230\u6BB5\u5C3E\u4FDD\u6301\uFF09\u3002",
+              "\u626B\u63CF\u7247\u6070\u597D\u538B\u5728\u5F53\u524D\u683C\u5B50\u4E0A\u7684\u8D34\u5408\u6CD5\u4E0E\u8BA1\u6570\u4E2D\u9014\u7684\u8DF3\u52A8\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-ai-costly.js",
+            factory: "ai-costly-scan",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/ai-costly/README.md",
+              "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+              "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4E3A\u4EC0\u4E48\u4F60\u7684 AI \u53C8\u8D35\u53C8\u96BE\u7528\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u539F DOM \u7ED3\u6784\u3001v16 \u8BBE\u8BA1\u53D8\u91CF\u3001\u52A8\u753B\u5F15\u64CE\uFF08\u5165\u573A\u9879\u3001\u5C45\u4E2D\u504F\u79FB\u3001\u9010\u5E27\u6C42\u503C\uFF09\u3001\u65C1\u767D\u951A\u70B9\u4E0E\u7F13\u52A8\uFF1B\u65F6\u95F4\u6539\u4E3A\u6309\u955C\u5934\u6620\u5C04\u4ECE\u5F53\u524D\u64AD\u653E\u79D2\u76F4\u63A5\u6C42\u503C\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+              export_name: "WiseAiCostlyMotion",
+              package_name: "wise-ai-costly-motion",
+              files: [
+                "catalog/remotion/intake-20261203/ai-costly/specs.js",
+                "catalog/remotion/intake-20261203/ai-costly/engine.js",
+                "catalog/remotion/intake-20261203/ai-costly/shots.js",
+                "catalog/remotion/intake-20261203/ai-costly/painter.js",
+                "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/index.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/lines.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/a3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b2.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c5.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e6.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e8.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e9.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/f2.js",
+                "catalog/assets/intake-20261203/ai-costly/README.md",
+                "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+                "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 40,
+              height: 170,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/ai-costly/verify-source.mjs"
+              }
+            }
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u683C\u5B50\u989C\u8272\u6620\u5C04\u5185\u5BB9\u7C7B\u578B\uFF0C\u4E09\u8F6E\u957F\u5EA6\u4E3A\u539F\u5DE5\u7A0B\u56FA\u5B9A\u6570\u636E\uFF0C\u53EF\u5728\u573A\u666F\u6A21\u5757\u5185\u7F16\u8F91\u3002"
+        }
+      ]
     },
     {
       kind: "composition",
@@ -28810,6 +30550,113 @@ var registry_default = {
             ]
           },
           loop: false
+        },
+        {
+          id: "codex6skill-cards",
+          label: "\u4E09\u5361\u8F6E\u6D41\u53CD\u767D\u8FF8\u5C04\u7EBF",
+          duration_ms: 1130,
+          preview_ms: 480,
+          summary: "\u4E09\u5F20\u63CF\u7EBF\u56FE\u6807\u5361\u7247\u5C31\u4F4D\u540E\uFF0C\u9AD8\u4EAE\u4ECE\u5DE6\u5230\u53F3\u8F6E\u6D41\u8DF3\u4F4D\uFF1A\u88AB\u70B9\u4E2D\u7684\u5361\u7247\u62AC\u8D77\u53CD\u767D\u3001\u56FE\u6807\u5706\u5E95\u586B\u5145\u6A59\u8272\u5E76\u4ECE\u8FB9\u7F18\u8FF8\u51FA\u516B\u6839\u653E\u5C04\u77ED\u7EBF\uFF0C\u524D\u4E00\u4E2A\u968F\u4E4B\u56DE\u843D\u8FD8\u539F\u3002",
+          purpose: "\u9002\u5408\u70B9\u8D5E\u6536\u85CF\u5173\u6CE8\u5F0F\u7684\u4E24\u5230\u56DB\u9879\u5F3A\u8C03\u5E8F\u5217\uFF1A\u63CF\u7EBF\u5165\u573A\u3001\u9010\u9879\u70B9\u4EAE\u8DF3\u4F4D\u3001\u653E\u5C04\u77ED\u7EBF\u4E09\u6BB5\u7ED3\u6784\u5373\u53D6\u5373\u7528\u3002",
+          objects: "\u4E09\u5F20\u52A8\u4F5C\u5361\u3001\u5706\u5E95\u63CF\u7EBF\u56FE\u6807\u3001\u516B\u6839\u653E\u5C04\u77ED\u7EBF\u4E0E\u6A59\u8272\u6807\u7B7E",
+          phases: [
+            "\u4E09\u5F20\u5361\u7247\u540C\u62CD\u5165\u573A\uFF0C\u56FE\u6807\u63CF\u7EBF\u753B\u51FA\u8F6E\u5ED3\u3002",
+            "\u9AD8\u4EAE\u4ECE\u7B2C\u4E00\u5361\u8F6E\u6D41\u8DF3\u5230\u7B2C\u4E09\u5361\uFF0C\u88AB\u70B9\u4E2D\u7684\u5361\u7247\u62AC\u8D77\u53CD\u767D\u5E76\u8FF8\u51FA\u653E\u5C04\u77ED\u7EBF\u3002",
+            "\u70B9\u4E2D\u7684\u5361\u7247\u4FDD\u6301\u70B9\u4EAE\u505C\u4F4F\uFF0C\u5176\u4F59\u56DE\u843D\u8FD8\u539F\u3002"
+          ],
+          retain: "hopTimes \u8F6E\u6D41\u8DF3\u4F4D\u8282\u594F\u3001back.out(2) \u70B9\u4EAE\u624B\u611F\u30010.26 \u79D2\u5C04\u7EBF\u5BFF\u547D\u4E0E\u524D\u5361\u56DE\u843D\u8FD8\u539F\u3002",
+          avoid: "\u4E0D\u628A\u5C04\u7EBF\u6539\u6210\u5747\u5300\u70DF\u82B1\uFF0C\u4E0D\u5220\u524D\u5361\u8FD8\u539F\uFF0C\u4E0D\u8BA9\u4E24\u5361\u540C\u65F6\u70B9\u4EAE\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 1.13 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u4E24\u5230\u56DB\u9879\u7684\u9010\u9879\u70B9\u4EAE\u5F3A\u8C03\uFF1A\u63CF\u7EBF\u5165\u573A\u540E\u9AD8\u4EAE\u8F6E\u6D41\u8DF3\u4F4D\u3001\u88AB\u70B9\u4E2D\u7684\u53CD\u767D\u8FF8\u7EBF\u3001\u524D\u9879\u56DE\u843D\u8FD8\u539F\u3002\u5BBF\u4E3B\u6761\u76EE material-like-pop \u662F\u5355\u4E2A\u5FC3\u5F62\u7684\u586B\u8272\u5F39\u6027\u653E\u5927\uFF0Cradial-line-burst \u662F\u4E00\u6B21\u6027\u4E2D\u5FC3\u6563\u5F00\u7684\u77ED\u7EBF\u675F\uFF1B\u9700\u8981\u300C\u9010\u9879\u70B9\u4EAE\u52A0\u524D\u9879\u8FD8\u539F\u52A0\u653E\u5C04\u77ED\u7EBF\u300D\u7684\u4E92\u52A8\u611F\u65F6\u7528\u672C\u793A\u4F8B\u3002",
+          assumptions: "\u5361\u7247\u6587\u6848\uFF08\u70B9\u8D5E/\u5148\u6536\u85CF/\u5173\u6CE8\uFF09\u4E0E\u56FE\u6807\u4E3A\u539F\u5DE5\u7A0B\u56FA\u5B9A\u793A\u4F8B\uFF0C\u7ED3\u6784\u53EF\u6362\u5185\u5BB9\uFF1B\u65E0\u56FE\u7247\u7D20\u6750\uFF0C\u4EC5\u4F9D\u8D56\u5F97\u610F\u9ED1\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          reproduction: {
+            objects: "\u4E09\u5F20\u52A8\u4F5C\u5361\u3001\u5706\u5E95\u63CF\u7EBF\u56FE\u6807\u3001\u516B\u6839\u653E\u5C04\u77ED\u7EBF\u4E0E\u6A59\u8272\u6807\u7B7E",
+            presentation: "1920\xD71080 \u6E90\u753B\u5E03\uFF0C\u53D6\u666F 400,250,1120,480 \u7B49\u6BD4\u7F29\u653E\uFF1B\u6D45\u7C73\u5E95 #F2EFE9\u3001\u767D\u5361\u3001\u6A59 #D95E00\u3001\u5F97\u610F\u9ED1\u3002",
+            phases: [
+              "\u4E09\u5F20\u5361\u7247\u540C\u62CD\u5165\u573A\uFF0C\u56FE\u6807\u63CF\u7EBF\u753B\u51FA\u8F6E\u5ED3\u3002",
+              "\u9AD8\u4EAE\u4ECE\u7B2C\u4E00\u5361\u8F6E\u6D41\u8DF3\u5230\u7B2C\u4E09\u5361\uFF0C\u88AB\u70B9\u4E2D\u7684\u5361\u7247\u62AC\u8D77\u53CD\u767D\u5E76\u8FF8\u51FA\u653E\u5C04\u77ED\u7EBF\u3002",
+              "\u70B9\u4E2D\u7684\u5361\u7247\u4FDD\u6301\u70B9\u4EAE\u505C\u4F4F\uFF0C\u5176\u4F59\u56DE\u843D\u8FD8\u539F\u3002"
+            ],
+            avoid: "\u4E0D\u628A\u5C04\u7EBF\u6539\u6210\u5747\u5300\u70DF\u82B1\uFF0C\u4E0D\u5220\u524D\u5361\u8FD8\u539F\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 9.42 \u79D2\uFF08ch00 \u7AE0\u5185\u79D2\uFF09\uFF1B\u5230 10.55 \u79D2\u4FDD\u6301\u3002",
+              "\u63CF\u7EBF\u5165\u573A 0.25 \u79D2 power2.out\uFF1B\u70B9\u4EAE\u8DF3\u4F4D\u4F9D\u6B21\u5728 9.50/9.84/10.18 \u79D2\uFF0C\u5404 0.13 \u79D2 back.out(2)\uFF0C\u5C04\u7EBF 0.26 \u79D2 power2.out \u5373\u6563\uFF0C\u524D\u5361\u5728\u4E0B\u4E00\u62CD\u56DE\u843D\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ],
+            retain: "hopTimes \u8F6E\u6D41\u8DF3\u4F4D\u8282\u594F\u3001back.out(2) \u70B9\u4EAE\u624B\u611F\u30010.26 \u79D2\u5C04\u7EBF\u5BFF\u547D\u4E0E\u524D\u5361\u56DE\u843D\u8FD8\u539F\u3002"
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-codex6skill.js",
+            factory: "codex6skill-cards",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/codex6skill/README.md",
+              "catalog/assets/intake-20261203/codex6skill/SOURCE.json",
+              "catalog/assets/intake-20261203/codex6skill/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300AAI \u5FC5\u88C5\u7684 6 \u4E2A Skill\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u4E0E\u65F6\u95F4\u7EBF\uFF0CGSAP \u8865\u95F4\u9010\u6761\u6362\u7B97\u4E3A\u53EA\u4F9D\u8D56\u4F20\u5165\u79D2\u6570\u7684\u663E\u5F0F\u51FD\u6570\uFF08\u4FDD\u7559\u8D77\u70B9\u3001\u7EC8\u70B9\u3001\u65F6\u957F\u3001\u4F4D\u7F6E\u4E0E\u7F13\u52A8\u516C\u5F0F\uFF09\u3002\u4FDD\u7559\u539F DOM \u7ED3\u6784\u3001\u51E0\u4F55\u3001\u989C\u8272\u4E0E\u5B57\u4F53\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/codex6skill/index.jsx",
+              export_name: "WiseSkillMotion",
+              package_name: "wise-skill-motion",
+              files: [
+                "catalog/remotion/intake-20261203/codex6skill/specs.js",
+                "catalog/remotion/intake-20261203/codex6skill/easing.js",
+                "catalog/remotion/intake-20261203/codex6skill/painter.js",
+                "catalog/remotion/intake-20261203/codex6skill/index.jsx",
+                "catalog/remotion/intake-20261203/codex6skill/ch00.js",
+                "catalog/remotion/intake-20261203/codex6skill/ch03.js",
+                "catalog/remotion/intake-20261203/codex6skill/ch07.js",
+                "catalog/assets/intake-20261203/codex6skill/README.md",
+                "catalog/assets/intake-20261203/codex6skill/SOURCE.json",
+                "catalog/assets/intake-20261203/codex6skill/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1120,
+              height: 480,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u5B57\u4F53\u5F15\u7528\u5E93\u5185\u5F97\u610F\u9ED1\u526F\u672C\uFF0C\u968F\u5305\u63D0\u4F9B OFL \u6587\u672C\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/codex6skill/verify-source.mjs"
+              }
+            }
+          }
         }
       ],
       layer: "own-background",
@@ -28985,7 +30832,268 @@ var registry_default = {
           "\u7B2C 4.6\u20135.6 \u79D2\u8FDE\u7EED\u79FB\u5411\u6CE2\u573A\uFF0C\u4FEF\u89D2\u589E\u5927\uFF0C\u6CE2\u9762\u7EE7\u7EED\u8D77\u4F0F\u4E0E\u81EA\u8F6C\u3002"
         ],
         retain: "\u7CBE\u786E 2400 \u70B9\u3001\u7403\u9762\u7684\u6590\u6CE2\u90A3\u5951\u5206\u5E03\u3001\u73AF\u9762\u548C 60\xD740 \u6CE2\u573A\u7684\u539F\u53C2\u6570\u5316\u5206\u5E03\uFF1B\u56FA\u5B9A\u7F16\u53F7\u3001\u539F\u6295\u5F71\u3001\u52A0\u8272\u53E0\u52A0\u548C\u4E94\u8272\u987A\u5E8F\u3002"
-      }
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u540C\u4E00\u6279 2400 \u70B9\u4ECE\u7403\u4F53\u53D8\u4E3A\u73AF\u9762\u3001\u518D\u94FA\u6210\u8D77\u4F0F\u6CE2\u573A\uFF1B\u5168\u8FC7\u7A0B\u81EA\u8F6C\uFF0C\u900F\u89C6\u5927\u5C0F\u3001\u8FDC\u8FD1\u900F\u660E\u5EA6\u4E0E\u539F\u8282\u62CD\u80C0\u7F29\u6301\u7EED\u53D8\u5316\u3002",
+          duration_ms: 8e3,
+          preview_ms: 3650,
+          source: {
+            path: "catalog/effects/reel-flat-gen.js",
+            factory: "generative-point-morph",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "boids-silhouette",
+          label: "\u5DE8\u9E1F\u4E91\u592A\u9633\u4E09\u8FDE\u53D8\u5F62",
+          duration_ms: 5930,
+          preview_ms: 4280,
+          summary: "\u4E0A\u5343\u53EA\u98DE\u9E1F\u4ECE\u6563\u7FA4\u6E38\u8FDB\u4E00\u5E45\u526A\u5F71\uFF1A\u5148\u805A\u6210\u4E00\u53EA\u5DE8\u9E1F\uFF0C\u518D\u6D8C\u6210\u4E91\u6735\uFF0C\u518D\u65CB\u6210\u5E26\u5341\u4E8C\u9053\u5149\u8292\u7684\u592A\u9633\uFF08\u5E26\u6696\u5149\u6655\uFF09\uFF0C\u6210\u5F62\u540E\u6574\u5E45\u526A\u5F71\u4ECD\u968F\u6CE2\u5FAE\u6446\uFF0C\u4E2A\u4F53\u4E0D\u51BB\u7ED3\u3002",
+          purpose: "\u8BB2\u300C\u5C40\u90E8\u89C4\u5219\u6D8C\u73B0\u51FA\u6574\u4F53\u5F62\u8C61\u300D\u300C\u4E2A\u4F53\u4E0E\u6574\u4F53\u300D\u7684\u538B\u8F74\u753B\u9762\u3002",
+          objects: "\u9E1F\u7FA4\u526A\u5F71\u3001\u5DE8\u9E1F/\u4E91/\u592A\u9633\u8F6E\u5ED3\u3001\u6696\u8272\u5149\u6655",
+          phases: [
+            "\u6563\u7FA4\u6E38\u5411\u5DE8\u9E1F\u8F6E\u5ED3\u3002",
+            "\u5DE8\u9E1F\u6D8C\u6210\u4E91\u6735\uFF0C\u518D\u65CB\u6210\u5341\u4E8C\u9053\u5149\u8292\u7684\u592A\u9633\u3002",
+            "\u592A\u9633\u9971\u6EE1\uFF0C\u6696\u5149\u6655\u4E0E\u5FAE\u6446\u4FDD\u6301\u5230\u6697\u4E0B\u524D\u3002"
+          ],
+          retain: "\u4FDD\u7559\u4E09\u8FDE morph\u3001\u5FAE\u6446\u4E0E\u592A\u9633\u5149\u6655\u3001\u6DF1\u8272\u4E2A\u4F53\u7684\u6696\u8272\u53CD\u5E94\u3001\u70B9\u4F4D\u6309\u6761\u5E26\u6392\u5E8F\u5206\u914D\u4E0E\u771F\u5B9E\u98DE\u884C\u8F68\u8FF9\u3002",
+          avoid: "\u4E0D\u5E26 7 \u90BB\u5C45\u7279\u5199\u5207\u6362\u4E0E\u5B57\u5E55\uFF1B\u6210\u5F62\u77AC\u95F4\u4E2A\u522B\u9E1F\u77ED\u6682\u8DE8\u8D8A\u753B\u9762\u5C5E\u5982\u5B9E\u4FDD\u7559\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 5.93 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u8BB2\u300C\u5C40\u90E8\u89C4\u5219\u6D8C\u73B0\u51FA\u6574\u4F53\u5F62\u8C61\u300D\u300C\u4E2A\u4F53\u4E0E\u6574\u4F53\u300D\uFF1A\u7FA4\u9E1F\u62FC\u5F62\u5B8C\u6210\u5EA6\u9AD8\u3001\u8F68\u8FF9\u8FDE\u7EED\u3002\u7ACB\u4F53\u70B9\u9635\u53D8\u5F62\u5DF2\u8986\u76D6\u540C\u4E00\u6279\u70B9\u591A\u6B21\u53D8\u5F62\uFF0C\u672C\u6761\u7684\u5DEE\u522B\u5728\u4E3B\u4F53\u662F\u6301\u7EED\u98DE\u884C\u7684\u9E1F\u526A\u5F71\u4E0E\u6709\u673A\u8F6E\u5ED3\u8FDE\u7EED morph\uFF1B\u62BD\u8C61\u70B9\u9635\u7528\u5DF2\u6709\u6761\u76EE\uFF0C\u8981\u53D9\u4E8B\u611F\u4E0E\u526A\u5F71\u7528\u672C\u6761\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u68460\u3001150\u30011080\u3001900\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u5E95\u3001\u6D45\u8272\u9E1F\u7FA4\u526A\u5F71\u4E0E\u6696\u8272\u5149\u6655\u3002",
+            objects: "\u9E1F\u7FA4\u526A\u5F71\u3001\u5DE8\u9E1F/\u4E91/\u592A\u9633\u8F6E\u5ED3\u3001\u6696\u8272\u5149\u6655",
+            phases: [
+              "\u6563\u7FA4\u6E38\u5411\u5DE8\u9E1F\u8F6E\u5ED3\u3002",
+              "\u5DE8\u9E1F\u6D8C\u6210\u4E91\u6735\uFF0C\u518D\u65CB\u6210\u5341\u4E8C\u9053\u5149\u8292\u7684\u592A\u9633\u3002",
+              "\u592A\u9633\u9971\u6EE1\uFF0C\u6696\u5149\u6655\u4E0E\u5FAE\u6446\u4FDD\u6301\u5230\u6697\u4E0B\u524D\u3002"
+            ],
+            retain: "\u4FDD\u7559\u4E09\u8FDE morph\u3001\u5FAE\u6446\u4E0E\u592A\u9633\u5149\u6655\u3001\u6DF1\u8272\u4E2A\u4F53\u7684\u6696\u8272\u53CD\u5E94\u3001\u70B9\u4F4D\u6309\u6761\u5E26\u6392\u5E8F\u5206\u914D\u4E0E\u771F\u5B9E\u98DE\u884C\u8F68\u8FF9\u3002",
+            avoid: "\u4E0D\u5E26 7 \u90BB\u5C45\u7279\u5199\u5207\u6362\u4E0E\u5B57\u5E55\uFF1B\u6210\u5F62\u77AC\u95F4\u4E2A\u522B\u9E1F\u77ED\u6682\u8DE8\u8D8A\u753B\u9762\u5C5E\u5982\u5B9E\u4FDD\u7559\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 178.72 \u79D2\uFF08\u6E90\u7EA6 185.1 \u79D2\uFF09\uFF0C\u5230 5.93 \u79D2\uFF08\u6E90\u7EA6 191.0 \u79D2\uFF09\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u5DE8\u9E1F\u3001\u4E91\u3001\u592A\u9633\u4E09\u8FDE morph\u3001\u5FAE\u6446\u4E0E\u592A\u9633\u5149\u6655\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "boids-silhouette",
+            dependencies: [
+              "catalog/effects/intake-20261203-boids-field-data.js"
+            ],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u526A\u5F71 Path2D\u3001\u6309\u6761\u5E26\u7684\u70B9\u4F4D\u5206\u914D\u3001\u4E09\u5F62\u6001 morph\u3001\u5FAE\u6446\u4E0E\u592A\u9633\u65CB\u8F6C\u5149\u6655\uFF1B\u4F4D\u7F6E\u6765\u81EA\u539F\u5DE5\u7A0B 30Hz \u8F68\u8FF9\u6309\u7247\u6BB5\u7A97\u53E3\u70D8\u7119\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1080,
+              height: 900,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                },
+                {
+                  source: "catalog/effects/intake-20261203-boids-field-data.js",
+                  target: "public/catalog/effects/intake-20261203-boids-field-data.js",
+                  bytes: 5825819,
+                  sha256: "91907682636506a3752217d69923693152b3295c864a1d5434d00f3d53c39a6b"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            }
+          },
+          assumptions: "\u524D\u63D0\u662F\u7EA6 1400 \u53EA\u9E1F\u7684\u70D8\u7119\u8F68\u8FF9\u4E0E\u56FA\u5B9A Path2D \u8F6E\u5ED3\uFF1B\u70B9\u4F4D\u6309\u6761\u5E26\u6392\u5E8F\u5206\u914D\uFF0C\u6210\u5F62\u77AC\u95F4\u4E2A\u522B\u9E1F\u77ED\u6682\u8DE8\u8D8A\u753B\u9762\u5C5E\u5982\u5B9E\u4FDD\u7559\u3002"
+        },
+        {
+          id: "boids-whale",
+          label: "\u7FA4\u9E1F\u805A\u6210\u9CB8\u9C7C\u526A\u5F71",
+          duration_ms: 4120,
+          preview_ms: 2690,
+          summary: "\u53E6\u4E00\u6BB5\u805A\u5F62\uFF1A\u4E0A\u5343\u53EA\u98DE\u9E1F\u6E38\u8FDB\u8DC3\u8D77\u7684\u9CB8\u9C7C\u526A\u5F71\uFF0C\u6210\u5F62\u540E\u6574\u5E45\u526A\u5F71\u4ECD\u968F\u6CE2\u5FAE\u6446\uFF0C\u4E2A\u4F53\u4E0D\u51BB\u7ED3\u3002",
+          purpose: "\u540C\u300C\u7FA4\u9E1F\u62FC\u5F62\u300D\u5BB6\u65CF\u7684\u7B2C\u4E8C\u79CD\u6709\u673A\u8F6E\u5ED3\uFF0C\u9002\u5408\u8BB2\u6D8C\u73B0\u4E0E\u6574\u4F53\u5F62\u8C61\u3002",
+          objects: "\u9E1F\u7FA4\u526A\u5F71\u3001\u8DC3\u8D77\u7684\u9CB8\u9C7C\u8F6E\u5ED3",
+          phases: [
+            "\u6563\u7FA4\u6E38\u5411\u9CB8\u9C7C\u8F6E\u5ED3\u3002",
+            "\u9CB8\u9C7C\u526A\u5F71\u6210\u5F62\uFF0C\u5C3E\u9CCD\u4E0E\u80CC\u7EBF\u53EF\u8BFB\u3002",
+            "\u526A\u5F71\u968F\u6CE2\u5FAE\u6446\u4FDD\u6301\u5230\u6BB5\u672B\u3002"
+          ],
+          retain: "\u4FDD\u7559\u9CB8\u9C7C\u8F6E\u5ED3\u7684\u70B9\u4F4D\u5206\u914D\u3001\u771F\u5B9E\u98DE\u884C\u8F68\u8FF9\u4E0E\u6210\u5F62\u540E\u7684\u5FAE\u6446\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u6210\u5F62\u77AC\u95F4\u4E2A\u522B\u9E1F\u77ED\u6682\u8DE8\u8D8A\u753B\u9762\u5C5E\u5982\u5B9E\u4FDD\u7559\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 4.12 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u8BB2\u6D8C\u73B0\u4E0E\u6574\u4F53\u5F62\u8C61\uFF1A\u540C\u4E00\u6279\u9E1F\u7684\u7B2C\u4E8C\u4E2A\u6709\u673A\u8F6E\u5ED3\u3002\u7ACB\u4F53\u70B9\u9635\u53D8\u5F62\u5DF2\u8986\u76D6\u591A\u6B21\u53D8\u5F62\uFF0C\u672C\u6761\u7684\u5DEE\u522B\u5728\u4E3B\u4F53\u662F\u6301\u7EED\u98DE\u884C\u7684\u9E1F\u526A\u5F71\uFF1B\u62BD\u8C61\u70B9\u9635\u7528\u5DF2\u6709\u6761\u76EE\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u68460\u3001150\u30011080\u3001900\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u5E95\u3001\u94F6\u767D\u9E1F\u7FA4\u526A\u5F71\u3002",
+            objects: "\u9E1F\u7FA4\u526A\u5F71\u3001\u8DC3\u8D77\u7684\u9CB8\u9C7C\u8F6E\u5ED3",
+            phases: [
+              "\u6563\u7FA4\u6E38\u5411\u9CB8\u9C7C\u8F6E\u5ED3\u3002",
+              "\u9CB8\u9C7C\u526A\u5F71\u6210\u5F62\uFF0C\u5C3E\u9CCD\u4E0E\u80CC\u7EBF\u53EF\u8BFB\u3002",
+              "\u526A\u5F71\u968F\u6CE2\u5FAE\u6446\u4FDD\u6301\u5230\u6BB5\u672B\u3002"
+            ],
+            retain: "\u4FDD\u7559\u9CB8\u9C7C\u8F6E\u5ED3\u7684\u70B9\u4F4D\u5206\u914D\u3001\u771F\u5B9E\u98DE\u884C\u8F68\u8FF9\u4E0E\u6210\u5F62\u540E\u7684\u5FAE\u6446\u3002",
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u6210\u5F62\u77AC\u95F4\u4E2A\u522B\u9E1F\u77ED\u6682\u8DE8\u8D8A\u753B\u9762\u5C5E\u5982\u5B9E\u4FDD\u7559\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 194.35 \u79D2\uFF08\u6E90 202.0 \u79D2\uFF09\uFF0C\u5230 4.12 \u79D2\uFF08\u6E90 206.3 \u79D2\uFF09\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u9CB8\u9C7C\u526A\u5F71\u6210\u5F62\u4E0E\u5FAE\u6446\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "boids-whale",
+            dependencies: [
+              "catalog/effects/intake-20261203-boids-field-data.js"
+            ],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u9CB8\u9C7C\u526A\u5F71 Path2D\u3001\u6761\u5E26\u70B9\u4F4D\u5206\u914D\u4E0E\u5FAE\u6446\uFF1B\u4F4D\u7F6E\u6765\u81EA\u539F\u5DE5\u7A0B 30Hz \u8F68\u8FF9\u6309\u7247\u6BB5\u7A97\u53E3\u70D8\u7119\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1080,
+              height: 900,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                },
+                {
+                  source: "catalog/effects/intake-20261203-boids-field-data.js",
+                  target: "public/catalog/effects/intake-20261203-boids-field-data.js",
+                  bytes: 5825819,
+                  sha256: "91907682636506a3752217d69923693152b3295c864a1d5434d00f3d53c39a6b"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            }
+          },
+          assumptions: "\u4F4D\u7F6E\u6765\u81EA\u70D8\u7119\u8F68\u8FF9\uFF0C\u9CB8\u9C7C\u8F6E\u5ED3\u4E3A\u56FA\u5B9A Path2D\uFF1B\u9E1F\u7FA4\u89C4\u6A21\u4EE5\u6E90\u8F68\u8FF9\u4E3A\u51C6\uFF0C\u5FAE\u6446\u4E3A\u89E3\u6790\u5F0F\u3002"
+        }
+      ]
     },
     {
       id: "tile-wall-focus",
@@ -31094,7 +33202,143 @@ var registry_default = {
           "\u8FD9\u91CC t \u4E3A\u5F53\u524D\u52A8\u4F5C\u79D2\u6570\uFF0C\u64AD\u653E\u901F\u5EA61\u65F6\u7B49\u4E8E\u64AD\u653E\u79D2\u6570\uFF1B\u5F53\u524D t \u76F4\u63A5\u4F20\u7ED9\u5DE5\u5382\uFF1B\u5185\u90E8\u53E6\u6709\u5C40\u90E8\u8BBE\u8BA1\u65F6\u949F\u6216\u5F52\u4E00\u8FDB\u5EA6\u65F6\uFF0C\u6309\u7EC6\u8282\u4E2D\u7684\u6620\u5C04\u6C42\u503C\u3002\u64AD\u653E\u5230\u52A8\u4F5C\u672B\u7AEF\u540E\u4FDD\u7559\u8BE5\u672B\u7AEF\u753B\u9762\u3002",
           "\u5C40\u90E8\u8BBE\u8BA1s=4.9+t\uFF1Bs=5\u81F35.25\u6309\u94AE\u6309\u6B63\u5F26\u538B\u52300.8\u500D\u518D\u6062\u590D\uFF1B\u767D\u73AFs=5\u81F35.7\u534A\u5F84\u4ECE17\u51CF\u901F\u6269\u5927\u523087\uFF0C\u900F\u660E\u5EA6\u4ECE1\u51CF\u52300\uFF1B\u6309\u94AE\u672C\u4F53\u5B8C\u6574\u4FDD\u7559\uFF0C\u6CA1\u6709\u84DD\u8272\u52A0\u8F7D\u5F27\u3002"
         ]
-      }
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u767D\u8272\u53D1\u9001\u6309\u94AE\u77ED\u6682\u538B\u5C0F\u518D\u6062\u590D\uFF0C\u7EC6\u767D\u73AF\u4ECE\u6309\u94AE\u4E2D\u5FC3\u6269\u5F20\u5E76\u6DE1\u53BB\u3002",
+          duration_ms: 1100,
+          preview_ms: 240,
+          source: {
+            path: "catalog/effects/reel-prompt-outro.js",
+            factory: "send-press-ring",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "ai-costly-new-session",
+          label: "\u5149\u6807\u70B9\u51FB\u5F00\u65B0\u7A97\u53E3",
+          duration_ms: 1950,
+          preview_ms: 770,
+          summary: "\u5149\u6807\u4ECE\u53F3\u4E0B\u6ED1\u5165\u300C\uFF0B\u65B0\u4F1A\u8BDD\u300D\u6309\u94AE\uFF0C\u6309\u538B\u77AC\u95F4\u7EA2\u5708\u6269\u6563\u3001\u6309\u94AE\u5E95\u8272\u95EA\u9EC4\uFF0C\u65E7\u4F1A\u8BDD\u9875\u4E0E\u65B0\u4F1A\u8BDD\u9875\u4EA4\u53C9\u6DE1\u5316\uFF0C\u4FA7\u680F\u65B0\u589E\u300C\u8BA2\u9AD8\u94C1\u300D\u6807\u7B7E\u3001\u65E7\u6807\u7B7E\u7F6E\u7070\uFF0C\u4E24\u8FDE\u6C14\u6CE1\u5165\u573A\uFF0C\u7528\u91CF\u4ECE 85% \u5F52\u5230 2%\u3002",
+          purpose: "\u300C\u5F00\u65B0\u7A97\u53E3\u300D\u8FD9\u4E2A\u5EFA\u8BAE\u52A8\u4F5C\u7684\u5B8C\u6574 UI \u53D9\u4E8B\uFF1A\u70B9\u51FB\u53CD\u9988\u2192\u9875\u9762\u5207\u6362\u2192\u7528\u91CF\u5F52\u96F6\u3002",
+          objects: "\u5149\u6807\u4E0E\u7EA2\u5708\u3001\u300C\uFF0B\u65B0\u4F1A\u8BDD\u300D\u6309\u94AE\u3001\u65B0\u65E7\u4F1A\u8BDD\u9875\u3001\u4FA7\u680F\u6807\u7B7E\u4E0E\u7528\u91CF\u6761",
+          phases: [
+            "\u5149\u6807\u6ED1\u5165\u300C\uFF0B\u65B0\u4F1A\u8BDD\u300D\u6309\u94AE\u3002",
+            "\u6309\u538B\u77AC\u95F4\u7EA2\u5708\u6269\u6563\u3001\u6309\u94AE\u95EA\u9EC4\uFF0C\u65B0\u65E7\u9875\u9762\u4EA4\u53C9\u6DE1\u5316\u3002",
+            "\u4FA7\u680F\u65B0\u589E\u6807\u7B7E\u3001\u65E7\u6807\u7B7E\u7F6E\u7070\uFF0C\u4E24\u8FDE\u6C14\u6CE1\u5165\u573A\uFF0C\u7528\u91CF\u505C\u5728 2%\u3002"
+          ],
+          retain: "\u9875\u5207\u6362\u7528\u4EA4\u53C9\u6DE1\u5316\uFF08\u975E\u63A8\u62C9\uFF09\uFF1B\u6309\u538B\u7684\u6269\u5708\u4E0E\u95EA\u9EC4\u540C\u62CD\u3002",
+          avoid: "\u4E0D\u628A\u4EA4\u53C9\u6DE1\u5316\u6539\u6210\u63A8\u62C9\uFF1B\u70B9\u51FB\u53CD\u9988\u672C\u4F53\u5DF2\u7531\u6309\u94AE\u6309\u538B\u6269\u5708\u8986\u76D6\uFF0C\u4E0D\u91CD\u590D\u653E\u5927\u5B83\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 1.95 \u79D2\u3002",
+          recommendation: "\u6309\u538B\u6269\u5708\u4E0E\u6309\u94AE\u6362\u72B6\u6001\u5DF2\u6709\uFF1B\u672C\u6761\u4F5C\u4E3A\u6309\u94AE\u6309\u538B\u6269\u5708\u7684\u7EC4\u5408\u793A\u4F8B\uFF0C\u4EF7\u503C\u5728\u300C\u70B9\u51FB\u2192\u4F1A\u8BDD\u5207\u6362\u2192\u7528\u91CF 85%\u21922%\u300D\u7684\u6574\u6BB5\u7F16\u6392\u3002\u8BB2\u591A\u7A97\u53E3\u7B56\u7565\u7528\u5B83\uFF0C\u53EA\u7F3A\u70B9\u51FB\u53CD\u9988\u65F6\u7528\u6309\u94AE\u6309\u538B\u6269\u5708\u672C\u4F53\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309 40,190,1000,950 \u7B49\u6BD4\u53D6\u666F\uFF1B\u6D45\u8272\u804A\u5929\u754C\u9762\u3001\u7EA2\u5708\u6309\u538B\u3001\u9EC4\u8272\u65B0\u6807\u7B7E\u4E0E\u7EA2\u8272\u7528\u91CF\u6761\u3002",
+            objects: "\u5149\u6807\u4E0E\u7EA2\u5708\u3001\u300C\uFF0B\u65B0\u4F1A\u8BDD\u300D\u6309\u94AE\u3001\u65B0\u65E7\u4F1A\u8BDD\u9875\u3001\u4FA7\u680F\u6807\u7B7E\u4E0E\u7528\u91CF\u6761",
+            retain: "\u9875\u5207\u6362\u7528\u4EA4\u53C9\u6DE1\u5316\uFF08\u975E\u63A8\u62C9\uFF09\uFF1B\u6309\u538B\u7684\u6269\u5708\u4E0E\u95EA\u9EC4\u540C\u62CD\u3002",
+            phases: [
+              "\u5149\u6807\u6ED1\u5165\u300C\uFF0B\u65B0\u4F1A\u8BDD\u300D\u6309\u94AE\u3002",
+              "\u6309\u538B\u77AC\u95F4\u7EA2\u5708\u6269\u6563\u3001\u6309\u94AE\u95EA\u9EC4\uFF0C\u65B0\u65E7\u9875\u9762\u4EA4\u53C9\u6DE1\u5316\u3002",
+              "\u4FA7\u680F\u65B0\u589E\u6807\u7B7E\u3001\u65E7\u6807\u7B7E\u7F6E\u7070\uFF0C\u4E24\u8FDE\u6C14\u6CE1\u5165\u573A\uFF0C\u7528\u91CF\u505C\u5728 2%\u3002"
+            ],
+            avoid: "\u4E0D\u628A\u4EA4\u53C9\u6DE1\u5316\u6539\u6210\u63A8\u62C9\uFF1B\u70B9\u51FB\u53CD\u9988\u672C\u4F53\u5DF2\u7531\u6309\u94AE\u6309\u538B\u6269\u5708\u8986\u76D6\uFF0C\u4E0D\u91CD\u590D\u653E\u5927\u5B83\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u6309\u955C\u5934\u6620\u5C04\u6362\u6210\u9875\u5185\u52A8\u753B\u79D2\uFF08\u6210\u7247 48.55\u201350.5 \u79D2\uFF0C\u5230\u6BB5\u5C3E\u4FDD\u6301\uFF09\u3002",
+              "\u9875\u5207\u6362\u7528\u4EA4\u53C9\u6DE1\u5316\uFF08\u975E\u63A8\u62C9\uFF09\uFF1B\u6309\u538B\u7684\u6269\u5708\u4E0E\u95EA\u9EC4\u540C\u62CD\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-ai-costly.js",
+            factory: "ai-costly-new-session",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/ai-costly/README.md",
+              "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+              "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4E3A\u4EC0\u4E48\u4F60\u7684 AI \u53C8\u8D35\u53C8\u96BE\u7528\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u539F DOM \u7ED3\u6784\u3001v16 \u8BBE\u8BA1\u53D8\u91CF\u3001\u52A8\u753B\u5F15\u64CE\uFF08\u5165\u573A\u9879\u3001\u5C45\u4E2D\u504F\u79FB\u3001\u9010\u5E27\u6C42\u503C\uFF09\u3001\u65C1\u767D\u951A\u70B9\u4E0E\u7F13\u52A8\uFF1B\u65F6\u95F4\u6539\u4E3A\u6309\u955C\u5934\u6620\u5C04\u4ECE\u5F53\u524D\u64AD\u653E\u79D2\u76F4\u63A5\u6C42\u503C\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+              export_name: "WiseAiCostlyMotion",
+              package_name: "wise-ai-costly-motion",
+              files: [
+                "catalog/remotion/intake-20261203/ai-costly/specs.js",
+                "catalog/remotion/intake-20261203/ai-costly/engine.js",
+                "catalog/remotion/intake-20261203/ai-costly/shots.js",
+                "catalog/remotion/intake-20261203/ai-costly/painter.js",
+                "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/index.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/lines.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/a3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b2.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c5.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e6.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e8.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e9.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/f2.js",
+                "catalog/assets/intake-20261203/ai-costly/README.md",
+                "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+                "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 40,
+              height: 190,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/ai-costly/verify-source.mjs"
+              }
+            }
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u4F1A\u8BDD\u6587\u6848\u4E3A\u539F\u5DE5\u7A0B\u56FA\u5B9A\u8BB2\u89E3\u793A\u4F8B\uFF0C\u53EF\u5728\u573A\u666F\u6A21\u5757\u5185\u7F16\u8F91\u3002"
+        }
+      ]
     },
     {
       id: "prompt-ui-push",
@@ -31346,7 +33590,138 @@ var registry_default = {
           "\u8FD9\u91CC t \u4E3A\u5F53\u524D\u52A8\u4F5C\u79D2\u6570\uFF0C\u64AD\u653E\u901F\u5EA61\u65F6\u7B49\u4E8E\u64AD\u653E\u79D2\u6570\uFF1B\u5F53\u524D t \u76F4\u63A5\u4F20\u7ED9\u5DE5\u5382\uFF1B\u5185\u90E8\u53E6\u6709\u5C40\u90E8\u8BBE\u8BA1\u65F6\u949F\u6216\u5F52\u4E00\u8FDB\u5EA6\u65F6\uFF0C\u6309\u7EC6\u8282\u4E2D\u7684\u6620\u5C04\u6C42\u503C\u3002\u64AD\u653E\u5230\u52A8\u4F5C\u672B\u7AEF\u540E\u4FDD\u7559\u8BE5\u672B\u7AEF\u753B\u9762\u3002",
           "p=t/1.1\uFF0C\u5916\u7AEF\u8DDD\u79BB=1400\xD7\u56FA\u5B9A\u901F\u5EA6\u7CFB\u6570(0.4\u81F31)\xD7\u6307\u6570\u7F13\u51FAp\uFF0C\u5185\u7AEF\u6700\u591A\u843D\u540E160\xD7(1\u2212p)\u3002\u77ED\u7EBF\u8D8A\u8D70\u8D8A\u77ED\uFF0C\u9010\u7EBF\u900F\u660E\u5EA61\u2212p\uFF1B\u672B\u6001\u5168\u9690\u85CF\u3002\u91CD\u53E0\u4E2D\u5FC3\u9010\u7EBF\u53E0\u4EAE\uFF0C\u4E0D\u7528\u6574\u7EC4\u900F\u660E\u5EA6\u628A\u4E2D\u5FC3\u538B\u6697\u3002"
         ]
-      }
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "70 \u6761\u5F69\u8272\u77ED\u7EBF\u4ECE\u540C\u4E00\u4E2D\u5FC3\u5411\u56FA\u5B9A\u65B9\u5411\u6563\u5F00\uFF0C\u9010\u6E10\u51CF\u901F\u3001\u7F29\u77ED\u5E76\u6DE1\u53BB\u3002",
+          duration_ms: 1100,
+          preview_ms: 160,
+          source: {
+            path: "catalog/effects/reel-prompt-outro.js",
+            factory: "radial-line-burst",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "codex6skill-outro",
+          label: "\u7247\u5C3E\u56FE\u6807\u6309\u538B\u8FF8\u5149",
+          duration_ms: 1200,
+          preview_ms: 600,
+          summary: "\u6DF1\u8272\u661F\u91CE\u4E0A\u7684\u5934\u50CF\u4E0E\u300C\u6211\u662FWise\u300D\u7F72\u540D\u843D\u5B9A\u540E\uFF0C\u70B9\u8D5E\u6536\u85CF\u5173\u6CE8\u4E09\u679A\u63CF\u7EBF\u56FE\u6807\u4F9D\u6B21\u5165\u573A\uFF0C\u9010\u4E2A\u6309\u538B\u7F29\u653E\u56DE\u5F39\u3001\u53CD\u767D\u586B\u5145\u5E76\u5411\u4E0A\u8FF8\u51FA\u4E94\u6839\u6247\u5F62\u77ED\u7EBF\u3002",
+          purpose: "\u9002\u5408\u7247\u5C3E\u4E09\u8FDE\u4E0E\u544A\u522B\u573A\u666F\uFF1A\u661F\u91CE\u5E95\u4E0A\u9010\u4E2A\u6309\u538B\u70B9\u4EAE\u7684\u6536\u5C3E\u4E92\u52A8\u3002",
+          objects: "\u56FA\u5B9A\u79CD\u5B50\u661F\u91CE\u753B\u5E03\u3001\u4EBA\u7269\u5934\u50CF\u3001\u7F72\u540D\u4E0E\u4E09\u679A\u63CF\u7EBF\u56FE\u6807",
+          phases: [
+            "\u661F\u91CE\u6DE1\u5165\uFF0C\u5934\u50CF\u5F39\u5165\uFF0C\u7F72\u540D\u968F\u540E\u843D\u5B9A\u3002",
+            "\u4E09\u679A\u63CF\u7EBF\u56FE\u6807\u4F9D\u6B21\u753B\u51FA\uFF0C\u9010\u4E2A\u6309\u538B\u653E\u5927\u56DE\u5F39\u5E76\u53CD\u767D\u586B\u5145\u3002",
+            "\u6BCF\u4E2A\u56FE\u6807\u8FF8\u51FA\u4E94\u6839\u6247\u5F62\u77ED\u7EBF\u540E\u6563\u53BB\uFF0C\u4E09\u679A\u4FDD\u6301\u70B9\u4EAE\u3002"
+          ],
+          retain: "mulberry32(20260808) \u56FA\u5B9A\u79CD\u5B50\u661F\u91CE\u3001\u5934\u50CF\u6D6E\u52A8\u3001back.out \u5165\u573A\u4E0E sine \u6309\u538B\u56DE\u5F39\u30015 \u6839\u6247\u5F62\u5C04\u7EBF\u89D2\u5EA6\u516C\u5F0F\u3002",
+          avoid: "\u4E0D\u6539\u968F\u673A\u661F\u91CE\uFF0C\u4E0D\u628A\u6247\u5F62\u5C04\u7EBF\u6539\u6210\u5168\u5468\u7206\u6563\uFF0C\u4E0D\u7701\u5934\u50CF\u6D6E\u52A8\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 1.2 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u7247\u5C3E\u544A\u522B\u4E0E\u4E09\u8FDE\u6536\u5C3E\uFF1A\u661F\u91CE\u5E95\u4E0A\u63CF\u7EBF\u56FE\u6807\u9010\u4E2A\u6309\u538B\u70B9\u4EAE\u5E76\u8FF8\u4E94\u6839\u6247\u5F62\u77ED\u7EBF\u3002\u5BBF\u4E3B\u6761\u76EE radial-line-burst \u662F\u4E00\u6B21\u6027\u7684\u4E2D\u5FC3\u5F69\u8272\u77ED\u7EBF\u7206\u6563\uFF1B\u9700\u8981\u300C\u9010\u4E2A\u6309\u538B\u70B9\u4EAE\u300D\u7684\u7ED3\u5C3E\u4E92\u52A8\u65F6\u7528\u672C\u793A\u4F8B\uFF0C\u5934\u50CF\u4E3A\u793A\u4F8B\u7D20\u6750\uFF0C\u4F7F\u7528\u65F6\u66FF\u6362\u3002",
+          assumptions: "\u5934\u50CF wise-avatar.png \u4E3A\u7528\u6237\u63D0\u4F9B\u7684\u793A\u4F8B\u7D20\u6750\uFF0C\u5B9E\u9645\u4F7F\u7528\u8BF7\u66FF\u6362\uFF1B\u7F72\u540D\u4E0E\u56FE\u6807\u6587\u6848\u4E3A\u539F\u5DE5\u7A0B\u56FA\u5B9A\u793A\u4F8B\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          reproduction: {
+            objects: "\u56FA\u5B9A\u79CD\u5B50\u661F\u91CE\u753B\u5E03\u3001\u4EBA\u7269\u5934\u50CF\u3001\u7F72\u540D\u4E0E\u4E09\u679A\u63CF\u7EBF\u56FE\u6807",
+            presentation: "1920\xD71080 \u6E90\u753B\u5E03\uFF0C\u53D6\u666F 560,120,800,760 \u7B49\u6BD4\u7F29\u653E\uFF1B\u8FD1\u9ED1\u5E95 #050507\u3001\u6696\u767D #F2EFE9\u3001\u6A59 #D95E00\u3001\u5F97\u610F\u9ED1\u3002",
+            phases: [
+              "\u661F\u91CE\u6DE1\u5165\uFF0C\u5934\u50CF\u5F39\u5165\uFF0C\u7F72\u540D\u968F\u540E\u843D\u5B9A\u3002",
+              "\u4E09\u679A\u63CF\u7EBF\u56FE\u6807\u4F9D\u6B21\u753B\u51FA\uFF0C\u9010\u4E2A\u6309\u538B\u653E\u5927\u56DE\u5F39\u5E76\u53CD\u767D\u586B\u5145\u3002",
+              "\u6BCF\u4E2A\u56FE\u6807\u8FF8\u51FA\u4E94\u6839\u6247\u5F62\u77ED\u7EBF\u540E\u6563\u53BB\uFF0C\u4E09\u679A\u4FDD\u6301\u70B9\u4EAE\u3002"
+            ],
+            avoid: "\u4E0D\u6539\u968F\u673A\u661F\u91CE\uFF0C\u4E0D\u628A\u6247\u5F62\u5C04\u7EBF\u6539\u6210\u5168\u5468\u7206\u6563\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 195.98 \u79D2\uFF08ch07 \u7AE0\u5185 5.00 \u79D2\uFF09\uFF1B\u5230 197.18 \u79D2\u4FDD\u6301\u3002",
+              "\u56FE\u6807\u5165\u573A\u4F9D\u6B21\u5728 5.08/5.17/5.26 \u79D2\uFF0C\u63CF\u7EBF 0.28 \u79D2 power3.out\uFF1B\u6309\u538B\u5728 5.42/5.57/5.72 \u79D2\uFF0Csine.out \u62AC\u8D77 0.13 \u79D2\u3001sine.in \u843D\u56DE 0.15 \u79D2\uFF1B\u5C04\u7EBF 0.28 \u79D2 power2.out\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ],
+            retain: "mulberry32(20260808) \u56FA\u5B9A\u79CD\u5B50\u661F\u91CE\u3001\u5934\u50CF\u6D6E\u52A8\u3001back.out \u5165\u573A\u4E0E sine \u6309\u538B\u56DE\u5F39\u30015 \u6839\u6247\u5F62\u5C04\u7EBF\u89D2\u5EA6\u516C\u5F0F\u3002"
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-codex6skill.js",
+            factory: "codex6skill-outro",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/codex6skill/README.md",
+              "catalog/assets/intake-20261203/codex6skill/SOURCE.json",
+              "catalog/assets/intake-20261203/codex6skill/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+              "catalog/assets/knowledge-video/wise-avatar.png"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300AAI \u5FC5\u88C5\u7684 6 \u4E2A Skill\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u4E0E\u65F6\u95F4\u7EBF\uFF0CGSAP \u8865\u95F4\u9010\u6761\u6362\u7B97\u4E3A\u53EA\u4F9D\u8D56\u4F20\u5165\u79D2\u6570\u7684\u663E\u5F0F\u51FD\u6570\uFF1B\u661F\u91CE\u4FDD\u7559\u539F\u5DE5\u7A0B mulberry32 \u56FA\u5B9A\u79CD\u5B50\u9010\u5E27\u91CD\u753B\u3002\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/codex6skill/index.jsx",
+              export_name: "WiseSkillMotion",
+              package_name: "wise-skill-motion",
+              files: [
+                "catalog/remotion/intake-20261203/codex6skill/specs.js",
+                "catalog/remotion/intake-20261203/codex6skill/easing.js",
+                "catalog/remotion/intake-20261203/codex6skill/painter.js",
+                "catalog/remotion/intake-20261203/codex6skill/index.jsx",
+                "catalog/remotion/intake-20261203/codex6skill/ch00.js",
+                "catalog/remotion/intake-20261203/codex6skill/ch03.js",
+                "catalog/remotion/intake-20261203/codex6skill/ch07.js",
+                "catalog/assets/intake-20261203/codex6skill/README.md",
+                "catalog/assets/intake-20261203/codex6skill/SOURCE.json",
+                "catalog/assets/intake-20261203/codex6skill/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 800,
+              height: 760,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u5B57\u4F53\u5F15\u7528\u5E93\u5185\u5F97\u610F\u9ED1\u526F\u672C\uFF0C\u5934\u50CF\u4E3A\u793A\u4F8B\u7D20\u6750\u968F\u5305\u63D0\u4F9B\uFF0C\u4F7F\u7528\u65F6\u66FF\u6362\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                },
+                {
+                  source: "catalog/assets/knowledge-video/wise-avatar.png",
+                  target: "public/catalog/assets/knowledge-video/wise-avatar.png",
+                  bytes: 1287166,
+                  sha256: "49138b46d0b0743b46f03772f2babf5b72132cacdcd13e13e1d95164d5ea4a23"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/codex6skill/verify-source.mjs"
+              }
+            }
+          }
+        }
+      ]
     },
     {
       id: "timeline-dock-down",
@@ -39011,7 +41386,155 @@ var registry_default = {
           "\u8FD9\u91CC t \u4E3A\u5F53\u524D\u52A8\u4F5C\u79D2\u6570\uFF0C\u64AD\u653E\u901F\u5EA61\u65F6\u7B49\u4E8E\u64AD\u653E\u79D2\u6570\uFF1B\u5F53\u524D t \u76F4\u63A5\u4F20\u7ED9\u5DE5\u5382\uFF1B\u5185\u90E8\u53E6\u6709\u5C40\u90E8\u8BBE\u8BA1\u65F6\u949F\u6216\u5F52\u4E00\u8FDB\u5EA6\u65F6\uFF0C\u6309\u7EC6\u8282\u4E2D\u7684\u6620\u5C04\u6C42\u503C\u3002\u64AD\u653E\u5230\u52A8\u4F5C\u672B\u7AEF\u540E\u4FDD\u7559\u8BE5\u672B\u7AEF\u753B\u9762\u3002",
           "\u5C40\u90E8\u89C6\u89C9\u79D2s=2.1+0.75\xD7\u9650\u5236\u52300\u81F31\u7684((t\u22120.15)/1.2000000000000002)\uFF1B\u4EE5\u4E0B\u9636\u6BB5\u6570\u5B57\u5747\u4E3As\u30022.22\u81F32.4\u51C6\u661F\u4ECE\u9690\u85CF\u5230\u51FA\u73B0\uFF0C\u540C\u65F6\u6574\u4F531.06\u500D\u6536\u81F31\u500D\u3001\u94F6\u8F6C\u7EA2\uFF1B\u9501\u5B9A\u5B57\u724C\u4F4D\u4E8E\u4E2D\u5FC3\u4E0B\u65B9105\u81F3129\uFF0C\u5750\u6807\u5728\u4E0B\u65B9151\u3002\u4E2D\u5FC3\u76EE\u6807\u59CB\u7EC8\u6E05\u695A\uFF0C\u6587\u5B57\u4E0D\u79FB\u5230\u5341\u5B57\u4EA4\u70B9\u3002\u52A8\u4F5C\u99960.15\u79D2\u4FDD\u6301\u6620\u5C04\u8D77\u70B9\uFF0C\u672B0.45\u79D2\u4FDD\u6301\u6620\u5C04\u672B\u70B9\u3002"
         ]
-      }
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u72D9\u51FB\u955C\u5F0F\u5341\u5B57\u51C6\u661F\u548C\u6D4B\u8DDD\u523B\u5EA6\u663E\u73B0\uFF0C\u4E2D\u5FC3\u7EA2\u70B9\u5BF9\u51C6\u76EE\u6807\uFF0C\u9501\u5B9A\u72B6\u6001\u4E0E\u5750\u6807\u663E\u793A\u5728\u4E0B\u65B9\u3002",
+          duration_ms: 1800,
+          preview_ms: 1200,
+          source: {
+            path: "catalog/effects/hud-targeting.js",
+            factory: "hud-target-lock",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/",
+            extraction: "\u57FA\u4E8E\u672C\u673A\u7B2C\u516B\u6BB5\u7684\u81EA\u4E3B\u7ED8\u5236\u6846\u67B6\u6301\u7EED\u6539\u7248\uFF1B\u5730\u56FE\u4F7F\u7528Natural Earth\u516C\u5171\u9886\u57DF\u56FD\u5BB6\u8F6E\u5ED3\uFF0C\u659C\u8DDD\u4FDD\u7559\u539F\u7247\u53EF\u8BFB\u5E27\u91C7\u6837\uFF0C\u4E0D\u5305\u542B\u539F\u7247\u56FE\u7247\u6216\u89C6\u9891\u3002"
+          }
+        },
+        {
+          id: "boids-frustum",
+          label: "\u53CC\u673A\u4F4D\u5FEB\u95E8\u6846\u4F4F\u9E1F\u7FA4",
+          duration_ms: 2760,
+          preview_ms: 2350,
+          summary: "\u4E24\u53F0\u7ACB\u4F53\u76F8\u673A\u4ECE\u4E24\u4FA7\u7784\u51C6\u7A7A\u4E2D\u7684\u9E1F\u7FA4\uFF0C\u56DB\u68F1\u89C6\u9525\u8FDE\u540C\u534A\u900F\u660E\u5149\u9525\u4ECE\u955C\u5934\u6295\u5411\u5305\u88F9\u6574\u7FA4\u7684\u7EBF\u6846\u7ACB\u65B9\u4F53\uFF0C\u8FDC\u68F1\u865A\u7EBF\u3001\u8FD1\u68F1\u5B9E\u7EBF\uFF0C\u57FA\u7EBF\u6807\u6CE8\u5C55\u5F00\uFF0C\u5230\u70B9\u4E24\u673A\u4F4D\u540C\u65F6\u6A59\u8272\u95EA\u7EBF\u5B8C\u6210\u66DD\u5149\u3002",
+          purpose: "\u628A\u300C\u600E\u6837\u6D4B\u4E00\u7FA4\u9E1F\u7684\u4E09\u7EF4\u4F4D\u7F6E\u300D\u753B\u6210\u4E00\u53F0\u4EEA\u5668\uFF0C\u9002\u5408\u8BB2\u6D4B\u91CF\u3001\u91CD\u5EFA\u3001\u89C2\u6D4B\u88C5\u7F6E\u3002",
+          objects: "\u4E24\u53F0\u7ACB\u4F53\u76F8\u673A\u3001\u56DB\u68F1\u89C6\u9525\u4E0E\u5149\u9525\u3001\u7EBF\u6846\u7ACB\u65B9\u4F53\u3001\u57FA\u7EBF\u6807\u6CE8",
+          phases: [
+            "\u76F8\u673A\u7ACB\u7A33\uFF0C\u9E1F\u7FA4\u5728\u7A7A\u4E2D\u4FDD\u6301\u98DE\u884C\u3002",
+            "\u89C6\u9525\u642D\u5411\u7EBF\u6846\u7ACB\u65B9\uFF0C\u865A\u5B9E\u7EBF\u533A\u5206\u524D\u540E\u906E\u6321\uFF0C\u57FA\u7EBF\u6807\u6CE8\u5C55\u5F00\u3002",
+            "\u4E24\u673A\u4F4D\u540C\u65F6\u6A59\u8272\u95EA\u7EBF\u5B8C\u6210\u66DD\u5149\uFF0C\u968F\u540E\u6DE1\u53BB\u3002"
+          ],
+          retain: "\u4FDD\u7559\u89C6\u9525\u56DB\u68F1\u4E0E\u5149\u9525\u3001\u865A\u5B9E\u906E\u6321\u3001\u89D2\u70B9\u523B\u75D5\u3001\u57FA\u7EBF\u6807\u6CE8\u4E0E\u540C\u6B65\u95EA\u7EBF\uFF1BXYZ \u8F74\u6807\u7B7E\u4FDD\u7559\u3002",
+          avoid: "\u4E0D\u5E26\u7F57\u9A6C\u690B\u9E1F\u8BBA\u6587\u7167\u7247\uFF08\u8BB8\u53EF\u672A\u6838\u5B9E\uFF0C\u5176\u540E\u7167\u7247\u63A5\u7BA1\u6BB5\u4E0D\u6536\uFF09\u4E0E\u5B57\u5E55\uFF1B\u5C3E\u6BB5\u4EE5\u88C5\u5907\u6DE1\u51FA\u6536\u5C3E\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 2.76 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u8BB2\u6D4B\u91CF\u3001\u91CD\u5EFA\u3001\u89C2\u6D4B\u88C5\u7F6E\uFF1A\u89C6\u9525\u6309\u6295\u5F71\u51E0\u4F55\u642D\u5728\u5305\u88F9\u6D3B\u4F53\u76EE\u6807\u7684\u7EBF\u6846\u7ACB\u65B9\u89D2\u4E0A\u3001\u540C\u6B65\u5FEB\u95E8\u7ED9\u300C\u540C\u4E00\u77AC\u95F4\u300D\u4EE5\u89C6\u89C9\u8BC1\u636E\u3002\u7EBF\u6846\u65CB\u8F6C\u4E0E\u626B\u63CF\u9501\u5B9A\u5DF2\u6709\uFF0C\u672C\u6761\u72EC\u6709\u53CC\u89C6\u9525\u5305\u4F4F\u6301\u7EED\u98DE\u884C\u7684\u9E1F\u7FA4\uFF1B\u5E94\u7528\u9762\u8F83\u7A84\uFF0C\u5217\u5907\u9009\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u6846100\u3001160\u3001880\u3001920\u7B49\u6BD4\u53D6\u666F\uFF1B\u6D45\u8272\u5DE5\u4F5C\u5BA4\u5E95\u3001\u53CC\u76F8\u673A\u4E0E\u6A59\u8272\u95EA\u7EBF\u3002",
+            objects: "\u4E24\u53F0\u7ACB\u4F53\u76F8\u673A\u3001\u56DB\u68F1\u89C6\u9525\u4E0E\u5149\u9525\u3001\u7EBF\u6846\u7ACB\u65B9\u4F53\u3001\u57FA\u7EBF\u6807\u6CE8",
+            phases: [
+              "\u76F8\u673A\u7ACB\u7A33\uFF0C\u9E1F\u7FA4\u5728\u7A7A\u4E2D\u4FDD\u6301\u98DE\u884C\u3002",
+              "\u89C6\u9525\u642D\u5411\u7EBF\u6846\u7ACB\u65B9\uFF0C\u865A\u5B9E\u7EBF\u533A\u5206\u524D\u540E\u906E\u6321\uFF0C\u57FA\u7EBF\u6807\u6CE8\u5C55\u5F00\u3002",
+              "\u4E24\u673A\u4F4D\u540C\u65F6\u6A59\u8272\u95EA\u7EBF\u5B8C\u6210\u66DD\u5149\uFF0C\u968F\u540E\u6DE1\u53BB\u3002"
+            ],
+            retain: "\u4FDD\u7559\u89C6\u9525\u56DB\u68F1\u4E0E\u5149\u9525\u3001\u865A\u5B9E\u906E\u6321\u3001\u89D2\u70B9\u523B\u75D5\u3001\u57FA\u7EBF\u6807\u6CE8\u4E0E\u540C\u6B65\u95EA\u7EBF\uFF1BXYZ \u8F74\u6807\u7B7E\u4FDD\u7559\u3002",
+            avoid: "\u4E0D\u5E26\u7F57\u9A6C\u690B\u9E1F\u8BBA\u6587\u7167\u7247\uFF08\u8BB8\u53EF\u672A\u6838\u5B9E\uFF0C\u5176\u540E\u7167\u7247\u63A5\u7BA1\u6BB5\u4E0D\u6536\uFF09\u4E0E\u5B57\u5E55\uFF1B\u5C3E\u6BB5\u4EE5\u88C5\u5907\u6DE1\u51FA\u6536\u5C3E\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 133.93 \u79D2\uFF08\u6E90 138.40 \u79D2\uFF09\uFF0C\u5230 2.76 \u79D2\uFF08\u6E90 140.90 \u79D2\uFF09\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u89C6\u9525\u56DB\u68F1\u4E0E\u5149\u9525\u3001\u865A\u5B9E\u906E\u6321\u3001\u89D2\u70B9\u523B\u75D5\u3001\u57FA\u7EBF\u6807\u6CE8\u4E0E\u540C\u6B65\u95EA\u7EBF\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "boids-frustum",
+            dependencies: [
+              "catalog/effects/intake-20261203-boids-images.js",
+              "catalog/effects/intake-20261203-boids-research-data.js"
+            ],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+              "catalog/assets/intake-20261203/boids/rome-camera-atlas.webp"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u7EBF\u6846\u7ACB\u65B9\u6295\u5F71\u3001\u89C6\u9525\u3001\u5149\u9525\u3001\u865A\u5B9E\u7EBF\u3001\u57FA\u7EBF\u4E0E\u540C\u6B65\u95EA\u7EBF\uFF1B\u9E1F\u7FA4\u6295\u5F71\u6765\u81EA\u539F\u5DE5\u7A0B 30Hz \u5F55\u5236\u5E27\u7684\u7247\u6BB5\u70D8\u7119\uFF0C\u76F8\u673A\u8D34\u56FE\u4E3A\u7528\u6237\u81EA\u5DF1\u7684 Blender \u5DE5\u7A0B\u751F\u6210\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 880,
+              height: 920,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/intake-20261203/boids/rome-camera-atlas.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/rome-camera-atlas.webp",
+                  bytes: 26842,
+                  sha256: "400963217108da5f7ac55ead418f1bcf93aa180dc01f1265f1056519e742e226"
+                },
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                },
+                {
+                  source: "catalog/effects/intake-20261203-boids-research-data.js",
+                  target: "public/catalog/effects/intake-20261203-boids-research-data.js",
+                  bytes: 505862,
+                  sha256: "cce1942619a4fdc1fd3f29d8e897063cb2d9318a5666c5ed8363961b0326f971"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            }
+          },
+          assumptions: "\u9E1F\u7FA4\u6295\u5F71\u6765\u81EA\u70D8\u7119\u5F55\u5236\u5E27\uFF1B\u76F8\u673A\u8D34\u56FE\u4E3A\u7528\u6237 Blender \u5DE5\u7A0B\u751F\u6210\u7684\u62CD\u6444\u793A\u610F\uFF1B\u4E0D\u542B\u8BBA\u6587\u7167\u7247\uFF0C\u5C3E\u6BB5\u4EE5\u88C5\u5907\u6DE1\u51FA\u6536\u5C3E\u3002"
+        }
+      ]
     },
     {
       id: "hud-acquisition-sequence",
@@ -39492,7 +42015,7 @@ var registry_default = {
           "catalog/assets/particle-scenes/THREE-LICENSE.txt",
           "catalog/assets/particle-scenes/notes/assets/score-clean.svg",
           "catalog/assets/particle-scenes/notes/assets/score-data.json",
-          "catalog/assets/particle-scenes/notes/assets/\u6765\u6E90.md",
+          "catalog/assets/particle-scenes/notes/assets/sources.md",
           "catalog/assets/particle-scenes/notes/src/butterfly.js",
           "catalog/assets/particle-scenes/notes/src/isolated-scene.js",
           "catalog/assets/particle-scenes/notes/src/motion.js",
@@ -45740,7 +48263,143 @@ var registry_default = {
           "\u8FD9\u91CC t \u4E3A\u5F53\u524D\u52A8\u4F5C\u79D2\u6570\uFF0C\u64AD\u653E\u901F\u5EA61\u65F6\u7B49\u4E8E\u64AD\u653E\u79D2\u6570\uFF1B\u5F53\u524D t \u76F4\u63A5\u4F20\u7ED9\u5DE5\u5382\uFF1B\u5185\u90E8\u53E6\u6709\u5C40\u90E8\u8BBE\u8BA1\u65F6\u949F\u6216\u5F52\u4E00\u8FDB\u5EA6\u65F6\uFF0C\u6309\u7EC6\u8282\u4E2D\u7684\u6620\u5C04\u6C42\u503C\u3002\u64AD\u653E\u5230\u52A8\u4F5C\u672B\u7AEF\u540E\u4FDD\u7559\u8BE5\u672B\u7AEF\u753B\u9762\u3002",
           "\u5361\u7247\u4F9D\u5E8F\u663E\u73B0\uFF1B\u4ECE\u8BBE\u8BA1\u5E2722+3\xD7\u7EC4\u53F7+\u5361\u53F7\u8D77\u538B\u7F29\uFF0C\u6BCF\u5361\u53D8\u5BBD\u81F323.6\u3001\u9AD8\u964D\u81F36.6\u5E76\u4E0B\u79FB27\uFF0C\u5185\u90E8\u884C\u8DDD\u653640%\u3002\u4E24\u4E2A\u957F\u6846\u5728\u6574\u4F53\u5408\u5E76\u8FDB\u5EA6\u4E2D\u63CF\u51FA\uFF1B\u8BBE\u8BA1\u5E2744\u81F356\u7EC6\u7EBF\u5149\u6BB5\u63A5\u5165\uFF0C\u4E4B\u540E\u6CBF\u957F\u6846\u5FAA\u73AF\uFF0C\u4E0D\u8BA9\u5361\u7247\u8EAB\u4EFD\u8DF3\u6362\u3002"
         ]
-      }
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u56DB\u7EC4\u5C0F\u5361\u7247\u4E0B\u6C89\u538B\u7F29\uFF0C\u5185\u90E8\u884C\u8DDD\u6536\u62E2\uFF0C\u5408\u5165\u4E24\u4E2A\u957F\u6846\u3002",
+          duration_ms: 3e3,
+          preview_ms: 2400,
+          source: {
+            path: "catalog/effects/illustrations.js",
+            factory: "stage-merge-illustration",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "ai-costly-records",
+          label: "\u5BF9\u8BDD\u8BB0\u5F55\u6298\u6210\u6458\u8981",
+          duration_ms: 1740,
+          preview_ms: 670,
+          summary: "\u4E94\u884C\u9519\u843D\u7684\u5BF9\u8BDD\u6C14\u6CE1\u9010\u6761\u5411\u4E0A\u53E0\u538B\u3001\u7F29\u5C0F\u5E76\u6E10\u9690\uFF0C\u539F\u4F4D\u6D6E\u51FA\u9EC4\u8272\u6458\u8981\u5361\u300C\u5468\u62A5\u4E09\u5757 \xB7 \u51B3\u5B9A\u9009 A\u300D\uFF0C\u53F3\u4E0A\u89D2\u7A97\u53E3\u7528\u91CF\u4ECE 98% \u540C\u6B65\u6389\u5230 19%\u3002",
+          purpose: "\u8868\u8FBE\u300C\u628A\u957F\u5BF9\u8BDD\u538B\u7F29\u6210\u7ED3\u8BBA\u3001\u817E\u51FA\u7A7A\u95F4\u300D\uFF1B\u8BFB\u6570\u4E0E\u6298\u53E0\u540C\u6E90\u8054\u52A8\u3002",
+          objects: "\u4E94\u884C\u9519\u843D\u5BF9\u8BDD\u6C14\u6CE1\u3001\u9EC4\u8272\u6458\u8981\u5361\u3001\u53F3\u4E0A\u89D2\u7528\u91CF\u8BFB\u6570",
+          phases: [
+            "\u4E94\u884C\u5BF9\u8BDD\u6C14\u6CE1\u9519\u843D\u9759\u7F6E\u3002",
+            "\u6C14\u6CE1\u9010\u6761\u5411\u4E0A\u53E0\u538B\u3001\u7F29\u5C0F\u5E76\u6E10\u9690\uFF0C\u5148\u6324\u6210\u4E00\u645E\u518D\u6DE1\u51FA\u3002",
+            "\u539F\u4F4D\u6D6E\u51FA\u9EC4\u8272\u6458\u8981\u5361\uFF0C\u8BFB\u6570\u4ECE 98% \u6389\u5230 19%\u3002"
+          ],
+          retain: "\u8BB0\u5F55\u5148\u53E0\u538B\u518D\u6D88\u5931\u7684\u4E2D\u95F4\u6001\uFF08\u6324\u6210\u4E00\u645E\u7684\u77AC\u95F4\uFF09\u4E0E\u8BFB\u6570\u540C\u6E90\u8054\u52A8\u3002",
+          avoid: "\u4E0D\u9010\u6761\u8DF3\u53D8\uFF0C\u4E0D\u628A\u8BFB\u6570\u4E0E\u6298\u53E0\u8131\u94A9\uFF0C\u4E0D\u5E26\u7ED3\u5C3E\u7684\u65B0\u5BF9\u8BDD\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 1.74 \u79D2\u3002",
+          recommendation: "\u5361\u7247\u538B\u7F29\u5408\u5E76\u5DF2\u662F\u4E0B\u6C89\u538B\u7F29\u3001\u884C\u8DDD\u6536\u62E2\u3001\u5408\u5165\u957F\u6846\uFF1B\u672C\u6761\u4F5C\u4E3A\u5176\u793A\u4F8B\uFF0C\u589E\u91CF\u5728\u53E0\u538B\u6E10\u9690\u548C\u7528\u91CF\u8BFB\u6570\u9AA4\u964D\u3002\u8BB2\u300C\u538B\u7F29\u4E0A\u4E0B\u6587\u3001\u7528\u91CF\u9AA4\u964D\u300D\u7528\u5B83\uFF0C\u7EAF\u7ED3\u6784\u538B\u7F29\u7528\u5361\u7247\u538B\u7F29\u5408\u5E76\u672C\u4F53\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309 40,190,1000,920 \u7B49\u6BD4\u53D6\u666F\uFF1B\u7EB8\u8272\u5E95\u3001\u58A8\u8272\u63CF\u8FB9\u3001\u5F97\u610F\u9ED1\u5B57\u4F53\uFF0C\u6D45\u9EC4\u6458\u8981\u5361\u4E0E\u7EA2\u8272\u8BFB\u6570\u3002",
+            objects: "\u4E94\u884C\u9519\u843D\u5BF9\u8BDD\u6C14\u6CE1\u3001\u9EC4\u8272\u6458\u8981\u5361\u3001\u53F3\u4E0A\u89D2\u7528\u91CF\u8BFB\u6570",
+            retain: "\u8BB0\u5F55\u5148\u53E0\u538B\u518D\u6D88\u5931\u7684\u4E2D\u95F4\u6001\uFF08\u6324\u6210\u4E00\u645E\u7684\u77AC\u95F4\uFF09\u4E0E\u8BFB\u6570\u540C\u6E90\u8054\u52A8\u3002",
+            phases: [
+              "\u4E94\u884C\u5BF9\u8BDD\u6C14\u6CE1\u9519\u843D\u9759\u7F6E\u3002",
+              "\u6C14\u6CE1\u9010\u6761\u5411\u4E0A\u53E0\u538B\u3001\u7F29\u5C0F\u5E76\u6E10\u9690\uFF0C\u5148\u6324\u6210\u4E00\u645E\u518D\u6DE1\u51FA\u3002",
+              "\u539F\u4F4D\u6D6E\u51FA\u9EC4\u8272\u6458\u8981\u5361\uFF0C\u8BFB\u6570\u4ECE 98% \u6389\u5230 19%\u3002"
+            ],
+            avoid: "\u4E0D\u9010\u6761\u8DF3\u53D8\uFF0C\u4E0D\u628A\u8BFB\u6570\u4E0E\u6298\u53E0\u8131\u94A9\uFF0C\u4E0D\u5E26\u7ED3\u5C3E\u7684\u65B0\u5BF9\u8BDD\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u6309\u955C\u5934\u6620\u5C04\u6362\u6210\u9875\u5185\u52A8\u753B\u79D2\uFF08\u6210\u7247 61.84\u201363.58 \u79D2\uFF0C\u5230\u6BB5\u5C3E\u4FDD\u6301\uFF09\u3002",
+              "\u8BB0\u5F55\u5148\u53E0\u538B\u518D\u6D88\u5931\u7684\u4E2D\u95F4\u6001\uFF08\u6324\u6210\u4E00\u645E\u7684\u77AC\u95F4\uFF09\u4E0E\u8BFB\u6570\u540C\u6E90\u8054\u52A8\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-ai-costly.js",
+            factory: "ai-costly-records",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/ai-costly/README.md",
+              "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+              "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4E3A\u4EC0\u4E48\u4F60\u7684 AI \u53C8\u8D35\u53C8\u96BE\u7528\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u539F DOM \u7ED3\u6784\u3001v16 \u8BBE\u8BA1\u53D8\u91CF\u3001\u52A8\u753B\u5F15\u64CE\uFF08\u5165\u573A\u9879\u3001\u5C45\u4E2D\u504F\u79FB\u3001\u9010\u5E27\u6C42\u503C\uFF09\u3001\u65C1\u767D\u951A\u70B9\u4E0E\u7F13\u52A8\uFF1B\u65F6\u95F4\u6539\u4E3A\u6309\u955C\u5934\u6620\u5C04\u4ECE\u5F53\u524D\u64AD\u653E\u79D2\u76F4\u63A5\u6C42\u503C\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+              export_name: "WiseAiCostlyMotion",
+              package_name: "wise-ai-costly-motion",
+              files: [
+                "catalog/remotion/intake-20261203/ai-costly/specs.js",
+                "catalog/remotion/intake-20261203/ai-costly/engine.js",
+                "catalog/remotion/intake-20261203/ai-costly/shots.js",
+                "catalog/remotion/intake-20261203/ai-costly/painter.js",
+                "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/index.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/lines.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/a3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b2.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c5.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e6.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e8.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e9.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/f2.js",
+                "catalog/assets/intake-20261203/ai-costly/README.md",
+                "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+                "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 40,
+              height: 190,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/ai-costly/verify-source.mjs"
+              }
+            }
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u6C14\u6CE1\u6587\u5B57\u4E3A\u539F\u5DE5\u7A0B\u7684\u56FA\u5B9A\u8BB2\u89E3\u793A\u4F8B\uFF0C\u53EF\u5728\u573A\u666F\u6A21\u5757\u5185\u7F16\u8F91\u3002"
+        }
+      ]
     },
     {
       id: "wire-ring-build-turn",
@@ -45903,6 +48562,145 @@ var registry_default = {
       },
       previous_names: [
         "\u70B9\u9635\u8FDE\u7EBF\u547D\u4E2D"
+      ],
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u70B9\u9635\u4ECE\u4E0A\u5230\u4E0B\u9010\u884C\u663E\u73B0\uFF0C\u5DE6\u4FA7\u65B9\u5757\u7531\u8FD1\u53CA\u8FDC\u8FDE\u5411\u5341\u516D\u4E2A\u76EE\u6807\uFF0C\u547D\u4E2D\u7684\u70B9\u53D8\u84DD\u5E76\u8F7B\u5F39\u3002",
+          duration_ms: 3e3,
+          preview_ms: 2800,
+          source: {
+            path: "catalog/effects/illustrations.js",
+            factory: "dot-route-illustration",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "boids-magnifier",
+          label: "\u653E\u5927\u955C\u9010\u6761\u70B9\u4EAE\u8FDE\u7EBF",
+          duration_ms: 9900,
+          preview_ms: 5080,
+          summary: "\u4E24\u6839\u5F15\u7EBF\u4ECE\u5927\u5706\u5708\u62C9\u51FA\u4E00\u53EA\u653E\u5927\u955C\uFF0C\u955C\u5185\u90BB\u5C45\u7531\u8FD1\u5230\u8FDC\u9010\u4E2A\u663E\u5F62\u5E76\u8FDE\u51FA\u7EC6\u7EBF\uFF0C\u4E00\u6761\u626B\u63CF\u4EAE\u533A\u6CBF\u5708\u8F6C\u52A8\uFF0C\u53F3\u4FA7\u6A59\u8272\u8BA1\u6570\u4E0E\u5708\u5185\u70B9\u6570\u540C\u6B65\u4E0A\u6DA8\uFF0C\u8FC7\u8F7D\u4E00\u523B\u5168\u90E8\u8FDE\u7EBF\u9F50\u95EA\u3002",
+          purpose: "\u628A\u300C\u67E5\u8BE2\u91CF\u5982\u4F55\u968F\u90BB\u5C45\u6570\u81A8\u80C0\u300D\u53D8\u6210\u53EF\u6570\u7684\u753B\u9762\uFF0C\u9002\u5408\u8BB2\u7B97\u6CD5\u6210\u672C\u3001\u6CE8\u610F\u529B\u8FC7\u8F7D\u3001\u8FDE\u63A5\u6570\u7206\u70B8\u3002",
+          objects: "\u653E\u5927\u955C\u3001\u5F15\u7EBF\u3001\u7531\u8FD1\u5230\u8FDC\u663E\u5F62\u7684\u90BB\u5C45\u3001\u626B\u63CF\u4EAE\u7A97\u3001\u6A59\u8272\u8BA1\u6570",
+          phases: [
+            "\u5F15\u7EBF\u62C9\u51FA\u653E\u5927\u955C\uFF0C\u955C\u5185\u524D\u51E0\u53EA\u90BB\u5C45\u5148\u663E\u5F62\u3002",
+            "\u626B\u63CF\u4EAE\u533A\u6CBF\u5708\u8F6C\u52A8\uFF0C\u90BB\u5C45\u9010\u4E2A\u663E\u5F62\u8FDE\u7EBF\uFF0C\u8BA1\u6570\u540C\u6B65\u4E0A\u6DA8\u3002",
+            "\u8BA1\u6570\u5230\u9876\uFF0C\u5168\u90E8\u8FDE\u7EBF\u9F50\u95EA\u8FC7\u8F7D\u540E\u5F00\u59CB\u91CA\u653E\u3002"
+          ],
+          retain: "\u4FDD\u7559\u955C\u5185\u7531\u8FD1\u53CA\u8FDC\u7684\u663E\u5F62\u6B21\u5E8F\u3001\u626B\u63CF\u4EAE\u7A97\u3001\u6A59\u8272\u8BA1\u6570\u8109\u51B2\u548C 122.4 \u79D2\u524D\u540E\u7684\u8FC7\u8F7D\u9F50\u95EA\uFF1B\u955C\u5185\u9E1F\u4F4D\u662F recorded \u52A0\u538B\u7F29\u8BA1\u5212\u7684\u53E0\u52A0\u3002",
+          avoid: "\u4E0D\u5E26\u955C\u5934\u5916\u7684\u9E70\u4E0E\u5B57\u5E55\uFF1B\u4E2A\u522B\u9E1F\u7684\u8F7B\u5FAE\u6296\u52A8\uFF08jitter\uFF09\u5C5E\u5982\u5B9E\u4FDD\u7559\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 9.9 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u8BB2\u7B97\u6CD5\u6210\u672C\u3001\u6CE8\u610F\u529B\u8FC7\u8F7D\u3001\u8FDE\u63A5\u6570\u7206\u70B8\uFF1A\u663E\u5F62\u6B21\u5E8F\u3001\u626B\u63CF\u901F\u5EA6\u3001\u8BA1\u6570\u5B57\u53F7\u7531\u540C\u4E00\u8BA1\u6570\u9A71\u52A8\u3002\u70B9\u9635\u8FDE\u7EBF\u5DF2\u8986\u76D6\u7531\u8FD1\u53CA\u8FDC\u8FDE\u7EBF\u4E0E\u547D\u4E2D\u70B9\u4EAE\uFF0C\u672C\u6761\u7684\u589E\u91CF\u5728\u900F\u955C\u5708\u5B9A\u3001\u626B\u63CF\u4EAE\u7A97\u3001\u8BA1\u6570\u8054\u52A8\u4E0E\u8FC7\u8F7D\u9F50\u95EA\uFF1B\u53EA\u8BB2\u7531\u8FD1\u53CA\u8FDC\u7684\u8FDE\u7EBF\u547D\u4E2D\u7528\u5DF2\u6709\u6761\u76EE\uFF0C\u8981\u8BFB\u6570\u8054\u52A8\u4E0E\u8FC7\u8F7D\u7528\u672C\u6761\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u6846200\u3001360\u3001820\u3001760\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u5E95\u3001\u94F6\u767D\u7EC6\u7EBF\u4E0E\u6A59\u8272\u8BA1\u6570\u3002",
+            objects: "\u653E\u5927\u955C\u3001\u5F15\u7EBF\u3001\u7531\u8FD1\u5230\u8FDC\u663E\u5F62\u7684\u90BB\u5C45\u3001\u626B\u63CF\u4EAE\u7A97\u3001\u6A59\u8272\u8BA1\u6570",
+            phases: [
+              "\u5F15\u7EBF\u62C9\u51FA\u653E\u5927\u955C\uFF0C\u955C\u5185\u524D\u51E0\u53EA\u90BB\u5C45\u5148\u663E\u5F62\u3002",
+              "\u626B\u63CF\u4EAE\u533A\u6CBF\u5708\u8F6C\u52A8\uFF0C\u90BB\u5C45\u9010\u4E2A\u663E\u5F62\u8FDE\u7EBF\uFF0C\u8BA1\u6570\u540C\u6B65\u4E0A\u6DA8\u3002",
+              "\u8BA1\u6570\u5230\u9876\uFF0C\u5168\u90E8\u8FDE\u7EBF\u9F50\u95EA\u8FC7\u8F7D\u540E\u5F00\u59CB\u91CA\u653E\u3002"
+            ],
+            retain: "\u4FDD\u7559\u955C\u5185\u7531\u8FD1\u53CA\u8FDC\u7684\u663E\u5F62\u6B21\u5E8F\u3001\u626B\u63CF\u4EAE\u7A97\u3001\u6A59\u8272\u8BA1\u6570\u8109\u51B2\u548C 122.4 \u79D2\u524D\u540E\u7684\u8FC7\u8F7D\u9F50\u95EA\uFF1B\u955C\u5185\u9E1F\u4F4D\u662F recorded \u52A0\u538B\u7F29\u8BA1\u5212\u7684\u53E0\u52A0\u3002",
+            avoid: "\u4E0D\u5E26\u955C\u5934\u5916\u7684\u9E70\u4E0E\u5B57\u5E55\uFF1B\u4E2A\u522B\u9E1F\u7684\u8F7B\u5FAE\u6296\u52A8\uFF08jitter\uFF09\u5C5E\u5982\u5B9E\u4FDD\u7559\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 107.35 \u79D2\uFF08\u6E90\u7EA6 113.5 \u79D2\uFF09\uFF0C\u5230 9.9 \u79D2\uFF08\u6E90\u7EA6 123.2 \u79D2\uFF09\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u7531\u8FD1\u53CA\u8FDC\u663E\u5F62\u3001\u626B\u63CF\u4EAE\u7A97\u3001\u8BA1\u6570\u8054\u52A8\u4E0E\u8FC7\u8F7D\u9F50\u95EA\uFF1B\u53BB\u6389\u955C\u5934\u5916\u7684\u9E70\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "boids-magnifier",
+            dependencies: [
+              "catalog/effects/intake-20261203-boids-research-data.js"
+            ],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u653E\u5927\u955C\u3001\u6392\u5E8F\u663E\u5F62\u3001\u626B\u63CF\u4EAE\u7A97\u3001tally \u8BA1\u6570\u4E0E\u8FC7\u8F7D\u9F50\u95EA\uFF1B\u9E1F\u4F4D\u6765\u81EA\u539F\u5DE5\u7A0B 30Hz \u5F55\u5236\u5E27\u7684\u7247\u6BB5\u70D8\u7119\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002\u6309\u786E\u8BA4\u8303\u56F4\u4E0D\u5E26\u955C\u5934\u5916\u7684\u9E70\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 820,
+              height: 760,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                },
+                {
+                  source: "catalog/effects/intake-20261203-boids-research-data.js",
+                  target: "public/catalog/effects/intake-20261203-boids-research-data.js",
+                  bytes: 505862,
+                  sha256: "cce1942619a4fdc1fd3f29d8e897063cb2d9318a5666c5ed8363961b0326f971"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            }
+          },
+          assumptions: "\u524D\u63D0\u662F recorded \u4F4D\u7F6E\u52A0\u56FA\u5B9A\u538B\u7F29\u8BA1\u5212\uFF08\u56FA\u5B9A\u6311\u9009\u89C4\u5219\uFF09\u4E0E 30Hz \u5F55\u5236\u5E27\uFF1B\u5708\u5185\u90BB\u5C45\u6570\u7531\u540C\u4E00\u8BA1\u6570\u9A71\u52A8\uFF0C\u4E2A\u522B\u9E1F\u7684\u8F7B\u5FAE\u6296\u52A8\u5C5E\u5982\u5B9E\u4FDD\u7559\u3002\u53D6\u666F\u6309 1080\xD71440 \u539F\u753B\u5E03\u7B49\u6BD4\u3002"
+        }
       ]
     },
     {
@@ -45986,6 +48784,142 @@ var registry_default = {
       },
       previous_names: [
         "\u5377\u8F74\u5C55\u5F00\u4E0A\u5377"
+      ],
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u6696\u8272\u8D26\u518C\u5411\u4E0B\u5C55\u5F00\uFF0C\u5BC6\u6392\u6B63\u6587\u4E0E\u6D41\u6C34\u53F7\u540C\u6B65\u4E0A\u79FB\uFF0C\u5377\u8F8A\u6CBF\u7EB8\u5F20\u4E0B\u7F18\u79FB\u52A8\u3001\u53D8\u8584\u540E\u505C\u4F4F\u3002",
+          duration_ms: 3e3,
+          preview_ms: 2400,
+          source: {
+            path: "catalog/effects/illustrations.js",
+            factory: "paper-scroll-illustration",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/"
+          }
+        },
+        {
+          id: "ai-costly-receipt",
+          label: "\u8D26\u5355\u5C55\u5F00\u62A5\u5408\u8BA1",
+          duration_ms: 3060,
+          preview_ms: 2030,
+          summary: "\u4E00\u5F20 API \u8D26\u5355\u5C0F\u7968\u4ECE\u6A2A\u6746\u4E0B\u65B9\u6574\u5F20\u5411\u4E0B\u62BD\u51FA\u5C55\u5F00\uFF0C\u5C55\u5F00\u5E26 \xB10.6px \u9AD8\u9891\u5FAE\u98A4\uFF0C\u5408\u8BA1\u91D1\u989D\u4ECE \xA50.00 \u5FEB\u901F\u6EDA\u5230 \xA50.44\uFF0C\u968F\u540E\u76D6\u4E0A\u9EC4\u8272\u8367\u5149\u5F3A\u8C03\u3002",
+          purpose: "\u300C\u5C55\u5F00\u2192\u8BA1\u4EF7\u2192\u76D6\u7AE0\u300D\u7684\u5B8C\u6574\u8282\u62CD\uFF0C\u9002\u5408\u62A5\u4EF7\u3001\u8BA1\u8D39\u3001\u4EE3\u4EF7\u63ED\u6653\u65F6\u523B\u3002",
+          objects: "\u6A2A\u6746\u3001\u8D26\u5355\u5C0F\u7968\u3001\u6EDA\u52A8\u7684\u5927\u5B57\u5408\u8BA1",
+          phases: [
+            "\u8D26\u5355\u5C0F\u7968\u4ECE\u6A2A\u6746\u4E0B\u65B9\u9732\u5934\u3002",
+            "\u6574\u5F20\u5411\u4E0B\u62BD\u51FA\u5C55\u5F00\uFF0C\u5C55\u5F00\u5E26\u9AD8\u9891\u5FAE\u98A4\u3002",
+            "\u5408\u8BA1\u91D1\u989D\u6EDA\u52A8\u5230 \xA50.44\uFF0C\u76D6\u4E0A\u9EC4\u8272\u8367\u5149\u5F3A\u8C03\u3002"
+          ],
+          retain: "\u5FAE\u98A4\u53EA\u5728\u5C55\u5F00\u8FDB\u884C\u4E2D\u51FA\u73B0\uFF08p\u2208(0,1) \u65F6 0.6px\uFF09\uFF0C\u662F\u7EB8\u5F20\u8D28\u611F\u7684\u4E00\u90E8\u5206\u3002",
+          avoid: "\u4E0D\u5728\u5C55\u5F00\u7ED3\u675F\u540E\u4FDD\u7559\u5FAE\u98A4\uFF1B\u300C\u2248 \u4E94\u6BDB\u94B1\u300D\u7ED3\u8BBA\u5728\u539F\u5DE5\u7A0B\u5DF2\u9690\u85CF\uFF0C\u4E0D\u5E26\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 3.06 \u79D2\u3002",
+          recommendation: "\u5377\u8F74\u5C55\u5F00\u6EDA\u52A8\u672C\u8EAB\u5C31\u662F\u8D26\u518C\u5411\u4E0B\u5C55\u5F00\uFF0C\u5408\u8BA1\u6EDA\u52A8\u662F\u6570\u5B57\u589E\u957F\uFF1B\u672C\u6761\u4F5C\u4E3A\u5377\u8F74\u5C55\u5F00\u6EDA\u52A8\u7684\u793A\u4F8B\uFF0C\u589E\u91CF\u5728\u300C\u5C55\u5F00\u2192\u8BA1\u4EF7\u2192\u76D6\u7AE0\u300D\u7684\u5B8C\u6574\u8282\u62CD\u7F16\u6392\u3002\u8BB2\u62A5\u4EF7\u63ED\u6653\u7528\u5B83\uFF0C\u5355\u7EAF\u5C55\u5F00\u7528\u5377\u8F74\u5C55\u5F00\u6EDA\u52A8\u672C\u4F53\uFF0C\u5355\u7EAF\u6570\u5B57\u589E\u957F\u7528\u5BF9\u5E94\u6761\u76EE\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309 40,350,980,880 \u7B49\u6BD4\u53D6\u666F\uFF1B\u767D\u7968\u7EA2\u4EF7\u3001\u9EC4\u8272\u8367\u5149\u76D6\u7AE0\u3001\u58A8\u8272\u6A2A\u6746\uFF0C\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+            objects: "\u6A2A\u6746\u3001\u8D26\u5355\u5C0F\u7968\u3001\u6EDA\u52A8\u7684\u5927\u5B57\u5408\u8BA1",
+            retain: "\u5FAE\u98A4\u53EA\u5728\u5C55\u5F00\u8FDB\u884C\u4E2D\u51FA\u73B0\uFF08p\u2208(0,1) \u65F6 0.6px\uFF09\uFF0C\u662F\u7EB8\u5F20\u8D28\u611F\u7684\u4E00\u90E8\u5206\u3002",
+            phases: [
+              "\u8D26\u5355\u5C0F\u7968\u4ECE\u6A2A\u6746\u4E0B\u65B9\u9732\u5934\u3002",
+              "\u6574\u5F20\u5411\u4E0B\u62BD\u51FA\u5C55\u5F00\uFF0C\u5C55\u5F00\u5E26\u9AD8\u9891\u5FAE\u98A4\u3002",
+              "\u5408\u8BA1\u91D1\u989D\u6EDA\u52A8\u5230 \xA50.44\uFF0C\u76D6\u4E0A\u9EC4\u8272\u8367\u5149\u5F3A\u8C03\u3002"
+            ],
+            avoid: "\u4E0D\u5728\u5C55\u5F00\u7ED3\u675F\u540E\u4FDD\u7559\u5FAE\u98A4\uFF1B\u300C\u2248 \u4E94\u6BDB\u94B1\u300D\u7ED3\u8BBA\u5728\u539F\u5DE5\u7A0B\u5DF2\u9690\u85CF\uFF0C\u4E0D\u5E26\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u6309\u955C\u5934\u6620\u5C04\u6362\u6210\u9875\u5185\u52A8\u753B\u79D2\uFF08\u6210\u7247 4.57\u20137.63 \u79D2\uFF0C\u5230\u6BB5\u5C3E\u4FDD\u6301\uFF09\u3002",
+              "\u5FAE\u98A4\u53EA\u5728\u5C55\u5F00\u8FDB\u884C\u4E2D\u51FA\u73B0\uFF08p\u2208(0,1) \u65F6 0.6px\uFF09\uFF0C\u662F\u7EB8\u5F20\u8D28\u611F\u7684\u4E00\u90E8\u5206\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-ai-costly.js",
+            factory: "ai-costly-receipt",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/ai-costly/README.md",
+              "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+              "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4E3A\u4EC0\u4E48\u4F60\u7684 AI \u53C8\u8D35\u53C8\u96BE\u7528\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u539F DOM \u7ED3\u6784\u3001v16 \u8BBE\u8BA1\u53D8\u91CF\u3001\u52A8\u753B\u5F15\u64CE\uFF08\u5165\u573A\u9879\u3001\u5C45\u4E2D\u504F\u79FB\u3001\u9010\u5E27\u6C42\u503C\uFF09\u3001\u65C1\u767D\u951A\u70B9\u4E0E\u7F13\u52A8\uFF1B\u65F6\u95F4\u6539\u4E3A\u6309\u955C\u5934\u6620\u5C04\u4ECE\u5F53\u524D\u64AD\u653E\u79D2\u76F4\u63A5\u6C42\u503C\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+              export_name: "WiseAiCostlyMotion",
+              package_name: "wise-ai-costly-motion",
+              files: [
+                "catalog/remotion/intake-20261203/ai-costly/specs.js",
+                "catalog/remotion/intake-20261203/ai-costly/engine.js",
+                "catalog/remotion/intake-20261203/ai-costly/shots.js",
+                "catalog/remotion/intake-20261203/ai-costly/painter.js",
+                "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/index.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/lines.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/a3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b2.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c5.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e6.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e8.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e9.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/f2.js",
+                "catalog/assets/intake-20261203/ai-costly/README.md",
+                "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+                "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 40,
+              height: 350,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/ai-costly/verify-source.mjs"
+              }
+            }
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u8D26\u5355\u884C\u9879\u4E0E\u5355\u4EF7\u4E3A\u539F\u5DE5\u7A0B\u56FA\u5B9A\u793A\u4F8B\u6570\u636E\uFF0C\u53EF\u5728\u573A\u666F\u6A21\u5757\u5185\u7F16\u8F91\u3002"
+        }
       ]
     },
     {
@@ -49132,6 +52066,139 @@ var registry_default = {
       },
       previous_names: [
         "\u6F02\u79FB\u8FD1\u70B9\u8FDE\u7EBF"
+      ],
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u56DB\u5341\u4E2A\u70B9\u6309\u56FA\u5B9A\u566A\u58F0\u8F68\u8FF9\u6F02\u79FB\uFF0C\u8DDD\u79BB\u5C0F\u4E8E\u516B\u5341\u65F6\u51FA\u73B0\u8FDE\u7EBF\uFF0C\u8DDD\u79BB\u8D8A\u8FD1\u7EBF\u8D8A\u6E05\u6670\u3002",
+          duration_ms: 3e3,
+          preview_ms: 2200,
+          source: {
+            path: "catalog/effects/claude-tile-illustrations.js",
+            factory: "claude-plexus-illustration",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/",
+            original_path: "/Users/wisewong/Documents/Developer/wise-video/claude/video/main.js",
+            original_symbol: "TILES[14]"
+          }
+        },
+        {
+          id: "boids-squeeze",
+          label: "\u70B9\u7FA4\u6324\u7D27\u8FF8\u6563\u518D\u8FDE\u7EBF",
+          duration_ms: 6570,
+          preview_ms: 3370,
+          summary: "\u4E00\u7FA4\u70B9\u56F4\u7ED5\u6A59\u8272\u4E3B\u4F53\u5148\u5411\u5FC3\u6324\u7D27\u6210\u4E00\u56E2\uFF0C\u968F\u5373\u6CBF\u5404\u81EA\u5F2F\u66F2\u8F68\u8FF9\u5411\u5916\u8FF8\u6563\u5E76\u62D6\u51FA\u8FD0\u52A8\u6761\u7EB9\uFF0C\u843D\u5B9A\u540E\u6309\u5B9E\u9645\u8DDD\u79BB\u6311\u51FA\u6700\u8FD1\u7684\u4E03\u53EA\uFF0C\u8FDE\u7EBF\u4E00\u6761\u6761\u63A5\u56DE\u4E3B\u4F53\u5E76\u6302\u4E0A\u5E8F\u53F7\u3002",
+          purpose: "\u538B\u7F29\u3001\u8FF8\u6563\u3001\u6309\u8DDD\u79BB\u91CD\u5EFA\u8FDE\u63A5\u4E00\u6BB5\u8BB2\u5B8C\u300C\u4E24\u79CD\u8DDD\u79BB\u5EA6\u91CF\u300D\u7684\u5BF9\u6BD4\u94FA\u57AB\uFF0C\u9002\u5408\u300C\u4ECE\u62E5\u6324\u5230\u7B5B\u9009\u5173\u7CFB\u300D\u7684\u53D9\u8FF0\u3002",
+          objects: "\u6A59\u8272\u4E3B\u4F53\u3001\u70B9\u7FA4\u3001\u8FF8\u6563\u6761\u7EB9\u3001\u4E03\u6761\u8FDE\u7EBF\u4E0E\u5E8F\u53F7",
+          phases: [
+            "\u865A\u7EBF\u534A\u5F84\u5708\u7ACB\u7A33\uFF0C\u70B9\u7FA4\u5411\u5FC3\u6324\u7D27\u3002",
+            "\u70B9\u7FA4\u6CBF\u5404\u81EA\u5F2F\u66F2\u8F68\u8FF9\u8FF8\u6563\u5E76\u62D6\u51FA\u6761\u7EB9\u3002",
+            "\u6309\u5B9E\u65F6\u8DDD\u79BB\u6311\u6700\u8FD1\u4E03\u53EA\u9010\u6761\u8FDE\u7EBF\u5E76\u6302\u5E8F\u53F7\uFF0C\u7FA4\u4F53\u8FDB\u5165\u547C\u5438\u3002"
+          ],
+          retain: "\u4FDD\u7559\u6324\u7D27\u7684\u7269\u7406\u538B\u7F29\u3001\u8FF8\u6563\u6761\u7EB9\u3001\u9010\u6761\u63A5\u7EBF\u7684\u5148\u540E\u8282\u594F\u3001\u5E8F\u53F7\u6807\u7B7E\u4E0E\u56FA\u5B9A\u79CD\u5B50\u5E03\u70B9\uFF08mulberry32(5)\uFF09\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u79CD\u5B50\u56FA\u5B9A\uFF08\u56FA\u5B9A\u79CD\u5B50 5\uFF09\uFF0C\u6362\u79CD\u5B50\u753B\u9762\u4E0D\u540C\uFF0C\u6536\u5F55\u6309\u56FA\u5B9A\u79CD\u5B50\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 6.57 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u8BB2\u300C\u4ECE\u62E5\u6324\u5230\u7B5B\u9009\u5173\u7CFB\u300D\uFF1A\u6324\u7D27\u7684\u7269\u7406\u538B\u7F29\u3001\u8FF8\u6563\u7684\u8FD0\u52A8\u6761\u7EB9\u3001\u6309\u5B9E\u65F6\u8DDD\u79BB\u6311\u6700\u8FD1\u4E03\u53EA\u63A5\u56DE\u4E3B\u4F53\u3002\u7C92\u5B50\u805A\u6563\u6210\u5B57\u5DF2\u8986\u76D6\u7206\u6563\u805A\u62E2\u3001\u8DDD\u79BB\u8FDE\u7EBF\u4E5F\u5DF2\u6709\uFF0C\u672C\u6761\u7684\u589E\u91CF\u5728\u6324\u7D27\u540E\u6309\u5B9E\u9645\u8DDD\u79BB\u91CD\u5EFA\u8FDE\u63A5\u5E76\u6302\u5E8F\u53F7\uFF1B\u65E0\u76EE\u6807\u5B57\u5F62\u7684\u70B9\u7FA4\u7528\u672C\u6761\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u68460\u300140\u30011080\u30011120\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u5E95\u3001\u94F6\u7070\u70B9\u7FA4\u4E0E\u6A59\u8272\u4E3B\u4F53\u3002",
+            objects: "\u6A59\u8272\u4E3B\u4F53\u3001\u70B9\u7FA4\u3001\u8FF8\u6563\u6761\u7EB9\u3001\u4E03\u6761\u8FDE\u7EBF\u4E0E\u5E8F\u53F7",
+            phases: [
+              "\u865A\u7EBF\u534A\u5F84\u5708\u7ACB\u7A33\uFF0C\u70B9\u7FA4\u5411\u5FC3\u6324\u7D27\u3002",
+              "\u70B9\u7FA4\u6CBF\u5404\u81EA\u5F2F\u66F2\u8F68\u8FF9\u8FF8\u6563\u5E76\u62D6\u51FA\u6761\u7EB9\u3002",
+              "\u6309\u5B9E\u65F6\u8DDD\u79BB\u6311\u6700\u8FD1\u4E03\u53EA\u9010\u6761\u8FDE\u7EBF\u5E76\u6302\u5E8F\u53F7\uFF0C\u7FA4\u4F53\u8FDB\u5165\u547C\u5438\u3002"
+            ],
+            retain: "\u4FDD\u7559\u6324\u7D27\u7684\u7269\u7406\u538B\u7F29\u3001\u8FF8\u6563\u6761\u7EB9\u3001\u9010\u6761\u63A5\u7EBF\u7684\u5148\u540E\u8282\u594F\u3001\u5E8F\u53F7\u6807\u7B7E\u4E0E\u56FA\u5B9A\u79CD\u5B50\u5E03\u70B9\uFF08mulberry32(5)\uFF09\u3002",
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u79CD\u5B50\u56FA\u5B9A\uFF08\u56FA\u5B9A\u79CD\u5B50 5\uFF09\uFF0C\u6362\u79CD\u5B50\u753B\u9762\u4E0D\u540C\uFF0C\u6536\u5F55\u6309\u56FA\u5B9A\u79CD\u5B50\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 144.78 \u79D2\uFF08\u6E90 150.60 \u79D2\uFF09\uFF0C\u5230 6.57 \u79D2\uFF08\u6E90\u7EA6 157.1 \u79D2\uFF09\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u6324\u7D27\u3001\u8FF8\u6563\u6761\u7EB9\u3001\u9010\u6761\u8FDE\u7EBF\u4E0E\u5E8F\u53F7\uFF1B\u8FF8\u6563\u65B9\u5411\u7531\u56FA\u5B9A\u79CD\u5B50\u51B3\u5B9A\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "boids-squeeze",
+            dependencies: [],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u538B\u7F29/\u8FF8\u6563/\u547C\u5438\u4E09\u6BB5\u89E3\u6790\u4F4D\u7F6E\u3001\u56FA\u5B9A\u79CD\u5B50\u5E03\u70B9\uFF08mulberry32(5)\uFF09\u4E0E\u6700\u8FD1\u4E03\u53EA\u9010\u6761\u8FDE\u7EBF\uFF1B\u65E0\u8F68\u8FF9\u4F9D\u8D56\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1080,
+              height: 1120,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            }
+          },
+          assumptions: "\u5E03\u70B9\u7531\u56FA\u5B9A\u79CD\u5B50 mulberry32(5) \u51B3\u5B9A\uFF0C\u6362\u79CD\u5B50\u753B\u9762\u4E0D\u540C\uFF0C\u6536\u5F55\u6309\u56FA\u5B9A\u79CD\u5B50\uFF1B\u538B\u7D27\u3001\u8FF8\u6563\u4E0E\u8FDE\u7EBF\u5168\u4E3A\u89E3\u6790\u5F0F\uFF0C\u65E0\u8F68\u8FF9\u4F9D\u8D56\u3002"
+        }
       ]
     },
     {
@@ -49517,7 +52584,7 @@ var registry_default = {
           "catalog/assets/particle-scenes/THREE-LICENSE.txt",
           "catalog/assets/particle-scenes/notes/assets/score-clean.svg",
           "catalog/assets/particle-scenes/notes/assets/score-data.json",
-          "catalog/assets/particle-scenes/notes/assets/\u6765\u6E90.md",
+          "catalog/assets/particle-scenes/notes/assets/sources.md",
           "catalog/assets/particle-scenes/notes/src/butterfly.js",
           "catalog/assets/particle-scenes/notes/src/isolated-scene.js",
           "catalog/assets/particle-scenes/notes/src/motion.js",
@@ -51043,6 +54110,253 @@ var registry_default = {
       recommendation: "\u9002\u5408\u4ECE\u5F53\u524D\u7FA4\u50CF\u7684\u771F\u5B9E\u58A8\u8FF9\u6563\u51FA\u7C92\u5B50\uFF0C\u518D\u805A\u6210\u5B57\u6807\u5E76\u505C\u7559\uFF1B\u4E0D\u80FD\u7528\u65E0\u5173\u968F\u673A\u70B9\u66FF\u4EE3\u539F\u753B\u9762\u627F\u63A5\u3002",
       previous_names: [
         "\u7FA4\u50CF\u6563\u70B9\u805A\u5B57"
+      ],
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u5B8C\u6574\u7FA4\u50CF\u77ED\u95EA\uFF0C\u4ECE\u771F\u5B9E\u58A8\u8FF9\u4F4D\u7F6E\u6563\u51FA7000\u4E2A\u7C92\u5B50\uFF0C\u9519\u5CF0\u805A\u6210 WISE MOTION \u540E\u505C\u7559\u3002",
+          duration_ms: 3546,
+          preview_ms: 2900,
+          source: {
+            path: "catalog/effects/civilization-growth.js",
+            factory: "image-particles-wordmark",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference_url: "https://animejs.com/documentation/",
+            dependencies: [
+              "catalog/effects/civilization-images.js"
+            ],
+            assets: [
+              "catalog/assets/civilization-growth/CIVILIZATION-PROMPT.txt",
+              "catalog/assets/civilization-growth/GPL-Calligraphy.txt",
+              "catalog/assets/civilization-growth/GROWTH-PROMPT.txt",
+              "catalog/assets/civilization-growth/OFL-Cursive.txt",
+              "catalog/assets/civilization-growth/OFL-Oswald.txt",
+              "catalog/assets/civilization-growth/OFL-Serif.txt",
+              "catalog/assets/civilization-growth/SOURCE.json",
+              "catalog/assets/civilization-growth/assets.mjs",
+              "catalog/assets/civilization-growth/botanical-texture.mjs",
+              "catalog/assets/civilization-growth/brand-final.mjs",
+              "catalog/assets/civilization-growth/calligraphy-data.mjs",
+              "catalog/assets/civilization-growth/calligraphy.mjs",
+              "catalog/assets/civilization-growth/catalog-entry.mjs",
+              "catalog/assets/civilization-growth/civilization/exploration.mjs",
+              "catalog/assets/civilization-growth/civilization/fire.mjs",
+              "catalog/assets/civilization-growth/civilization/handoff.mjs",
+              "catalog/assets/civilization-growth/civilization/ink-parts.mjs",
+              "catalog/assets/civilization-growth/civilization/loom.mjs",
+              "catalog/assets/civilization-growth/civilization/observatory.mjs",
+              "catalog/assets/civilization-growth/civilization/pendulum.mjs",
+              "catalog/assets/civilization-growth/civilization/piston.mjs",
+              "catalog/assets/civilization-growth/civilization/reveal.mjs",
+              "catalog/assets/civilization-growth/civilization/wheels.mjs",
+              "catalog/assets/civilization-growth/civilization-atlas.mjs",
+              "catalog/assets/civilization-growth/cursive-data.mjs",
+              "catalog/assets/civilization-growth/engine.mjs",
+              "catalog/assets/civilization-growth/fire-01.mjs",
+              "catalog/assets/civilization-growth/fire-05.mjs",
+              "catalog/assets/civilization-growth/fire-material-bridge.mjs",
+              "catalog/assets/civilization-growth/fire-material-field.mjs",
+              "catalog/assets/civilization-growth/fire-particle-relay.mjs",
+              "catalog/assets/civilization-growth/fire-wire-relay.mjs",
+              "catalog/assets/civilization-growth/font-data.mjs",
+              "catalog/assets/civilization-growth/four-flowers.mjs",
+              "catalog/assets/civilization-growth/four-sprouts.mjs",
+              "catalog/assets/civilization-growth/growth-regions.mjs",
+              "catalog/assets/civilization-growth/math.mjs",
+              "catalog/assets/civilization-growth/paper.mjs",
+              "catalog/assets/civilization-growth/particle-word-library.mjs",
+              "catalog/assets/civilization-growth/plant-flashes.mjs",
+              "catalog/assets/civilization-growth/render.mjs"
+            ],
+            extraction: "\u4ECE\u5DF2\u786E\u8BA4\u7684\u8349\u6977\u706B\u3001\u6A2A\u6392\u751F\u957F\u3001\u6587\u660E\u7FA4\u50CF\u53CA\u7C92\u5B50\u805A\u5B57\u9010\u5E27\u5DE5\u7A0B\u6536\u5F55\u3002\u4FDD\u7559\u5B9E\u9645\u7ED8\u5236\u4E0E18.6\u79D2\u6392\u7A0B\uFF1B\u72EC\u7ACB\u5206\u6BB5\u76F4\u63A5\u5171\u7528\u5B9E\u9645\u753B\u9762\u51FD\u6570\u3002\u672B\u5C3E\u590D\u7528\u7C92\u5B50\u805A\u6563\u6210\u5B57\u76847000\u7C92\u5B50\u76EE\u6807\u548C\u8FD0\u52A8\u516C\u5F0F\uFF0C\u589E\u52A0\u4ECE\u7FA4\u50CF\u771F\u5B9E\u58A8\u8FF9\u51FA\u53D1\u5E76\u505C\u7559\u5B57\u6807\u7684\u627F\u63A5\u3002\u4EE3\u7801Apache-2.0\uFF1B\u8349\u4E66\u4E0E\u886C\u7EBF\u5B57\u5F62\u53CAOswald\u6309SIL OFL\uFF0C\u989C\u4F53\u5B57\u5F62\u6309GPL-2.0-or-later\uFF0C\u5177\u4F53\u6765\u6E90\u89C1SOURCE.json\uFF1B\u751F\u6210\u63D2\u753B\u4FDD\u7559\u5185\u7F6E\u56FE\u7247\u5DE5\u5177\u6765\u6E90\u8BB0\u5F55\u3002\u539FKimi\u6761\u76EE\u53CA\u7D20\u6750\u72EC\u7ACB\u4FDD\u7559\u3002",
+            remotion: {
+              component: "catalog/remotion/civilization-growth.jsx",
+              export_name: "CivilizationGrowth",
+              package_name: "civilization-growth-motion",
+              files: [
+                "catalog/effects/civilization-images.js",
+                "catalog/assets/civilization-growth/CIVILIZATION-PROMPT.txt",
+                "catalog/assets/civilization-growth/GPL-Calligraphy.txt",
+                "catalog/assets/civilization-growth/GROWTH-PROMPT.txt",
+                "catalog/assets/civilization-growth/OFL-Cursive.txt",
+                "catalog/assets/civilization-growth/OFL-Oswald.txt",
+                "catalog/assets/civilization-growth/OFL-Serif.txt",
+                "catalog/assets/civilization-growth/SOURCE.json",
+                "catalog/assets/civilization-growth/assets.mjs",
+                "catalog/assets/civilization-growth/botanical-texture.mjs",
+                "catalog/assets/civilization-growth/brand-final.mjs",
+                "catalog/assets/civilization-growth/calligraphy-data.mjs",
+                "catalog/assets/civilization-growth/calligraphy.mjs",
+                "catalog/assets/civilization-growth/civilization/exploration.mjs",
+                "catalog/assets/civilization-growth/civilization/fire.mjs",
+                "catalog/assets/civilization-growth/civilization/handoff.mjs",
+                "catalog/assets/civilization-growth/civilization/ink-parts.mjs",
+                "catalog/assets/civilization-growth/civilization/loom.mjs",
+                "catalog/assets/civilization-growth/civilization/observatory.mjs",
+                "catalog/assets/civilization-growth/civilization/pendulum.mjs",
+                "catalog/assets/civilization-growth/civilization/piston.mjs",
+                "catalog/assets/civilization-growth/civilization/reveal.mjs",
+                "catalog/assets/civilization-growth/civilization/wheels.mjs",
+                "catalog/assets/civilization-growth/civilization-atlas.mjs",
+                "catalog/assets/civilization-growth/cursive-data.mjs",
+                "catalog/assets/civilization-growth/engine.mjs",
+                "catalog/assets/civilization-growth/fire-01.mjs",
+                "catalog/assets/civilization-growth/fire-05.mjs",
+                "catalog/assets/civilization-growth/fire-material-bridge.mjs",
+                "catalog/assets/civilization-growth/fire-material-field.mjs",
+                "catalog/assets/civilization-growth/fire-particle-relay.mjs",
+                "catalog/assets/civilization-growth/fire-wire-relay.mjs",
+                "catalog/assets/civilization-growth/font-data.mjs",
+                "catalog/assets/civilization-growth/four-flowers.mjs",
+                "catalog/assets/civilization-growth/four-sprouts.mjs",
+                "catalog/assets/civilization-growth/growth-regions.mjs",
+                "catalog/assets/civilization-growth/math.mjs",
+                "catalog/assets/civilization-growth/paper.mjs",
+                "catalog/assets/civilization-growth/particle-word-library.mjs",
+                "catalog/assets/civilization-growth/plant-flashes.mjs",
+                "catalog/assets/civilization-growth/render.mjs",
+                "catalog/remotion/civilization-growth.jsx",
+                "LICENSE"
+              ],
+              packages: {
+                "@remotion/cli": "4.0.532",
+                remotion: "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1920,
+              height: 1080,
+              fps: 60,
+              reuse_notes: "640\xD7360\u903B\u8F91\u753B\u677F\u4EE51920\xD71080\u753B\u5E03\u7ED8\u5236\uFF0C\u4FDD\u630116:9\u7B49\u6BD4\u5BB9\u7EB3\u3002\u56FE\u7247\u4E0E\u7EB8\u7EB9\u3001\u5B57\u4F53\u3001\u5B57\u5F62\u8F6E\u5ED3\u5168\u90E8\u5185\u5D4C\uFF0C\u4E0D\u8BFB\u53D6\u539F\u9879\u76EE\u6216\u8054\u7F51\u7D20\u6750\u3002\u7B49\u5F85\u5B57\u4F53\u53CA\u56FE\u7247\u89E3\u7801\u540E\u6309\u5F53\u524D\u5E27\u7ED8\u5236\u3002\n\n\u81EA\u6709\u7A0B\u5E8FApache-2.0\uFF0C\u89C1LICENSE\u3002\u8349\u4E66\u4E0E\u886C\u7EBF\u53CAOswald\u5B57\u5F62\u9075\u5FAASIL OFL\uFF1B\u989C\u4F53\u5B57\u5F62\u9075\u5FAAGPL-2.0-or-later\u3002\u7D20\u6750\u548C\u5404\u8BB8\u53EF\u89C1catalog/assets/civilization-growth/SOURCE.json\u53CA\u540C\u76EE\u5F55\u8BB8\u53EF\u6587\u672C\uFF1B\u8F6F\u4EF6\u5305\u6309\u5404\u81EA\u8BB8\u53EF\u4F7F\u7528\u3002"
+            }
+          }
+        },
+        {
+          id: "boids-portrait",
+          label: "\u8096\u50CF\u88C2\u89E3\u6210\u7FA4\u9E1F\u98DE\u79BB",
+          duration_ms: 2700,
+          preview_ms: 2e3,
+          summary: "\u4EBA\u7269\u8096\u50CF\u6CBF\u5E3D\u6A90\u3001\u773C\u775B\u3001\u80A9\u7EBF\u4E09\u6761\u6CE2\u524D\u88C2\u89E3\uFF1A\u88C2\u5904\u50CF\u7D20\u539F\u5730\u5316\u4E3A\u5E26\u539F\u8272\u7D20\u7684\u5C0F\u9E1F\uFF0C\u6247\u4E00\u4E0B\u7FC5\u8180\u671D\u53F3\u4E0A\u89D2\u5217\u961F\u98DE\u79BB\uFF0C\u672A\u8D70\u7684\u76AE\u80A4\u4ECD\u662F\u539F\u56FE\uFF0C\u6700\u540E\u4E00\u6279\u9E1F\u8FFD\u7740\u524D\u961F\u8FFD\u51FA\u753B\u9762\u3002",
+          purpose: "\u300C\u56FE\u50CF\u7C92\u5B50\u5316\u4E3A\u7FA4\u4F53\u300D\u7684\u544A\u522B\u5F0F\u6536\u5C3E\uFF0C\u9002\u5408\u300C\u4E2A\u4F53\u6C47\u5165\u7FA4\u4F53\u300D\u300C\u8C22\u5E55\u300D\u6BB5\u843D\u3002",
+          objects: "\u8096\u50CF\u539F\u56FE\u3001\u4E09\u6761\u91CA\u653E\u6CE2\u524D\u3001\u50CF\u7D20\u53D6\u8272\u5C0F\u9E1F",
+          phases: [
+            "\u8096\u50CF\u5B8C\u6574\u663E\u73B0\uFF0C\u5E3D\u6A90\u6CE2\u524D\u5148\u88C2\u3002",
+            "\u773C\u775B\u4E0E\u80A9\u7EBF\u6CE2\u524D\u4F9D\u6B21\u88C2\u5F00\uFF0C\u50CF\u7D20\u5316\u9E1F\u5217\u961F\u98DE\u79BB\u3002",
+            "\u6700\u540E\u4E00\u6279\u9E1F\u8FFD\u51FA\u753B\u9762\uFF0C\u5269\u4F59\u50CF\u7D20\u4FDD\u6301\u539F\u56FE\u3002"
+          ],
+          retain: "\u4FDD\u7559\u4E09\u6761\u6CE2\u524D\u7684\u5148\u540E\uFF08\u5E3D\u6A90\u3001\u773C\u775B\u3001\u80A9\u7EBF\uFF09\u3001\u50CF\u7D20\u53D6\u6837\u8272\u3001\u8D34\u56FE\u5230\u77E2\u91CF\u9E1F\u7684\u6750\u8D28\u6E10\u53D8\u3002",
+          avoid: "\u4E0D\u5E26\u4E09\u8FDE\u56FE\u6807\uFF08\u5E93\u5185\u5DF2\u6709\u540C\u7C7B\uFF09\u4E0E\u544A\u522B\u5B57\u5E55\uFF1B\u5934\u50CF\u662F\u793A\u4F8B\u7D20\u6750\uFF0C\u4F7F\u7528\u65F6\u66FF\u6362\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 2.7 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u300C\u4E2A\u4F53\u6C47\u5165\u7FA4\u4F53\u300D\u300C\u8C22\u5E55\u300D\u6BB5\u843D\uFF1A\u91CA\u653E\u6CE2\u524D\u6CBF\u8F6E\u5ED3\u8D70\u3001\u8D34\u56FE\u6E10\u53D8\u8F6C\u77E2\u91CF\u9E1F\u3001\u989C\u8272\u53D6\u81EA\u539F\u50CF\u7D20\u3002\u56FE\u7247\u7C92\u5B50\u6210\u5B57\u6807\u4E0E\u50CF\u7D20\u6EB6\u89E3\u5DF2\u6709\uFF0C\u672C\u6761\u72EC\u6709\u8F6E\u5ED3\u6CE2\u524D\u91CA\u653E\u4E0E\u50CF\u7D20\u5230\u9E1F\u7684\u6750\u8D28\u6E10\u53D8\uFF1B\u544A\u522B\u5927\u7C7B\u5DF2\u6709\u6761\u76EE\uFF0C\u5217\u5907\u9009\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u6846280\u300160\u3001800\u3001880\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u5E95\u3001\u5F69\u8272\u50CF\u7D20\u9E1F\u5217\u961F\u98DE\u79BB\u3002",
+            objects: "\u8096\u50CF\u539F\u56FE\u3001\u4E09\u6761\u91CA\u653E\u6CE2\u524D\u3001\u50CF\u7D20\u53D6\u8272\u5C0F\u9E1F",
+            phases: [
+              "\u8096\u50CF\u5B8C\u6574\u663E\u73B0\uFF0C\u5E3D\u6A90\u6CE2\u524D\u5148\u88C2\u3002",
+              "\u773C\u775B\u4E0E\u80A9\u7EBF\u6CE2\u524D\u4F9D\u6B21\u88C2\u5F00\uFF0C\u50CF\u7D20\u5316\u9E1F\u5217\u961F\u98DE\u79BB\u3002",
+              "\u6700\u540E\u4E00\u6279\u9E1F\u8FFD\u51FA\u753B\u9762\uFF0C\u5269\u4F59\u50CF\u7D20\u4FDD\u6301\u539F\u56FE\u3002"
+            ],
+            retain: "\u4FDD\u7559\u4E09\u6761\u6CE2\u524D\u7684\u5148\u540E\uFF08\u5E3D\u6A90\u3001\u773C\u775B\u3001\u80A9\u7EBF\uFF09\u3001\u50CF\u7D20\u53D6\u6837\u8272\u3001\u8D34\u56FE\u5230\u77E2\u91CF\u9E1F\u7684\u6750\u8D28\u6E10\u53D8\u3002",
+            avoid: "\u4E0D\u5E26\u4E09\u8FDE\u56FE\u6807\uFF08\u5E93\u5185\u5DF2\u6709\u540C\u7C7B\uFF09\u4E0E\u544A\u522B\u5B57\u5E55\uFF1B\u5934\u50CF\u662F\u793A\u4F8B\u7D20\u6750\uFF0C\u4F7F\u7528\u65F6\u66FF\u6362\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 216.48 \u79D2\uFF08\u6E90 223.3 \u79D2\uFF09\uFF0C\u5230 2.7 \u79D2\uFF08\u6E90 226.0 \u79D2\uFF09\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u4E09\u6761\u6CE2\u524D\u7684\u5148\u540E\u3001\u50CF\u7D20\u53D6\u6837\u8272\u4E0E\u8D34\u56FE\u5230\u77E2\u91CF\u9E1F\u7684\u6E10\u53D8\uFF1B\u5934\u50CF\u662F\u793A\u4F8B\u7D20\u6750\uFF0C\u4F7F\u7528\u65F6\u66FF\u6362\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "boids-portrait",
+            dependencies: [
+              "catalog/effects/intake-20261203-boids-images.js"
+            ],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+              "catalog/assets/intake-20261203/boids/wise-outro.webp"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u5185\u5D4C\u91C7\u6837\u8868\u4E0E\u56FE\u96C6\u6784\u5EFA\u3001\u4E09\u6761\u91CA\u653E\u6CE2\u524D\uFF08\u5E3D\u6A90/\u773C\u775B/\u80A9\u7EBF\uFF09\u3001\u50CF\u7D20\u53D6\u8272\u4E0E\u6750\u8D28\u6E10\u53D8\uFF1B\u542F\u52A8\u65F6\u4E00\u6B21\u5EFA atlas \u4E0E\u91CA\u653E\u906E\u7F69\uFF0C\u8FD0\u884C\u65F6\u53EA\u67E5\u8868\uFF0C\u65E0\u968F\u673A\uFF08\u79CD\u5B50\u4E3A\u89E3\u6790\u5F0F\uFF09\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 800,
+              height: 880,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/intake-20261203/boids/wise-outro.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/wise-outro.webp",
+                  bytes: 74468,
+                  sha256: "d5d7afe3eb90c1536c35bdd6865d8957cfe70847e9725d6a01bf942484d1fdd3"
+                },
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            }
+          },
+          assumptions: "\u8D77\u70B9\u4E0E\u989C\u8272\u53D6\u81EA\u7528\u6237\u539F\u753B\uFF08\u7EA6 2100 \u53EA\uFF09\uFF0C\u5934\u50CF\u662F\u793A\u4F8B\u7D20\u6750\uFF0C\u4F7F\u7528\u65F6\u66FF\u6362\uFF1B\u91CA\u653E\u6CE2\u524D\u4E3A\u89E3\u6790\u5F0F\uFF0C\u65E0\u968F\u673A\u3002"
+        }
       ]
     },
     {
@@ -54281,7 +57595,7 @@ var registry_default = {
           "catalog/assets/composition-audio/factory/sound.js",
           "catalog/assets/composition-audio/factory/steam.wav",
           "catalog/assets/composition-audio/factory/timeline.js",
-          "catalog/assets/composition-audio/factory/\u7D20\u6750\u6765\u6E90.md"
+          "catalog/assets/composition-audio/factory/asset-source.md"
         ]
       },
       actions: [
@@ -60772,7 +64086,7 @@ var registry_default = {
           "catalog/effects/scene-letter-images.js"
         ],
         assets: [
-          "catalog/assets/scene-sources/letter/\u7D20\u6750\u6765\u6E90.md",
+          "catalog/assets/scene-sources/letter/asset-source.md",
           "catalog/assets/scene-sources/letter/galaxy-sky.webp",
           "catalog/assets/scene-sources/letter/fonts/OFL-MaShanZheng.txt",
           "catalog/fonts/LXGWWenKai-Regular.woff2",
@@ -60866,7 +64180,7 @@ var registry_default = {
           "catalog/effects/scene-letter-images.js"
         ],
         assets: [
-          "catalog/assets/scene-sources/letter/\u7D20\u6750\u6765\u6E90.md",
+          "catalog/assets/scene-sources/letter/asset-source.md",
           "catalog/assets/scene-sources/letter/galaxy-sky.webp",
           "catalog/assets/scene-sources/letter/fonts/OFL-MaShanZheng.txt",
           "catalog/fonts/LXGWWenKai-Regular.woff2",
@@ -61171,7 +64485,7 @@ var registry_default = {
           "catalog/effects/scene-letter-images.js"
         ],
         assets: [
-          "catalog/assets/scene-sources/letter/\u7D20\u6750\u6765\u6E90.md",
+          "catalog/assets/scene-sources/letter/asset-source.md",
           "catalog/assets/scene-sources/letter/galaxy-sky.webp",
           "catalog/assets/scene-sources/letter/fonts/OFL-MaShanZheng.txt",
           "catalog/fonts/LXGWWenKai-Regular.woff2",
@@ -61261,7 +64575,7 @@ var registry_default = {
           "catalog/effects/scene-letter-images.js"
         ],
         assets: [
-          "catalog/assets/scene-sources/letter/\u7D20\u6750\u6765\u6E90.md",
+          "catalog/assets/scene-sources/letter/asset-source.md",
           "catalog/assets/scene-sources/letter/galaxy-sky.webp",
           "catalog/assets/scene-sources/letter/fonts/OFL-MaShanZheng.txt",
           "catalog/fonts/LXGWWenKai-Regular.woff2",
@@ -61478,7 +64792,7 @@ var registry_default = {
           "catalog/effects/scene-letter-images.js"
         ],
         assets: [
-          "catalog/assets/scene-sources/letter/\u7D20\u6750\u6765\u6E90.md",
+          "catalog/assets/scene-sources/letter/asset-source.md",
           "catalog/assets/scene-sources/letter/galaxy-sky.webp",
           "catalog/assets/scene-sources/letter/fonts/OFL-MaShanZheng.txt",
           "catalog/fonts/LXGWWenKai-Regular.woff2",
@@ -61695,12 +65009,12 @@ var registry_default = {
           "catalog/effects/scene-selfie-images.js"
         ],
         assets: [
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u8F6C\u8EAB\u4E0E\u4F4E\u5934.webp",
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u671D\u5DE6\u4E0A.webp",
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u671D\u53F3\u4E0B.webp",
-          "catalog/assets/scene-sources/selfie/\u624B\u673A\u4E0E\u4EBA\u7269.webp",
-          "catalog/assets/scene-sources/selfie/\u6211\u7684\u81EA\u62CD.webp",
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u539F\u8BBE\u5B9A\u8865\u5145\u89C6\u89D2.webp"
+          "catalog/assets/scene-sources/selfie/xiaokui-turn-and-lower-head.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-facing-tl.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-facing-br.webp",
+          "catalog/assets/scene-sources/selfie/phone-and-character.webp",
+          "catalog/assets/scene-sources/selfie/my-selfie.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-setting-extra-view.webp"
         ]
       },
       actions: [],
@@ -61789,12 +65103,12 @@ var registry_default = {
           "catalog/effects/scene-selfie-images.js"
         ],
         assets: [
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u8F6C\u8EAB\u4E0E\u4F4E\u5934.webp",
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u671D\u5DE6\u4E0A.webp",
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u671D\u53F3\u4E0B.webp",
-          "catalog/assets/scene-sources/selfie/\u624B\u673A\u4E0E\u4EBA\u7269.webp",
-          "catalog/assets/scene-sources/selfie/\u6211\u7684\u81EA\u62CD.webp",
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u539F\u8BBE\u5B9A\u8865\u5145\u89C6\u89D2.webp"
+          "catalog/assets/scene-sources/selfie/xiaokui-turn-and-lower-head.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-facing-tl.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-facing-br.webp",
+          "catalog/assets/scene-sources/selfie/phone-and-character.webp",
+          "catalog/assets/scene-sources/selfie/my-selfie.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-setting-extra-view.webp"
         ]
       },
       actions: [
@@ -61886,12 +65200,12 @@ var registry_default = {
           "catalog/effects/scene-selfie-images.js"
         ],
         assets: [
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u8F6C\u8EAB\u4E0E\u4F4E\u5934.webp",
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u671D\u5DE6\u4E0A.webp",
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u671D\u53F3\u4E0B.webp",
-          "catalog/assets/scene-sources/selfie/\u624B\u673A\u4E0E\u4EBA\u7269.webp",
-          "catalog/assets/scene-sources/selfie/\u6211\u7684\u81EA\u62CD.webp",
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u539F\u8BBE\u5B9A\u8865\u5145\u89C6\u89D2.webp"
+          "catalog/assets/scene-sources/selfie/xiaokui-turn-and-lower-head.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-facing-tl.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-facing-br.webp",
+          "catalog/assets/scene-sources/selfie/phone-and-character.webp",
+          "catalog/assets/scene-sources/selfie/my-selfie.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-setting-extra-view.webp"
         ]
       },
       actions: [],
@@ -61979,12 +65293,12 @@ var registry_default = {
           "catalog/effects/scene-selfie-images.js"
         ],
         assets: [
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u8F6C\u8EAB\u4E0E\u4F4E\u5934.webp",
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u671D\u5DE6\u4E0A.webp",
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u671D\u53F3\u4E0B.webp",
-          "catalog/assets/scene-sources/selfie/\u624B\u673A\u4E0E\u4EBA\u7269.webp",
-          "catalog/assets/scene-sources/selfie/\u6211\u7684\u81EA\u62CD.webp",
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u539F\u8BBE\u5B9A\u8865\u5145\u89C6\u89D2.webp"
+          "catalog/assets/scene-sources/selfie/xiaokui-turn-and-lower-head.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-facing-tl.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-facing-br.webp",
+          "catalog/assets/scene-sources/selfie/phone-and-character.webp",
+          "catalog/assets/scene-sources/selfie/my-selfie.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-setting-extra-view.webp"
         ]
       },
       actions: [],
@@ -62072,12 +65386,12 @@ var registry_default = {
           "catalog/effects/scene-selfie-images.js"
         ],
         assets: [
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u8F6C\u8EAB\u4E0E\u4F4E\u5934.webp",
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u671D\u5DE6\u4E0A.webp",
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u671D\u53F3\u4E0B.webp",
-          "catalog/assets/scene-sources/selfie/\u624B\u673A\u4E0E\u4EBA\u7269.webp",
-          "catalog/assets/scene-sources/selfie/\u6211\u7684\u81EA\u62CD.webp",
-          "catalog/assets/scene-sources/selfie/\u5C0F\u8475\u539F\u8BBE\u5B9A\u8865\u5145\u89C6\u89D2.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-turn-and-lower-head.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-facing-tl.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-facing-br.webp",
+          "catalog/assets/scene-sources/selfie/phone-and-character.webp",
+          "catalog/assets/scene-sources/selfie/my-selfie.webp",
+          "catalog/assets/scene-sources/selfie/xiaokui-setting-extra-view.webp",
           "catalog/assets/composition-audio/selfie/README.md",
           "catalog/assets/composition-audio/selfie/SOURCE.json",
           "catalog/assets/composition-audio/selfie/continuous-audio.m4a"
@@ -64045,7 +67359,7 @@ var registry_default = {
               "catalog/assets/scene-sources/letter/fonts/OFL-LXGWWenKai.txt",
               "catalog/assets/scene-sources/letter/fonts/OFL-MaShanZheng.txt",
               "catalog/assets/scene-sources/letter/galaxy-sky.webp",
-              "catalog/assets/scene-sources/letter/\u7D20\u6750\u6765\u6E90.md",
+              "catalog/assets/scene-sources/letter/asset-source.md",
               "catalog/fonts/LXGWWenKai-Regular.woff2",
               "catalog/assets/reel-extract/SOURCE.json"
             ],
@@ -65274,36 +68588,36 @@ var registry_default = {
             "catalog/assets/time-in-motion/editable/movie.config.json",
             "catalog/assets/time-in-motion/editable/original-assets.json",
             "catalog/assets/time-in-motion/production/Film-original.jsx",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/build_film.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/product_photography.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/render_film.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6027\u80FD\u7814\u7A76/profiles.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/build_revision.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/cinematography.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/mechanics.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/build.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/casework.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/movement.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/build_and_preview.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/compose_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/encode.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/project_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/verify_geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/return_mask.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/\u900F\u660E\u6574\u8868.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_lock.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_opening.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/common.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/render_worker.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/build_film.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/product_photography.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/render_film.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/performance-research/profiles.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/build_revision.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/cinematography.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/geometry.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/mechanics.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/build.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/casework.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/movement.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/build_and_preview.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/compose_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/encode.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/project_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/verify_geometry.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/return_mask.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/transparent-table.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_lock.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_opening.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/common.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/render_worker.py",
             "catalog/assets/time-in-motion/verify-source.mjs",
             "LICENSE",
             "catalog/remotion/binary-assets-installer.mjs",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_structure_entry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_structure_entry.py",
             "catalog/assets/time-in-motion/SOURCE.json",
             "catalog/fonts/OFL-Oswald.txt",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u56FE\u7EB8\u5B9E\u4F53\u5F00\u573A/\u7D20\u6750/\u96F6\u4EF6\u6620\u5C04.json",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/screw_geometry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-blueprint-physical-opening/assets/part-mapping.json",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/screw_geometry.py",
             "catalog/assets/time-in-motion/production/extract-textures.py"
           ],
           binary_files: [
@@ -65466,36 +68780,36 @@ var registry_default = {
             "catalog/assets/time-in-motion/editable/movie.config.json",
             "catalog/assets/time-in-motion/editable/original-assets.json",
             "catalog/assets/time-in-motion/production/Film-original.jsx",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/build_film.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/product_photography.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/render_film.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6027\u80FD\u7814\u7A76/profiles.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/build_revision.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/cinematography.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/mechanics.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/build.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/casework.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/movement.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/build_and_preview.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/compose_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/encode.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/project_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/verify_geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/return_mask.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/\u900F\u660E\u6574\u8868.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_lock.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_opening.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/common.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/render_worker.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/build_film.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/product_photography.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/render_film.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/performance-research/profiles.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/build_revision.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/cinematography.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/geometry.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/mechanics.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/build.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/casework.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/movement.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/build_and_preview.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/compose_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/encode.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/project_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/verify_geometry.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/return_mask.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/transparent-table.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_lock.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_opening.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/common.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/render_worker.py",
             "catalog/assets/time-in-motion/verify-source.mjs",
             "LICENSE",
             "catalog/remotion/binary-assets-installer.mjs",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_structure_entry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_structure_entry.py",
             "catalog/assets/time-in-motion/SOURCE.json",
             "catalog/fonts/OFL-Oswald.txt",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u56FE\u7EB8\u5B9E\u4F53\u5F00\u573A/\u7D20\u6750/\u96F6\u4EF6\u6620\u5C04.json",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/screw_geometry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-blueprint-physical-opening/assets/part-mapping.json",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/screw_geometry.py",
             "catalog/assets/time-in-motion/production/extract-textures.py"
           ],
           binary_files: [
@@ -65555,6 +68869,444 @@ var registry_default = {
       },
       previous_names: [
         "\u8F74\u5411\u5206\u5C42\u56DE\u88C5"
+      ],
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "\u771F\u5B9E\u673A\u82AF\u6CBF\u8F74\u5411\u9519\u5CF0\u5206\u5C42\uFF0C\u955C\u5934\u73AF\u7ED5\u5C42\u95F4\u7ED3\u6784\u540E\u56DE\u5230\u5B8C\u6574\u88C5\u914D\u3002",
+          duration_ms: 4e3,
+          preview_ms: 2666.6666666666665,
+          source: {
+            path: "catalog/effects/time-in-motion.js",
+            factory: "axial-layer-reseat",
+            dependencies: [
+              "catalog/effects/time-in-motion-data.js"
+            ],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "blender@4.5.14",
+            native_scene: "blender",
+            frame_cache: {
+              video: "catalog/assets/time-in-motion/movie.mp4",
+              start_frame: 336,
+              frames: 96,
+              fps: 24,
+              width: 1280,
+              height: 720,
+              poster: "catalog/assets/time-in-motion/posters/axial-layer-reseat.jpg"
+            },
+            reference: {
+              name: "TIME, IN MOTION \xB7 \u7528\u6237\u539F\u521B\u6A2A\u5C4F\u673A\u68B0\u6000\u8868\u4F5C\u54C1"
+            },
+            extraction: "\u4ECE\u6700\u65B044\u79D2\u6210\u7247\u7684\u8FDE\u7EED\u539F\u751F\u5E27\u63D0\u70BC\u52A8\u4F5C\uFF1B\u5B8C\u6574\u526A\u8F91\u4E0E\u5BF9\u5E94\u5EFA\u6A21\u3001\u673A\u68B0\u53CA\u955C\u5934\u6E90\u7801\u53E6\u968F\u6587\u5B57\u6E90\u7801\u4EA4\u4ED8\u3002\u7F13\u5B58\u4EC5\u7F29\u5C0F\u753B\u5E45\uFF0C\u6CA1\u6709\u91CD\u7ED8\u3001\u91CD\u6392\u6216\u8865\u5E27\u3002",
+            production_guide: "catalog/assets/time-in-motion/README.md",
+            assets: [
+              "catalog/assets/time-in-motion/movie.mp4",
+              "catalog/assets/time-in-motion/posters/axial-layer-reseat.jpg",
+              "catalog/assets/time-in-motion/SOURCE.json"
+            ],
+            remotion: {
+              component: "catalog/remotion/time-in-motion.jsx",
+              export_name: "WiseTimeInMotion",
+              package_name: "wise-time-in-motion",
+              files: [
+                "catalog/remotion/time-in-motion.jsx",
+                "catalog/remotion/native-video.jsx",
+                "catalog/effects/time-in-motion-data.js",
+                "catalog/assets/time-in-motion/README.md",
+                "catalog/assets/time-in-motion/editable/Film.jsx",
+                "catalog/assets/time-in-motion/editable/Root.jsx",
+                "catalog/assets/time-in-motion/editable/graphics/DialRings.jsx",
+                "catalog/assets/time-in-motion/editable/graphics/KineticWord.jsx",
+                "catalog/assets/time-in-motion/editable/graphics/index.jsx",
+                "catalog/assets/time-in-motion/editable/graphics/motion.mjs",
+                "catalog/assets/time-in-motion/editable/import-originals.mjs",
+                "catalog/assets/time-in-motion/editable/movie.config.json",
+                "catalog/assets/time-in-motion/editable/original-assets.json",
+                "catalog/assets/time-in-motion/production/Film-original.jsx",
+                "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/build_film.py",
+                "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/product_photography.py",
+                "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/render_film.py",
+                "catalog/assets/time-in-motion/production/project/revised-version/performance-research/profiles.py",
+                "catalog/assets/time-in-motion/production/project/revised-version/source/build_revision.py",
+                "catalog/assets/time-in-motion/production/project/revised-version/source/cinematography.py",
+                "catalog/assets/time-in-motion/production/project/revised-version/source/geometry.py",
+                "catalog/assets/time-in-motion/production/project/revised-version/source/mechanics.py",
+                "catalog/assets/time-in-motion/production/project/original-modeling/source/build.py",
+                "catalog/assets/time-in-motion/production/project/original-modeling/source/casework.py",
+                "catalog/assets/time-in-motion/production/project/original-modeling/source/movement.py",
+                "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/build_and_preview.py",
+                "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/compose_lines.py",
+                "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/encode.py",
+                "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/project_lines.py",
+                "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/verify_geometry.py",
+                "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/return_mask.py",
+                "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/transparent-table.py",
+                "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_lock.py",
+                "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_opening.py",
+                "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/common.py",
+                "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/render_worker.py",
+                "catalog/assets/time-in-motion/verify-source.mjs",
+                "LICENSE",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_structure_entry.py",
+                "catalog/assets/time-in-motion/SOURCE.json",
+                "catalog/fonts/OFL-Oswald.txt",
+                "catalog/assets/time-in-motion/production/project/portrait-blueprint-physical-opening/assets/part-mapping.json",
+                "catalog/assets/time-in-motion/production/project/revised-version/source/screw_geometry.py",
+                "catalog/assets/time-in-motion/production/extract-textures.py"
+              ],
+              binary_files: [
+                {
+                  source: "catalog/assets/time-in-motion/movie.mp4",
+                  target: "public/catalog/assets/time-in-motion/movie.mp4",
+                  bytes: 7604138,
+                  sha256: "edbe4c0b3d53144ae73985eeb9d73d379ba1e733fd0fbf87e788e8a86bf4a406"
+                },
+                {
+                  source: "catalog/fonts/Oswald-Bold.woff2",
+                  target: "public/catalog/fonts/Oswald-Bold.woff2",
+                  bytes: 12112,
+                  sha256: "e794c1589fdd38232b647a6e86dfe4e19068774ec18591e6c42bdddac140c302"
+                }
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1920,
+              height: 1080,
+              fps: 24,
+              exact_frames: true,
+              reuse_notes: "\u76EE\u5F55\u4E0E\u9ED8\u8BA4\u6E32\u67D3\u4F7F\u7528\u6700\u7EC84K\u7247\u76841280\xD7720\u300124fps\u8F7B\u91CF\u7F13\u5B58\uFF0C\u4FDD\u63011056\u5E27\u3001\u6784\u56FE\u4E0E\u539F\u526A\u8F91\uFF1B\u4E0D\u80FD\u628A\u4E0A\u91C7\u6837\u7F13\u5B58\u79F0\u4E3A\u91CD\u65B0\u6E32\u67D34K\u3002\u5B8C\u6574\u526A\u8F91\u6E90\u7801\u5728catalog/assets/time-in-motion/editable/\uFF0C\u539F\u521B\u5EFA\u6A21\u3001\u673A\u68B0\u3001\u955C\u5934\u548C\u6295\u5F71\u6E90\u7801\u5728production/\u3002\u5148\u7528import-originals.mjs\u6309\u6458\u8981\u51C6\u5907\u539F\u5236\u4F5C\u7D20\u6750\uFF0C\u624D\u80FD\u8FD0\u884Cstudio:editable\u6216\u4FEE\u6539Blender\u573A\u666F\u3002\u5B57\u4F53\u6539\u4E3A\u968F\u5305\u6388\u6743\u7684Oswald\uFF1B\u539F\u7CFB\u7EDFHelveticaNeue\u5B57\u4F53\u4E0D\u5206\u53D1\uFF0C\u7F16\u8F91\u7248\u7684\u5B57\u5F62\u4E0E\u6700\u7EC8\u7F13\u5B58\u4E0D\u540C\u3002\u81EA\u6709\u4EE3\u7801Apache-2.0\uFF1BOswald\u9075\u5FAASIL OFL\u3002",
+              scripts: {
+                "studio:editable": "remotion studio catalog/assets/time-in-motion/editable/Root.jsx",
+                "render:editable": "remotion render catalog/assets/time-in-motion/editable/Root.jsx TimeInMotion out/edited.mp4 --concurrency=2",
+                "check:source": "node catalog/assets/time-in-motion/verify-source.mjs"
+              },
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs"
+            }
+          }
+        },
+        {
+          id: "boids-desk",
+          label: "\u8BBE\u5907\u5206\u5C42\u62C6\u5F00",
+          duration_ms: 4950,
+          preview_ms: 2580,
+          summary: "\u53F0\u5EA7\u4E0A\u7684\u8BBE\u5907\u4E0A\u63A8\u653E\u5927\uFF0C\u4E09\u5C42\u76D8\u4F53\u5782\u76F4\u62C6\u5F00\uFF1A\u4EFB\u52A1\u5165\u53E3\u3001\u6A21\u578B\u51B3\u7B56\u3001\u4F1A\u8BDD\u8BB0\u5F55\u9010\u4E2A\u5F15\u7EBF\u6807\u6CE8\uFF0C\u5DE5\u5177\u5361\u5323\u5BF9\u63A5\u3001\u7535\u6D41\u6CBF\u53CC\u9488\u6D41\u8FC7\u3002",
+          purpose: "\u300C\u4E00\u6B21\u5DE5\u5177\u8C03\u7528\u5982\u4F55\u53D1\u751F\u300D\u56E0\u679C\u6F14\u793A\u7684\u524D\u534A\u6BB5\uFF1A\u62C6\u89E3\u3001\u5BF9\u63A5\u3001\u6807\u6CE8\u968F\u5C42\u8D70\u3002",
+          objects: "\u56DB\u5C42\u8BBE\u5907\u76D8\u4F53\u3001\u5F15\u7EBF\u6807\u6CE8\u3001\u5DE5\u5177\u5361\u5323\u3001\u53CC\u9488\u7535\u6D41",
+          phases: [
+            "\u661F\u76D8\u5149\u70B9\u6C47\u5165\u53F0\u5EA7\uFF0C\u8BBE\u5907\u4E0A\u63A8\u3002",
+            "\u4E09\u5C42\u76D8\u4F53\u5782\u76F4\u62C6\u5F00\uFF0C\u5F15\u7EBF\u6807\u6CE8\u9010\u4E2A\u843D\u4F4D\u3002",
+            "\u5DE5\u5177\u5361\u5323\u5BF9\u63A5\uFF0C\u7535\u6D41\u6CBF\u53CC\u9488\u8D70\u5B8C\u3002"
+          ],
+          retain: "\u4FDD\u7559\u5F15\u7EBF\u6807\u6CE8\u3001\u6A59\u8272\u7535\u6D41\u3001\u968F\u5C42\u8D70\u7684\u6807\u6CE8\u4E0E\u56DB\u5C42\u8D34\u56FE\u7684\u771F\u5B9E\u5C42\u7EA7\u3002",
+          avoid: "\u4E0D\u5E26\u9E1F\u7FA4\u6B8B\u7559\u5C42\u4E0E\u5B57\u5E55\uFF1B\u76D8\u4F53\u662F\u9884\u6E32\u67D3\u8D34\u56FE\uFF08\u7528\u6237 Blender \u5DE5\u7A0B\uFF09\uFF0C\u4E0D\u662F\u77E2\u91CF\u91CD\u7ED8\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 4.95 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u8BB2 Agent \u5DE5\u5177\u8C03\u7528\u7684\u62C6\u89E3\u6BB5\uFF1A\u5206\u5C42\u62C6\u5F00\u3001\u5F15\u7EBF\u6807\u6CE8\u3001\u53CC\u9488\u7535\u6D41\u3002\u5206\u5C42\u62C6\u5F00\u4E0E\u5F15\u7EBF\u6807\u6CE8\u5404\u81EA\u5DF2\u6709\uFF0C\u672C\u7EC4\u5408\u7684\u4EF7\u503C\u5728\u7F16\u6392\u4E0E\u968F\u5C42\u6807\u6CE8\uFF1B\u5355\u4E2A\u5C0F\u673A\u5236\u7528\u5DF2\u6709\u6761\u76EE\uFF0C\u8981\u5B8C\u6574\u56E0\u679C\u6F14\u793A\u7528\u7EC4\u5408\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u684630\u3001110\u30011000\u30011080\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u5E95\u3001\u91D1\u5C5E\u8D34\u56FE\u8BBE\u5907\u4E0E\u6A59\u8272\u7535\u6D41\u3002",
+            objects: "\u56DB\u5C42\u8BBE\u5907\u76D8\u4F53\u3001\u5F15\u7EBF\u6807\u6CE8\u3001\u5DE5\u5177\u5361\u5323\u3001\u53CC\u9488\u7535\u6D41",
+            phases: [
+              "\u661F\u76D8\u5149\u70B9\u6C47\u5165\u53F0\u5EA7\uFF0C\u8BBE\u5907\u4E0A\u63A8\u3002",
+              "\u4E09\u5C42\u76D8\u4F53\u5782\u76F4\u62C6\u5F00\uFF0C\u5F15\u7EBF\u6807\u6CE8\u9010\u4E2A\u843D\u4F4D\u3002",
+              "\u5DE5\u5177\u5361\u5323\u5BF9\u63A5\uFF0C\u7535\u6D41\u6CBF\u53CC\u9488\u8D70\u5B8C\u3002"
+            ],
+            retain: "\u4FDD\u7559\u5F15\u7EBF\u6807\u6CE8\u3001\u6A59\u8272\u7535\u6D41\u3001\u968F\u5C42\u8D70\u7684\u6807\u6CE8\u4E0E\u56DB\u5C42\u8D34\u56FE\u7684\u771F\u5B9E\u5C42\u7EA7\u3002",
+            avoid: "\u4E0D\u5E26\u9E1F\u7FA4\u6B8B\u7559\u5C42\u4E0E\u5B57\u5E55\uFF1B\u76D8\u4F53\u662F\u9884\u6E32\u67D3\u8D34\u56FE\uFF08\u7528\u6237 Blender \u5DE5\u7A0B\uFF09\uFF0C\u4E0D\u662F\u77E2\u91CF\u91CD\u7ED8\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 204.75 \u79D2\uFF08\u6E90\u7EA6 212.4 \u79D2\uFF09\uFF0C\u5230 4.95 \u79D2\uFF08\u6E90\u7EA6 217.0 \u79D2\uFF09\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u5F15\u7EBF\u6807\u6CE8\u3001\u6A59\u8272\u7535\u6D41\u4E0E\u968F\u5C42\u6807\u6CE8\uFF1B\u793A\u4F8B\u90BB\u5C45\u7F16\u53F7\u4E3A\u56FA\u5B9A\u503C\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "boids-desk",
+            dependencies: [
+              "catalog/effects/intake-20261203-boids-images.js",
+              "catalog/effects/intake-20261203-boids-field-data.js"
+            ],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+              "catalog/assets/intake-20261203/boids/agent-relay/base.webp",
+              "catalog/assets/intake-20261203/boids/agent-relay/rotor.webp",
+              "catalog/assets/intake-20261203/boids/agent-relay/lid.webp",
+              "catalog/assets/intake-20261203/boids/agent-relay/tool.webp",
+              "catalog/assets/intake-20261203/boids/wise-outro.webp"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u8D1D\u585E\u5C14\u7F06\u7EBF\u3001\u4E09\u5C42\u5217\u8F66\u5149\u70B9\u3001\u5DE5\u5177\u5361\u5323\u5BF9\u63A5\u3001\u53CC\u9488\u7535\u6D41\u4E0E\u968F\u5C42\u5F15\u7EBF\u6807\u6CE8\uFF08\u5168\u90E8\u89E3\u6790\u5F0F\uFF09\uFF1B\u793A\u4F8B\u90BB\u5C45\u7F16\u53F7\u53D6\u81EA\u8282\u70B9\u4EA4\u63A5\u65F6\u523B\u7684\u56FA\u5B9A\u5FEB\u7167\u3002\u8BBE\u5907\u56DB\u5C42\u8D34\u56FE\u4E3A\u7528\u6237\u81EA\u5DF1\u7684 Blender \u5DE5\u7A0B\u751F\u6210\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1e3,
+              height: 1080,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/intake-20261203/boids/agent-relay/base.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/agent-relay/base.webp",
+                  bytes: 32088,
+                  sha256: "0675290c23896a80a7da1b16c19f454402f20d3debd8071640a10b5bf32ad5fc"
+                },
+                {
+                  source: "catalog/assets/intake-20261203/boids/agent-relay/rotor.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/agent-relay/rotor.webp",
+                  bytes: 27762,
+                  sha256: "6fd51ea239a2d6ff6c8827ac7e771159ebcc7c168a927a8cab6453d82bd11ffc"
+                },
+                {
+                  source: "catalog/assets/intake-20261203/boids/agent-relay/lid.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/agent-relay/lid.webp",
+                  bytes: 24824,
+                  sha256: "7e69ccb0dacd40ee557691079483ea38d2c7013d2570dc6ef09f29996fbdf17e"
+                },
+                {
+                  source: "catalog/assets/intake-20261203/boids/agent-relay/tool.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/agent-relay/tool.webp",
+                  bytes: 6550,
+                  sha256: "2aeee4d154c9cd6ed78a0c9e284b61262ad8a8ed67b80f31598c065e8c799b13"
+                },
+                {
+                  source: "catalog/assets/intake-20261203/boids/wise-outro.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/wise-outro.webp",
+                  bytes: 74468,
+                  sha256: "d5d7afe3eb90c1536c35bdd6865d8957cfe70847e9725d6a01bf942484d1fdd3"
+                },
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                },
+                {
+                  source: "catalog/effects/intake-20261203-boids-field-data.js",
+                  target: "public/catalog/effects/intake-20261203-boids-field-data.js",
+                  bytes: 5825819,
+                  sha256: "91907682636506a3752217d69923693152b3295c864a1d5434d00f3d53c39a6b"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            }
+          },
+          assumptions: "\u8BBE\u5907\u76D8\u4F53\u662F\u7528\u6237 Blender \u5DE5\u7A0B\u9884\u6E32\u67D3\u8D34\u56FE\uFF0C\u4E0D\u662F\u77E2\u91CF\u91CD\u7ED8\uFF1B\u793A\u4F8B\u90BB\u5C45\u7F16\u53F7\u53D6\u81EA\u8282\u70B9\u4EA4\u63A5\u65F6\u523B\u7684\u56FA\u5B9A\u5FEB\u7167\uFF08\u56FA\u5B9A\u503C\uFF09\u3002"
+        },
+        {
+          id: "boids-desk-panorama",
+          label: "\u7F06\u7EBF\u8BF7\u6C42\u5F80\u8FD4\u5168\u666F",
+          duration_ms: 4740,
+          preview_ms: 1290,
+          summary: "\u955C\u5934\u62C9\u5BBD\u9732\u51FA\u7F06\u7EBF\u4E32\u8D77\u7684\u76F8\u90BB\u8BBE\u5907\uFF1A\u8BF7\u6C42\u5149\u70B9\u5217\u8F66\u6CBF\u7F06\u53BB\u3001\u4E03\u70B9\u7ED3\u679C\u5217\u8F66\u6CBF\u7F06\u56DE\u3001\u5199\u56DE\u7F16\u53F7\u5E26\u5F15\u7EBF\u843D\u5B9A\u3002",
+          purpose: "\u300C\u4E00\u6B21\u5DE5\u5177\u8C03\u7528\u5982\u4F55\u53D1\u751F\u300D\u56E0\u679C\u6F14\u793A\u7684\u540E\u534A\u6BB5\uFF1A\u5F80\u8FD4\u4E24\u8D9F\u7F06\u7EBF\u5217\u8F66\u4E0E\u5199\u56DE\u3002",
+          objects: "\u8D1D\u585E\u5C14\u7F06\u7EBF\u3001\u8BF7\u6C42\u5149\u70B9\u5217\u8F66\u3001\u4E03\u70B9\u7ED3\u679C\u5217\u8F66\u3001\u5199\u56DE\u7F16\u53F7\u6807\u6CE8",
+          phases: [
+            "\u955C\u5934\u62C9\u5BBD\uFF0C\u4E24\u53F0\u76F8\u90BB\u8BBE\u5907\u5165\u573A\u3002",
+            "\u8BF7\u6C42\u5149\u70B9\u6CBF\u7F06\u7EBF\u9A76\u5411\u76F8\u90BB\u8BBE\u5907\uFF0C\u7ED3\u679C\u4E03\u70B9\u5217\u8F66\u6CBF\u7F06\u8FD4\u56DE\u3002",
+            "\u5199\u56DE\u7F16\u53F7\u5E26\u5F15\u7EBF\u843D\u5B9A\uFF0C\u5168\u666F\u4FDD\u6301\u3002"
+          ],
+          retain: "\u4FDD\u7559\u7F06\u7EBF\u7684\u8D1D\u585E\u5C14\u66F2\u7EBF\u3001\u5217\u8F66\u5149\u70B9\uFF08\u4E00\u53BB\u4E03\u56DE\uFF09\u3001\u5199\u56DE\u7F16\u53F7\u5F15\u7EBF\u4E0E\u76F8\u90BB Agent \u6807\u6CE8\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u672B\u5C3E\u8679\u819C\u8F6C\u573A\u6309\u6210\u7247\u7A97\u53E3\u6536\u5728\u5F00\u542F\u524D\u4E00\u523B\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 4.74 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u8BB2\u63A5\u53E3\u5F80\u8FD4\u4E0E\u7ED3\u679C\u5199\u56DE\uFF1A\u8BF7\u6C42\u5149\u70B9\u5217\u8F66\u6CBF\u7F06\u53BB\u3001\u4E03\u70B9\u7ED3\u679C\u5217\u8F66\u6CBF\u7F06\u56DE\u3002\u5149\u4E1D\u6D41\u52A8\u4E0E\u8282\u70B9\u4F20\u9012\u5DF2\u6709\uFF0C\u672C\u6761\u7684\u589E\u91CF\u5728\u540C\u7F06\u5F80\u8FD4\u7684\u4E24\u8D9F\u5217\u8F66\u4E0E\u5199\u56DE\u7F16\u53F7\uFF1B\u5355\u7A0B\u6D41\u52A8\u7528\u5DF2\u6709\u6761\u76EE\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u684660\u3001260\u3001960\u3001800\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u5E95\u3001\u91D1\u5C5E\u8D34\u56FE\u8BBE\u5907\u4E0E\u6A59\u8272\u5217\u8F66\u5149\u70B9\u3002",
+            objects: "\u8D1D\u585E\u5C14\u7F06\u7EBF\u3001\u8BF7\u6C42\u5149\u70B9\u5217\u8F66\u3001\u4E03\u70B9\u7ED3\u679C\u5217\u8F66\u3001\u5199\u56DE\u7F16\u53F7\u6807\u6CE8",
+            phases: [
+              "\u955C\u5934\u62C9\u5BBD\uFF0C\u4E24\u53F0\u76F8\u90BB\u8BBE\u5907\u5165\u573A\u3002",
+              "\u8BF7\u6C42\u5149\u70B9\u6CBF\u7F06\u7EBF\u9A76\u5411\u76F8\u90BB\u8BBE\u5907\uFF0C\u7ED3\u679C\u4E03\u70B9\u5217\u8F66\u6CBF\u7F06\u8FD4\u56DE\u3002",
+              "\u5199\u56DE\u7F16\u53F7\u5E26\u5F15\u7EBF\u843D\u5B9A\uFF0C\u5168\u666F\u4FDD\u6301\u3002"
+            ],
+            retain: "\u4FDD\u7559\u7F06\u7EBF\u7684\u8D1D\u585E\u5C14\u66F2\u7EBF\u3001\u5217\u8F66\u5149\u70B9\uFF08\u4E00\u53BB\u4E03\u56DE\uFF09\u3001\u5199\u56DE\u7F16\u53F7\u5F15\u7EBF\u4E0E\u76F8\u90BB Agent \u6807\u6CE8\u3002",
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u672B\u5C3E\u8679\u819C\u8F6C\u573A\u6309\u6210\u7247\u7A97\u53E3\u6536\u5728\u5F00\u542F\u524D\u4E00\u523B\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 210.35 \u79D2\uFF08\u6E90 217.6 \u79D2\uFF09\uFF0C\u5230 4.74 \u79D2\uFF08\u6E90 222.0 \u79D2\uFF09\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u4E00\u53BB\u4E03\u56DE\u5217\u8F66\u3001\u5199\u56DE\u7F16\u53F7\u5F15\u7EBF\u4E0E\u76F8\u90BB Agent \u6807\u6CE8\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "boids-desk-panorama",
+            dependencies: [
+              "catalog/effects/intake-20261203-boids-images.js",
+              "catalog/effects/intake-20261203-boids-field-data.js"
+            ],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+              "catalog/assets/intake-20261203/boids/agent-relay/base.webp",
+              "catalog/assets/intake-20261203/boids/agent-relay/rotor.webp",
+              "catalog/assets/intake-20261203/boids/agent-relay/lid.webp",
+              "catalog/assets/intake-20261203/boids/agent-relay/tool.webp",
+              "catalog/assets/intake-20261203/boids/wise-outro.webp"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u8D1D\u585E\u5C14\u7F06\u7EBF\u3001\u4E00\u53BB\u4E03\u56DE\u5217\u8F66\u5149\u70B9\u4E0E\u5199\u56DE\u6807\u6CE8\uFF08\u5168\u90E8\u89E3\u6790\u5F0F\uFF09\uFF1B\u793A\u4F8B\u90BB\u5C45\u7F16\u53F7\u53D6\u81EA\u56FA\u5B9A\u5FEB\u7167\u3002\u8BBE\u5907\u8D34\u56FE\u4E3A\u7528\u6237\u81EA\u5DF1\u7684 Blender \u5DE5\u7A0B\u751F\u6210\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 960,
+              height: 800,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/intake-20261203/boids/agent-relay/base.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/agent-relay/base.webp",
+                  bytes: 32088,
+                  sha256: "0675290c23896a80a7da1b16c19f454402f20d3debd8071640a10b5bf32ad5fc"
+                },
+                {
+                  source: "catalog/assets/intake-20261203/boids/agent-relay/rotor.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/agent-relay/rotor.webp",
+                  bytes: 27762,
+                  sha256: "6fd51ea239a2d6ff6c8827ac7e771159ebcc7c168a927a8cab6453d82bd11ffc"
+                },
+                {
+                  source: "catalog/assets/intake-20261203/boids/agent-relay/lid.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/agent-relay/lid.webp",
+                  bytes: 24824,
+                  sha256: "7e69ccb0dacd40ee557691079483ea38d2c7013d2570dc6ef09f29996fbdf17e"
+                },
+                {
+                  source: "catalog/assets/intake-20261203/boids/agent-relay/tool.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/agent-relay/tool.webp",
+                  bytes: 6550,
+                  sha256: "2aeee4d154c9cd6ed78a0c9e284b61262ad8a8ed67b80f31598c065e8c799b13"
+                },
+                {
+                  source: "catalog/assets/intake-20261203/boids/wise-outro.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/wise-outro.webp",
+                  bytes: 74468,
+                  sha256: "d5d7afe3eb90c1536c35bdd6865d8957cfe70847e9725d6a01bf942484d1fdd3"
+                },
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                },
+                {
+                  source: "catalog/effects/intake-20261203-boids-field-data.js",
+                  target: "public/catalog/effects/intake-20261203-boids-field-data.js",
+                  bytes: 5825819,
+                  sha256: "91907682636506a3752217d69923693152b3295c864a1d5434d00f3d53c39a6b"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            }
+          },
+          assumptions: "\u7F06\u7EBF\u5217\u8F66\u4E0E\u5199\u56DE\u6807\u6CE8\u5168\u4E3A\u89E3\u6790\u5F0F\uFF1B\u793A\u4F8B\u90BB\u5C45\u7F16\u53F7\u4E3A\u56FA\u5B9A\u503C\uFF1B\u8BBE\u5907\u8D34\u56FE\u4E3A\u7528\u6237 Blender \u5DE5\u7A0B\u751F\u6210\u3002"
+        }
       ]
     },
     {
@@ -65657,36 +69409,36 @@ var registry_default = {
             "catalog/assets/time-in-motion/editable/movie.config.json",
             "catalog/assets/time-in-motion/editable/original-assets.json",
             "catalog/assets/time-in-motion/production/Film-original.jsx",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/build_film.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/product_photography.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/render_film.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6027\u80FD\u7814\u7A76/profiles.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/build_revision.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/cinematography.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/mechanics.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/build.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/casework.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/movement.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/build_and_preview.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/compose_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/encode.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/project_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/verify_geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/return_mask.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/\u900F\u660E\u6574\u8868.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_lock.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_opening.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/common.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/render_worker.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/build_film.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/product_photography.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/render_film.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/performance-research/profiles.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/build_revision.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/cinematography.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/geometry.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/mechanics.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/build.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/casework.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/movement.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/build_and_preview.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/compose_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/encode.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/project_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/verify_geometry.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/return_mask.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/transparent-table.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_lock.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_opening.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/common.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/render_worker.py",
             "catalog/assets/time-in-motion/verify-source.mjs",
             "LICENSE",
             "catalog/remotion/binary-assets-installer.mjs",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_structure_entry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_structure_entry.py",
             "catalog/assets/time-in-motion/SOURCE.json",
             "catalog/fonts/OFL-Oswald.txt",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u56FE\u7EB8\u5B9E\u4F53\u5F00\u573A/\u7D20\u6750/\u96F6\u4EF6\u6620\u5C04.json",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/screw_geometry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-blueprint-physical-opening/assets/part-mapping.json",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/screw_geometry.py",
             "catalog/assets/time-in-motion/production/extract-textures.py"
           ],
           binary_files: [
@@ -65849,36 +69601,36 @@ var registry_default = {
             "catalog/assets/time-in-motion/editable/movie.config.json",
             "catalog/assets/time-in-motion/editable/original-assets.json",
             "catalog/assets/time-in-motion/production/Film-original.jsx",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/build_film.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/product_photography.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/render_film.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6027\u80FD\u7814\u7A76/profiles.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/build_revision.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/cinematography.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/mechanics.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/build.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/casework.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/movement.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/build_and_preview.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/compose_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/encode.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/project_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/verify_geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/return_mask.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/\u900F\u660E\u6574\u8868.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_lock.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_opening.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/common.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/render_worker.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/build_film.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/product_photography.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/render_film.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/performance-research/profiles.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/build_revision.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/cinematography.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/geometry.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/mechanics.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/build.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/casework.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/movement.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/build_and_preview.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/compose_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/encode.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/project_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/verify_geometry.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/return_mask.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/transparent-table.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_lock.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_opening.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/common.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/render_worker.py",
             "catalog/assets/time-in-motion/verify-source.mjs",
             "LICENSE",
             "catalog/remotion/binary-assets-installer.mjs",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_structure_entry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_structure_entry.py",
             "catalog/assets/time-in-motion/SOURCE.json",
             "catalog/fonts/OFL-Oswald.txt",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u56FE\u7EB8\u5B9E\u4F53\u5F00\u573A/\u7D20\u6750/\u96F6\u4EF6\u6620\u5C04.json",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/screw_geometry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-blueprint-physical-opening/assets/part-mapping.json",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/screw_geometry.py",
             "catalog/assets/time-in-motion/production/extract-textures.py"
           ],
           binary_files: [
@@ -66039,36 +69791,36 @@ var registry_default = {
             "catalog/assets/time-in-motion/editable/movie.config.json",
             "catalog/assets/time-in-motion/editable/original-assets.json",
             "catalog/assets/time-in-motion/production/Film-original.jsx",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/build_film.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/product_photography.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/render_film.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6027\u80FD\u7814\u7A76/profiles.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/build_revision.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/cinematography.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/mechanics.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/build.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/casework.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/movement.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/build_and_preview.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/compose_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/encode.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/project_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/verify_geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/return_mask.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/\u900F\u660E\u6574\u8868.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_lock.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_opening.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/common.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/render_worker.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/build_film.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/product_photography.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/render_film.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/performance-research/profiles.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/build_revision.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/cinematography.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/geometry.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/mechanics.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/build.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/casework.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/movement.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/build_and_preview.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/compose_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/encode.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/project_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/verify_geometry.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/return_mask.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/transparent-table.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_lock.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_opening.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/common.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/render_worker.py",
             "catalog/assets/time-in-motion/verify-source.mjs",
             "LICENSE",
             "catalog/remotion/binary-assets-installer.mjs",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_structure_entry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_structure_entry.py",
             "catalog/assets/time-in-motion/SOURCE.json",
             "catalog/fonts/OFL-Oswald.txt",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u56FE\u7EB8\u5B9E\u4F53\u5F00\u573A/\u7D20\u6750/\u96F6\u4EF6\u6620\u5C04.json",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/screw_geometry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-blueprint-physical-opening/assets/part-mapping.json",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/screw_geometry.py",
             "catalog/assets/time-in-motion/production/extract-textures.py"
           ],
           binary_files: [
@@ -66230,36 +69982,36 @@ var registry_default = {
             "catalog/assets/time-in-motion/editable/movie.config.json",
             "catalog/assets/time-in-motion/editable/original-assets.json",
             "catalog/assets/time-in-motion/production/Film-original.jsx",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/build_film.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/product_photography.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/render_film.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6027\u80FD\u7814\u7A76/profiles.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/build_revision.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/cinematography.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/mechanics.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/build.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/casework.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/movement.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/build_and_preview.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/compose_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/encode.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/project_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/verify_geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/return_mask.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/\u900F\u660E\u6574\u8868.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_lock.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_opening.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/common.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/render_worker.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/build_film.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/product_photography.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/render_film.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/performance-research/profiles.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/build_revision.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/cinematography.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/geometry.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/mechanics.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/build.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/casework.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/movement.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/build_and_preview.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/compose_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/encode.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/project_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/verify_geometry.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/return_mask.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/transparent-table.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_lock.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_opening.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/common.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/render_worker.py",
             "catalog/assets/time-in-motion/verify-source.mjs",
             "LICENSE",
             "catalog/remotion/binary-assets-installer.mjs",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_structure_entry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_structure_entry.py",
             "catalog/assets/time-in-motion/SOURCE.json",
             "catalog/fonts/OFL-Oswald.txt",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u56FE\u7EB8\u5B9E\u4F53\u5F00\u573A/\u7D20\u6750/\u96F6\u4EF6\u6620\u5C04.json",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/screw_geometry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-blueprint-physical-opening/assets/part-mapping.json",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/screw_geometry.py",
             "catalog/assets/time-in-motion/production/extract-textures.py"
           ],
           binary_files: [
@@ -66423,36 +70175,36 @@ var registry_default = {
             "catalog/assets/time-in-motion/editable/movie.config.json",
             "catalog/assets/time-in-motion/editable/original-assets.json",
             "catalog/assets/time-in-motion/production/Film-original.jsx",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/build_film.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/product_photography.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/render_film.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6027\u80FD\u7814\u7A76/profiles.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/build_revision.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/cinematography.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/mechanics.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/build.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/casework.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/movement.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/build_and_preview.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/compose_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/encode.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/project_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/verify_geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/return_mask.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/\u900F\u660E\u6574\u8868.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_lock.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_opening.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/common.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/render_worker.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/build_film.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/product_photography.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/render_film.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/performance-research/profiles.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/build_revision.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/cinematography.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/geometry.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/mechanics.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/build.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/casework.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/movement.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/build_and_preview.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/compose_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/encode.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/project_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/verify_geometry.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/return_mask.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/transparent-table.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_lock.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_opening.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/common.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/render_worker.py",
             "catalog/assets/time-in-motion/verify-source.mjs",
             "LICENSE",
             "catalog/remotion/binary-assets-installer.mjs",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_structure_entry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_structure_entry.py",
             "catalog/assets/time-in-motion/SOURCE.json",
             "catalog/fonts/OFL-Oswald.txt",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u56FE\u7EB8\u5B9E\u4F53\u5F00\u573A/\u7D20\u6750/\u96F6\u4EF6\u6620\u5C04.json",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/screw_geometry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-blueprint-physical-opening/assets/part-mapping.json",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/screw_geometry.py",
             "catalog/assets/time-in-motion/production/extract-textures.py"
           ],
           binary_files: [
@@ -66565,36 +70317,36 @@ var registry_default = {
                 "catalog/assets/time-in-motion/editable/movie.config.json",
                 "catalog/assets/time-in-motion/editable/original-assets.json",
                 "catalog/assets/time-in-motion/production/Film-original.jsx",
-                "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/build_film.py",
-                "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/product_photography.py",
-                "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/render_film.py",
-                "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6027\u80FD\u7814\u7A76/profiles.py",
-                "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/build_revision.py",
-                "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/cinematography.py",
-                "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/geometry.py",
-                "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/mechanics.py",
-                "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/build.py",
-                "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/casework.py",
-                "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/movement.py",
-                "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/build_and_preview.py",
-                "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/compose_lines.py",
-                "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/encode.py",
-                "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/project_lines.py",
-                "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/verify_geometry.py",
-                "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/return_mask.py",
-                "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/\u900F\u660E\u6574\u8868.py",
-                "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_lock.py",
-                "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_opening.py",
-                "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/common.py",
-                "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/render_worker.py",
+                "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/build_film.py",
+                "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/product_photography.py",
+                "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/render_film.py",
+                "catalog/assets/time-in-motion/production/project/revised-version/performance-research/profiles.py",
+                "catalog/assets/time-in-motion/production/project/revised-version/source/build_revision.py",
+                "catalog/assets/time-in-motion/production/project/revised-version/source/cinematography.py",
+                "catalog/assets/time-in-motion/production/project/revised-version/source/geometry.py",
+                "catalog/assets/time-in-motion/production/project/revised-version/source/mechanics.py",
+                "catalog/assets/time-in-motion/production/project/original-modeling/source/build.py",
+                "catalog/assets/time-in-motion/production/project/original-modeling/source/casework.py",
+                "catalog/assets/time-in-motion/production/project/original-modeling/source/movement.py",
+                "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/build_and_preview.py",
+                "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/compose_lines.py",
+                "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/encode.py",
+                "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/project_lines.py",
+                "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/verify_geometry.py",
+                "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/return_mask.py",
+                "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/transparent-table.py",
+                "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_lock.py",
+                "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_opening.py",
+                "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/common.py",
+                "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/render_worker.py",
                 "catalog/assets/time-in-motion/verify-source.mjs",
                 "LICENSE",
                 "catalog/remotion/binary-assets-installer.mjs",
-                "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_structure_entry.py",
+                "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_structure_entry.py",
                 "catalog/assets/time-in-motion/SOURCE.json",
                 "catalog/fonts/OFL-Oswald.txt",
-                "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u56FE\u7EB8\u5B9E\u4F53\u5F00\u573A/\u7D20\u6750/\u96F6\u4EF6\u6620\u5C04.json",
-                "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/screw_geometry.py",
+                "catalog/assets/time-in-motion/production/project/portrait-blueprint-physical-opening/assets/part-mapping.json",
+                "catalog/assets/time-in-motion/production/project/revised-version/source/screw_geometry.py",
                 "catalog/assets/time-in-motion/production/extract-textures.py"
               ],
               binary_files: [
@@ -66884,36 +70636,36 @@ var registry_default = {
             "catalog/assets/time-in-motion/editable/movie.config.json",
             "catalog/assets/time-in-motion/editable/original-assets.json",
             "catalog/assets/time-in-motion/production/Film-original.jsx",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/build_film.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/product_photography.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/render_film.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6027\u80FD\u7814\u7A76/profiles.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/build_revision.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/cinematography.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/mechanics.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/build.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/casework.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/movement.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/build_and_preview.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/compose_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/encode.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/project_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/verify_geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/return_mask.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/\u900F\u660E\u6574\u8868.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_lock.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_opening.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/common.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/render_worker.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/build_film.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/product_photography.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/render_film.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/performance-research/profiles.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/build_revision.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/cinematography.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/geometry.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/mechanics.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/build.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/casework.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/movement.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/build_and_preview.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/compose_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/encode.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/project_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/verify_geometry.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/return_mask.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/transparent-table.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_lock.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_opening.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/common.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/render_worker.py",
             "catalog/assets/time-in-motion/verify-source.mjs",
             "LICENSE",
             "catalog/remotion/binary-assets-installer.mjs",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_structure_entry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_structure_entry.py",
             "catalog/assets/time-in-motion/SOURCE.json",
             "catalog/fonts/OFL-Oswald.txt",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u56FE\u7EB8\u5B9E\u4F53\u5F00\u573A/\u7D20\u6750/\u96F6\u4EF6\u6620\u5C04.json",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/screw_geometry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-blueprint-physical-opening/assets/part-mapping.json",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/screw_geometry.py",
             "catalog/assets/time-in-motion/production/extract-textures.py"
           ],
           binary_files: [
@@ -67091,6 +70843,166 @@ var registry_default = {
       },
       previous_names: [
         "\u7A00\u758F\u523B\u5EA6\u53CD\u5411\u65CB\u8F6C"
+      ],
+      variants: [
+        {
+          id: "original",
+          label: "\u539F\u6709\u793A\u4F8B",
+          summary: "48\u6761\u523B\u5EA6\u6CBF\u5706\u5468\u9010\u9879\u5EFA\u7ACB\uFF0C\u4E24\u6BB5\u5F27\u7EBF\u5206\u522B\u540C\u5411\u548C\u53CD\u5411\u65CB\u8F6C\uFF0C\u6309\u62CD\u70B9\u8F7B\u5FAE\u8109\u52A8\u3002",
+          duration_ms: 4e3,
+          preview_ms: 1700,
+          source: {
+            path: "catalog/effects/time-in-motion-graphics.js",
+            factory: "sparse-dial-counterturn",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "animejs@4.5.0",
+            reference: {
+              name: "TIME, IN MOTION \xB7 \u539F\u521BKineticWord\u4E0EDialRings"
+            },
+            extraction: "\u4FDD\u7559\u539F\u521B\u7EC4\u4EF6\u7684\u8FD0\u52A8\u516C\u5F0F\u4E0E\u76F8\u5BF9\u65F6\u5E8F\uFF0C\u72EC\u7ACB\u793A\u4F8B\u7B49\u6BD4\u5BB9\u7EB3\uFF0C\u5E76\u7528\u6388\u6743\u5B57\u4F53\u66FF\u6362\u7CFB\u7EDF\u5B57\u4F53\u3002",
+            assets: [
+              "catalog/fonts/Oswald-Bold.woff2"
+            ],
+            remotion: {
+              component: "catalog/remotion/time-in-motion-graphics.jsx",
+              export_name: "WiseTimeInMotionGraphics",
+              package_name: "wise-time-in-motion",
+              files: [
+                "catalog/remotion/time-in-motion-graphics.jsx",
+                "catalog/effects/time-in-motion-graphics.js",
+                "catalog/fonts/OFL-Oswald.txt",
+                "catalog/assets/time-in-motion/editable/graphics/DialRings.jsx",
+                "catalog/assets/time-in-motion/editable/graphics/KineticWord.jsx",
+                "catalog/assets/time-in-motion/editable/graphics/index.jsx",
+                "catalog/assets/time-in-motion/editable/graphics/motion.mjs",
+                "LICENSE",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              binary_files: [],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 640,
+              height: 360,
+              fps: 24,
+              exact_frames: true,
+              reuse_notes: "\u76EE\u5F55\u548CRemotion\u590D\u7528\u540C\u4E00\u9010\u5E27\u7ED8\u5236\u4E0E\u8BA1\u7B97\u3002\u53EF\u7F16\u8F91\u539F\u59CBKineticWord\u3001DialRings\u53CA\u5171\u4EABmotion.mjs\u540C\u65F6\u4EA4\u4ED8\uFF0C\u793A\u4F8B\u7528\u6388\u6743\u7684Oswald\u5B57\u4F53\u3002\u81EA\u6709\u6E90\u7801Apache-2.0\uFF1BOswald\u4E3ASIL OFL\u3002",
+              scripts: {},
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs"
+            }
+          }
+        },
+        {
+          id: "codex6skill-dial",
+          label: "\u62E8\u76D8\u56DE\u5F39\u5BF9\u51C6\u6307\u9488",
+          duration_ms: 1250,
+          preview_ms: 500,
+          summary: "\u9876\u90E8\u6A59\u8272\u6307\u9488\u56FA\u5B9A\u4E0D\u52A8\uFF0C60 \u523B\u5EA6\u62E8\u76D8\u4ECE -120\xB0 \u5E26 back.out \u56DE\u5F39\u8F6C\u5230 0\xB0\uFF0C01 \u53F7\u523B\u5EA6\u505C\u5230\u6307\u9488\u4E0B\u65B9\uFF0C\u4E2D\u592E\u767D\u8272\u67A2\u7EBD\u5F39\u51FA\u663E\u793A\u5F53\u524D\u7AE0\u8282\u540D\uFF0C\u672B\u6BB5\u6A21\u7CCA\u653E\u5927\u9000\u573A\u3002",
+          purpose: "\u9002\u5408\u83DC\u5355\u9009\u62E9\u3001\u7AE0\u8282\u76EE\u5F55\u7C7B\u5F00\u573A\uFF1A\u5728\u591A\u4E2A\u9009\u9879\u4E2D\u9009\u4E2D\u6700\u524D\u4E00\u4E2A\u7684\u673A\u68B0\u9690\u55BB\u3002",
+          objects: "60 \u523B\u5EA6\u62E8\u76D8\u30016 \u4E2A\u6863\u4F4D\u6570\u5B57\u3001\u56FA\u5B9A\u6307\u9488\u4E0E\u4E2D\u592E\u67A2\u7EBD",
+          phases: [
+            "\u4E09\u5361\u753B\u9762\u9000\u51FA\u4EA4\u63A5\uFF0C\u62E8\u76D8\u821E\u53F0\u4ECE 0.86 \u500D\u6DE1\u5165\u3002",
+            "\u62E8\u76D8\u4ECE -120\xB0 \u56DE\u5F39\u8F6C\u5230 0\xB0\uFF0C01 \u53F7\u523B\u5EA6\u505C\u5728\u6307\u9488\u4E0B\u3002",
+            "\u4E2D\u592E\u67A2\u7EBD\u5F39\u51FA\u663E\u793A\u7AE0\u8282\u540D\uFF0C\u968F\u540E\u6A21\u7CCA\u653E\u5927\u9000\u573A\u5B8C\u6210\u7AE0\u8282\u4EA4\u63A5\u3002"
+          ],
+          retain: "60 \u523B\u5EA6\u4E0E 6 \u6570\u5B57\u5FAA\u73AF\u751F\u6210\u3001back.out(1.35) \u8F6C\u52A8\u3001back.out(1.6) \u67A2\u7EBD\u5F39\u51FA\u4E0E blur+scale \u9000\u573A\u3002",
+          avoid: "\u4E0D\u8BA9\u6307\u9488\u8DDF\u968F\u8F6C\u52A8\uFF0C\u4E0D\u628A\u56DE\u5F39\u6539\u6210\u5300\u901F\uFF0C\u4E0D\u7701\u672B\u6BB5\u4EA4\u63A5\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 1.25 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u300C\u76D8\u8F6C\u9488\u4E0D\u52A8\u3001\u5494\u54D2\u843D\u4F4D\u6362\u6807\u7B7E\u300D\u7684\u9009\u62E9\u5668\u8BED\u4E49\uFF1A60 \u683C\u7EC6\u523B\u5EA6\u52A0 6 \u4E2A\u6570\u5B57\u7684\u4EEA\u8868\u8D28\u611F\u3002countdown-dial \u662F\u9488\u8D70\u6247\u533A\u6D88\u8017\u7684\u8BA1\u65F6\u8BED\u4E49\uFF1B\u5BBF\u4E3B\u6761\u76EE sparse-dial-counterturn \u91CD\u70B9\u5728\u523B\u5EA6\u5EFA\u7ACB\u4E0E\u53CC\u5F27\u53CD\u5411\u65CB\u8F6C\uFF1Bgauge-rebound \u662F\u538B\u529B\u8868\u6307\u9488\u56DE\u6446\u3002\u9700\u8981\u6574\u76D8\u8F6C\u8FC7\u56FA\u5B9A\u89D2\u5EA6\u3001\u56DE\u5F39\u843D\u4F4D\u5E76\u5207\u6362\u4E2D\u67A2\u6807\u7B7E\u65F6\u7528\u672C\u793A\u4F8B\u3002",
+          assumptions: "\u7AE0\u8282\u540D\uFF08HyperFrames\uFF09\u4E0E\u6863\u4F4D\u6570\u5B57\u4E3A\u539F\u5DE5\u7A0B\u56FA\u5B9A\u793A\u4F8B\uFF1B\u523B\u5EA6\u5168\u90E8\u7A0B\u5E8F\u5316\u751F\u6210\uFF0C\u6362\u6863\u4F4D\u6570\u53EA\u6539\u4E00\u4E2A\u5FAA\u73AF\uFF1B\u9000\u573A\u4F9D\u8D56 CSS filter blur\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          reproduction: {
+            objects: "60 \u523B\u5EA6\u62E8\u76D8\u30016 \u4E2A\u6863\u4F4D\u6570\u5B57\u3001\u56FA\u5B9A\u6307\u9488\u4E0E\u4E2D\u592E\u67A2\u7EBD",
+            presentation: "1920\xD71080 \u6E90\u753B\u5E03\uFF0C\u53D6\u666F 420,70,1080,880 \u7B49\u6BD4\u7F29\u653E\uFF1B\u6D45\u7C73\u5E95\u3001\u767D\u67A2\u7EBD\u3001\u6A59\u6307\u9488\u3001\u5F97\u610F\u9ED1\u3002",
+            phases: [
+              "\u4E09\u5361\u753B\u9762\u9000\u51FA\u4EA4\u63A5\uFF0C\u62E8\u76D8\u821E\u53F0\u4ECE 0.86 \u500D\u6DE1\u5165\u3002",
+              "\u62E8\u76D8\u4ECE -120\xB0 \u56DE\u5F39\u8F6C\u5230 0\xB0\uFF0C01 \u53F7\u523B\u5EA6\u505C\u5728\u6307\u9488\u4E0B\u3002",
+              "\u4E2D\u592E\u67A2\u7EBD\u5F39\u51FA\u663E\u793A\u7AE0\u8282\u540D\uFF0C\u968F\u540E\u6A21\u7CCA\u653E\u5927\u9000\u573A\u5B8C\u6210\u7AE0\u8282\u4EA4\u63A5\u3002"
+            ],
+            avoid: "\u4E0D\u8BA9\u6307\u9488\u8DDF\u968F\u8F6C\u52A8\uFF0C\u4E0D\u628A\u56DE\u5F39\u6539\u6210\u5300\u901F\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 10.60 \u79D2\uFF08ch00 \u7AE0\u5185\u79D2\uFF09\uFF1B\u5230 11.85 \u79D2\u4FDD\u6301\u3002",
+              "\u821E\u53F0 0.28 \u79D2 power3.out \u6DE1\u5165\uFF1B\u62E8\u76D8 0.59 \u79D2 back.out(1.35) \u4ECE -120\xB0 \u5230 0\xB0\uFF1B\u67A2\u7EBD 11.14 \u79D2\u8D77 0.34 \u79D2 back.out(1.6) \u5F39\u51FA\uFF1B11.58 \u79D2\u8D77 0.26 \u79D2 blur+\u653E\u5927\u9000\u573A\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ],
+            retain: "60 \u523B\u5EA6\u4E0E 6 \u6570\u5B57\u5FAA\u73AF\u751F\u6210\u3001back.out(1.35) \u8F6C\u52A8\u3001back.out(1.6) \u67A2\u7EBD\u5F39\u51FA\u4E0E blur+scale \u9000\u573A\u3002"
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-codex6skill.js",
+            factory: "codex6skill-dial",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/codex6skill/README.md",
+              "catalog/assets/intake-20261203/codex6skill/SOURCE.json",
+              "catalog/assets/intake-20261203/codex6skill/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300AAI \u5FC5\u88C5\u7684 6 \u4E2A Skill\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u4E0E\u65F6\u95F4\u7EBF\uFF0CGSAP \u8865\u95F4\u9010\u6761\u6362\u7B97\u4E3A\u53EA\u4F9D\u8D56\u4F20\u5165\u79D2\u6570\u7684\u663E\u5F0F\u51FD\u6570\u3002\u4FDD\u7559\u539F SVG \u523B\u5EA6\u5FAA\u73AF\u3001\u6307\u9488\u4E0E\u67A2\u7EBD\u7ED3\u6784\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/codex6skill/index.jsx",
+              export_name: "WiseSkillMotion",
+              package_name: "wise-skill-motion",
+              files: [
+                "catalog/remotion/intake-20261203/codex6skill/specs.js",
+                "catalog/remotion/intake-20261203/codex6skill/easing.js",
+                "catalog/remotion/intake-20261203/codex6skill/painter.js",
+                "catalog/remotion/intake-20261203/codex6skill/index.jsx",
+                "catalog/remotion/intake-20261203/codex6skill/ch00.js",
+                "catalog/remotion/intake-20261203/codex6skill/ch03.js",
+                "catalog/remotion/intake-20261203/codex6skill/ch07.js",
+                "catalog/assets/intake-20261203/codex6skill/README.md",
+                "catalog/assets/intake-20261203/codex6skill/SOURCE.json",
+                "catalog/assets/intake-20261203/codex6skill/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1080,
+              height: 880,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u5B57\u4F53\u5F15\u7528\u5E93\u5185\u5F97\u610F\u9ED1\u526F\u672C\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/codex6skill/verify-source.mjs"
+              }
+            }
+          }
+        }
       ]
     },
     {
@@ -67227,39 +71139,39 @@ var registry_default = {
             "catalog/assets/time-in-motion/editable/movie.config.json",
             "catalog/assets/time-in-motion/editable/original-assets.json",
             "catalog/assets/time-in-motion/production/Film-original.jsx",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/build_film.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/product_photography.py",
-            "catalog/assets/time-in-motion/production/project/3\u6BD44\u4EA7\u54C1\u5C55\u793A\u7248/\u4E09\u7EF4/\u6E90\u7801/render_film.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6027\u80FD\u7814\u7A76/profiles.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/build_revision.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/cinematography.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/mechanics.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/build.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/casework.py",
-            "catalog/assets/time-in-motion/production/project/\u539F\u59CB\u5EFA\u6A21/\u6E90\u7801/movement.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/build_and_preview.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/compose_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/encode.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/project_lines.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6A2A\u5C4F\u9648\u5217\u5F52\u4F4D/\u6E90\u7801/verify_geometry.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/return_mask.py",
-            "catalog/assets/time-in-motion/production/project/\u6A2A\u5C4F-MOTION-STUDY/\u4E09\u7EF4\u7D20\u6750/\u6E90\u7801/\u900F\u660E\u6574\u8868.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_lock.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_opening.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/common.py",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/render_worker.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/build_film.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/product_photography.py",
+            "catalog/assets/time-in-motion/production/project/3to4-product-showcase/3d/source/render_film.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/performance-research/profiles.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/build_revision.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/cinematography.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/geometry.py",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/mechanics.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/build.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/casework.py",
+            "catalog/assets/time-in-motion/production/project/original-modeling/source/movement.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/build_and_preview.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/compose_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/encode.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/project_lines.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/landscape-display-sorting/source/verify_geometry.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/return_mask.py",
+            "catalog/assets/time-in-motion/production/project/landscape-motion-study/3d-assets/source/transparent-table.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_lock.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_opening.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/common.py",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/render_worker.py",
             "catalog/assets/time-in-motion/verify-source.mjs",
             "LICENSE",
             "catalog/remotion/binary-assets-installer.mjs",
             "catalog/assets/composition-audio/time-in-motion/sound.py",
             "catalog/assets/composition-audio/time-in-motion/SOURCE.json",
-            "catalog/assets/composition-audio/time-in-motion/\u8282\u62CD\u951A\u70B9.json",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u91D1\u5C5E\u95EA\u56DE\u7248/\u4E09\u7EF4/\u6E90\u7801/build_structure_entry.py",
+            "catalog/assets/composition-audio/time-in-motion/beat-anchors.json",
+            "catalog/assets/time-in-motion/production/project/portrait-metal-flashback/3d/source/build_structure_entry.py",
             "catalog/assets/time-in-motion/SOURCE.json",
             "catalog/fonts/OFL-Oswald.txt",
-            "catalog/assets/time-in-motion/production/project/\u7AD6\u5C4F\u56FE\u7EB8\u5B9E\u4F53\u5F00\u573A/\u7D20\u6750/\u96F6\u4EF6\u6620\u5C04.json",
-            "catalog/assets/time-in-motion/production/project/\u4FEE\u8BA2\u7248/\u6E90\u7801/screw_geometry.py",
+            "catalog/assets/time-in-motion/production/project/portrait-blueprint-physical-opening/assets/part-mapping.json",
+            "catalog/assets/time-in-motion/production/project/revised-version/source/screw_geometry.py",
             "catalog/assets/time-in-motion/production/extract-textures.py"
           ],
           binary_files: [
@@ -69775,6 +73687,128 @@ var registry_default = {
             ]
           },
           loop: false
+        },
+        {
+          id: "boids-platter",
+          label: "\u661F\u76D8\u8282\u70B9\u8F90\u6761\u6D41\u5149",
+          duration_ms: 4020,
+          preview_ms: 2540,
+          summary: "\u659C\u653E\u7684\u5706\u76D8\u5148\u523B\u51FA\u523B\u5EA6\uFF0C\u8F90\u6761\u4ECE\u4E2D\u5FC3\u957F\u5230\u76D8\u7F18\uFF0C\u76D8\u7F18\u4E0E\u5185\u5708\u7ACB\u8D77\u4E00\u5708\u5C0F\u5706\u67F1\u8282\u70B9\uFF0C\u6A59\u8272\u5149\u70B9\u6CBF\u8F90\u6761\u4ECE\u4E2D\u5FC3\u4E0D\u65AD\u6D41\u5411\u5404\u8282\u70B9\uFF0C\u955C\u5934\u7F13\u6162\u516C\u8F6C\u65F6\u4E2D\u5FC3\u5377\u8F74\u6309\u6DF1\u5EA6\u906E\u6321\u540E\u9762\u7684\u8F90\u6761\u3002",
+          purpose: "\u628A\u300C\u4E2D\u5FC3\u534F\u8C03\u3001\u8FB9\u7F18\u6267\u884C\u300D\u7684\u7EC4\u7EC7\u7ED3\u6784\u505A\u6210\u4E00\u53F0\u4EEA\u5668\uFF0C\u9002\u5408\u8BB2\u7EC4\u7EC7\u67B6\u6784\u3001\u8C03\u5EA6\u3001\u4E2D\u5FC3\u5316\u4E0E\u5206\u5E03\u5F0F\u3002",
+          objects: "\u523B\u5EA6\u5706\u76D8\u3001\u8F90\u6761\u3001\u5706\u67F1\u8282\u70B9\u3001\u5FAA\u73AF\u5149\u70B9\u3001\u4E2D\u5FC3\u5377\u8F74",
+          phases: [
+            "\u9E1F\u7FA4\u98DE\u5411\u8282\u70B9\u4F4D\uFF0C\u661F\u76D8\u523B\u5EA6\u4E0E\u76D8\u7F18\u6210\u5F62\u3002",
+            "\u8F90\u6761\u6309 (i%18) \u9519\u5CF0\u957F\u5230\u76D8\u7F18\uFF0C\u5C0F\u5706\u67F1\u8282\u70B9\u7ACB\u8D77\u3002",
+            "\u6A59\u8272\u5149\u70B9\u6CBF\u8F90\u6761\u5FAA\u73AF\u6D41\u52A8\uFF0C\u5377\u8F74\u6309\u6DF1\u5EA6\u906E\u6321\u3002"
+          ],
+          retain: "\u4FDD\u7559\u523B\u5EA6\u76D8\u3001\u8F90\u6761\u751F\u957F\u6B21\u5E8F\u3001\u5FAA\u73AF\u5149\u70B9\u3001\u5377\u8F74\u906E\u6321\u4E0E\u8282\u70B9\u4EA4\u63A5\uFF08\u9E1F\u4ECE\u771F\u5B9E\u4F4D\u7F6E\u98DE\u5230\u8282\u70B9\u4F4D\uFF09\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u9E1F\u7FA4\u4EA4\u63A5\u6BB5\u4FDD\u7559\u4F5C\u5165\u573A\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 4.02 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u8BB2\u7EC4\u7EC7\u67B6\u6784\u3001\u8C03\u5EA6\u3001\u4E2D\u5FC3\u5316\u4E0E\u5206\u5E03\u5F0F\uFF1A\u8F90\u6761\u957F\u5230\u523B\u5EA6\u76D8\u7F18\uFF08\u89E3\u6790\u6C42\u4EA4\uFF09\u3001\u5149\u70B9\u5FAA\u73AF\u6D41\u52A8\u3001\u8282\u70B9\u662F\u5E26\u539A\u5EA6\u7684 3D \u5706\u67F1\u4E14\u6309\u6DF1\u5EA6\u6392\u5E8F\u906E\u6321\u3002\u6D9F\u6F2A\u6269\u6563\u8FDE\u7EBF\u5206\u6D41\u4E0E\u73AF\u5F62\u5149\u70B9\u5DF2\u8986\u76D6\u4E2D\u5FC3\u5411\u591A\u70B9\u53D1\u5149\uFF0C\u7ACB\u4F53\u611F\u4E0E\u5FAA\u73AF\u611F\u662F\u672C\u6761\u72EC\u6709\u7EC4\u5408\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u6846110\u3001430\u3001880\u3001680\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u5E95\u3001\u767D\u7EBF\u661F\u76D8\u4E0E\u6A59\u8272\u5149\u70B9\u3002",
+            objects: "\u523B\u5EA6\u5706\u76D8\u3001\u8F90\u6761\u3001\u5706\u67F1\u8282\u70B9\u3001\u5FAA\u73AF\u5149\u70B9\u3001\u4E2D\u5FC3\u5377\u8F74",
+            phases: [
+              "\u9E1F\u7FA4\u98DE\u5411\u8282\u70B9\u4F4D\uFF0C\u661F\u76D8\u523B\u5EA6\u4E0E\u76D8\u7F18\u6210\u5F62\u3002",
+              "\u8F90\u6761\u6309 (i%18) \u9519\u5CF0\u957F\u5230\u76D8\u7F18\uFF0C\u5C0F\u5706\u67F1\u8282\u70B9\u7ACB\u8D77\u3002",
+              "\u6A59\u8272\u5149\u70B9\u6CBF\u8F90\u6761\u5FAA\u73AF\u6D41\u52A8\uFF0C\u5377\u8F74\u6309\u6DF1\u5EA6\u906E\u6321\u3002"
+            ],
+            retain: "\u4FDD\u7559\u523B\u5EA6\u76D8\u3001\u8F90\u6761\u751F\u957F\u6B21\u5E8F\u3001\u5FAA\u73AF\u5149\u70B9\u3001\u5377\u8F74\u906E\u6321\u4E0E\u8282\u70B9\u4EA4\u63A5\uFF08\u9E1F\u4ECE\u771F\u5B9E\u4F4D\u7F6E\u98DE\u5230\u8282\u70B9\u4F4D\uFF09\u3002",
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u9E1F\u7FA4\u4EA4\u63A5\u6BB5\u4FDD\u7559\u4F5C\u5165\u573A\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 200.63 \u79D2\uFF08\u6E90\u7EA6 208.5 \u79D2\uFF09\uFF0C\u5230 4.02 \u79D2\uFF08\u6E90 212.3 \u79D2\uFF09\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u523B\u5EA6\u76D8\u3001\u8F90\u6761\u9519\u5CF0\u751F\u957F\u3001\u5FAA\u73AF\u5149\u70B9\u4E0E\u5377\u8F74\u906E\u6321\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "boids-platter",
+            dependencies: [
+              "catalog/effects/intake-20261203-boids-field-data.js"
+            ],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u516D\u8FB9\u5F62\u5E03\u5C40\u3001\u5706\u67F1\u8282\u70B9\u3001\u8F90\u6761\u6C42\u4EA4\u3001\u5FAA\u73AF\u5149\u70B9\u4E0E\u6DF1\u5EA6\u6392\u5E8F\u906E\u6321\uFF1B\u8282\u70B9\u4EA4\u63A5\u7684\u9E1F\u4F4D\u6765\u81EA\u539F\u5DE5\u7A0B 30Hz \u8F68\u8FF9\u6309\u7247\u6BB5\u7A97\u53E3\u70D8\u7119\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 880,
+              height: 680,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                },
+                {
+                  source: "catalog/effects/intake-20261203-boids-field-data.js",
+                  target: "public/catalog/effects/intake-20261203-boids-field-data.js",
+                  bytes: 5825819,
+                  sha256: "91907682636506a3752217d69923693152b3295c864a1d5434d00f3d53c39a6b"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            }
+          },
+          assumptions: "\u8282\u70B9\u4EA4\u63A5\u7684\u9E1F\u4F4D\u6765\u81EA\u70D8\u7119\u8F68\u8FF9\u7684\u56FA\u5B9A\u5FEB\u7167\uFF08\u6E90 209.6 \u79D2\u9009\u7AD9\uFF09\uFF1B\u8F90\u6761\u751F\u957F\u3001\u5149\u70B9\u5FAA\u73AF\u4E0E\u5377\u8F74\u906E\u6321\u5747\u4E3A\u89E3\u6790\u5F0F\u3002"
         }
       ],
       trigger: "\u968F\u65F6\u95F4\u81EA\u52A8\u64AD\u653E\uFF0C\u652F\u6301\u5B9A\u4F4D\u4E0E\u91CD\u64AD\u3002",
@@ -76852,6 +80886,3730 @@ var registry_default = {
         ]
       },
       breakdown_mode: "sequence"
+    },
+    {
+      id: "prefill-flash-crystallize",
+      name: "\u7C92\u5B50\u9762\u95EA\u5149\u7ED3\u6676",
+      kind: "action",
+      category: "shape",
+      summary: "152 \u9897\u73E0\u5149\u7C92\u5B50\u9519\u5CF0\u843D\u4E0B\u805A\u6210\u4E00\u5F20\u900F\u89C6\u70B9\u9635\u5E73\u9762\uFF0C\u6574\u9762\u540C\u65F6\u95EA\u5149\u8FC7\u66DD\u8F6C\u7EA2\uFF0C\u7B97\u529B\u6761\u540C\u6B65\u9876\u6EE1\u5E76\u505C\u7559\u4E00\u62CD\u3002",
+      purpose: "\u4E00\u6B21\u5B8C\u6574\u8868\u8FBE\u300C\u6574\u6BB5\u5E76\u884C\u8BA1\u7B97\u2192\u77AC\u65F6\u5403\u6EE1\u7B97\u529B\u2192\u4EA7\u7269\u53E6\u5B58\u4E00\u5C42\u300D\uFF1A\u66DD\u5149\u662F\u5E76\u884C\u7684\u6BD4\u55BB\uFF0C\u7ED3\u6676\u5347\u7A7A\u662F\u7F13\u5B58\u751F\u6210\uFF0C\u4E24\u5E73\u9762\u4E0A\u4E0B\u5E76\u7F6E\u8BA9\u8F93\u5165\u4E0E\u4EA7\u7269\u540C\u6846\u5BF9\u6BD4\u3002",
+      objects: "\u73E0\u5149\u7C92\u5B50\u70B9\u9635\u5E73\u9762\u3001\u7B97\u529B\u6761",
+      phases: [
+        "\u73E0\u5149\u7C92\u5B50\u9519\u5CF0\u843D\u4E0B\uFF0C\u805A\u6210\u4E00\u5F20\u900F\u89C6\u70B9\u9635\u5E73\u9762\u3002",
+        "\u6574\u9762\u540C\u65F6\u95EA\u5149\u8FC7\u66DD\u8F6C\u7EA2\uFF0C\u7B97\u529B\u6761\u540C\u6B65\u9876\u6EE1\u5E76\u505C\u7559\u4E00\u62CD\u3002",
+        "\u95EA\u5149\u9000\u53BB\uFF0C\u7C92\u5B50\u9762\u56DE\u5230\u4EAE\u767D\u70B9\u9635\u7B49\u5F85\u7ED3\u6676\u3002"
+      ],
+      aliases: [
+        "\u7C92\u5B50\u66DD\u5149",
+        "\u9884\u586B\u5145\u95EA\u5149",
+        "\u7C92\u5B50\u7ED3\u6676",
+        "\u70B9\u9635\u5E73\u9762",
+        "\u95EA\u5149\u8FC7\u66DD"
+      ],
+      behaviors: [
+        "particles",
+        "sequence",
+        "reveal",
+        "data"
+      ],
+      retain: "\u4FDD\u7559 152 \u7C92\u56FA\u5B9A\u79CD\u5B50\uFF08rng(5)\uFF09\u6392\u5E03\u3001\u9519\u5CF0\u4E0B\u843D\u3001\u6574\u9762\u95EA\u5149\u8F6C\u7EA2\u7684\u5CF0\u503C\u4E00\u62CD\u4E0E\u7B97\u529B\u6761\u540C\u6B65\u9876\u6EE1\u3002",
+      avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u628A\u6574\u9762\u66DD\u5149\u6539\u6210\u9010\u70B9\u6E10\u4EAE\uFF0C\u4E0D\u6539\u53D8\u7C92\u5B50\u6570\u4E0E\u7B97\u529B\u6761\u9AD8\u5EA6\u3002",
+      duration_ms: 4810,
+      preview_ms: 4050,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261203-inference.js",
+        factory: "prefill-flash-crystallize",
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261203/inference/README.md",
+          "catalog/assets/intake-20261203/inference/SOURCE.json",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+        },
+        extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261203/inference/index.jsx",
+          export_name: "WiseInferenceMotion",
+          package_name: "wise-inference-motion",
+          files: [
+            "catalog/remotion/intake-20261203/inference/specs.js",
+            "catalog/remotion/intake-20261203/inference/painter.js",
+            "catalog/remotion/intake-20261203/inference/globals.js",
+            "catalog/remotion/intake-20261203/inference/index.jsx",
+            "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+            "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+            "catalog/assets/intake-20261203/inference/README.md",
+            "catalog/assets/intake-20261203/inference/SOURCE.json",
+            "catalog/assets/intake-20261203/inference/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 980,
+          height: 800,
+          fps: 60,
+          reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u6309\u56FA\u5B9A\u65F6\u95F4\u64AD\u653E\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u4E0E\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      analogy: "152 \u9897\u73E0\u5149\u7C92\u5B50\u9519\u5CF0\u843D\u4E0B\u805A\u6210\u4E00\u5F20\u900F\u89C6\u70B9\u9635\u5E73\u9762\uFF0C\u6574\u9762\u540C\u65F6\u95EA\u5149\u8FC7\u66DD\u8F6C\u7EA2\uFF0C\u7B97\u529B\u6761\u540C\u6B65\u9876\u6EE1\u5E76\u505C\u7559\u4E00\u62CD\u3002",
+      assumptions: "\u7C92\u5B50\u6570\uFF08152\uFF09\u4E0E\u7B97\u529B\u6761\u9AD8\u5EA6\u4E3A\u793A\u610F\uFF0C\u4E0D\u662F\u771F\u5B9E\u8BCD\u5143\u6570\u3002",
+      tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 4.81 \u79D2\u3002",
+      recommendation: "\u6574\u9762\u95EA\u5149\u8FC7\u66DD\u540E\u9010\u7C92\u5347\u7A7A\u3001\u5728\u4E0A\u65B9\u7ED3\u6676\u6210\u7B2C\u4E8C\u5C42\u5E73\u9762\uFF0C\u5E93\u91CC\u6CA1\u6709\u5BF9\u5E94\uFF1Aparticle-hopper \u662F\u7C92\u5B50\u843D\u6F0F\u6597\u51FA\u6599\uFF0Cgenerative-point-morph \u662F\u540C\u4E00\u6279\u70B9\u9635\u8FDE\u7EED\u53D8\u5F62\u3002\u9700\u8981\u300C\u6279\u91CF\u5904\u7406\u2192\u77AC\u65F6\u5403\u6EE1\u2192\u4EA7\u7269\u53E6\u5B58\u4E00\u5C42\u300D\u7684\u5B8C\u6574\u7F16\u6392\u65F6\u7528\u5B83\u3002",
+      reproduction: {
+        presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F450\u3001220\u3001980\u3001800\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u73E0\u5149\u94F6\u767D\u4E0E\u66DD\u5149\u8F6C\u7EA2\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+        objects: "\u73E0\u5149\u7C92\u5B50\u70B9\u9635\u5E73\u9762\u3001\u7B97\u529B\u6761",
+        retain: "\u4FDD\u7559 152 \u7C92\u56FA\u5B9A\u79CD\u5B50\uFF08rng(5)\uFF09\u6392\u5E03\u3001\u9519\u5CF0\u4E0B\u843D\u3001\u6574\u9762\u95EA\u5149\u8F6C\u7EA2\u7684\u5CF0\u503C\u4E00\u62CD\u4E0E\u7B97\u529B\u6761\u540C\u6B65\u9876\u6EE1\u3002",
+        phases: [
+          "\u73E0\u5149\u7C92\u5B50\u9519\u5CF0\u843D\u4E0B\uFF0C\u805A\u6210\u4E00\u5F20\u900F\u89C6\u70B9\u9635\u5E73\u9762\u3002",
+          "\u6574\u9762\u540C\u65F6\u95EA\u5149\u8FC7\u66DD\u8F6C\u7EA2\uFF0C\u7B97\u529B\u6761\u540C\u6B65\u9876\u6EE1\u5E76\u505C\u7559\u4E00\u62CD\u3002",
+          "\u95EA\u5149\u9000\u53BB\uFF0C\u7C92\u5B50\u9762\u56DE\u5230\u4EAE\u767D\u70B9\u9635\u7B49\u5F85\u7ED3\u6676\u3002"
+        ],
+        avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u628A\u6574\u9762\u66DD\u5149\u6539\u6210\u9010\u70B9\u6E10\u4EAE\uFF0C\u4E0D\u6539\u53D8\u7C92\u5B50\u6570\u4E0E\u7B97\u529B\u6761\u9AD8\u5EA6\u3002",
+        details: [
+          "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 53.19 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 58 \u79D2\u4FDD\u6301\u3002",
+          "\u4FDD\u7559 152 \u7C92\u56FA\u5B9A\u79CD\u5B50\uFF08rng(5)\uFF09\u6392\u5E03\u3001\u9519\u5CF0\u4E0B\u843D\u3001\u6574\u9762\u95EA\u5149\u8F6C\u7EA2\u7684\u5CF0\u503C\u4E00\u62CD\u4E0E\u7B97\u529B\u6761\u540C\u6B65\u9876\u6EE1\u3002",
+          "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+        ]
+      },
+      variants: [
+        {
+          id: "falling",
+          label: "\u843D\u573A\u4E0E\u66DD\u5149",
+          summary: "152 \u9897\u73E0\u5149\u7C92\u5B50\u9519\u5CF0\u843D\u4E0B\u805A\u6210\u4E00\u5F20\u900F\u89C6\u70B9\u9635\u5E73\u9762\uFF0C\u6574\u9762\u540C\u65F6\u95EA\u5149\u8FC7\u66DD\u8F6C\u7EA2\uFF0C\u7B97\u529B\u6761\u540C\u6B65\u9876\u6EE1\u5E76\u505C\u7559\u4E00\u62CD\u3002",
+          duration_ms: 4810,
+          preview_ms: 4050,
+          source: {
+            path: "catalog/effects/intake-20261203-inference.js",
+            factory: "prefill-flash-crystallize",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/inference/README.md",
+              "catalog/assets/intake-20261203/inference/SOURCE.json",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/inference/index.jsx",
+              export_name: "WiseInferenceMotion",
+              package_name: "wise-inference-motion",
+              files: [
+                "catalog/remotion/intake-20261203/inference/specs.js",
+                "catalog/remotion/intake-20261203/inference/painter.js",
+                "catalog/remotion/intake-20261203/inference/globals.js",
+                "catalog/remotion/intake-20261203/inference/index.jsx",
+                "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+                "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+                "catalog/assets/intake-20261203/inference/README.md",
+                "catalog/assets/intake-20261203/inference/SOURCE.json",
+                "catalog/assets/intake-20261203/inference/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 980,
+              height: 800,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+              }
+            }
+          },
+          objects: "\u73E0\u5149\u7C92\u5B50\u70B9\u9635\u5E73\u9762\u3001\u7B97\u529B\u6761",
+          phases: [
+            "\u73E0\u5149\u7C92\u5B50\u9519\u5CF0\u843D\u4E0B\uFF0C\u805A\u6210\u4E00\u5F20\u900F\u89C6\u70B9\u9635\u5E73\u9762\u3002",
+            "\u6574\u9762\u540C\u65F6\u95EA\u5149\u8FC7\u66DD\u8F6C\u7EA2\uFF0C\u7B97\u529B\u6761\u540C\u6B65\u9876\u6EE1\u5E76\u505C\u7559\u4E00\u62CD\u3002",
+            "\u95EA\u5149\u9000\u53BB\uFF0C\u7C92\u5B50\u9762\u56DE\u5230\u4EAE\u767D\u70B9\u9635\u7B49\u5F85\u7ED3\u6676\u3002"
+          ],
+          retain: "\u4FDD\u7559 152 \u7C92\u56FA\u5B9A\u79CD\u5B50\uFF08rng(5)\uFF09\u6392\u5E03\u3001\u9519\u5CF0\u4E0B\u843D\u3001\u6574\u9762\u95EA\u5149\u8F6C\u7EA2\u7684\u5CF0\u503C\u4E00\u62CD\u4E0E\u7B97\u529B\u6761\u540C\u6B65\u9876\u6EE1\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u628A\u6574\u9762\u66DD\u5149\u6539\u6210\u9010\u70B9\u6E10\u4EAE\uFF0C\u4E0D\u6539\u53D8\u7C92\u5B50\u6570\u4E0E\u7B97\u529B\u6761\u9AD8\u5EA6\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 4.81 \u79D2\u3002",
+          recommendation: "\u6574\u9762\u95EA\u5149\u8FC7\u66DD\u540E\u9010\u7C92\u5347\u7A7A\u3001\u5728\u4E0A\u65B9\u7ED3\u6676\u6210\u7B2C\u4E8C\u5C42\u5E73\u9762\uFF0C\u5E93\u91CC\u6CA1\u6709\u5BF9\u5E94\uFF1Aparticle-hopper \u662F\u7C92\u5B50\u843D\u6F0F\u6597\u51FA\u6599\uFF0Cgenerative-point-morph \u662F\u540C\u4E00\u6279\u70B9\u9635\u8FDE\u7EED\u53D8\u5F62\u3002\u9700\u8981\u300C\u6279\u91CF\u5904\u7406\u2192\u77AC\u65F6\u5403\u6EE1\u2192\u4EA7\u7269\u53E6\u5B58\u4E00\u5C42\u300D\u7684\u5B8C\u6574\u7F16\u6392\u65F6\u7528\u5B83\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F450\u3001220\u3001980\u3001800\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u73E0\u5149\u94F6\u767D\u4E0E\u66DD\u5149\u8F6C\u7EA2\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+            objects: "\u73E0\u5149\u7C92\u5B50\u70B9\u9635\u5E73\u9762\u3001\u7B97\u529B\u6761",
+            retain: "\u4FDD\u7559 152 \u7C92\u56FA\u5B9A\u79CD\u5B50\uFF08rng(5)\uFF09\u6392\u5E03\u3001\u9519\u5CF0\u4E0B\u843D\u3001\u6574\u9762\u95EA\u5149\u8F6C\u7EA2\u7684\u5CF0\u503C\u4E00\u62CD\u4E0E\u7B97\u529B\u6761\u540C\u6B65\u9876\u6EE1\u3002",
+            phases: [
+              "\u73E0\u5149\u7C92\u5B50\u9519\u5CF0\u843D\u4E0B\uFF0C\u805A\u6210\u4E00\u5F20\u900F\u89C6\u70B9\u9635\u5E73\u9762\u3002",
+              "\u6574\u9762\u540C\u65F6\u95EA\u5149\u8FC7\u66DD\u8F6C\u7EA2\uFF0C\u7B97\u529B\u6761\u540C\u6B65\u9876\u6EE1\u5E76\u505C\u7559\u4E00\u62CD\u3002",
+              "\u95EA\u5149\u9000\u53BB\uFF0C\u7C92\u5B50\u9762\u56DE\u5230\u4EAE\u767D\u70B9\u9635\u7B49\u5F85\u7ED3\u6676\u3002"
+            ],
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u628A\u6574\u9762\u66DD\u5149\u6539\u6210\u9010\u70B9\u6E10\u4EAE\uFF0C\u4E0D\u6539\u53D8\u7C92\u5B50\u6570\u4E0E\u7B97\u529B\u6761\u9AD8\u5EA6\u3002",
+            details: [
+              "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 53.19 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 58 \u79D2\u4FDD\u6301\u3002",
+              "\u4FDD\u7559 152 \u7C92\u56FA\u5B9A\u79CD\u5B50\uFF08rng(5)\uFF09\u6392\u5E03\u3001\u9519\u5CF0\u4E0B\u843D\u3001\u6574\u9762\u95EA\u5149\u8F6C\u7EA2\u7684\u5CF0\u503C\u4E00\u62CD\u4E0E\u7B97\u529B\u6761\u540C\u6B65\u9876\u6EE1\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u7C92\u5B50\u6570\uFF08152\uFF09\u4E0E\u7B97\u529B\u6761\u9AD8\u5EA6\u4E3A\u793A\u610F\uFF0C\u4E0D\u662F\u771F\u5B9E\u8BCD\u5143\u6570\u3002",
+          purpose: "152 \u9897\u73E0\u5149\u7C92\u5B50\u9519\u5CF0\u843D\u4E0B\u805A\u6210\u4E00\u5F20\u900F\u89C6\u70B9\u9635\u5E73\u9762\uFF0C\u6574\u9762\u540C\u65F6\u95EA\u5149\u8FC7\u66DD\u8F6C\u7EA2\uFF0C\u7B97\u529B\u6761\u540C\u6B65\u9876\u6EE1\u5E76\u505C\u7559\u4E00\u62CD\u3002"
+        },
+        {
+          id: "crystallize",
+          label: "\u7ED3\u6676\u5347\u7A7A\u51FA\u9996\u5B57",
+          summary: "\u5E73\u9762\u6BCF\u7C92\u5347\u8D77\u4E00\u9897\u9752\u8272\u7C92\u5B50\u5728\u4E0A\u65B9\u7ED3\u6676\u6210\u7B2C\u4E8C\u5F20\u7F13\u5B58\u9762\uFF0C\u968F\u540E\u5E73\u9762\u4E2D\u592E\u5347\u8D77\u4E00\u679A\u9996\u5B57\u5E76\u6302 TTFT \u6807\u6CE8\u3002",
+          duration_ms: 5280,
+          preview_ms: 2480,
+          source: {
+            path: "catalog/effects/intake-20261203-inference.js",
+            factory: "prefill-flash-crystallize-crystallize",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/inference/README.md",
+              "catalog/assets/intake-20261203/inference/SOURCE.json",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/inference/index.jsx",
+              export_name: "WiseInferenceMotion",
+              package_name: "wise-inference-motion",
+              files: [
+                "catalog/remotion/intake-20261203/inference/specs.js",
+                "catalog/remotion/intake-20261203/inference/painter.js",
+                "catalog/remotion/intake-20261203/inference/globals.js",
+                "catalog/remotion/intake-20261203/inference/index.jsx",
+                "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+                "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+                "catalog/assets/intake-20261203/inference/README.md",
+                "catalog/assets/intake-20261203/inference/SOURCE.json",
+                "catalog/assets/intake-20261203/inference/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 980,
+              height: 920,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+              }
+            }
+          },
+          objects: "\u9752\u8272\u7ED3\u6676\u7C92\u5B50\u3001\u4E0A\u5C42\u7F13\u5B58\u9762\u3001\u9996\u5B57\u4E0E TTFT \u6807\u6CE8",
+          phases: [
+            "\u9752\u8272\u7C92\u5B50\u4ECE\u4E0B\u65B9\u5E73\u9762\u9010\u7C92\u5347\u8D77\uFF0C\u5BF9\u89D2\u9519\u5CF0\u98DE\u5411\u4E0A\u5C42\u3002",
+            "\u7C92\u5B50\u5728\u4E0A\u65B9\u7ED3\u6676\u6210\u7B2C\u4E8C\u5F20\u9752\u8272\u7F13\u5B58\u9762\u3002",
+            "\u5E73\u9762\u4E2D\u592E\u5347\u8D77\u9996\u5B57\uFF0C\u6302\u4E0A TTFT \u6807\u6CE8\u5E76\u4FDD\u6301\u3002"
+          ],
+          retain: "\u4FDD\u7559\u9010\u7C92\u5347\u7A7A\u7684\u5BF9\u89D2\u9519\u5CF0\u3001\u4E0A\u5C42\u5E73\u9762\u7684\u7ED3\u6676\u6B21\u5E8F\u4E0E\u9996\u5B57\u5347\u8D77\u7684\u5F27\u7EBF\u7EC6\u4E1D\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u5E26 8.35 \u79D2\u540E\u5411\u4E0B\u4E00\u955C\u4EA4\u63A5\u7684\u4F4D\u79FB\uFF1B\u4E0D\u628A\u5347\u7A7A\u6539\u6210\u6574\u4F53\u4F4D\u79FB\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 5.28 \u79D2\u3002",
+          recommendation: "\u4E0E\u7B2C\u4E00\u6BB5\u5408\u6210\u5B8C\u6574\u7F16\u6392\uFF1A\u9700\u8981\u5355\u72EC\u8868\u8FBE\u300C\u4EA7\u7269\u53E6\u5B58\u4E00\u5C42\u3001\u9996\u5B57\u51FA\u73B0\u300D\u65F6\u7528\u8FD9\u4E2A\u793A\u4F8B\uFF1B\u53EA\u8981\u66DD\u5149\u8FC7\u7A0B\u7528\u843D\u573A\u4E0E\u66DD\u5149\u793A\u4F8B\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F450\u300190\u3001980\u3001920\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u9752\u7EFF\u7F13\u5B58\u9762\u4E0E\u6696\u91D1\u9996\u5B57\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+            objects: "\u9752\u8272\u7ED3\u6676\u7C92\u5B50\u3001\u4E0A\u5C42\u7F13\u5B58\u9762\u3001\u9996\u5B57\u4E0E TTFT \u6807\u6CE8",
+            retain: "\u4FDD\u7559\u9010\u7C92\u5347\u7A7A\u7684\u5BF9\u89D2\u9519\u5CF0\u3001\u4E0A\u5C42\u5E73\u9762\u7684\u7ED3\u6676\u6B21\u5E8F\u4E0E\u9996\u5B57\u5347\u8D77\u7684\u5F27\u7EBF\u7EC6\u4E1D\u3002",
+            phases: [
+              "\u9752\u8272\u7C92\u5B50\u4ECE\u4E0B\u65B9\u5E73\u9762\u9010\u7C92\u5347\u8D77\uFF0C\u5BF9\u89D2\u9519\u5CF0\u98DE\u5411\u4E0A\u5C42\u3002",
+              "\u7C92\u5B50\u5728\u4E0A\u65B9\u7ED3\u6676\u6210\u7B2C\u4E8C\u5F20\u9752\u8272\u7F13\u5B58\u9762\u3002",
+              "\u5E73\u9762\u4E2D\u592E\u5347\u8D77\u9996\u5B57\uFF0C\u6302\u4E0A TTFT \u6807\u6CE8\u5E76\u4FDD\u6301\u3002"
+            ],
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u5E26 8.35 \u79D2\u540E\u5411\u4E0B\u4E00\u955C\u4EA4\u63A5\u7684\u4F4D\u79FB\uFF1B\u4E0D\u628A\u5347\u7A7A\u6539\u6210\u6574\u4F53\u4F4D\u79FB\u3002",
+            details: [
+              "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 58 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 63.28 \u79D2\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u9010\u7C92\u5347\u7A7A\u7684\u5BF9\u89D2\u9519\u5CF0\u3001\u4E0A\u5C42\u5E73\u9762\u7684\u7ED3\u6676\u6B21\u5E8F\u4E0E\u9996\u5B57\u5347\u8D77\u7684\u5F27\u7EBF\u7EC6\u4E1D\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u5C42\u6570\u4E0E TTFT \u6570\u503C\u4E3A\u793A\u610F\u3002",
+          purpose: "\u5E73\u9762\u6BCF\u7C92\u5347\u8D77\u4E00\u9897\u9752\u8272\u7C92\u5B50\u5728\u4E0A\u65B9\u7ED3\u6676\u6210\u7B2C\u4E8C\u5F20\u7F13\u5B58\u9762\uFF0C\u968F\u540E\u5E73\u9762\u4E2D\u592E\u5347\u8D77\u4E00\u679A\u9996\u5B57\u5E76\u6302 TTFT \u6807\u6CE8\u3002"
+        }
+      ]
+    },
+    {
+      id: "loom-roll-refill",
+      name: "\u53CC\u7EC7\u673A\u6EDA\u52A8\u8865\u4F4D",
+      kind: "action",
+      category: "continuous",
+      summary: "\u4E00\u53F0\u7EC7\u673A\u7684\u5E03\u9762\u5300\u901F\u5411\u4E0A\u6EDA\u52A8\uFF0C\u300C\u7B49\u6574\u6279\u5199\u5B8C\u518D\u6362\u300D\uFF1A\u5B8C\u6210\u7684\u683C\u5B50\u6574\u6392\u7559\u5230\u884C\u5C3E\uFF0C\u7A7A\u5217\u62D6\u6210\u7EA2\u8272\u7AD6\u7EBF\u7A7A\u6D1E\u3002",
+      purpose: "\u7528\u7EC7\u5E03\u8BB2\u8FDE\u7EED\u6279\u5904\u7406\uFF1A\u7A7A\u6D1E\u4E0E\u8865\u4F4D\u540C\u65F6\u53EF\u89C1\u3001\u5E03\u9762\u6EDA\u52A8\u7ED9\u51FA\u8FDE\u7EED\u65F6\u95F4\u611F\uFF0C\u673A\u5236\u53EF\u590D\u7528\u4E8E\u4EFB\u4F55\u300C\u6D41\u6C34\u7EBF\u7B49\u6279 vs \u5373\u65F6\u8865\u4F4D\u300D\u7684\u5BF9\u6BD4\u8BB2\u89E3\u3002",
+      objects: "\u6EDA\u52A8\u5E03\u9762\u3001\u7EC7\u7EB9\u683C\u5B50\u3001\u7EA2\u8272\u7A7A\u6D1E\u7AD6\u7EBF\u3001\u68AD\u5B50\u5149\u70B9",
+      phases: [
+        "\u5E03\u9762\u5300\u901F\u5411\u4E0A\u6EDA\u52A8\uFF0C\u5B8C\u6210\u7684\u683C\u5B50\u9010\u6392\u51FA\u73B0\u3002",
+        "\u5199\u5B8C\u7684\u77ED\u8BF7\u6C42\u628A\u7A7A\u5217\u7559\u6210\u7EA2\u8272\u7AD6\u7EBF\u7A7A\u6D1E\u3002",
+        "\u7A7A\u6D1E\u968F\u6EDA\u52A8\u7EE7\u7EED\u4E0A\u79FB\uFF0C\u68AD\u5B50\u5149\u70B9\u5728\u5E03\u5E95\u5F80\u8FD4\u3002"
+      ],
+      aliases: [
+        "\u7EC7\u5E03\u8865\u4F4D",
+        "\u8FDE\u7EED\u6279\u5904\u7406\u7EC7\u673A",
+        "\u5E03\u9762\u7A7A\u6D1E",
+        "\u53CC\u673A\u5BF9\u7167",
+        "\u6EDA\u52A8\u7EC7\u5E03"
+      ],
+      behaviors: [
+        "continuous",
+        "move",
+        "sequence",
+        "color"
+      ],
+      retain: "\u4FDD\u7559\u5E03\u9762\u5300\u901F\u6EDA\u52A8\u3001\u7EC7\u7EB9\u5E8F\u5217\uFF08staCell \u56FA\u5B9A\u5E8F\u5217\uFF09\u3001\u7EA2\u7EBF\u7A7A\u6D1E\u4E0E\u68AD\u5B50\u5149\u70B9\u3002",
+      avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u6539\u53D8\u6EDA\u52A8\u901F\u5EA6\u4E0E\u683C\u5B50\u6570\uFF1B\u4E0D\u628A\u7A7A\u6D1E\u6539\u6210\u6574\u5757\u95EA\u70C1\u3002",
+      duration_ms: 3520,
+      preview_ms: 1720,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261203-inference.js",
+        factory: "loom-roll-refill",
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261203/inference/README.md",
+          "catalog/assets/intake-20261203/inference/SOURCE.json",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+        },
+        extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261203/inference/index.jsx",
+          export_name: "WiseInferenceMotion",
+          package_name: "wise-inference-motion",
+          files: [
+            "catalog/remotion/intake-20261203/inference/specs.js",
+            "catalog/remotion/intake-20261203/inference/painter.js",
+            "catalog/remotion/intake-20261203/inference/globals.js",
+            "catalog/remotion/intake-20261203/inference/index.jsx",
+            "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+            "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+            "catalog/assets/intake-20261203/inference/README.md",
+            "catalog/assets/intake-20261203/inference/SOURCE.json",
+            "catalog/assets/intake-20261203/inference/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 720,
+          height: 1080,
+          fps: 60,
+          reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u6309\u56FA\u5B9A\u65F6\u95F4\u64AD\u653E\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u4E0E\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      analogy: "\u4E00\u53F0\u7EC7\u673A\u7684\u5E03\u9762\u5300\u901F\u5411\u4E0A\u6EDA\u52A8\uFF0C\u300C\u7B49\u6574\u6279\u5199\u5B8C\u518D\u6362\u300D\uFF1A\u5B8C\u6210\u7684\u683C\u5B50\u6574\u6392\u7559\u5230\u884C\u5C3E\uFF0C\u7A7A\u5217\u62D6\u6210\u7EA2\u8272\u7AD6\u7EBF\u7A7A\u6D1E\u3002",
+      assumptions: "\u7EC7\u683C\u5B50\u6570\u4E0E\u8282\u594F\u4E3A\u793A\u610F\uFF0C\u5DE6\u53F3\u673A\u56FE\u6848\u662F\u56FA\u5B9A\u5E8F\u5217\u3002",
+      tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 3.52 \u79D2\u3002",
+      recommendation: "\u5E93\u91CC\u53EA\u6709\u5300\u901F\u5FAA\u73AF\u6EDA\u52A8\u548C\u5BF9\u5411\u6EDA\u52A8\uFF0C\u6CA1\u6709\u6EDA\u52A8\u5E03\u9762\u4E0A\u7559\u6D1E\u4E0E\u5373\u65F6\u8865\u4F4D\u7684\u5BF9\u7167\u3002\u9700\u8981\u8BB2\u300C\u6D41\u6C34\u7EBF\u7B49\u6279\u300D\u7684\u6D6A\u8D39\u65F6\u7528\u8FD9\u4E2A\u793A\u4F8B\uFF1B\u5BF9\u7167\u300C\u8C01\u5199\u5B8C\u8C01\u8865\u300D\u7528\u53CC\u673A\u5BF9\u7167\u793A\u4F8B\u3002",
+      reproduction: {
+        presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F4180\u3001110\u3001720\u30011080\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u94F6\u7070\u7EC7\u7EB9\u4E0E\u7EA2\u8272\u7A7A\u6D1E\u7EBF\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+        objects: "\u6EDA\u52A8\u5E03\u9762\u3001\u7EC7\u7EB9\u683C\u5B50\u3001\u7EA2\u8272\u7A7A\u6D1E\u7AD6\u7EBF\u3001\u68AD\u5B50\u5149\u70B9",
+        retain: "\u4FDD\u7559\u5E03\u9762\u5300\u901F\u6EDA\u52A8\u3001\u7EC7\u7EB9\u5E8F\u5217\uFF08staCell \u56FA\u5B9A\u5E8F\u5217\uFF09\u3001\u7EA2\u7EBF\u7A7A\u6D1E\u4E0E\u68AD\u5B50\u5149\u70B9\u3002",
+        phases: [
+          "\u5E03\u9762\u5300\u901F\u5411\u4E0A\u6EDA\u52A8\uFF0C\u5B8C\u6210\u7684\u683C\u5B50\u9010\u6392\u51FA\u73B0\u3002",
+          "\u5199\u5B8C\u7684\u77ED\u8BF7\u6C42\u628A\u7A7A\u5217\u7559\u6210\u7EA2\u8272\u7AD6\u7EBF\u7A7A\u6D1E\u3002",
+          "\u7A7A\u6D1E\u968F\u6EDA\u52A8\u7EE7\u7EED\u4E0A\u79FB\uFF0C\u68AD\u5B50\u5149\u70B9\u5728\u5E03\u5E95\u5F80\u8FD4\u3002"
+        ],
+        avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u6539\u53D8\u6EDA\u52A8\u901F\u5EA6\u4E0E\u683C\u5B50\u6570\uFF1B\u4E0D\u628A\u7A7A\u6D1E\u6539\u6210\u6574\u5757\u95EA\u70C1\u3002",
+        details: [
+          "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 125.28 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 128.8 \u79D2\u4FDD\u6301\u3002",
+          "\u4FDD\u7559\u5E03\u9762\u5300\u901F\u6EDA\u52A8\u3001\u7EC7\u7EB9\u5E8F\u5217\uFF08staCell \u56FA\u5B9A\u5E8F\u5217\uFF09\u3001\u7EA2\u7EBF\u7A7A\u6D1E\u4E0E\u68AD\u5B50\u5149\u70B9\u3002",
+          "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+        ]
+      },
+      variants: [
+        {
+          id: "single",
+          label: "\u5DE6\u673A\u7A7A\u5217\u6210\u6D1E",
+          summary: "\u4E00\u53F0\u7EC7\u673A\u7684\u5E03\u9762\u5300\u901F\u5411\u4E0A\u6EDA\u52A8\uFF0C\u300C\u7B49\u6574\u6279\u5199\u5B8C\u518D\u6362\u300D\uFF1A\u5B8C\u6210\u7684\u683C\u5B50\u6574\u6392\u7559\u5230\u884C\u5C3E\uFF0C\u7A7A\u5217\u62D6\u6210\u7EA2\u8272\u7AD6\u7EBF\u7A7A\u6D1E\u3002",
+          duration_ms: 3520,
+          preview_ms: 1720,
+          source: {
+            path: "catalog/effects/intake-20261203-inference.js",
+            factory: "loom-roll-refill",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/inference/README.md",
+              "catalog/assets/intake-20261203/inference/SOURCE.json",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/inference/index.jsx",
+              export_name: "WiseInferenceMotion",
+              package_name: "wise-inference-motion",
+              files: [
+                "catalog/remotion/intake-20261203/inference/specs.js",
+                "catalog/remotion/intake-20261203/inference/painter.js",
+                "catalog/remotion/intake-20261203/inference/globals.js",
+                "catalog/remotion/intake-20261203/inference/index.jsx",
+                "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+                "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+                "catalog/assets/intake-20261203/inference/README.md",
+                "catalog/assets/intake-20261203/inference/SOURCE.json",
+                "catalog/assets/intake-20261203/inference/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 720,
+              height: 1080,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+              }
+            }
+          },
+          objects: "\u6EDA\u52A8\u5E03\u9762\u3001\u7EC7\u7EB9\u683C\u5B50\u3001\u7EA2\u8272\u7A7A\u6D1E\u7AD6\u7EBF\u3001\u68AD\u5B50\u5149\u70B9",
+          phases: [
+            "\u5E03\u9762\u5300\u901F\u5411\u4E0A\u6EDA\u52A8\uFF0C\u5B8C\u6210\u7684\u683C\u5B50\u9010\u6392\u51FA\u73B0\u3002",
+            "\u5199\u5B8C\u7684\u77ED\u8BF7\u6C42\u628A\u7A7A\u5217\u7559\u6210\u7EA2\u8272\u7AD6\u7EBF\u7A7A\u6D1E\u3002",
+            "\u7A7A\u6D1E\u968F\u6EDA\u52A8\u7EE7\u7EED\u4E0A\u79FB\uFF0C\u68AD\u5B50\u5149\u70B9\u5728\u5E03\u5E95\u5F80\u8FD4\u3002"
+          ],
+          retain: "\u4FDD\u7559\u5E03\u9762\u5300\u901F\u6EDA\u52A8\u3001\u7EC7\u7EB9\u5E8F\u5217\uFF08staCell \u56FA\u5B9A\u5E8F\u5217\uFF09\u3001\u7EA2\u7EBF\u7A7A\u6D1E\u4E0E\u68AD\u5B50\u5149\u70B9\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u6539\u53D8\u6EDA\u52A8\u901F\u5EA6\u4E0E\u683C\u5B50\u6570\uFF1B\u4E0D\u628A\u7A7A\u6D1E\u6539\u6210\u6574\u5757\u95EA\u70C1\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 3.52 \u79D2\u3002",
+          recommendation: "\u5E93\u91CC\u53EA\u6709\u5300\u901F\u5FAA\u73AF\u6EDA\u52A8\u548C\u5BF9\u5411\u6EDA\u52A8\uFF0C\u6CA1\u6709\u6EDA\u52A8\u5E03\u9762\u4E0A\u7559\u6D1E\u4E0E\u5373\u65F6\u8865\u4F4D\u7684\u5BF9\u7167\u3002\u9700\u8981\u8BB2\u300C\u6D41\u6C34\u7EBF\u7B49\u6279\u300D\u7684\u6D6A\u8D39\u65F6\u7528\u8FD9\u4E2A\u793A\u4F8B\uFF1B\u5BF9\u7167\u300C\u8C01\u5199\u5B8C\u8C01\u8865\u300D\u7528\u53CC\u673A\u5BF9\u7167\u793A\u4F8B\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F4180\u3001110\u3001720\u30011080\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u94F6\u7070\u7EC7\u7EB9\u4E0E\u7EA2\u8272\u7A7A\u6D1E\u7EBF\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+            objects: "\u6EDA\u52A8\u5E03\u9762\u3001\u7EC7\u7EB9\u683C\u5B50\u3001\u7EA2\u8272\u7A7A\u6D1E\u7AD6\u7EBF\u3001\u68AD\u5B50\u5149\u70B9",
+            retain: "\u4FDD\u7559\u5E03\u9762\u5300\u901F\u6EDA\u52A8\u3001\u7EC7\u7EB9\u5E8F\u5217\uFF08staCell \u56FA\u5B9A\u5E8F\u5217\uFF09\u3001\u7EA2\u7EBF\u7A7A\u6D1E\u4E0E\u68AD\u5B50\u5149\u70B9\u3002",
+            phases: [
+              "\u5E03\u9762\u5300\u901F\u5411\u4E0A\u6EDA\u52A8\uFF0C\u5B8C\u6210\u7684\u683C\u5B50\u9010\u6392\u51FA\u73B0\u3002",
+              "\u5199\u5B8C\u7684\u77ED\u8BF7\u6C42\u628A\u7A7A\u5217\u7559\u6210\u7EA2\u8272\u7AD6\u7EBF\u7A7A\u6D1E\u3002",
+              "\u7A7A\u6D1E\u968F\u6EDA\u52A8\u7EE7\u7EED\u4E0A\u79FB\uFF0C\u68AD\u5B50\u5149\u70B9\u5728\u5E03\u5E95\u5F80\u8FD4\u3002"
+            ],
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u6539\u53D8\u6EDA\u52A8\u901F\u5EA6\u4E0E\u683C\u5B50\u6570\uFF1B\u4E0D\u628A\u7A7A\u6D1E\u6539\u6210\u6574\u5757\u95EA\u70C1\u3002",
+            details: [
+              "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 125.28 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 128.8 \u79D2\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u5E03\u9762\u5300\u901F\u6EDA\u52A8\u3001\u7EC7\u7EB9\u5E8F\u5217\uFF08staCell \u56FA\u5B9A\u5E8F\u5217\uFF09\u3001\u7EA2\u7EBF\u7A7A\u6D1E\u4E0E\u68AD\u5B50\u5149\u70B9\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u7EC7\u683C\u5B50\u6570\u4E0E\u8282\u594F\u4E3A\u793A\u610F\uFF0C\u5DE6\u53F3\u673A\u56FE\u6848\u662F\u56FA\u5B9A\u5E8F\u5217\u3002",
+          purpose: "\u4E00\u53F0\u7EC7\u673A\u7684\u5E03\u9762\u5300\u901F\u5411\u4E0A\u6EDA\u52A8\uFF0C\u300C\u7B49\u6574\u6279\u5199\u5B8C\u518D\u6362\u300D\uFF1A\u5B8C\u6210\u7684\u683C\u5B50\u6574\u6392\u7559\u5230\u884C\u5C3E\uFF0C\u7A7A\u5217\u62D6\u6210\u7EA2\u8272\u7AD6\u7EBF\u7A7A\u6D1E\u3002"
+        },
+        {
+          id: "pair",
+          label: "\u53CC\u673A\u5BF9\u7167\u4E0E\u8865\u4F4D",
+          summary: "\u7B2C\u4E8C\u53F0\u7EC7\u673A\u6A2A\u5411\u6ED1\u5165\u6536\u6210\u5206\u5C4F\u5BF9\u7167\uFF1A\u53F3\u673A\u300C\u8C01\u5199\u5B8C\u8C01\u8865\u300D\uFF0C\u7A7A\u683C\u968F\u5373\u88AB\u65B0\u683C\u5B50\u586B\u4E0A\u3001\u5E03\u9762\u65E0\u6D1E\uFF0C\u68AD\u5B50\u5149\u70B9\u5728\u4E24\u53F0\u5E03\u5E95\u5F80\u8FD4\u3002",
+          duration_ms: 7080,
+          preview_ms: 2380,
+          source: {
+            path: "catalog/effects/intake-20261203-inference.js",
+            factory: "loom-roll-refill-pair",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/inference/README.md",
+              "catalog/assets/intake-20261203/inference/SOURCE.json",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/inference/index.jsx",
+              export_name: "WiseInferenceMotion",
+              package_name: "wise-inference-motion",
+              files: [
+                "catalog/remotion/intake-20261203/inference/specs.js",
+                "catalog/remotion/intake-20261203/inference/painter.js",
+                "catalog/remotion/intake-20261203/inference/globals.js",
+                "catalog/remotion/intake-20261203/inference/index.jsx",
+                "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+                "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+                "catalog/assets/intake-20261203/inference/README.md",
+                "catalog/assets/intake-20261203/inference/SOURCE.json",
+                "catalog/assets/intake-20261203/inference/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1020,
+              height: 1080,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+              }
+            }
+          },
+          objects: "\u4E24\u53F0\u7EC7\u673A\u7684\u6EDA\u52A8\u5E03\u9762\u3001\u8865\u4F4D\u65B0\u683C\u5B50\u3001\u68AD\u5B50\u5149\u70B9",
+          phases: [
+            "\u7B2C\u4E8C\u53F0\u7EC7\u673A\u6A2A\u5411\u6ED1\u5165\uFF0C\u4E0E\u5DE6\u673A\u6536\u6210\u5206\u5C4F\u5BF9\u7167\u3002",
+            "\u53F3\u673A\u7A7A\u683C\u968F\u5373\u88AB\u65B0\u683C\u5B50\u586B\u4E0A\uFF0C\u5E03\u9762\u65E0\u6D1E\u3002",
+            "\u4E24\u53F0\u5E03\u9762\u7EE7\u7EED\u6EDA\u52A8\uFF0C\u7A7A\u6D1E\u4E0E\u8865\u4F4D\u540C\u65F6\u53EF\u89C1\u3002"
+          ],
+          retain: "\u4FDD\u7559\u5206\u5C4F\u6ED1\u5165\uFF08\u573A\u666F tt \u9A71\u52A8\uFF09\u4E0E\u5E03\u9762\u6EDA\u52A8\u8865\u4F4D\uFF08\u9875\u5185\u65F6\u95F4\u9A71\u52A8\uFF09\u4E24\u5957\u65F6\u949F\u3001\u8865\u4F4D\u77AC\u6001\u4E0E\u65B0\u683C\u5B50\u843D\u683C\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u628A\u6ED1\u5165\u6539\u6210\u6DE1\u5165\uFF1B\u4E0D\u6539\u5DE6\u53F3\u673A\u56FE\u6848\u5E8F\u5217\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 7.08 \u79D2\u3002",
+          recommendation: "\u6EDA\u52A8\u5E03\u9762\u4E0A\u300C\u7A7A\u6D1E\u4E0E\u5373\u65F6\u8865\u4F4D\u300D\u52A0\u53CC\u673A\u5206\u5C4F\u5BF9\u7167\uFF0C\u5E93\u91CC\u65E0\u5BF9\u5E94\u7F16\u6392\uFF1Bthread-weave \u662F\u9759\u6001\u6210\u5F62\u3001seamless-scroll \u53EA\u662F\u5355\u5217\u5FAA\u73AF\u3002\u9700\u8981\u5B8C\u6574\u5BF9\u7167\u8BB2\u89E3\u8FDE\u7EED\u6279\u5904\u7406\u65F6\u7528\u5B83\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F430\u3001110\u30011020\u30011080\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u94F6\u7070\u7EC7\u7EB9\u3001\u7EA2\u8272\u7A7A\u6D1E\u4E0E\u91D1\u8272\u8865\u4F4D\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+            objects: "\u4E24\u53F0\u7EC7\u673A\u7684\u6EDA\u52A8\u5E03\u9762\u3001\u8865\u4F4D\u65B0\u683C\u5B50\u3001\u68AD\u5B50\u5149\u70B9",
+            retain: "\u4FDD\u7559\u5206\u5C4F\u6ED1\u5165\uFF08\u573A\u666F tt \u9A71\u52A8\uFF09\u4E0E\u5E03\u9762\u6EDA\u52A8\u8865\u4F4D\uFF08\u9875\u5185\u65F6\u95F4\u9A71\u52A8\uFF09\u4E24\u5957\u65F6\u949F\u3001\u8865\u4F4D\u77AC\u6001\u4E0E\u65B0\u683C\u5B50\u843D\u683C\u3002",
+            phases: [
+              "\u7B2C\u4E8C\u53F0\u7EC7\u673A\u6A2A\u5411\u6ED1\u5165\uFF0C\u4E0E\u5DE6\u673A\u6536\u6210\u5206\u5C4F\u5BF9\u7167\u3002",
+              "\u53F3\u673A\u7A7A\u683C\u968F\u5373\u88AB\u65B0\u683C\u5B50\u586B\u4E0A\uFF0C\u5E03\u9762\u65E0\u6D1E\u3002",
+              "\u4E24\u53F0\u5E03\u9762\u7EE7\u7EED\u6EDA\u52A8\uFF0C\u7A7A\u6D1E\u4E0E\u8865\u4F4D\u540C\u65F6\u53EF\u89C1\u3002"
+            ],
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u628A\u6ED1\u5165\u6539\u6210\u6DE1\u5165\uFF1B\u4E0D\u6539\u5DE6\u53F3\u673A\u56FE\u6848\u5E8F\u5217\u3002",
+            details: [
+              "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 130.92 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 138 \u79D2\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u5206\u5C4F\u6ED1\u5165\uFF08\u573A\u666F tt \u9A71\u52A8\uFF09\u4E0E\u5E03\u9762\u6EDA\u52A8\u8865\u4F4D\uFF08\u9875\u5185\u65F6\u95F4\u9A71\u52A8\uFF09\u4E24\u5957\u65F6\u949F\u3001\u8865\u4F4D\u77AC\u6001\u4E0E\u65B0\u683C\u5B50\u843D\u683C\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u7EC7\u683C\u5B50\u6570\u4E0E\u8282\u594F\u4E3A\u793A\u610F\u3002",
+          purpose: "\u7B2C\u4E8C\u53F0\u7EC7\u673A\u6A2A\u5411\u6ED1\u5165\u6536\u6210\u5206\u5C4F\u5BF9\u7167\uFF1A\u53F3\u673A\u300C\u8C01\u5199\u5B8C\u8C01\u8865\u300D\uFF0C\u7A7A\u683C\u968F\u5373\u88AB\u65B0\u683C\u5B50\u586B\u4E0A\u3001\u5E03\u9762\u65E0\u6D1E\uFF0C\u68AD\u5B50\u5149\u70B9\u5728\u4E24\u53F0\u5E03\u5E95\u5F80\u8FD4\u3002"
+        }
+      ]
+    },
+    {
+      id: "load-stack-replica-share",
+      name: "\u5806\u53E0\u8D85\u7EBF\u526F\u672C\u5206\u644A",
+      kind: "action",
+      category: "data",
+      summary: "\u56DB\u5F20\u5361\u5404\u7528\u4E00\u645E\u7B49\u8F74\u73BB\u7483\u7247\u8868\u793A\u8D1F\u8F7D\uFF1A\u4E2D\u95F4\u5361\u88AB\u8BCD\u5143\u5C42\u5C42\u538B\u5230\u8D85\u8FC7\u865A\u7EBF\u8282\u62CD\u7EBF\u3001\u8D85\u7EBF\u90E8\u5206\u6CDB\u7EA2\uFF0C\u5176\u4F59\u4E09\u5361\u6807\u7740\u300C\u7A7A\u7B49\u300D\u3002",
+      purpose: "\u4E00\u5F20\u56FE\u8BB2\u5B8C\u300C\u70ED\u70B9\u8FC7\u8F7D\u2192\u653E\u526F\u672C\u5206\u6D41\u2192\u9650\u65F6\u5185\u6D88\u8017\u5B8C\u300D\u4E09\u6B65\uFF1A\u5806\u53E0\u9AD8\u5EA6\u5373\u8D1F\u8F7D\u3001\u865A\u7EBF\u5373\u8282\u62CD\u7EA2\u7EBF\u3001\u98DE\u884C\u526F\u672C\u5373\u590D\u5236\u5206\u6D41\u3002",
+      objects: "\u7B49\u8F74\u73BB\u7483\u7247\u5806\u3001\u865A\u7EBF\u8282\u62CD\u7EBF\u3001\u7A7A\u7B49\u7EA2\u6807",
+      phases: [
+        "\u73BB\u7483\u7247\u5728\u4E2D\u95F4\u5361\u9010\u5C42\u843D\u645E\u3002",
+        "\u5806\u53E0\u8D8A\u8FC7\u865A\u7EBF\u8282\u62CD\u7EBF\uFF0C\u8D85\u7EBF\u90E8\u5206\u6CDB\u7EA2\u3002",
+        "\u5176\u4F59\u4E09\u5361\u4EAE\u8D77\u300C\u7A7A\u7B49\u300D\u7EA2\u6807\u5E76\u4FDD\u6301\u3002"
+      ],
+      aliases: [
+        "\u8D1F\u8F7D\u5806\u53E0",
+        "\u526F\u672C\u5206\u644A",
+        "\u8D85\u7EBF\u53D8\u7EA2",
+        "\u70ED\u70B9\u6269\u5BB9",
+        "\u9010\u7247\u6D88\u8017"
+      ],
+      behaviors: [
+        "data",
+        "sequence",
+        "reveal",
+        "color",
+        "move"
+      ],
+      retain: "\u4FDD\u7559\u843D\u645E\u8282\u594F\u3001\u865A\u7EBF\u8282\u62CD\u7EBF\u3001\u8D85\u7EBF\u53D8\u7EA2\u4E0E\u300C\u7A7A\u7B49\u300D\u7EA2\u6807\u3002",
+      avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u6539\u56DB\u5361\u8D1F\u8F7D\u6570\u503C\uFF085/19/6/4 \u4E3A\u793A\u610F\uFF09\uFF1B\u4E0D\u628A\u8D8A\u7EBF\u6539\u6210\u6574\u645E\u53D8\u8272\u3002",
+      duration_ms: 5100,
+      preview_ms: 4700,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261203-inference.js",
+        factory: "load-stack-replica-share",
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261203/inference/README.md",
+          "catalog/assets/intake-20261203/inference/SOURCE.json",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+        },
+        extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261203/inference/index.jsx",
+          export_name: "WiseInferenceMotion",
+          package_name: "wise-inference-motion",
+          files: [
+            "catalog/remotion/intake-20261203/inference/specs.js",
+            "catalog/remotion/intake-20261203/inference/painter.js",
+            "catalog/remotion/intake-20261203/inference/globals.js",
+            "catalog/remotion/intake-20261203/inference/index.jsx",
+            "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+            "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+            "catalog/assets/intake-20261203/inference/README.md",
+            "catalog/assets/intake-20261203/inference/SOURCE.json",
+            "catalog/assets/intake-20261203/inference/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1e3,
+          height: 1010,
+          fps: 60,
+          reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u6309\u56FA\u5B9A\u65F6\u95F4\u64AD\u653E\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u4E0E\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      analogy: "\u56DB\u5F20\u5361\u5404\u7528\u4E00\u645E\u7B49\u8F74\u73BB\u7483\u7247\u8868\u793A\u8D1F\u8F7D\uFF1A\u4E2D\u95F4\u5361\u88AB\u8BCD\u5143\u5C42\u5C42\u538B\u5230\u8D85\u8FC7\u865A\u7EBF\u8282\u62CD\u7EBF\u3001\u8D85\u7EBF\u90E8\u5206\u6CDB\u7EA2\uFF0C\u5176\u4F59\u4E09\u5361\u6807\u7740\u300C\u7A7A\u7B49\u300D\u3002",
+      assumptions: "\u8D1F\u8F7D 5/19/6/4 \u4E0E\u5C42\u6570\u4E3A\u793A\u610F\u503C\u3002",
+      tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 5.10 \u79D2\u3002",
+      recommendation: "\u5806\u53E0\u8D8A\u7EBF\u53D8\u7EA2\u3001\u526F\u672C\u98DE\u5206\u3001\u9010\u7247\u6D88\u8017\u4E09\u6BB5\u673A\u5236\u5E93\u91CC\u6CA1\u6709\uFF1Aload-balance \u662F\u6760\u6746\u7269\u7406\u9690\u55BB\uFF0Cnarrated-count \u662F\u67F1\u9AD8\u8BFB\u6570\u8054\u52A8\u3002\u9700\u8981\u5B8C\u6574\u7684\u70ED\u70B9\u8FC7\u8F7D\u4E09\u6B65\u8BB2\u89E3\u65F6\u7528\u5B83\u3002",
+      reproduction: {
+        presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F440\u3001170\u30011000\u30011010\u7B49\u6BD4\u53D6\u666F\uFF08\u542B 1.04 \u6574\u4F53\u7F29\u653E\uFF09\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u9752\u7EFF\u73BB\u7483\u7247\u3001\u6696\u91D1\u5FD9\u5361\u4E0E\u7EA2\u7EBF\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+        objects: "\u7B49\u8F74\u73BB\u7483\u7247\u5806\u3001\u865A\u7EBF\u8282\u62CD\u7EBF\u3001\u7A7A\u7B49\u7EA2\u6807",
+        retain: "\u4FDD\u7559\u843D\u645E\u8282\u594F\u3001\u865A\u7EBF\u8282\u62CD\u7EBF\u3001\u8D85\u7EBF\u53D8\u7EA2\u4E0E\u300C\u7A7A\u7B49\u300D\u7EA2\u6807\u3002",
+        phases: [
+          "\u73BB\u7483\u7247\u5728\u4E2D\u95F4\u5361\u9010\u5C42\u843D\u645E\u3002",
+          "\u5806\u53E0\u8D8A\u8FC7\u865A\u7EBF\u8282\u62CD\u7EBF\uFF0C\u8D85\u7EBF\u90E8\u5206\u6CDB\u7EA2\u3002",
+          "\u5176\u4F59\u4E09\u5361\u4EAE\u8D77\u300C\u7A7A\u7B49\u300D\u7EA2\u6807\u5E76\u4FDD\u6301\u3002"
+        ],
+        avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u6539\u56DB\u5361\u8D1F\u8F7D\u6570\u503C\uFF085/19/6/4 \u4E3A\u793A\u610F\uFF09\uFF1B\u4E0D\u628A\u8D8A\u7EBF\u6539\u6210\u6574\u645E\u53D8\u8272\u3002",
+        details: [
+          "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 176.83 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 181.93 \u79D2\u4FDD\u6301\u3002",
+          "\u4FDD\u7559\u843D\u645E\u8282\u594F\u3001\u865A\u7EBF\u8282\u62CD\u7EBF\u3001\u8D85\u7EBF\u53D8\u7EA2\u4E0E\u300C\u7A7A\u7B49\u300D\u7EA2\u6807\u3002",
+          "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+        ]
+      },
+      variants: [
+        {
+          id: "overload",
+          label: "\u5806\u53E0\u8D8A\u7EBF\u53D8\u7EA2",
+          summary: "\u56DB\u5F20\u5361\u5404\u7528\u4E00\u645E\u7B49\u8F74\u73BB\u7483\u7247\u8868\u793A\u8D1F\u8F7D\uFF1A\u4E2D\u95F4\u5361\u88AB\u8BCD\u5143\u5C42\u5C42\u538B\u5230\u8D85\u8FC7\u865A\u7EBF\u8282\u62CD\u7EBF\u3001\u8D85\u7EBF\u90E8\u5206\u6CDB\u7EA2\uFF0C\u5176\u4F59\u4E09\u5361\u6807\u7740\u300C\u7A7A\u7B49\u300D\u3002",
+          duration_ms: 5100,
+          preview_ms: 4700,
+          source: {
+            path: "catalog/effects/intake-20261203-inference.js",
+            factory: "load-stack-replica-share",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/inference/README.md",
+              "catalog/assets/intake-20261203/inference/SOURCE.json",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/inference/index.jsx",
+              export_name: "WiseInferenceMotion",
+              package_name: "wise-inference-motion",
+              files: [
+                "catalog/remotion/intake-20261203/inference/specs.js",
+                "catalog/remotion/intake-20261203/inference/painter.js",
+                "catalog/remotion/intake-20261203/inference/globals.js",
+                "catalog/remotion/intake-20261203/inference/index.jsx",
+                "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+                "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+                "catalog/assets/intake-20261203/inference/README.md",
+                "catalog/assets/intake-20261203/inference/SOURCE.json",
+                "catalog/assets/intake-20261203/inference/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1e3,
+              height: 1010,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+              }
+            }
+          },
+          objects: "\u7B49\u8F74\u73BB\u7483\u7247\u5806\u3001\u865A\u7EBF\u8282\u62CD\u7EBF\u3001\u7A7A\u7B49\u7EA2\u6807",
+          phases: [
+            "\u73BB\u7483\u7247\u5728\u4E2D\u95F4\u5361\u9010\u5C42\u843D\u645E\u3002",
+            "\u5806\u53E0\u8D8A\u8FC7\u865A\u7EBF\u8282\u62CD\u7EBF\uFF0C\u8D85\u7EBF\u90E8\u5206\u6CDB\u7EA2\u3002",
+            "\u5176\u4F59\u4E09\u5361\u4EAE\u8D77\u300C\u7A7A\u7B49\u300D\u7EA2\u6807\u5E76\u4FDD\u6301\u3002"
+          ],
+          retain: "\u4FDD\u7559\u843D\u645E\u8282\u594F\u3001\u865A\u7EBF\u8282\u62CD\u7EBF\u3001\u8D85\u7EBF\u53D8\u7EA2\u4E0E\u300C\u7A7A\u7B49\u300D\u7EA2\u6807\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u6539\u56DB\u5361\u8D1F\u8F7D\u6570\u503C\uFF085/19/6/4 \u4E3A\u793A\u610F\uFF09\uFF1B\u4E0D\u628A\u8D8A\u7EBF\u6539\u6210\u6574\u645E\u53D8\u8272\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 5.10 \u79D2\u3002",
+          recommendation: "\u5806\u53E0\u8D8A\u7EBF\u53D8\u7EA2\u3001\u526F\u672C\u98DE\u5206\u3001\u9010\u7247\u6D88\u8017\u4E09\u6BB5\u673A\u5236\u5E93\u91CC\u6CA1\u6709\uFF1Aload-balance \u662F\u6760\u6746\u7269\u7406\u9690\u55BB\uFF0Cnarrated-count \u662F\u67F1\u9AD8\u8BFB\u6570\u8054\u52A8\u3002\u9700\u8981\u5B8C\u6574\u7684\u70ED\u70B9\u8FC7\u8F7D\u4E09\u6B65\u8BB2\u89E3\u65F6\u7528\u5B83\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F440\u3001170\u30011000\u30011010\u7B49\u6BD4\u53D6\u666F\uFF08\u542B 1.04 \u6574\u4F53\u7F29\u653E\uFF09\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u9752\u7EFF\u73BB\u7483\u7247\u3001\u6696\u91D1\u5FD9\u5361\u4E0E\u7EA2\u7EBF\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+            objects: "\u7B49\u8F74\u73BB\u7483\u7247\u5806\u3001\u865A\u7EBF\u8282\u62CD\u7EBF\u3001\u7A7A\u7B49\u7EA2\u6807",
+            retain: "\u4FDD\u7559\u843D\u645E\u8282\u594F\u3001\u865A\u7EBF\u8282\u62CD\u7EBF\u3001\u8D85\u7EBF\u53D8\u7EA2\u4E0E\u300C\u7A7A\u7B49\u300D\u7EA2\u6807\u3002",
+            phases: [
+              "\u73BB\u7483\u7247\u5728\u4E2D\u95F4\u5361\u9010\u5C42\u843D\u645E\u3002",
+              "\u5806\u53E0\u8D8A\u8FC7\u865A\u7EBF\u8282\u62CD\u7EBF\uFF0C\u8D85\u7EBF\u90E8\u5206\u6CDB\u7EA2\u3002",
+              "\u5176\u4F59\u4E09\u5361\u4EAE\u8D77\u300C\u7A7A\u7B49\u300D\u7EA2\u6807\u5E76\u4FDD\u6301\u3002"
+            ],
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u6539\u56DB\u5361\u8D1F\u8F7D\u6570\u503C\uFF085/19/6/4 \u4E3A\u793A\u610F\uFF09\uFF1B\u4E0D\u628A\u8D8A\u7EBF\u6539\u6210\u6574\u645E\u53D8\u8272\u3002",
+            details: [
+              "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 176.83 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 181.93 \u79D2\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u843D\u645E\u8282\u594F\u3001\u865A\u7EBF\u8282\u62CD\u7EBF\u3001\u8D85\u7EBF\u53D8\u7EA2\u4E0E\u300C\u7A7A\u7B49\u300D\u7EA2\u6807\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u8D1F\u8F7D 5/19/6/4 \u4E0E\u5C42\u6570\u4E3A\u793A\u610F\u503C\u3002",
+          purpose: "\u56DB\u5F20\u5361\u5404\u7528\u4E00\u645E\u7B49\u8F74\u73BB\u7483\u7247\u8868\u793A\u8D1F\u8F7D\uFF1A\u4E2D\u95F4\u5361\u88AB\u8BCD\u5143\u5C42\u5C42\u538B\u5230\u8D85\u8FC7\u865A\u7EBF\u8282\u62CD\u7EBF\u3001\u8D85\u7EBF\u90E8\u5206\u6CDB\u7EA2\uFF0C\u5176\u4F59\u4E09\u5361\u6807\u7740\u300C\u7A7A\u7B49\u300D\u3002"
+        },
+        {
+          id: "replica",
+          label: "\u526F\u672C\u98DE\u5206\u4E0E\u6D88\u8017",
+          summary: "\u4E09\u679A\u91D1\u8272\u526F\u672C\u5149\u70B9\u4ECE\u5FD9\u5361\u98DE\u5411\u7A7A\u5361\u3001\u8D1F\u8F7D\u91CD\u65B0\u5206\u644A\u5230\u7EBF\u4E0B\uFF0C\u968F\u540E\u56DB\u645E\u7247\u5B50\u81EA\u9876\u5411\u4E0B\u9010\u7247\u88AB\u300C\u5403\u6389\u300D\u6E05\u7A7A\u3002",
+          duration_ms: 3020,
+          preview_ms: 900,
+          source: {
+            path: "catalog/effects/intake-20261203-inference.js",
+            factory: "load-stack-replica-share-replica",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/inference/README.md",
+              "catalog/assets/intake-20261203/inference/SOURCE.json",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/inference/index.jsx",
+              export_name: "WiseInferenceMotion",
+              package_name: "wise-inference-motion",
+              files: [
+                "catalog/remotion/intake-20261203/inference/specs.js",
+                "catalog/remotion/intake-20261203/inference/painter.js",
+                "catalog/remotion/intake-20261203/inference/globals.js",
+                "catalog/remotion/intake-20261203/inference/index.jsx",
+                "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+                "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+                "catalog/assets/intake-20261203/inference/README.md",
+                "catalog/assets/intake-20261203/inference/SOURCE.json",
+                "catalog/assets/intake-20261203/inference/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1e3,
+              height: 1010,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+              }
+            }
+          },
+          objects: "\u91D1\u8272\u526F\u672C\u5149\u70B9\u3001\u91CD\u65B0\u5206\u644A\u7684\u73BB\u7483\u7247\u5806",
+          phases: [
+            "\u4E09\u679A\u91D1\u8272\u526F\u672C\u5149\u70B9\u4ECE\u5FD9\u5361\u98DE\u5411\u5176\u4F59\u4E09\u5361\u3002",
+            "\u8D1F\u8F7D\u91CD\u65B0\u5206\u644A\uFF0C\u56DB\u645E\u90FD\u56DE\u5230\u8282\u62CD\u7EBF\u4EE5\u5185\u3002",
+            "\u73BB\u7483\u7247\u81EA\u9876\u5411\u4E0B\u9010\u7247\u88AB\u6D88\u8017\uFF0C\u505C\u5728\u6D88\u8017\u4E2D\u9014\u3002"
+          ],
+          retain: "\u4FDD\u7559\u526F\u672C\u98DE\u884C\u7684\u5F27\u7EBF\u9519\u5CF0\u3001\u5206\u644A\u6B21\u5E8F\u4E0E\u9010\u7247\u6D88\u8017\u7684\u81EA\u9876\u5411\u4E0B\u8282\u594F\uFF1B\u6309\u539F\u9875\u5982\u5B9E\u505C\u5728\u6D88\u8017\u4E2D\u9014\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u6539\u526F\u672C\u6570\u4E0E\u5206\u644A\u76EE\u6807\uFF1B\u4E0D\u628A\u6D88\u8017\u6539\u6210\u6574\u4F53\u7F29\u5C0F\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 3.02 \u79D2\u3002",
+          recommendation: "\u526F\u672C\u98DE\u884C\u644A\u8584\u52A0\u9010\u7247\u6D88\u8017\u5E93\u91CC\u6CA1\u6709\uFF1Aspark-follow-text \u53EA\u8986\u76D6\u7C92\u5B50\u6C47\u5165\u4E00\u6B65\u3002\u9700\u8981\u8BB2\u8D1F\u8F7D\u5747\u8861\u3001\u70ED\u70B9\u6269\u5BB9\u3001\u7F13\u5B58\u6DD8\u6C70\u7684\u5B8C\u6574\u5206\u644A\u4E0E\u6D88\u8017\u65F6\u7528\u5B83\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F440\u3001170\u30011000\u30011010\u7B49\u6BD4\u53D6\u666F\uFF08\u542B 1.04 \u6574\u4F53\u7F29\u653E\uFF09\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u91D1\u8272\u526F\u672C\u5149\u70B9\u4E0E\u9752\u7EFF\u73BB\u7483\u7247\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+            objects: "\u91D1\u8272\u526F\u672C\u5149\u70B9\u3001\u91CD\u65B0\u5206\u644A\u7684\u73BB\u7483\u7247\u5806",
+            retain: "\u4FDD\u7559\u526F\u672C\u98DE\u884C\u7684\u5F27\u7EBF\u9519\u5CF0\u3001\u5206\u644A\u6B21\u5E8F\u4E0E\u9010\u7247\u6D88\u8017\u7684\u81EA\u9876\u5411\u4E0B\u8282\u594F\uFF1B\u6309\u539F\u9875\u5982\u5B9E\u505C\u5728\u6D88\u8017\u4E2D\u9014\u3002",
+            phases: [
+              "\u4E09\u679A\u91D1\u8272\u526F\u672C\u5149\u70B9\u4ECE\u5FD9\u5361\u98DE\u5411\u5176\u4F59\u4E09\u5361\u3002",
+              "\u8D1F\u8F7D\u91CD\u65B0\u5206\u644A\uFF0C\u56DB\u645E\u90FD\u56DE\u5230\u8282\u62CD\u7EBF\u4EE5\u5185\u3002",
+              "\u73BB\u7483\u7247\u81EA\u9876\u5411\u4E0B\u9010\u7247\u88AB\u6D88\u8017\uFF0C\u505C\u5728\u6D88\u8017\u4E2D\u9014\u3002"
+            ],
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u6539\u526F\u672C\u6570\u4E0E\u5206\u644A\u76EE\u6807\uFF1B\u4E0D\u628A\u6D88\u8017\u6539\u6210\u6574\u4F53\u7F29\u5C0F\u3002",
+            details: [
+              "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 184.63 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 187.65 \u79D2\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u526F\u672C\u98DE\u884C\u7684\u5F27\u7EBF\u9519\u5CF0\u3001\u5206\u644A\u6B21\u5E8F\u4E0E\u9010\u7247\u6D88\u8017\u7684\u81EA\u9876\u5411\u4E0B\u8282\u594F\uFF1B\u6309\u539F\u9875\u5982\u5B9E\u505C\u5728\u6D88\u8017\u4E2D\u9014\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u8D1F\u8F7D\u4E0E\u5C42\u6570\u4E3A\u793A\u610F\u503C\uFF1B\u539F\u7247\u9875\u5C3E\u672C\u5C31\u505C\u5728\u6D88\u8017\u4E2D\u9014\uFF0C\u5982\u5B9E\u4FDD\u7559\u3002",
+          purpose: "\u4E09\u679A\u91D1\u8272\u526F\u672C\u5149\u70B9\u4ECE\u5FD9\u5361\u98DE\u5411\u7A7A\u5361\u3001\u8D1F\u8F7D\u91CD\u65B0\u5206\u644A\u5230\u7EBF\u4E0B\uFF0C\u968F\u540E\u56DB\u645E\u7247\u5B50\u81EA\u9876\u5411\u4E0B\u9010\u7247\u88AB\u300C\u5403\u6389\u300D\u6E05\u7A7A\u3002"
+        }
+      ]
+    },
+    {
+      id: "bridge-dispatch-roundtrip",
+      name: "\u6D3E\u5355\u5149\u4E1D\u8DE8\u697C\u5F80\u8FD4",
+      kind: "action",
+      category: "connection",
+      summary: "\u5DE6\u4E0A\u5206\u8BCA\u53F0\u540C\u65F6\u6D3E\u51FA\u56DB\u5F20\u91D1\u8272\u53F7\u724C\uFF0C\u6CBF\u5929\u6865\u6A2A\u7EBF\u548C\u697C\u5185\u7AD6\u7EBF\u4E24\u6BB5\u6298\u7EBF\u4E0B\u5230\u56DB\u680B\u697C\u7684\u95E8\u724C\uFF0C\u95E8\u724C\u4EAE\u91D1\u4E00\u62CD\uFF0C\u968F\u540E\u53F7\u724C\u6CBF\u539F\u8DEF\u4EE5\u7EA2\u8272\u865A\u7EBF\u8FD4\u56DE\u6C47\u5408\u70B9\uFF0C\u5929\u6865\u4E0A\u6709\u5E38\u9A7B\u5149\u70B9\u6D41\u52A8\u3002",
+      purpose: "\u4E00\u6B21\u5B8C\u6574\u5448\u73B0\u300C\u4E00\u5355\u62C6\u591A\u8DEF\u3001\u5230\u8FBE\u5230\u70B9\u4EAE\u3001\u539F\u8DEF\u8FD4\u56DE\u6C47\u603B\u300D\u7684\u5F80\u8FD4\u6D3E\u5355\uFF1A\u53BB\u7A0B\u91D1\u8272\u56DE\u7A0B\u7EA2\u8272\u7684\u8BED\u4E49\u533A\u5206\u76F4\u63A5\u53EF\u590D\u7528\u3002",
+      objects: "\u5206\u8BCA\u53F0\u3001\u56DB\u680B\u697C\u95E8\u724C\u3001\u91D1\u8272\u53BB\u7A0B\u5149\u4E1D\u3001\u7EA2\u8272\u56DE\u7A0B\u865A\u7EBF",
+      phases: [
+        "\u56DB\u5F20\u91D1\u8272\u53F7\u724C\u540C\u65F6\u79BB\u5F00\u5206\u8BCA\u53F0\uFF0C\u6CBF\u6298\u7EBF\u5954\u5411\u5404\u81EA\u95E8\u724C\u3002",
+        "\u95E8\u724C\u4EAE\u91D1\u4E00\u62CD\uFF0C\u77ED\u505C\u7559\u53EF\u89C1\u3002",
+        "\u53F7\u724C\u6CBF\u539F\u8DEF\u4EE5\u7EA2\u8272\u865A\u7EBF\u8FD4\u56DE\u6C47\u5408\u70B9\uFF0C\u5929\u6865\u5149\u70B9\u6301\u7EED\u6D41\u52A8\u3002"
+      ],
+      aliases: [
+        "\u6D3E\u5355\u5F80\u8FD4",
+        "\u8DE8\u697C\u5149\u4E1D",
+        "\u6247\u51FA\u6D3E\u5355",
+        "\u53F7\u724C\u5F80\u8FD4",
+        "\u5206\u8BCA\u6D3E\u5355"
+      ],
+      behaviors: [
+        "sequence",
+        "path",
+        "move",
+        "reveal"
+      ],
+      retain: "\u4FDD\u7559\u56DB\u8DEF\u591A\u6BB5\u6298\u7EBF\u63D2\u503C\u3001\u95E8\u724C\u70B9\u4EAE\u7684\u77ED\u505C\u7559\u4E0E\u7EA2\u865A\u7EBF\u6E10\u663E\u7684\u56DE\u7A0B\u3002",
+      avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u53EA\u7559\u4E00\u8F6E\uFF08\u9875\u5185 2.72\u20135.18\uFF09\uFF1B\u4E0D\u6539\u4E09\u7EC4\u95E8\u724C\u7EC4\u5408\u7684\u56FA\u5B9A\u5E8F\u5217\u3002",
+      duration_ms: 2460,
+      preview_ms: 1190,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261203-inference.js",
+        factory: "bridge-dispatch-roundtrip",
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261203/inference/README.md",
+          "catalog/assets/intake-20261203/inference/SOURCE.json",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+        },
+        extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261203/inference/index.jsx",
+          export_name: "WiseInferenceMotion",
+          package_name: "wise-inference-motion",
+          files: [
+            "catalog/remotion/intake-20261203/inference/specs.js",
+            "catalog/remotion/intake-20261203/inference/painter.js",
+            "catalog/remotion/intake-20261203/inference/globals.js",
+            "catalog/remotion/intake-20261203/inference/index.jsx",
+            "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+            "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+            "catalog/assets/intake-20261203/inference/README.md",
+            "catalog/assets/intake-20261203/inference/SOURCE.json",
+            "catalog/assets/intake-20261203/inference/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1e3,
+          height: 950,
+          fps: 60,
+          reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u6309\u56FA\u5B9A\u65F6\u95F4\u64AD\u653E\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u4E0E\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      analogy: "\u5DE6\u4E0A\u5206\u8BCA\u53F0\u540C\u65F6\u6D3E\u51FA\u56DB\u5F20\u91D1\u8272\u53F7\u724C\uFF0C\u6CBF\u5929\u6865\u6A2A\u7EBF\u548C\u697C\u5185\u7AD6\u7EBF\u4E24\u6BB5\u6298\u7EBF\u4E0B\u5230\u56DB\u680B\u697C\u7684\u95E8\u724C\uFF0C\u95E8\u724C\u4EAE\u91D1\u4E00\u62CD\uFF0C\u968F\u540E\u53F7\u724C\u6CBF\u539F\u8DEF\u4EE5\u7EA2\u8272\u865A\u7EBF\u8FD4\u56DE\u6C47\u5408\u70B9\uFF0C\u5929\u6865\u4E0A\u6709\u5E38\u9A7B\u5149\u70B9\u6D41\u52A8\u3002",
+      assumptions: "\u56DB\u680B\u697C 64 \u95E8\u3001\u6BCF\u8F6E\u6FC0\u6D3B\u56DB\u95E8\u5747\u4E3A\u793A\u610F\u914D\u7F6E\u3002",
+      tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 2.46 \u79D2\u3002",
+      recommendation: "\u7531\u8FD1\u53CA\u8FDC\u8FDE\u7EBF\u3001\u547D\u4E2D\u70B9\u4EAE\u3001\u5149\u4E1D\u6CBF\u7EBF\u6D41\u52A8\u90FD\u5DF2\u6709\u3002\u5E93\u91CC\u6CA1\u6709\u7684\u662F\u5230\u8FBE\u540E\u95E8\u724C\u4EAE\u4E00\u62CD\u3001\u518D\u6CBF\u539F\u8DEF\u8FD4\u56DE\u7684\u5B8C\u6574\u5F80\u8FD4\uFF1B\u8BB2\u6247\u51FA\u8C03\u7528\u3001\u8DE8\u8282\u70B9\u901A\u4FE1\u5F00\u9500\u3001\u4EFB\u52A1\u5206\u8BCA\u65F6\u7528\u5B83\uFF0C\u53EA\u53D6\u5F80\u8FD4\u8FD9\u4E00\u8F6E\u3002",
+      reproduction: {
+        presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F440\u3001200\u30011000\u3001950\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u6696\u91D1\u5149\u4E1D\u4E0E\u7EA2\u8272\u56DE\u7A0B\u865A\u7EBF\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+        objects: "\u5206\u8BCA\u53F0\u3001\u56DB\u680B\u697C\u95E8\u724C\u3001\u91D1\u8272\u53BB\u7A0B\u5149\u4E1D\u3001\u7EA2\u8272\u56DE\u7A0B\u865A\u7EBF",
+        retain: "\u4FDD\u7559\u56DB\u8DEF\u591A\u6BB5\u6298\u7EBF\u63D2\u503C\u3001\u95E8\u724C\u70B9\u4EAE\u7684\u77ED\u505C\u7559\u4E0E\u7EA2\u865A\u7EBF\u6E10\u663E\u7684\u56DE\u7A0B\u3002",
+        phases: [
+          "\u56DB\u5F20\u91D1\u8272\u53F7\u724C\u540C\u65F6\u79BB\u5F00\u5206\u8BCA\u53F0\uFF0C\u6CBF\u6298\u7EBF\u5954\u5411\u5404\u81EA\u95E8\u724C\u3002",
+          "\u95E8\u724C\u4EAE\u91D1\u4E00\u62CD\uFF0C\u77ED\u505C\u7559\u53EF\u89C1\u3002",
+          "\u53F7\u724C\u6CBF\u539F\u8DEF\u4EE5\u7EA2\u8272\u865A\u7EBF\u8FD4\u56DE\u6C47\u5408\u70B9\uFF0C\u5929\u6865\u5149\u70B9\u6301\u7EED\u6D41\u52A8\u3002"
+        ],
+        avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u53EA\u7559\u4E00\u8F6E\uFF08\u9875\u5185 2.72\u20135.18\uFF09\uFF1B\u4E0D\u6539\u4E09\u7EC4\u95E8\u724C\u7EC4\u5408\u7684\u56FA\u5B9A\u5E8F\u5217\u3002",
+        details: [
+          "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 170.95 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 173.41 \u79D2\u4FDD\u6301\u3002",
+          "\u4FDD\u7559\u56DB\u8DEF\u591A\u6BB5\u6298\u7EBF\u63D2\u503C\u3001\u95E8\u724C\u70B9\u4EAE\u7684\u77ED\u505C\u7559\u4E0E\u7EA2\u865A\u7EBF\u6E10\u663E\u7684\u56DE\u7A0B\u3002",
+          "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+        ]
+      }
+    },
+    {
+      id: "sentence-split-numbering",
+      name: "\u53E5\u5B50\u5207\u5F00\u8D34\u7F16\u53F7",
+      kind: "action",
+      category: "writing",
+      summary: "\u8FDE\u6392\u53E5\u5B50\u5C31\u4F4D\u540E\uFF0C\u91D1\u8272\u5207\u53E3\u7EBF\u9010\u4E2A\u95EA\u73B0\u628A\u53E5\u5B50\u5207\u5F00\uFF0C\u5207\u7F1D\u62C9\u5F00\u6210\u4E00\u5757\u5757\u8BCD\u5143\uFF0C\u6BCF\u5757\u4E0B\u65B9\u5347\u8D77\u4E00\u679A\u91D1\u8272\u7F16\u53F7\u5E76\u6709\u4E00\u6B21\u73E0\u5149\u6CBF\u7EBF\u5F80\u8FD4\u3002",
+      purpose: "\u628A\u300C\u5207\u53E3\u7EBF\u95EA\u73B0\u2192\u5207\u7F1D\u62C9\u5F00\u2192\u5916\u90E8\u7F16\u53F7\u5347\u8D77\u5E76\u8FDE\u7EBF\u300D\u505A\u6210\u4E00\u6BB5\u8FDE\u7EED\u53EF\u8BFB\u7684\u7F16\u6392\uFF0C\u7528\u4E8E\u89E3\u91CA\u4EFB\u4F55\u6587\u672C\u3001\u6570\u636E\u88AB\u5207\u5206\u6210\u5E26\u6807\u8BC6\u5355\u5143\u7684\u8FC7\u7A0B\u3002",
+      objects: "\u8FDE\u6392\u53E5\u5B50\u6761\u3001\u91D1\u8272\u5207\u53E3\u7EBF\u3001\u8BCD\u5143\u5757\u3001\u91D1\u8272\u7F16\u53F7",
+      phases: [
+        "\u8FDE\u6392\u53E5\u5B50\u6761\u5728\u753B\u9762\u4E2D\u592E\u5C31\u4F4D\u3002",
+        "\u91D1\u8272\u5207\u53E3\u7EBF\u9010\u4E2A\u95EA\u73B0\uFF0C\u5207\u7F1D\u62C9\u5F00\u6210\u4E00\u5757\u5757\u8BCD\u5143\u3002",
+        "\u6BCF\u5757\u4E0B\u65B9\u5347\u8D77\u91D1\u8272\u7F16\u53F7\uFF0C\u73E0\u5149\u6CBF\u7EBF\u5F80\u8FD4\u4E00\u6B21\u540E\u4FDD\u6301\u3002"
+      ],
+      aliases: [
+        "\u5207\u53E3\u7EBF",
+        "\u8D34\u7F16\u53F7",
+        "\u5206\u8BCD\u7BA1\u7EBF",
+        "\u5207\u5F00\u53E5\u5B50",
+        "\u8BCD\u5143\u7F16\u53F7"
+      ],
+      behaviors: [
+        "sequence",
+        "reveal",
+        "text",
+        "draw",
+        "count"
+      ],
+      retain: "\u4FDD\u7559\u5207\u53E3\u95EA\u73B0\u7684\u6296\u52A8\u3001\u5207\u7F1D\u62C9\u5F00\u7684\u5148\u540E\u4E0E\u7F16\u53F7\u5347\u8D77\u7684\u8FDE\u7EBF\u3002",
+      avoid: "\u4E0D\u5E26\u5B57\u5E55\u4E0E\u524D\u7F6E\u6253\u5B57\u6BB5\uFF1B\u7F16\u53F7\u975E\u771F\u5B9E\u8BCD\u8868\uFF08\u6309\u539F\u9875\u5982\u5B9E\u4E3A\u793A\u610F\uFF09\uFF1B\u4E0D\u628A\u5207\u5206\u6539\u6210\u9010\u5B57\u6D88\u5931\u3002",
+      duration_ms: 3620,
+      preview_ms: 1720,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261203-inference.js",
+        factory: "sentence-split-numbering",
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261203/inference/README.md",
+          "catalog/assets/intake-20261203/inference/SOURCE.json",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+        },
+        extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261203/inference/index.jsx",
+          export_name: "WiseInferenceMotion",
+          package_name: "wise-inference-motion",
+          files: [
+            "catalog/remotion/intake-20261203/inference/specs.js",
+            "catalog/remotion/intake-20261203/inference/painter.js",
+            "catalog/remotion/intake-20261203/inference/globals.js",
+            "catalog/remotion/intake-20261203/inference/index.jsx",
+            "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+            "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+            "catalog/assets/intake-20261203/inference/README.md",
+            "catalog/assets/intake-20261203/inference/SOURCE.json",
+            "catalog/assets/intake-20261203/inference/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1e3,
+          height: 500,
+          fps: 60,
+          reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u6309\u56FA\u5B9A\u65F6\u95F4\u64AD\u653E\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u4E0E\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      analogy: "\u8FDE\u6392\u53E5\u5B50\u5C31\u4F4D\u540E\uFF0C\u91D1\u8272\u5207\u53E3\u7EBF\u9010\u4E2A\u95EA\u73B0\u628A\u53E5\u5B50\u5207\u5F00\uFF0C\u5207\u7F1D\u62C9\u5F00\u6210\u4E00\u5757\u5757\u8BCD\u5143\uFF0C\u6BCF\u5757\u4E0B\u65B9\u5347\u8D77\u4E00\u679A\u91D1\u8272\u7F16\u53F7\u5E76\u6709\u4E00\u6B21\u73E0\u5149\u6CBF\u7EBF\u5F80\u8FD4\u3002",
+      assumptions: "\u7F16\u53F7\u4E3A\u793A\u610F\u975E\u771F\u5B9E\u8BCD\u8868\uFF08\u539F\u9875 foot \u5DF2\u6CE8\u660E\uFF09\u3002",
+      tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 3.62 \u79D2\u3002",
+      recommendation: "\u7B2C\u4E00\u6BB5\uFF08\u51E0\u884C\u805A\u62E2\u6210\u4E00\u53E5\uFF09\u4E0E\u516C\u5F0F\u5408\u6210\u4E00\u884C\u91CD\u590D\uFF0C\u672C\u6761\u53EA\u53D6\u7B2C\u4E8C\u6BB5\uFF1A\u5207\u53E3\u7EBF\u95EA\u73B0\u3001\u5207\u7F1D\u62C9\u5F00\u3001\u5916\u90E8\u7F16\u53F7\u81EA\u4E0B\u5347\u8D77\u5E76\u8FDE\u7EBF\uFF0C\u5E93\u91CC\u6CA1\u6709\u5207\u5206\u52A0\u8D34\u53F7\u7684\u7F16\u6392\u3002\u8BB2\u4EFB\u4F55\u6587\u672C\u88AB\u5207\u5206\u6210\u5E26\u6807\u8BC6\u5355\u5143\u7684\u8FC7\u7A0B\u65F6\u7528\u5B83\u3002",
+      reproduction: {
+        presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F440\u3001400\u30011000\u3001500\u7B49\u6BD4\u53D6\u666F\uFF1B\u7C73\u767D\u53E5\u5B50\u6761\u3001\u91D1\u8272\u5207\u53E3\u4E0E\u7F16\u53F7\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+        objects: "\u8FDE\u6392\u53E5\u5B50\u6761\u3001\u91D1\u8272\u5207\u53E3\u7EBF\u3001\u8BCD\u5143\u5757\u3001\u91D1\u8272\u7F16\u53F7",
+        retain: "\u4FDD\u7559\u5207\u53E3\u95EA\u73B0\u7684\u6296\u52A8\u3001\u5207\u7F1D\u62C9\u5F00\u7684\u5148\u540E\u4E0E\u7F16\u53F7\u5347\u8D77\u7684\u8FDE\u7EBF\u3002",
+        phases: [
+          "\u8FDE\u6392\u53E5\u5B50\u6761\u5728\u753B\u9762\u4E2D\u592E\u5C31\u4F4D\u3002",
+          "\u91D1\u8272\u5207\u53E3\u7EBF\u9010\u4E2A\u95EA\u73B0\uFF0C\u5207\u7F1D\u62C9\u5F00\u6210\u4E00\u5757\u5757\u8BCD\u5143\u3002",
+          "\u6BCF\u5757\u4E0B\u65B9\u5347\u8D77\u91D1\u8272\u7F16\u53F7\uFF0C\u73E0\u5149\u6CBF\u7EBF\u5F80\u8FD4\u4E00\u6B21\u540E\u4FDD\u6301\u3002"
+        ],
+        avoid: "\u4E0D\u5E26\u5B57\u5E55\u4E0E\u524D\u7F6E\u6253\u5B57\u6BB5\uFF1B\u7F16\u53F7\u975E\u771F\u5B9E\u8BCD\u8868\uFF08\u6309\u539F\u9875\u5982\u5B9E\u4E3A\u793A\u610F\uFF09\uFF1B\u4E0D\u628A\u5207\u5206\u6539\u6210\u9010\u5B57\u6D88\u5931\u3002",
+        details: [
+          "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 35.11 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 38.73 \u79D2\u4FDD\u6301\u3002",
+          "\u4FDD\u7559\u5207\u53E3\u95EA\u73B0\u7684\u6296\u52A8\u3001\u5207\u7F1D\u62C9\u5F00\u7684\u5148\u540E\u4E0E\u7F16\u53F7\u5347\u8D77\u7684\u8FDE\u7EBF\u3002",
+          "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+        ]
+      }
+    },
+    {
+      id: "parking-reserved-to-paged",
+      name: "\u8F66\u4F4D\u9884\u7559\u6539\u5206\u5757",
+      kind: "action",
+      category: "layout",
+      summary: "\u4E0A\u505C\u8F66\u573A\u4E00\u6392\u88AB\u6574\u6392\u9752\u6846\u9884\u7559\uFF1A\u4E09\u683C\u5DF2\u505C\u8F66\uFF0C\u5176\u4F59\u4E94\u683C\u9010\u4E2A\u753B\u4E0A\u7EA2\u53C9\uFF0C\u4E00\u8F86\u91D1\u8272\u5C0F\u8F66\u6A2A\u5411\u5F00\u8FC7\u6574\u6392\u627E\u4E0D\u5230\u8FDE\u7EED\u7A7A\u4F4D\u3002",
+      purpose: "\u6574\u6392\u9884\u7559\u6D6A\u8D39 vs \u6309\u5757\u89C1\u7F1D\u63D2\u9488\u7684\u5BF9\u7167\u975E\u5E38\u76F4\u89C2\uFF0C\u753B\u53C9\u3001\u7ED5\u884C\u3001\u6563\u683C\u843D\u4F4D\u4E09\u4E2A\u5B50\u52A8\u4F5C\u90FD\u53EF\u5355\u72EC\u590D\u7528\uFF0C\u9002\u5408\u8BB2\u788E\u7247\u5316\u5206\u914D\u3001\u5185\u5B58\u5206\u9875\u3001\u8D44\u6E90\u5360\u4F4D\u3002",
+      objects: "\u9884\u7559\u9752\u6846\u3001\u7EA2\u53C9\u3001\u91D1\u8272\u5C0F\u8F66\u3001\u505C\u8F66\u573A\u683C\u7EBF",
+      phases: [
+        "\u6574\u6392\u9884\u7559\u6846\u7684\u9752\u8272\u63CF\u8FB9\u626B\u8FC7\u6574\u6392\u3002",
+        "\u7A7A\u7F6E\u4E94\u683C\u9010\u4E2A\u753B\u4E0A\u7EA2\u53C9\u3002",
+        "\u91D1\u8272\u5C0F\u8F66\u6A2A\u5411\u5F00\u8FC7\u6574\u6392\u540E\u79BB\u573A\uFF0C\u627E\u4E0D\u5230\u8FDE\u7EED\u7A7A\u4F4D\u3002"
+      ],
+      aliases: [
+        "\u8F66\u4F4D\u9884\u7559",
+        "\u5206\u9875\u505C\u8F66",
+        "\u753B\u53C9\u7ED5\u884C",
+        "\u6563\u683C\u843D\u4F4D",
+        "\u9884\u7559\u6539\u5206\u5757"
+      ],
+      behaviors: [
+        "sequence",
+        "layout",
+        "move",
+        "reveal",
+        "color"
+      ],
+      retain: "\u4FDD\u7559\u63CF\u8FB9\u626B\u8FC7\uFF08\u5F00\u5934\u5904\u4E8E\u63CF\u8FB9\u4E2D\u6BB5\uFF0C\u6309\u539F\u9875\u5982\u5B9E\uFF09\u3001\u753B\u53C9\u9519\u5CF0\u4E0E\u7ED5\u884C\u8F66\u901F\u3002",
+      avoid: "\u4E0D\u5E26\u5B57\u5E55\u4E0E\u9875\u811A\u8BBA\u6587\u51FA\u5904\uFF1B\u4E0D\u6539\u8F66\u4F4D 9\xD73 \u914D\u7F6E\u3002",
+      duration_ms: 6300,
+      preview_ms: 3550,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261203-inference.js",
+        factory: "parking-reserved-to-paged",
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261203/inference/README.md",
+          "catalog/assets/intake-20261203/inference/SOURCE.json",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+        },
+        extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261203/inference/index.jsx",
+          export_name: "WiseInferenceMotion",
+          package_name: "wise-inference-motion",
+          files: [
+            "catalog/remotion/intake-20261203/inference/specs.js",
+            "catalog/remotion/intake-20261203/inference/painter.js",
+            "catalog/remotion/intake-20261203/inference/globals.js",
+            "catalog/remotion/intake-20261203/inference/index.jsx",
+            "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+            "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+            "catalog/assets/intake-20261203/inference/README.md",
+            "catalog/assets/intake-20261203/inference/SOURCE.json",
+            "catalog/assets/intake-20261203/inference/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1020,
+          height: 1010,
+          fps: 60,
+          reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u6309\u56FA\u5B9A\u65F6\u95F4\u64AD\u653E\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u4E0E\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      analogy: "\u4E0A\u505C\u8F66\u573A\u4E00\u6392\u88AB\u6574\u6392\u9752\u6846\u9884\u7559\uFF1A\u4E09\u683C\u5DF2\u505C\u8F66\uFF0C\u5176\u4F59\u4E94\u683C\u9010\u4E2A\u753B\u4E0A\u7EA2\u53C9\uFF0C\u4E00\u8F86\u91D1\u8272\u5C0F\u8F66\u6A2A\u5411\u5F00\u8FC7\u6574\u6392\u627E\u4E0D\u5230\u8FDE\u7EED\u7A7A\u4F4D\u3002",
+      assumptions: "\u8F66\u4F4D 9\xD73\u3001\u4E94\u683C\u7A7A\u7F6E\u4E3A\u793A\u610F\uFF1B\u7247\u6BB5\u8282\u62CD\u7ED1\u5B9A\u539F\u9875\u9875\u5185\u65F6\u95F4\u3002",
+      tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 6.30 \u79D2\u3002",
+      recommendation: "\u7EC4\u5408\u7247\u6BB5\uFF1A\u9884\u7559\u6846\u626B\u8FC7\u3001\u9010\u683C\u753B\u53C9\u3001\u5C0F\u8F66\u7ED5\u884C\u3001\u6563\u5757\u843D\u4F4D\u7684\u7F16\u6392\u6CA1\u6709\u5BF9\u5E94\uFF0C\u4F46\u7531\u51E0\u4E2A\u5E93\u91CC\u5DF2\u6709\u6216\u5F88\u5E38\u89C1\u7684\u5C0F\u673A\u5236\u62FC\u6210\u3002\u8BB2\u788E\u7247\u5316\u5206\u914D\u3001\u8D44\u6E90\u5360\u4F4D\u65F6\u53EF\u7528\uFF0C\u8FFD\u6C42\u7CBE\u7B80\u53EF\u8DF3\u8FC7\u3002",
+      reproduction: {
+        presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F430\u3001150\u30011020\u30011010\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u9752\u6846\u8F66\u4F4D\u3001\u7EA2\u53C9\u4E0E\u91D1\u8272\u5C0F\u8F66\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+        objects: "\u9884\u7559\u9752\u6846\u3001\u7EA2\u53C9\u3001\u91D1\u8272\u5C0F\u8F66\u3001\u505C\u8F66\u573A\u683C\u7EBF",
+        retain: "\u4FDD\u7559\u63CF\u8FB9\u626B\u8FC7\uFF08\u5F00\u5934\u5904\u4E8E\u63CF\u8FB9\u4E2D\u6BB5\uFF0C\u6309\u539F\u9875\u5982\u5B9E\uFF09\u3001\u753B\u53C9\u9519\u5CF0\u4E0E\u7ED5\u884C\u8F66\u901F\u3002",
+        phases: [
+          "\u6574\u6392\u9884\u7559\u6846\u7684\u9752\u8272\u63CF\u8FB9\u626B\u8FC7\u6574\u6392\u3002",
+          "\u7A7A\u7F6E\u4E94\u683C\u9010\u4E2A\u753B\u4E0A\u7EA2\u53C9\u3002",
+          "\u91D1\u8272\u5C0F\u8F66\u6A2A\u5411\u5F00\u8FC7\u6574\u6392\u540E\u79BB\u573A\uFF0C\u627E\u4E0D\u5230\u8FDE\u7EED\u7A7A\u4F4D\u3002"
+        ],
+        avoid: "\u4E0D\u5E26\u5B57\u5E55\u4E0E\u9875\u811A\u8BBA\u6587\u51FA\u5904\uFF1B\u4E0D\u6539\u8F66\u4F4D 9\xD73 \u914D\u7F6E\u3002",
+        details: [
+          "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 106.26 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 112.56 \u79D2\u4FDD\u6301\u3002",
+          "\u4FDD\u7559\u63CF\u8FB9\u626B\u8FC7\uFF08\u5F00\u5934\u5904\u4E8E\u63CF\u8FB9\u4E2D\u6BB5\uFF0C\u6309\u539F\u9875\u5982\u5B9E\uFF09\u3001\u753B\u53C9\u9519\u5CF0\u4E0E\u7ED5\u884C\u8F66\u901F\u3002",
+          "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+        ]
+      },
+      variants: [
+        {
+          id: "reserved",
+          label: "\u6574\u6392\u9884\u7559\u753B\u53C9\u4E0E\u7ED5\u884C",
+          summary: "\u4E0A\u505C\u8F66\u573A\u4E00\u6392\u88AB\u6574\u6392\u9752\u6846\u9884\u7559\uFF1A\u4E09\u683C\u5DF2\u505C\u8F66\uFF0C\u5176\u4F59\u4E94\u683C\u9010\u4E2A\u753B\u4E0A\u7EA2\u53C9\uFF0C\u4E00\u8F86\u91D1\u8272\u5C0F\u8F66\u6A2A\u5411\u5F00\u8FC7\u6574\u6392\u627E\u4E0D\u5230\u8FDE\u7EED\u7A7A\u4F4D\u3002",
+          duration_ms: 6300,
+          preview_ms: 3550,
+          source: {
+            path: "catalog/effects/intake-20261203-inference.js",
+            factory: "parking-reserved-to-paged",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/inference/README.md",
+              "catalog/assets/intake-20261203/inference/SOURCE.json",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/inference/index.jsx",
+              export_name: "WiseInferenceMotion",
+              package_name: "wise-inference-motion",
+              files: [
+                "catalog/remotion/intake-20261203/inference/specs.js",
+                "catalog/remotion/intake-20261203/inference/painter.js",
+                "catalog/remotion/intake-20261203/inference/globals.js",
+                "catalog/remotion/intake-20261203/inference/index.jsx",
+                "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+                "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+                "catalog/assets/intake-20261203/inference/README.md",
+                "catalog/assets/intake-20261203/inference/SOURCE.json",
+                "catalog/assets/intake-20261203/inference/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1020,
+              height: 1010,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+              }
+            }
+          },
+          objects: "\u9884\u7559\u9752\u6846\u3001\u7EA2\u53C9\u3001\u91D1\u8272\u5C0F\u8F66\u3001\u505C\u8F66\u573A\u683C\u7EBF",
+          phases: [
+            "\u6574\u6392\u9884\u7559\u6846\u7684\u9752\u8272\u63CF\u8FB9\u626B\u8FC7\u6574\u6392\u3002",
+            "\u7A7A\u7F6E\u4E94\u683C\u9010\u4E2A\u753B\u4E0A\u7EA2\u53C9\u3002",
+            "\u91D1\u8272\u5C0F\u8F66\u6A2A\u5411\u5F00\u8FC7\u6574\u6392\u540E\u79BB\u573A\uFF0C\u627E\u4E0D\u5230\u8FDE\u7EED\u7A7A\u4F4D\u3002"
+          ],
+          retain: "\u4FDD\u7559\u63CF\u8FB9\u626B\u8FC7\uFF08\u5F00\u5934\u5904\u4E8E\u63CF\u8FB9\u4E2D\u6BB5\uFF0C\u6309\u539F\u9875\u5982\u5B9E\uFF09\u3001\u753B\u53C9\u9519\u5CF0\u4E0E\u7ED5\u884C\u8F66\u901F\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\u4E0E\u9875\u811A\u8BBA\u6587\u51FA\u5904\uFF1B\u4E0D\u6539\u8F66\u4F4D 9\xD73 \u914D\u7F6E\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 6.30 \u79D2\u3002",
+          recommendation: "\u7EC4\u5408\u7247\u6BB5\uFF1A\u9884\u7559\u6846\u626B\u8FC7\u3001\u9010\u683C\u753B\u53C9\u3001\u5C0F\u8F66\u7ED5\u884C\u3001\u6563\u5757\u843D\u4F4D\u7684\u7F16\u6392\u6CA1\u6709\u5BF9\u5E94\uFF0C\u4F46\u7531\u51E0\u4E2A\u5E93\u91CC\u5DF2\u6709\u6216\u5F88\u5E38\u89C1\u7684\u5C0F\u673A\u5236\u62FC\u6210\u3002\u8BB2\u788E\u7247\u5316\u5206\u914D\u3001\u8D44\u6E90\u5360\u4F4D\u65F6\u53EF\u7528\uFF0C\u8FFD\u6C42\u7CBE\u7B80\u53EF\u8DF3\u8FC7\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F430\u3001150\u30011020\u30011010\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u9752\u6846\u8F66\u4F4D\u3001\u7EA2\u53C9\u4E0E\u91D1\u8272\u5C0F\u8F66\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+            objects: "\u9884\u7559\u9752\u6846\u3001\u7EA2\u53C9\u3001\u91D1\u8272\u5C0F\u8F66\u3001\u505C\u8F66\u573A\u683C\u7EBF",
+            retain: "\u4FDD\u7559\u63CF\u8FB9\u626B\u8FC7\uFF08\u5F00\u5934\u5904\u4E8E\u63CF\u8FB9\u4E2D\u6BB5\uFF0C\u6309\u539F\u9875\u5982\u5B9E\uFF09\u3001\u753B\u53C9\u9519\u5CF0\u4E0E\u7ED5\u884C\u8F66\u901F\u3002",
+            phases: [
+              "\u6574\u6392\u9884\u7559\u6846\u7684\u9752\u8272\u63CF\u8FB9\u626B\u8FC7\u6574\u6392\u3002",
+              "\u7A7A\u7F6E\u4E94\u683C\u9010\u4E2A\u753B\u4E0A\u7EA2\u53C9\u3002",
+              "\u91D1\u8272\u5C0F\u8F66\u6A2A\u5411\u5F00\u8FC7\u6574\u6392\u540E\u79BB\u573A\uFF0C\u627E\u4E0D\u5230\u8FDE\u7EED\u7A7A\u4F4D\u3002"
+            ],
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\u4E0E\u9875\u811A\u8BBA\u6587\u51FA\u5904\uFF1B\u4E0D\u6539\u8F66\u4F4D 9\xD73 \u914D\u7F6E\u3002",
+            details: [
+              "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 106.26 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 112.56 \u79D2\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u63CF\u8FB9\u626B\u8FC7\uFF08\u5F00\u5934\u5904\u4E8E\u63CF\u8FB9\u4E2D\u6BB5\uFF0C\u6309\u539F\u9875\u5982\u5B9E\uFF09\u3001\u753B\u53C9\u9519\u5CF0\u4E0E\u7ED5\u884C\u8F66\u901F\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u8F66\u4F4D 9\xD73\u3001\u4E94\u683C\u7A7A\u7F6E\u4E3A\u793A\u610F\uFF1B\u7247\u6BB5\u8282\u62CD\u7ED1\u5B9A\u539F\u9875\u9875\u5185\u65F6\u95F4\u3002",
+          purpose: "\u4E0A\u505C\u8F66\u573A\u4E00\u6392\u88AB\u6574\u6392\u9752\u6846\u9884\u7559\uFF1A\u4E09\u683C\u5DF2\u505C\u8F66\uFF0C\u5176\u4F59\u4E94\u683C\u9010\u4E2A\u753B\u4E0A\u7EA2\u53C9\uFF0C\u4E00\u8F86\u91D1\u8272\u5C0F\u8F66\u6A2A\u5411\u5F00\u8FC7\u6574\u6392\u627E\u4E0D\u5230\u8FDE\u7EED\u7A7A\u4F4D\u3002"
+        },
+        {
+          id: "paged",
+          label: "\u5206\u9875\u6563\u683C\u843D\u4F4D",
+          summary: "\u4E0B\u534A\u505C\u8F66\u573A\u63ED\u6653\u300C\u5206\u9875\xB7\u6309\u5757\u5206\u914D\u300D\uFF1A\u91D1\u8272 B \u8F66\u9010\u5757\u659C\u843D\u5165\u56DB\u5757\u4E92\u4E0D\u76F8\u90BB\u7684\u7A7A\u683C\uFF0C\u968F\u540E\u58A8\u8272 C \u8F66\u518D\u8865\u8FDB\u5269\u4F59\u6563\u683C\u3002",
+          duration_ms: 7200,
+          preview_ms: 3930,
+          source: {
+            path: "catalog/effects/intake-20261203-inference.js",
+            factory: "parking-reserved-to-paged-paged",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/inference/README.md",
+              "catalog/assets/intake-20261203/inference/SOURCE.json",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/inference/index.jsx",
+              export_name: "WiseInferenceMotion",
+              package_name: "wise-inference-motion",
+              files: [
+                "catalog/remotion/intake-20261203/inference/specs.js",
+                "catalog/remotion/intake-20261203/inference/painter.js",
+                "catalog/remotion/intake-20261203/inference/globals.js",
+                "catalog/remotion/intake-20261203/inference/index.jsx",
+                "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+                "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+                "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+                "catalog/assets/intake-20261203/inference/README.md",
+                "catalog/assets/intake-20261203/inference/SOURCE.json",
+                "catalog/assets/intake-20261203/inference/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1020,
+              height: 1010,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+              }
+            }
+          },
+          objects: "\u5206\u9875\u505C\u8F66\u573A\u3001\u91D1\u8272 B \u8F66\u3001\u58A8\u8272 C \u8F66\u3001\u6563\u683C",
+          phases: [
+            "\u5206\u9875\u505C\u8F66\u573A\u63ED\u6653\uFF0C\u7A7A\u683C\u5148\u4EE5\u91D1\u6846\u9010\u4E2A\u67E5\u770B\u3002",
+            "\u91D1\u8272 B \u8F66\u9010\u5757\u659C\u843D\u5165\u56DB\u5757\u4E92\u4E0D\u76F8\u90BB\u7684\u7A7A\u683C\u3002",
+            "\u58A8\u8272 C \u8F66\u8865\u8FDB\u5269\u4F59\u6563\u683C\uFF0C\u843D\u4F4D\u5B8C\u6210\u3002"
+          ],
+          retain: "\u4FDD\u7559\u9010\u5757\u67E5\u770B\u7684\u91D1\u6846\u3001B/C \u4E24\u62CD\u843D\u4F4D\u7684\u9519\u5CF0\u4E0E\u659C\u843D\u59FF\u6001\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u6539\u6563\u683C\u5E03\u5C40\uFF1B\u4E0D\u628A\u843D\u4F4D\u6539\u6210\u6574\u4F53\u6DE1\u5165\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 7.20 \u79D2\u3002",
+          recommendation: "\u300C\u9884\u7559\u6574\u6392\u2192\u6309\u5757\u89C1\u7F1D\u63D2\u9488\u300D\u7684\u5206\u914D\u53D9\u4E8B\u5E93\u91CC\u65E0\u5BF9\u5E94\uFF1Bsubtitle-focus \u662F\u683C\u5B50\u5F3A\u8C03\u3001purchase-table-vector \u662F\u8868\u683C\u7A81\u51FA\u4E00\u884C\u3002\u9700\u8981\u5B8C\u6574\u5206\u9875\u5BF9\u7167\u65F6\u7528\u5B83\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F430\u3001150\u30011020\u30011010\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u91D1\u8272\u4E0E\u58A8\u8272\u8F66\u8F86\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+            objects: "\u5206\u9875\u505C\u8F66\u573A\u3001\u91D1\u8272 B \u8F66\u3001\u58A8\u8272 C \u8F66\u3001\u6563\u683C",
+            retain: "\u4FDD\u7559\u9010\u5757\u67E5\u770B\u7684\u91D1\u6846\u3001B/C \u4E24\u62CD\u843D\u4F4D\u7684\u9519\u5CF0\u4E0E\u659C\u843D\u59FF\u6001\u3002",
+            phases: [
+              "\u5206\u9875\u505C\u8F66\u573A\u63ED\u6653\uFF0C\u7A7A\u683C\u5148\u4EE5\u91D1\u6846\u9010\u4E2A\u67E5\u770B\u3002",
+              "\u91D1\u8272 B \u8F66\u9010\u5757\u659C\u843D\u5165\u56DB\u5757\u4E92\u4E0D\u76F8\u90BB\u7684\u7A7A\u683C\u3002",
+              "\u58A8\u8272 C \u8F66\u8865\u8FDB\u5269\u4F59\u6563\u683C\uFF0C\u843D\u4F4D\u5B8C\u6210\u3002"
+            ],
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u6539\u6563\u683C\u5E03\u5C40\uFF1B\u4E0D\u628A\u843D\u4F4D\u6539\u6210\u6574\u4F53\u6DE1\u5165\u3002",
+            details: [
+              "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 114.26 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 121.46 \u79D2\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u9010\u5757\u67E5\u770B\u7684\u91D1\u6846\u3001B/C \u4E24\u62CD\u843D\u4F4D\u7684\u9519\u5CF0\u4E0E\u659C\u843D\u59FF\u6001\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u6563\u683C\u5E03\u5C40\u4E3A\u793A\u610F\u3002",
+          purpose: "\u4E0B\u534A\u505C\u8F66\u573A\u63ED\u6653\u300C\u5206\u9875\xB7\u6309\u5757\u5206\u914D\u300D\uFF1A\u91D1\u8272 B \u8F66\u9010\u5757\u659C\u843D\u5165\u56DB\u5757\u4E92\u4E0D\u76F8\u90BB\u7684\u7A7A\u683C\uFF0C\u968F\u540E\u58A8\u8272 C \u8F66\u518D\u8865\u8FDB\u5269\u4F59\u6563\u683C\u3002"
+        }
+      ]
+    },
+    {
+      id: "twin-tower-bead-copy",
+      name: "\u5149\u73E0\u8DE8\u5854\u590D\u5236\u5C42\u6BB5",
+      kind: "action",
+      category: "connection",
+      summary: "\u5DE6\u5854\u81EA\u5E95\u5411\u4E0A\u9010\u5C42\u957F\u6EE1 25 \u5C42\u540E\u51B7\u5374\u6210\u9752\uFF0C\u4E00\u4E32\u9752\u8272\u5149\u73E0\u4ECE\u5DE6\u5854\u4E2D\u90E8\u6C34\u5E73\u98DE\u5230\u53F3\u5854\u540C\u9AD8\u5EA6\u4F4D\u7F6E\uFF0C\u53F3\u5854\u4E0B\u534A\u6BB5\u968F\u5149\u73E0\u5230\u8FBE\u9010\u5C42\u663E\u5F62\u4E3A\u9752\u8272\u590D\u5236\u54C1\uFF0C\u4E0A\u534A\u6BB5\u518D\u4EE5\u91D1\u8272\u81EA\u751F\u957F\u51FA\u65B0\u7684\u51E0\u5C42\uFF0C\u4E24\u5854\u65C1\u7684\u62EC\u53F7\u6807\u6CE8\u300C\u76F8\u540C\u5F00\u5934\uFF0F\u672C\u8F6E\u95EE\u9898\u300D\u4E24\u6BB5\u3002",
+      purpose: "\u628A\u300C\u524D\u7F00\u7F13\u5B58\u590D\u5236\u3001\u53EA\u7B97\u589E\u91CF\u300D\u8BB2\u6210\u4E00\u6B21\u53EF\u89C1\u7684\u7ED3\u6784\u642C\u8FD0\uFF1A\u5149\u73E0\u662F\u590D\u5236\u6D41\u3001\u62EC\u53F7\u662F\u590D\u7528\u533A\u95F4\u3002",
+      objects: "\u4E24\u5EA7\u73BB\u7483\u5C42\u5854\u3001\u9752\u8272\u5149\u73E0\u4E32\u3001\u62EC\u53F7\u523B\u5EA6",
+      phases: [
+        "\u5DE6\u5854\u81EA\u5E95\u5411\u4E0A\u9010\u5C42\u957F\u6EE1\u5E76\u51B7\u5374\u6210\u9752\u3002",
+        "\u53CC\u5854\u5206\u5F00\uFF0C\u9752\u8272\u5149\u73E0\u4E32\u6C34\u5E73\u98DE\u5411\u53F3\u5854\uFF0C\u53F3\u5854\u9010\u5C42\u663E\u5F62\u4E3A\u9752\u8272\u590D\u5236\u54C1\u3002",
+        "\u53F3\u5854\u4E0A\u534A\u6BB5\u4EE5\u91D1\u8272\u957F\u51FA\u65B0\u5C42\uFF0C\u62EC\u53F7\u6807\u6CE8\u9F50\u5168\u540E\u4FDD\u6301\u3002"
+      ],
+      aliases: [
+        "\u8DE8\u5854\u590D\u5236",
+        "\u524D\u7F00\u7F13\u5B58\u5854",
+        "\u5149\u73E0\u4E32",
+        "\u5C42\u6BB5\u590D\u5236",
+        "\u53CC\u5854"
+      ],
+      behaviors: [
+        "sequence",
+        "move",
+        "reveal",
+        "depth"
+      ],
+      retain: "\u4FDD\u7559\u5149\u73E0\u4E32\u7684\u6C34\u5E73\u9519\u5CF0\u3001\u590D\u5236\u663E\u5F62\u7684\u5148\u540E\u4E0E\u62EC\u53F7\u523B\u5EA6\u4E24\u6BB5\u3002",
+      avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u5C42\u6570\u4E0E\u524D\u7F00\u6BD4\u4F8B\u4E3A\u793A\u610F\uFF1B\u4E0D\u6539\u5DE6\u5854\u521D\u751F\u957F\u7684\u8282\u594F\u3002",
+      duration_ms: 6130,
+      preview_ms: 4260,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261203-inference.js",
+        factory: "twin-tower-bead-copy",
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261203/inference/README.md",
+          "catalog/assets/intake-20261203/inference/SOURCE.json",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+        },
+        extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261203/inference/index.jsx",
+          export_name: "WiseInferenceMotion",
+          package_name: "wise-inference-motion",
+          files: [
+            "catalog/remotion/intake-20261203/inference/specs.js",
+            "catalog/remotion/intake-20261203/inference/painter.js",
+            "catalog/remotion/intake-20261203/inference/globals.js",
+            "catalog/remotion/intake-20261203/inference/index.jsx",
+            "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+            "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+            "catalog/assets/intake-20261203/inference/README.md",
+            "catalog/assets/intake-20261203/inference/SOURCE.json",
+            "catalog/assets/intake-20261203/inference/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 960,
+          height: 1030,
+          fps: 60,
+          reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u6309\u56FA\u5B9A\u65F6\u95F4\u64AD\u653E\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u4E0E\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      analogy: "\u5DE6\u5854\u81EA\u5E95\u5411\u4E0A\u9010\u5C42\u957F\u6EE1 25 \u5C42\u540E\u51B7\u5374\u6210\u9752\uFF0C\u4E00\u4E32\u9752\u8272\u5149\u73E0\u4ECE\u5DE6\u5854\u4E2D\u90E8\u6C34\u5E73\u98DE\u5230\u53F3\u5854\u540C\u9AD8\u5EA6\u4F4D\u7F6E\uFF0C\u53F3\u5854\u4E0B\u534A\u6BB5\u968F\u5149\u73E0\u5230\u8FBE\u9010\u5C42\u663E\u5F62\u4E3A\u9752\u8272\u590D\u5236\u54C1\uFF0C\u4E0A\u534A\u6BB5\u518D\u4EE5\u91D1\u8272\u81EA\u751F\u957F\u51FA\u65B0\u7684\u51E0\u5C42\uFF0C\u4E24\u5854\u65C1\u7684\u62EC\u53F7\u6807\u6CE8\u300C\u76F8\u540C\u5F00\u5934\uFF0F\u672C\u8F6E\u95EE\u9898\u300D\u4E24\u6BB5\u3002",
+      assumptions: "25 \u5C42\u300168% \u524D\u7F00\u6BD4\u4F8B\u4E3A\u793A\u610F\u3002",
+      tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 6.13 \u79D2\u3002",
+      recommendation: "\u5F27\u7EBF\u6865\u63A5\u3001\u5149\u70B9\u8FFD\u4E0A\u76EE\u6807\u5E76\u70B9\u4EAE\u5DF2\u6709\u3002\u589E\u91CF\u5728\u300C\u5149\u73E0\u628A\u4E00\u5854\u5C42\u6BB5\u539F\u6837\u590D\u5236\u5230\u53E6\u4E00\u5854\u300D\uFF1A\u590D\u5236\u662F\u7ED3\u6784\u642C\u8FD0\u800C\u4E0D\u662F\u539F\u5730\u751F\u957F\uFF0C\u8BB2\u524D\u7F00\u7F13\u5B58\u590D\u7528\u3001\u53EA\u7B97\u589E\u91CF\u65F6\u7528\u5B83\u3002",
+      reproduction: {
+        presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F460\u3001120\u3001960\u30011030\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u9752\u7EFF\u73BB\u7483\u5C42\u4E0E\u6696\u91D1\u65B0\u5C42\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+        objects: "\u4E24\u5EA7\u73BB\u7483\u5C42\u5854\u3001\u9752\u8272\u5149\u73E0\u4E32\u3001\u62EC\u53F7\u523B\u5EA6",
+        retain: "\u4FDD\u7559\u5149\u73E0\u4E32\u7684\u6C34\u5E73\u9519\u5CF0\u3001\u590D\u5236\u663E\u5F62\u7684\u5148\u540E\u4E0E\u62EC\u53F7\u523B\u5EA6\u4E24\u6BB5\u3002",
+        phases: [
+          "\u5DE6\u5854\u81EA\u5E95\u5411\u4E0A\u9010\u5C42\u957F\u6EE1\u5E76\u51B7\u5374\u6210\u9752\u3002",
+          "\u53CC\u5854\u5206\u5F00\uFF0C\u9752\u8272\u5149\u73E0\u4E32\u6C34\u5E73\u98DE\u5411\u53F3\u5854\uFF0C\u53F3\u5854\u9010\u5C42\u663E\u5F62\u4E3A\u9752\u8272\u590D\u5236\u54C1\u3002",
+          "\u53F3\u5854\u4E0A\u534A\u6BB5\u4EE5\u91D1\u8272\u957F\u51FA\u65B0\u5C42\uFF0C\u62EC\u53F7\u6807\u6CE8\u9F50\u5168\u540E\u4FDD\u6301\u3002"
+        ],
+        avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u5C42\u6570\u4E0E\u524D\u7F00\u6BD4\u4F8B\u4E3A\u793A\u610F\uFF1B\u4E0D\u6539\u5DE6\u5854\u521D\u751F\u957F\u7684\u8282\u594F\u3002",
+        details: [
+          "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 96.13 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 102.26 \u79D2\u4FDD\u6301\u3002",
+          "\u4FDD\u7559\u5149\u73E0\u4E32\u7684\u6C34\u5E73\u9519\u5CF0\u3001\u590D\u5236\u663E\u5F62\u7684\u5148\u540E\u4E0E\u62EC\u53F7\u523B\u5EA6\u4E24\u6BB5\u3002",
+          "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+        ]
+      }
+    },
+    {
+      id: "light-lap-impossible-triangle",
+      name: "\u5149\u675F\u7ED5\u884C\u4E09\u89D2\u67F1",
+      kind: "action",
+      category: "connection",
+      summary: "\u4E09\u6839\u94F6\u7070\u65B9\u67F1\u5728\u7B49\u8F74\u89C6\u89D2\u4E0B\u9996\u5C3E\u76F8\u63A5\u56F4\u6210\u300C\u4E0D\u53EF\u80FD\u4E09\u89D2\u300D\uFF0C\u4E00\u675F\u91D1\u5149\u5E26\u62D6\u5C3E\u6CBF\u4E09\u6839\u67F1\u5B50\u7684\u53EF\u89C1\u8868\u9762\u5300\u901F\u8D70\u5B8C\u4E00\u6574\u5708\uFF0C\u8868\u9762\u7559\u4E0B\u6E10\u5F31\u53D7\u5149\uFF0C\u672B\u7AEF\u505C\u56DE\u8D77\u70B9\u5236\u9020\u95ED\u5408\u9519\u89C9\uFF1B\u4E09\u4E2A\u7AEF\u70B9\u6807\u7B7E\u6309\u65C1\u767D\u5148\u4E2D\u6027\u3001\u518D\u4E24\u91D1\u3001\u518D\u4E09\u91D1\u3002",
+      purpose: "\u7528\u89C6\u9519\u89C9\u51E0\u4F55\u8BB2\u300C\u4E09\u8005\u4E0D\u53EF\u517C\u5F97\u300D\uFF1A\u5149\u8D70\u4E00\u5708\u56DE\u4E0D\u5230\u8D77\u70B9\u5373\u662F\u8BBA\u70B9\u672C\u8EAB\uFF0C\u5149\u7167\u4EAE\u8868\u9762\u7684\u8FC7\u7A0B\u540C\u65F6\u7ED9\u4E09\u6761\u67F1\u505A\u4F53\u79EF\u611F\u9605\u8BFB\u3002",
+      objects: "\u7B49\u8F74\u65B9\u67F1\u4E09\u89D2\u3001\u91D1\u5149\u675F\u4E0E\u62D6\u5C3E\u3001\u4E09\u9879\u76EE\u6807\u7B7E",
+      phases: [
+        "\u4E09\u89D2\u9759\u7ACB\uFF0C\u5149\u675F\u4ECE\u6210\u672C\u7AEF\u70B9\u8D77\u8DD1\u3002",
+        "\u91D1\u5149\u5E26\u6CBF\u53EF\u89C1\u8868\u9762\u5300\u901F\u8D70\u5B8C\u4E00\u5708\uFF0C\u8868\u9762\u7559\u4E0B\u6E10\u5F31\u53D7\u5149\u3002",
+        "\u5149\u675F\u505C\u5728\u8D77\u70B9\u5236\u9020\u95ED\u5408\u9519\u89C9\uFF0C\u4E09\u9879\u76EE\u6807\u7B7E\u5168\u4EAE\u540E\u4FDD\u6301\u3002"
+      ],
+      aliases: [
+        "\u4E0D\u53EF\u80FD\u4E09\u89D2",
+        "\u5149\u7ED5\u4E09\u89D2",
+        "\u4E09\u89D2\u67F1",
+        "\u8868\u9762\u5149\u8DEF",
+        "\u95ED\u5408\u9519\u89C9"
+      ],
+      behaviors: [
+        "continuous",
+        "path",
+        "depth",
+        "color"
+      ],
+      retain: "\u4FDD\u7559\u8868\u9762\u53D7\u5149\u573A\uFF08\u6BCF\u5E27\u6700\u5927\u503C\u5408\u6210\u7684\u5149\u8DEF\u7F13\u5B58\uFF09\u3001\u62D6\u5C3E\u7C92\u5B50\u4E0E\u7AEF\u70B9\u6807\u7B7E\u7684\u65C1\u767D\u5BF9\u9F50\u3002",
+      avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u53BB\u6389 9.86 \u79D2\u540E\u7684\u7EA2\u91D1\u53D6\u820D streak \u6BB5\uFF1B\u7AEF\u70B9\u53D6\u4F4D\u7B97\u6CD5\u4E0E\u7B49\u8F74\u89C6\u89D2\u7ED1\u5B9A\uFF0C\u4E0D\u6362\u89C6\u89D2\u3002",
+      duration_ms: 9600,
+      preview_ms: 5470,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261203-inference.js",
+        factory: "light-lap-impossible-triangle",
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261203/inference/README.md",
+          "catalog/assets/intake-20261203/inference/SOURCE.json",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+        },
+        extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261203/inference/index.jsx",
+          export_name: "WiseInferenceMotion",
+          package_name: "wise-inference-motion",
+          files: [
+            "catalog/remotion/intake-20261203/inference/specs.js",
+            "catalog/remotion/intake-20261203/inference/painter.js",
+            "catalog/remotion/intake-20261203/inference/globals.js",
+            "catalog/remotion/intake-20261203/inference/index.jsx",
+            "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+            "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+            "catalog/assets/intake-20261203/inference/README.md",
+            "catalog/assets/intake-20261203/inference/SOURCE.json",
+            "catalog/assets/intake-20261203/inference/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 920,
+          height: 1130,
+          fps: 60,
+          reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u6309\u56FA\u5B9A\u65F6\u95F4\u64AD\u653E\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u4E0E\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      analogy: "\u4E09\u6839\u94F6\u7070\u65B9\u67F1\u5728\u7B49\u8F74\u89C6\u89D2\u4E0B\u9996\u5C3E\u76F8\u63A5\u56F4\u6210\u300C\u4E0D\u53EF\u80FD\u4E09\u89D2\u300D\uFF0C\u4E00\u675F\u91D1\u5149\u5E26\u62D6\u5C3E\u6CBF\u4E09\u6839\u67F1\u5B50\u7684\u53EF\u89C1\u8868\u9762\u5300\u901F\u8D70\u5B8C\u4E00\u6574\u5708\uFF0C\u8868\u9762\u7559\u4E0B\u6E10\u5F31\u53D7\u5149\uFF0C\u672B\u7AEF\u505C\u56DE\u8D77\u70B9\u5236\u9020\u95ED\u5408\u9519\u89C9\uFF1B\u4E09\u4E2A\u7AEF\u70B9\u6807\u7B7E\u6309\u65C1\u767D\u5148\u4E2D\u6027\u3001\u518D\u4E24\u91D1\u3001\u518D\u4E09\u91D1\u3002",
+      assumptions: "\u4E09\u9879\u76EE\u6807\u7B7E\u6587\u6848\u968F\u672C\u7247\u4E3B\u9898\u3002",
+      tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 9.60 \u79D2\u3002",
+      recommendation: "\u5149\u70B9\u7ED5\u5708\u7559\u75D5\u5DF2\u6709\u3002\u589E\u91CF\u5728\u5149\u6CBF\u4E09\u7EF4\u5B9E\u4F53\u8868\u9762\u884C\u8FDB\u3001\u6BCF\u5E27\u91CD\u7B97\u6295\u5F71\uFF1A\u8BB2\u6743\u8861\u3001\u7EA6\u675F\u3001\u6096\u8BBA\u7C7B\u300C\u4E09\u8005\u4E0D\u53EF\u517C\u5F97\u300D\u65F6\u7528\u5B83\uFF0C\u5F00\u9500\u8F83\u5927\u3002",
+      reproduction: {
+        presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F480\u300155\u3001920\u30011130\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u94F6\u7070\u67F1\u9762\u4E0E\u91D1\u8272\u5149\u8DEF\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+        objects: "\u7B49\u8F74\u65B9\u67F1\u4E09\u89D2\u3001\u91D1\u5149\u675F\u4E0E\u62D6\u5C3E\u3001\u4E09\u9879\u76EE\u6807\u7B7E",
+        retain: "\u4FDD\u7559\u8868\u9762\u53D7\u5149\u573A\uFF08\u6BCF\u5E27\u6700\u5927\u503C\u5408\u6210\u7684\u5149\u8DEF\u7F13\u5B58\uFF09\u3001\u62D6\u5C3E\u7C92\u5B50\u4E0E\u7AEF\u70B9\u6807\u7B7E\u7684\u65C1\u767D\u5BF9\u9F50\u3002",
+        phases: [
+          "\u4E09\u89D2\u9759\u7ACB\uFF0C\u5149\u675F\u4ECE\u6210\u672C\u7AEF\u70B9\u8D77\u8DD1\u3002",
+          "\u91D1\u5149\u5E26\u6CBF\u53EF\u89C1\u8868\u9762\u5300\u901F\u8D70\u5B8C\u4E00\u5708\uFF0C\u8868\u9762\u7559\u4E0B\u6E10\u5F31\u53D7\u5149\u3002",
+          "\u5149\u675F\u505C\u5728\u8D77\u70B9\u5236\u9020\u95ED\u5408\u9519\u89C9\uFF0C\u4E09\u9879\u76EE\u6807\u7B7E\u5168\u4EAE\u540E\u4FDD\u6301\u3002"
+        ],
+        avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u53BB\u6389 9.86 \u79D2\u540E\u7684\u7EA2\u91D1\u53D6\u820D streak \u6BB5\uFF1B\u7AEF\u70B9\u53D6\u4F4D\u7B97\u6CD5\u4E0E\u7B49\u8F74\u89C6\u89D2\u7ED1\u5B9A\uFF0C\u4E0D\u6362\u89C6\u89D2\u3002",
+        details: [
+          "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 187.9 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 197.5 \u79D2\u4FDD\u6301\u3002",
+          "\u4FDD\u7559\u8868\u9762\u53D7\u5149\u573A\uFF08\u6BCF\u5E27\u6700\u5927\u503C\u5408\u6210\u7684\u5149\u8DEF\u7F13\u5B58\uFF09\u3001\u62D6\u5C3E\u7C92\u5B50\u4E0E\u7AEF\u70B9\u6807\u7B7E\u7684\u65C1\u767D\u5BF9\u9F50\u3002",
+          "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+        ]
+      }
+    },
+    {
+      id: "twin-orb-typing-cost-race",
+      name: "\u53CC\u7403\u51FA\u5B57\u6BD4\u82B1\u8D39",
+      kind: "action",
+      category: "data",
+      summary: "\u5DE6\u53F3\u4E24\u9897\u7C92\u5B50\u7403\uFF08\u94F6\u767D\uFF0F\u6696\u91D1\uFF09\u60AC\u5728\u5404\u81EA\u5217\u4E0A\u65B9\uFF0C\u7403\u5E95\u7EC6\u6D41\u4E0B\u843D\u3001\u4E0B\u65B9\u6587\u672C\u7A97\u53E3\u540C\u53E5\u51FA\u5B57\uFF1A\u5DE6\u7403\u6162\u9010\u5B57\u8E66\u3001\u53F3\u7403\u5FEB\u6210\u884C\u6EDA\u51FA\uFF1B\u518D\u5F80\u4E0B\u4E24\u645E\u91D1\u5E01\u4E1D\uFF0C\u5DE6\u5217\u6BCF 0.42 \u79D2\u53E0\u4E00\u679A\u8D8A\u5806\u8D8A\u9AD8\uFF0C\u53F3\u5217\u6BCF 2.8 \u79D2\u624D\u4E00\u679A\u3002",
+      purpose: "\u300C\u540C\u4E00\u6A21\u578B\u3001\u4E0D\u540C\u6846\u67B6\u300D\u7684\u5BF9\u7167\u5168\u5728\u4E00\u4E2A\u753B\u9762\uFF1A\u51FA\u5B57\u901F\u5EA6\u5DEE\u7528\u540C\u53E5\u53CC\u5217\u5448\u73B0\uFF0C\u8D39\u7528\u5DEE\u7528\u5B9E\u4F53\u91D1\u5E01\u5806\u53E0\u968F\u65F6\u95F4\u7D2F\u79EF\u3002",
+      objects: "\u4E24\u9897\u7C92\u5B50\u7403\u3001\u51FA\u5B57\u7A97\u53E3\u3001\u91D1\u5E01\u4E1D\u5806",
+      phases: [
+        "\u4E24\u9897\u7C92\u5B50\u7403\u60AC\u505C\u547C\u5438\uFF0C\u7403\u5E95\u7EC6\u6D41\u4E0B\u843D\u3002",
+        "\u5DE6\u53F3\u4E24\u5217\u540C\u53E5\u51FA\u5B57\uFF0C\u5FEB\u6162\u5DEE\u8DDD\u62C9\u5F00\u3002",
+        "\u91D1\u5E01\u9010\u679A\u53E0\u9AD8\uFF0C\u8D39\u7528\u5DEE\u8DDD\u968F\u65F6\u95F4\u751F\u957F\u5E76\u4FDD\u6301\u3002"
+      ],
+      aliases: [
+        "\u53CC\u7403\u5BF9\u7167",
+        "\u51FA\u5B57\u901F\u5EA6",
+        "\u91D1\u5E01\u5806\u53E0",
+        "\u6846\u67B6\u5BF9\u7167",
+        "\u8D39\u7528\u5DEE"
+      ],
+      behaviors: [
+        "data",
+        "continuous",
+        "count",
+        "grow",
+        "sequence"
+      ],
+      retain: "\u4FDD\u7559\u7403\u4F53\u547C\u5438\u3001\u5149\u6807\u95EA\u70C1\u3001\u51FA\u5B57\u7A97\u53E3\u6EDA\u52A8\u4E0E\u91D1\u5E01\u843D\u4E0B\u7684\u6CDB\u5149\u3002",
+      avoid: "\u4E0D\u5E26\u5B57\u5E55\u4E0E\u5F00\u573A\u7A7A\u62CD\uFF080.12 \u79D2\u524D\uFF09\uFF1B\u4E24\u5217\u901F\u5EA6\u4E0E\u91D1\u5E01\u95F4\u9694\u4E3A\u793A\u610F\uFF08\u539F\u9875 foot \u5DF2\u6CE8\u660E\u975E\u5B9E\u6D4B\uFF09\u3002",
+      duration_ms: 6780,
+      preview_ms: 3440,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261203-inference.js",
+        factory: "twin-orb-typing-cost-race",
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261203/inference/README.md",
+          "catalog/assets/intake-20261203/inference/SOURCE.json",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+        },
+        extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261203/inference/index.jsx",
+          export_name: "WiseInferenceMotion",
+          package_name: "wise-inference-motion",
+          files: [
+            "catalog/remotion/intake-20261203/inference/specs.js",
+            "catalog/remotion/intake-20261203/inference/painter.js",
+            "catalog/remotion/intake-20261203/inference/globals.js",
+            "catalog/remotion/intake-20261203/inference/index.jsx",
+            "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+            "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+            "catalog/assets/intake-20261203/inference/README.md",
+            "catalog/assets/intake-20261203/inference/SOURCE.json",
+            "catalog/assets/intake-20261203/inference/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 880,
+          height: 1010,
+          fps: 60,
+          reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u6309\u56FA\u5B9A\u65F6\u95F4\u64AD\u653E\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u4E0E\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      analogy: "\u5DE6\u53F3\u4E24\u9897\u7C92\u5B50\u7403\uFF08\u94F6\u767D\uFF0F\u6696\u91D1\uFF09\u60AC\u5728\u5404\u81EA\u5217\u4E0A\u65B9\uFF0C\u7403\u5E95\u7EC6\u6D41\u4E0B\u843D\u3001\u4E0B\u65B9\u6587\u672C\u7A97\u53E3\u540C\u53E5\u51FA\u5B57\uFF1A\u5DE6\u7403\u6162\u9010\u5B57\u8E66\u3001\u53F3\u7403\u5FEB\u6210\u884C\u6EDA\u51FA\uFF1B\u518D\u5F80\u4E0B\u4E24\u645E\u91D1\u5E01\u4E1D\uFF0C\u5DE6\u5217\u6BCF 0.42 \u79D2\u53E0\u4E00\u679A\u8D8A\u5806\u8D8A\u9AD8\uFF0C\u53F3\u5217\u6BCF 2.8 \u79D2\u624D\u4E00\u679A\u3002",
+      assumptions: "\u4E24\u5217\u901F\u5EA6\u4E0E\u91D1\u5E01\u95F4\u9694\u4E3A\u793A\u610F\u8BBE\u5B9A\uFF0C\u91D1\u5E01\u662F\u7A0B\u5E8F\u5316\u4E1D\u7EBF\u786C\u5E01\u3002",
+      tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 6.78 \u79D2\u3002",
+      recommendation: "\u5DE6\u53F3\u4E24\u680F\u5404\u81EA\u63A8\u8FDB\u3001\u5DEE\u8DDD\u62C9\u5F00\u7684\u9AA8\u67B6\u4E0E\u76F2\u627E\u4E0E\u9501\u5B9A\u53CC\u7A97\u8BA1\u65F6\u76F8\u8FD1\uFF1B\u672C\u6761\u7684\u589E\u91CF\u5728\u540C\u53E5\u53CC\u5217\u51FA\u5B57\u4E0E\u91D1\u5E01\u968F\u65F6\u95F4\u5806\u53E0\uFF0C\u628A\u901F\u5EA6\u4E0E\u8D39\u7528\u505A\u6210\u968F\u65F6\u95F4\u751F\u957F\u7684\u5B9E\u4F53\u3002\u8BB2\u6027\u80FD\u4E0E\u6210\u672C\u5BF9\u7167\u65F6\u7528\u5B83\u3002",
+      reproduction: {
+        presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F4100\u3001140\u3001880\u30011010\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u94F6\u767D\u4E0E\u6696\u91D1\u7C92\u5B50\u7403\u3001\u91D1\u8272\u4E1D\u7EBF\u786C\u5E01\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+        objects: "\u4E24\u9897\u7C92\u5B50\u7403\u3001\u51FA\u5B57\u7A97\u53E3\u3001\u91D1\u5E01\u4E1D\u5806",
+        retain: "\u4FDD\u7559\u7403\u4F53\u547C\u5438\u3001\u5149\u6807\u95EA\u70C1\u3001\u51FA\u5B57\u7A97\u53E3\u6EDA\u52A8\u4E0E\u91D1\u5E01\u843D\u4E0B\u7684\u6CDB\u5149\u3002",
+        phases: [
+          "\u4E24\u9897\u7C92\u5B50\u7403\u60AC\u505C\u547C\u5438\uFF0C\u7403\u5E95\u7EC6\u6D41\u4E0B\u843D\u3002",
+          "\u5DE6\u53F3\u4E24\u5217\u540C\u53E5\u51FA\u5B57\uFF0C\u5FEB\u6162\u5DEE\u8DDD\u62C9\u5F00\u3002",
+          "\u91D1\u5E01\u9010\u679A\u53E0\u9AD8\uFF0C\u8D39\u7528\u5DEE\u8DDD\u968F\u65F6\u95F4\u751F\u957F\u5E76\u4FDD\u6301\u3002"
+        ],
+        avoid: "\u4E0D\u5E26\u5B57\u5E55\u4E0E\u5F00\u573A\u7A7A\u62CD\uFF080.12 \u79D2\u524D\uFF09\uFF1B\u4E24\u5217\u901F\u5EA6\u4E0E\u91D1\u5E01\u95F4\u9694\u4E3A\u793A\u610F\uFF08\u539F\u9875 foot \u5DF2\u6CE8\u660E\u975E\u5B9E\u6D4B\uFF09\u3002",
+        details: [
+          "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 0 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 6.78 \u79D2\u4FDD\u6301\u3002",
+          "\u4FDD\u7559\u7403\u4F53\u547C\u5438\u3001\u5149\u6807\u95EA\u70C1\u3001\u51FA\u5B57\u7A97\u53E3\u6EDA\u52A8\u4E0E\u91D1\u5E01\u843D\u4E0B\u7684\u6CDB\u5149\u3002",
+          "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+        ]
+      }
+    },
+    {
+      id: "reel-roll-lock-to-word",
+      name: "\u6570\u5B57\u6EDA\u52A8\u9501\u5B9A\u6210\u5B57",
+      kind: "action",
+      category: "data",
+      summary: "\u56DB\u5217\u4E94\u4F4D\u6570\u5B57\u5E26\u5728\u7AD6\u7A97\u5185\u6301\u7EED\u6EDA\u52A8\uFF0C\u4ECE\u5DE6\u5230\u53F3\u9010\u5217\u51CF\u901F\u3001\u9501\u5B9A\u7684\u6570\u5B57\u53D8\u91D1\u5E76\u88AB\u62EC\u53F7\u5361\u4F4F\uFF0C\u7A0D\u4F5C\u505C\u7559\u540E\u6BCF\u5217\u9501\u5B9A\u7684\u6570\u5B57\u8131\u843D\uFF0C\u6CBF\u4E00\u6761\u91D1\u7EBF\u98DE\u8FDB\u4E0B\u65B9\u804A\u5929\u6C14\u6CE1\uFF0C\u5728\u53E5\u5C3E\u663E\u5F71\u6210\u91D1\u8272\u6587\u5B57\uFF0C\u5149\u6807\u5728\u53E5\u5C3E\u95EA\u70C1\u7B49\u5F85\u3002",
+      purpose: "\u300C\u6EDA\u52A8\u2192\u9501\u5B9A\u2192\u642C\u8FD0\u2192\u663E\u5F71\u300D\u56DB\u62CD\u5B8C\u6574\u7684\u7FFB\u724C\u5668\u673A\u5236\uFF1A\u6EDA\u52A8\u662F\u68C0\u7D22\u3001\u9501\u5B9A\u662F\u9009\u4E2D\u3001\u98DE\u884C\u662F\u56DE\u4F20\u3001\u663E\u5F71\u662F\u53EF\u8BFB\u5316\u3002",
+      objects: "\u56DB\u5217\u6EDA\u52A8\u6570\u5B57\u5E26\u3001\u9501\u5B9A\u62EC\u53F7\u3001\u98DE\u884C\u6570\u5B57\u3001\u804A\u5929\u6C14\u6CE1",
+      phases: [
+        "\u56DB\u5217\u6570\u5B57\u5E26\u9519\u5CF0\u6EDA\u52A8\uFF0C\u9010\u5217\u51CF\u901F\u9501\u5B9A\u53D8\u91D1\u3002",
+        "\u9501\u5B9A\u7684\u6570\u5B57\u8131\u843D\uFF0C\u6CBF\u91D1\u7EBF\u98DE\u8FDB\u4E0B\u65B9\u804A\u5929\u6C14\u6CE1\u3002",
+        "\u6570\u5B57\u5728\u53E5\u5C3E\u663E\u5F71\u6210\u91D1\u8272\u6587\u5B57\uFF0C\u5149\u6807\u95EA\u70C1\u7B49\u5F85\u3002"
+      ],
+      aliases: [
+        "\u6570\u5B57\u7FFB\u724C",
+        "\u6EDA\u52A8\u9501\u5B9A",
+        "\u7F16\u53F7\u663E\u5F71",
+        "\u98DE\u5B57\u6210\u8BCD",
+        "\u9501\u5B9A\u91D1\u5149"
+      ],
+      behaviors: [
+        "sequence",
+        "count",
+        "reveal",
+        "move",
+        "data"
+      ],
+      retain: "\u4FDD\u7559\u5217\u95F4\u9519\u5CF0\u3001\u9501\u5B9A\u91D1\u5149\u4E0E\u62EC\u53F7\u3001\u98DE\u884C\u65F6\u7684\u62D6\u5C3E\u5149\u4E1D\u4E0E\u663E\u5F71\u6B21\u5E8F\uFF1B\u8D77\u70B9\u6309\u539F\u9875\u7167\u753B\u4E0A\u4E00\u5B50\u955C\u7684\u843D\u5B9A\u5E27\u3002",
+      avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u6570\u5B57\u4E3A\u793A\u610F\u503C\u975E\u771F\u5B9E\u7F16\u53F7\uFF08\u539F\u9875 foot \u5DF2\u6CE8\u660E\uFF09\u3002",
+      duration_ms: 6590,
+      preview_ms: 3820,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261203-inference.js",
+        factory: "reel-roll-lock-to-word",
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261203/inference/README.md",
+          "catalog/assets/intake-20261203/inference/SOURCE.json",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4EC0\u4E48\u662F\u63A8\u7406\u6846\u67B6\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+        },
+        extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559 kit.js \u4E0E\u573A\u666F\u6A21\u5757\u539F\u6587\u4EF6\u3001\u56FA\u5B9A\u79CD\u5B50\u3001\u51E0\u4F55\u3001\u989C\u8272\u3001\u5B57\u4F53\u4E0E\u5B50\u955C\u65F6\u95F4\u6620\u5C04\uFF1B\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261203/inference/index.jsx",
+          export_name: "WiseInferenceMotion",
+          package_name: "wise-inference-motion",
+          files: [
+            "catalog/remotion/intake-20261203/inference/specs.js",
+            "catalog/remotion/intake-20261203/inference/painter.js",
+            "catalog/remotion/intake-20261203/inference/globals.js",
+            "catalog/remotion/intake-20261203/inference/index.jsx",
+            "catalog/remotion/intake-20261203/inference/scenes/kit.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s1.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s2.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s3.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s4.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s5.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s6.js",
+            "catalog/remotion/intake-20261203/inference/scenes/s7.js",
+            "catalog/remotion/intake-20261203/inference/scenes/request-card.js",
+            "catalog/assets/intake-20261203/inference/README.md",
+            "catalog/assets/intake-20261203/inference/SOURCE.json",
+            "catalog/assets/intake-20261203/inference/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1e3,
+          height: 1110,
+          fps: 60,
+          reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u539F\u5DE5\u7A0B\u573A\u666F\u6A21\u5757\u968F\u5305\u63D0\u4F9B\u5E76\u6309\u539F\u6837\u7ED8\u5236\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261203/inference/verify-source.mjs"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u6309\u56FA\u5B9A\u65F6\u95F4\u64AD\u653E\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u4E0E\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      analogy: "\u56DB\u5217\u4E94\u4F4D\u6570\u5B57\u5E26\u5728\u7AD6\u7A97\u5185\u6301\u7EED\u6EDA\u52A8\uFF0C\u4ECE\u5DE6\u5230\u53F3\u9010\u5217\u51CF\u901F\u3001\u9501\u5B9A\u7684\u6570\u5B57\u53D8\u91D1\u5E76\u88AB\u62EC\u53F7\u5361\u4F4F\uFF0C\u7A0D\u4F5C\u505C\u7559\u540E\u6BCF\u5217\u9501\u5B9A\u7684\u6570\u5B57\u8131\u843D\uFF0C\u6CBF\u4E00\u6761\u91D1\u7EBF\u98DE\u8FDB\u4E0B\u65B9\u804A\u5929\u6C14\u6CE1\uFF0C\u5728\u53E5\u5C3E\u663E\u5F71\u6210\u91D1\u8272\u6587\u5B57\uFF0C\u5149\u6807\u5728\u53E5\u5C3E\u95EA\u70C1\u7B49\u5F85\u3002",
+      assumptions: "\u6570\u5B57\u4E3A\u793A\u610F\u503C\uFF1B\u6700\u540E\u4E00\u5217\u9501\u5B9A\u7565\u665A\u4E8E\u65C1\u767D\u5C5E\u53EF\u63A5\u53D7\u7684\u793A\u610F\u3002",
+      tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 6.59 \u79D2\u3002",
+      recommendation: "\u6EDA\u52A8\u51CF\u901F\u505C\u4F4F\u5DF2\u6709\uFF1B\u672C\u6761\u5728\u505C\u4F4F\u4E4B\u540E\u8FD8\u6709\u9501\u5B9A\u91D1\u5149\u3001\u6570\u5B57\u98DE\u8FDB\u6C14\u6CE1\u663E\u5F71\u4E24\u6BB5\u3002\u8BB2\u300C\u68C0\u7D22\u2192\u9009\u4E2D\u2192\u56DE\u4F20\u2192\u53EF\u8BFB\u5316\u300D\u65F6\u7528\u5B83\uFF1B\u53EA\u8981\u51CF\u901F\u505C\u4F4F\u7528\u6EDA\u52A8\u51CF\u901F\u505C\u4F4F\u3002",
+      reproduction: {
+        presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u4E3B\u4F53\u8303\u56F440\u300170\u30011000\u30011110\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u80CC\u666F\u3001\u91D1\u8272\u9501\u5B9A\u6570\u5B57\u4E0E\u7C73\u767D\u804A\u5929\u6C14\u6CE1\u3001\u539F\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+        objects: "\u56DB\u5217\u6EDA\u52A8\u6570\u5B57\u5E26\u3001\u9501\u5B9A\u62EC\u53F7\u3001\u98DE\u884C\u6570\u5B57\u3001\u804A\u5929\u6C14\u6CE1",
+        retain: "\u4FDD\u7559\u5217\u95F4\u9519\u5CF0\u3001\u9501\u5B9A\u91D1\u5149\u4E0E\u62EC\u53F7\u3001\u98DE\u884C\u65F6\u7684\u62D6\u5C3E\u5149\u4E1D\u4E0E\u663E\u5F71\u6B21\u5E8F\uFF1B\u8D77\u70B9\u6309\u539F\u9875\u7167\u753B\u4E0A\u4E00\u5B50\u955C\u7684\u843D\u5B9A\u5E27\u3002",
+        phases: [
+          "\u56DB\u5217\u6570\u5B57\u5E26\u9519\u5CF0\u6EDA\u52A8\uFF0C\u9010\u5217\u51CF\u901F\u9501\u5B9A\u53D8\u91D1\u3002",
+          "\u9501\u5B9A\u7684\u6570\u5B57\u8131\u843D\uFF0C\u6CBF\u91D1\u7EBF\u98DE\u8FDB\u4E0B\u65B9\u804A\u5929\u6C14\u6CE1\u3002",
+          "\u6570\u5B57\u5728\u53E5\u5C3E\u663E\u5F71\u6210\u91D1\u8272\u6587\u5B57\uFF0C\u5149\u6807\u95EA\u70C1\u7B49\u5F85\u3002"
+        ],
+        avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u6570\u5B57\u4E3A\u793A\u610F\u503C\u975E\u771F\u5B9E\u7F16\u53F7\uFF08\u539F\u9875 foot \u5DF2\u6CE8\u660E\uFF09\u3002",
+        details: [
+          "\u64AD\u653E\u79D2\u4E0E\u6210\u7247\u79D2 1:1\uFF1A\u5F53\u524D\u64AD\u653E\u79D2\u52A0\u539F\u7247 203.5 \u79D2\u5B9A\u4F4D\u5230\u9875\u5185\u65F6\u95F4\uFF0C\u518D\u6309\u8BE5\u9875 anchors \u6362\u7B97\u5B50\u955C\u65F6\u95F4\uFF1B\u5230 210.09 \u79D2\u4FDD\u6301\u3002",
+          "\u4FDD\u7559\u5217\u95F4\u9519\u5CF0\u3001\u9501\u5B9A\u91D1\u5149\u4E0E\u62EC\u53F7\u3001\u98DE\u884C\u65F6\u7684\u62D6\u5C3E\u5149\u4E1D\u4E0E\u663E\u5F71\u6B21\u5E8F\uFF1B\u8D77\u70B9\u6309\u539F\u9875\u7167\u753B\u4E0A\u4E00\u5B50\u955C\u7684\u843D\u5B9A\u5E27\u3002",
+          "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+        ]
+      }
+    },
+    {
+      id: "note-chip-arc-into-doc",
+      name: "\u8981\u70B9\u7EB8\u7247\u98DE\u5165\u6587\u6863",
+      kind: "action",
+      category: "layout",
+      purpose: "\u9002\u5408\u8868\u8FBE\u300C\u4ECE\u539F\u6587\u63D0\u53D6\u8981\u70B9\u3001\u8DE8\u9762\u677F\u4F20\u9012\u4FE1\u606F\u300D\uFF1A\u6E90\u5904\u4EAE\u63CF\u8FB9\u4F5C\u8BB0\u53F7\u3001\u7EB8\u7247\u6CBF\u5F27\u7EBF\u642C\u8FD0\u3001\u843D\u4F4D\u540E\u5728\u76EE\u6807\u5B57\u6BB5\u91CC\u6253\u6210\u5185\u5BB9\uFF1B\u5DE6\u6E90\u53F3\u9776\u7684\u7248\u5F0F\u53EF\u6362\u3002",
+      objects: "\u6E90\u6D88\u606F\u884C\u3001\u6CBF\u5F27\u7EBF\u98DE\u884C\u7684\u7EB8\u7247\u3001\u76EE\u6807\u5B57\u6BB5\u6216\u7A97\u53E3",
+      phases: [
+        "\u6E90\u6D88\u606F\u4EAE\u8D77\u9EC4\u8272\u63CF\u8FB9\uFF0C\u7EB8\u7247\u5728\u539F\u5904\u663E\u73B0\u3002",
+        "\u7EB8\u7247\u6CBF\u629B\u7269\u5F27\u7EBF\u98DE\u5411\u76EE\u6807\uFF0C\u5F27\u9876\u62AC\u8D77\u5E76\u8F7B\u5FAE\u6446\u52A8\u3002",
+        "\u843D\u4F4D\u540E\u5185\u5BB9\u9010\u5B57\u6253\u51FA\uFF0C\u5B57\u6BB5\u9EC4\u5E95\u95EA\u4E00\u4E0B\u518D\u892A\u53BB\uFF1B\u4EA4\u63A5\u5355\u8DE8\u7A97\u629B\u9012\u4E0E\u6BCF\u8F6E\u526F\u672C\u5165\u7A97\u662F\u540C\u4E00\u673A\u5236\u7684\u53E6\u4E24\u79CD\u6837\u5F0F\u3002"
+      ],
+      aliases: [
+        "\u7EB8\u7247\u98DE\u5165",
+        "\u8981\u70B9\u6458\u53D6",
+        "\u5F27\u7EBF\u642C\u8FD0",
+        "\u4EA4\u63A5\u5355",
+        "\u8DE8\u7A97\u53E3\u4F20\u6761",
+        "\u526F\u672C\u98DE\u5165"
+      ],
+      behaviors: [
+        "sequence",
+        "move",
+        "reveal",
+        "text"
+      ],
+      retain: "\u6E90\u63CF\u8FB9\u6807\u8BB0\u3001\u5F27\u9876\u62AC\u5347\u4E0E\u8F7B\u5FAE\u6446\u52A8\u3001\u843D\u4F4D\u6253\u5B57\u4E0E\u9EC4\u5E95\u95EA\u70C1\u7684\u8282\u62CD\u5982\u5B9E\u4FDD\u7559\uFF1B\u4EA4\u63A5\u5355\u843D\u5730\u6DE1\u51FA\u540E\u8FDB\u5EA6\u6761\u63A5\u529B\uFF0C\u7B2C\u4E09\u8F6E\u526F\u672C\u7559\u5728\u7A97\u5185\u3002",
+      avoid: "\u4E0D\u628A\u5F27\u7EBF\u98DE\u6539\u6210\u76F4\u7EBF\u5300\u901F\uFF0C\u4E0D\u6253\u4E71\u6E90\u4EAE\u8D77\u2192\u98DE\u884C\u2192\u843D\u4F4D\u6253\u5B57\u7684\u987A\u5E8F\uFF0C\u4E0D\u5E26\u6E90\u573A\u666F\u7684\u5176\u4F59\u7248\u9762\u3002",
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u6309\u56FA\u5B9A\u65F6\u95F4\u64AD\u653E\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u4E0E\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      analogy: "\u628A\u8981\u70B9\u5199\u5728\u7EB8\u7247\u4E0A\uFF0C\u6CBF\u5F27\u7EBF\u9012\u5230\u53E6\u4E00\u5757\u7248\u9762\u843D\u4F4D",
+      assumptions: "\u5185\u5BB9\u548C\u5B57\u6BB5\u540D\u4E3A\u539F\u5DE5\u7A0B\u7684\u56FA\u5B9A\u8BB2\u89E3\u793A\u4F8B\uFF1B\u5DE6\u6E90\u53F3\u9776\u7684\u7248\u5F0F\u53EF\u66FF\u6362\uFF0C\u673A\u5236\u4E0D\u53D8\u3002\u9ED8\u8BA4\u753B\u9762\u4E3A\u5B57\u6BB5\u6458\u53D6\uFF0C\u53E6\u4E24\u79CD\u6837\u5F0F\u89C1\u793A\u4F8B\u5217\u8868\u3002",
+      tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 1.73 \u79D2\u3002",
+      recommendation: "\u9002\u5408\u8868\u8FBE\u300C\u4ECE\u539F\u6587\u63D0\u53D6\u8981\u70B9\u3001\u8DE8\u9762\u677F\u4F20\u9012\u4FE1\u606F\u300D\uFF1A\u6E90\u5904\u4EAE\u63CF\u8FB9\u4F5C\u8BB0\u53F7\u3001\u7EB8\u7247\u6CBF\u5F27\u7EBF\u642C\u8FD0\u3001\u843D\u4F4D\u540E\u5728\u76EE\u6807\u5B57\u6BB5\u91CC\u6253\u6210\u5185\u5BB9\uFF0C\u8FD9\u6761\u94FE\u662F\u5E93\u91CC\u6CA1\u6709\u7684\u7EC4\u5408\u3002\u4E3B\u4F53\u8FDE\u63A5\u4E24\u573A\uFF08shared-object\uFF09\u3001\u6ED1\u5165\u540E\u6253\u5B57\uFF08slide-type-reveal\uFF09\u3001\u5149\u70B9\u8FFD\u4E0A\u76EE\u6807\u5E76\u70B9\u4EAE\uFF08spark-follow-text\uFF09\u5404\u81EA\u5DF2\u6709\uFF0C\u82E5\u53EA\u9700\u5176\u4E2D\u4E00\u6B65\u7528\u90A3\u4E9B\u6761\u76EE\u3002",
+      summary: "\u6E90\u6D88\u606F\u4EAE\u8D77\u9EC4\u8272\u63CF\u8FB9\uFF0C\u4E00\u5757\u6458\u8981\u7EB8\u7247\u6CBF\u629B\u7269\u5F27\u7EBF\u98DE\u5411\u76EE\u6807\u5B57\u6BB5\uFF0C\u843D\u4F4D\u65F6\u503C\u9010\u5B57\u6253\u51FA\u3001\u5B57\u6BB5\u95EA\u4E00\u4E0B\u9EC4\u5E95\uFF1B\u4EA4\u63A5\u5355\u8DE8\u7A97\u53E3\u629B\u9012\u4E0E\u6BCF\u8F6E\u5BF9\u8BDD\u526F\u672C\u5165\u7A97\u662F\u540C\u4E00\u673A\u5236\u7684\u53E6\u4E24\u79CD\u6837\u5F0F\u3002",
+      duration_ms: 1730,
+      preview_ms: 670,
+      source: {
+        path: "catalog/effects/intake-20261203-ai-costly.js",
+        factory: "note-chip-arc-into-doc",
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261203/ai-costly/README.md",
+          "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+          "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4E3A\u4EC0\u4E48\u4F60\u7684 AI \u53C8\u8D35\u53C8\u96BE\u7528\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+        },
+        extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u539F DOM \u7ED3\u6784\u3001v16 \u8BBE\u8BA1\u53D8\u91CF\u3001\u52A8\u753B\u5F15\u64CE\uFF08\u5165\u573A\u9879\u3001\u5C45\u4E2D\u504F\u79FB\u3001\u9010\u5E27\u6C42\u503C\uFF09\u3001\u65C1\u767D\u951A\u70B9\u4E0E\u7F13\u52A8\uFF1B\u65F6\u95F4\u6539\u4E3A\u6309\u955C\u5934\u6620\u5C04\u4ECE\u5F53\u524D\u64AD\u653E\u79D2\u76F4\u63A5\u6C42\u503C\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+          export_name: "WiseAiCostlyMotion",
+          package_name: "wise-ai-costly-motion",
+          files: [
+            "catalog/remotion/intake-20261203/ai-costly/specs.js",
+            "catalog/remotion/intake-20261203/ai-costly/engine.js",
+            "catalog/remotion/intake-20261203/ai-costly/shots.js",
+            "catalog/remotion/intake-20261203/ai-costly/painter.js",
+            "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+            "catalog/remotion/intake-20261203/ai-costly/scenes/index.js",
+            "catalog/remotion/intake-20261203/ai-costly/scenes/lines.js",
+            "catalog/remotion/intake-20261203/ai-costly/scenes/a3.js",
+            "catalog/remotion/intake-20261203/ai-costly/scenes/b2.js",
+            "catalog/remotion/intake-20261203/ai-costly/scenes/b3.js",
+            "catalog/remotion/intake-20261203/ai-costly/scenes/b4.js",
+            "catalog/remotion/intake-20261203/ai-costly/scenes/c1.js",
+            "catalog/remotion/intake-20261203/ai-costly/scenes/c5.js",
+            "catalog/remotion/intake-20261203/ai-costly/scenes/e1.js",
+            "catalog/remotion/intake-20261203/ai-costly/scenes/e4.js",
+            "catalog/remotion/intake-20261203/ai-costly/scenes/e6.js",
+            "catalog/remotion/intake-20261203/ai-costly/scenes/e8.js",
+            "catalog/remotion/intake-20261203/ai-costly/scenes/e9.js",
+            "catalog/remotion/intake-20261203/ai-costly/scenes/f2.js",
+            "catalog/assets/intake-20261203/ai-costly/README.md",
+            "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+            "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 40,
+          height: 330,
+          fps: 60,
+          reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261203/ai-costly/verify-source.mjs"
+          }
+        }
+      },
+      reproduction: {
+        presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u9ED8\u8BA4\u6309 40,330,1000,930 \u7B49\u6BD4\u53D6\u666F\uFF1B\u7EB8\u8272\u5E95 #FDF0E7\u3001\u58A8\u8272\u63CF\u8FB9\u3001\u5F97\u610F\u9ED1\u5B57\u4F53\uFF0C\u9EC4 #F2BB3C \u4E0E\u6D45\u9EC4 #FBE1A1 \u5F3A\u8C03\u3002",
+        objects: "\u6E90\u6D88\u606F\u884C\u3001\u6CBF\u5F27\u7EBF\u98DE\u884C\u7684\u7EB8\u7247\u3001\u76EE\u6807\u5B57\u6BB5\u6216\u7A97\u53E3",
+        retain: "\u6E90\u63CF\u8FB9\u6807\u8BB0\u3001\u5F27\u9876\u62AC\u5347\u4E0E\u8F7B\u5FAE\u6446\u52A8\u3001\u843D\u4F4D\u6253\u5B57\u4E0E\u9EC4\u5E95\u95EA\u70C1\u7684\u8282\u62CD\u5982\u5B9E\u4FDD\u7559\uFF1B\u4EA4\u63A5\u5355\u843D\u5730\u6DE1\u51FA\u540E\u8FDB\u5EA6\u6761\u63A5\u529B\uFF0C\u7B2C\u4E09\u8F6E\u526F\u672C\u7559\u5728\u7A97\u5185\u3002",
+        phases: [
+          "\u6E90\u6D88\u606F\u4EAE\u8D77\u9EC4\u8272\u63CF\u8FB9\uFF0C\u7EB8\u7247\u5728\u539F\u5904\u663E\u73B0\u3002",
+          "\u7EB8\u7247\u6CBF\u629B\u7269\u5F27\u7EBF\u98DE\u5411\u76EE\u6807\uFF0C\u5F27\u9876\u62AC\u8D77\u5E76\u8F7B\u5FAE\u6446\u52A8\u3002",
+          "\u843D\u4F4D\u540E\u5185\u5BB9\u9010\u5B57\u6253\u51FA\uFF0C\u5B57\u6BB5\u9EC4\u5E95\u95EA\u4E00\u4E0B\u518D\u892A\u53BB\uFF1B\u4EA4\u63A5\u5355\u8DE8\u7A97\u629B\u9012\u4E0E\u6BCF\u8F6E\u526F\u672C\u5165\u7A97\u662F\u540C\u4E00\u673A\u5236\u7684\u53E6\u4E24\u79CD\u6837\u5F0F\u3002"
+        ],
+        avoid: "\u4E0D\u628A\u5F27\u7EBF\u98DE\u6539\u6210\u76F4\u7EBF\u5300\u901F\uFF0C\u4E0D\u6253\u4E71\u6E90\u4EAE\u8D77\u2192\u98DE\u884C\u2192\u843D\u4F4D\u6253\u5B57\u7684\u987A\u5E8F\uFF0C\u4E0D\u5E26\u6E90\u573A\u666F\u7684\u5176\u4F59\u7248\u9762\u3002",
+        details: [
+          "\u5F53\u524D\u64AD\u653E\u79D2\u6309\u955C\u5934\u65F6\u95F4\u6620\u5C04\u6362\u6210\u9875\u5185\u52A8\u753B\u79D2\uFF08\u9ED8\u8BA4\u753B\u9762\u4E3A\u6210\u7247 84.38\u201386.11 \u79D2\uFF0C\u53E6\u4E24\u6BB5 91.3\u201392.43 \u4E0E 108.32\u2013109.24\uFF0C\u5230\u6BB5\u5C3E\u4FDD\u6301\uFF09\u3002",
+          "\u4FDD\u7559\u6E90\u63CF\u8FB9\u6807\u8BB0\u3001\u5F27\u9876\u62AC\u5347\u4E0E\u8F7B\u5FAE\u6446\u52A8\u3001\u843D\u4F4D\u6253\u5B57\u4E0E\u9EC4\u5E95\u95EA\u70C1\u7684\u8282\u62CD\uFF1B\u4EA4\u63A5\u5355\u843D\u5730\u6DE1\u51FA\u540E\u8FDB\u5EA6\u6761\u63A5\u529B\uFF0C\u7B2C\u4E09\u8F6E\u526F\u672C\u7559\u5728\u7A97\u5185\u3002",
+          "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+        ]
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u5B57\u6BB5\u6458\u53D6\uFF1A\u6E90\u63CF\u8FB9+\u5F27\u98DE+\u6253\u5B57",
+          summary: "\u5BF9\u8BDD\u7A97\u53E3\u91CC\u7684\u6E90\u6D88\u606F\u4EAE\u8D77\u9EC4\u8272\u63CF\u8FB9\uFF0C\u4E00\u5757\u6458\u8981\u7EB8\u7247\u6CBF\u629B\u7269\u5F27\u7EBF\u98DE\u5411\u4EA4\u63A5\u6587\u6863\u7684\u7A7A\u5B57\u6BB5\uFF0C\u843D\u4F4D\u65F6\u503C\u9010\u5B57\u6253\u51FA\uFF0C\u5B57\u6BB5\u95EA\u4E00\u4E0B\u9EC4\u5E95\u518D\u892A\u53BB\u3002",
+          duration_ms: 1730,
+          preview_ms: 670,
+          source: {
+            path: "catalog/effects/intake-20261203-ai-costly.js",
+            factory: "note-chip-arc-into-doc",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/ai-costly/README.md",
+              "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+              "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4E3A\u4EC0\u4E48\u4F60\u7684 AI \u53C8\u8D35\u53C8\u96BE\u7528\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u539F DOM \u7ED3\u6784\u3001v16 \u8BBE\u8BA1\u53D8\u91CF\u3001\u52A8\u753B\u5F15\u64CE\uFF08\u5165\u573A\u9879\u3001\u5C45\u4E2D\u504F\u79FB\u3001\u9010\u5E27\u6C42\u503C\uFF09\u3001\u65C1\u767D\u951A\u70B9\u4E0E\u7F13\u52A8\uFF1B\u65F6\u95F4\u6539\u4E3A\u6309\u955C\u5934\u6620\u5C04\u4ECE\u5F53\u524D\u64AD\u653E\u79D2\u76F4\u63A5\u6C42\u503C\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+              export_name: "WiseAiCostlyMotion",
+              package_name: "wise-ai-costly-motion",
+              files: [
+                "catalog/remotion/intake-20261203/ai-costly/specs.js",
+                "catalog/remotion/intake-20261203/ai-costly/engine.js",
+                "catalog/remotion/intake-20261203/ai-costly/shots.js",
+                "catalog/remotion/intake-20261203/ai-costly/painter.js",
+                "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/index.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/lines.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/a3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b2.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c5.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e6.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e8.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e9.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/f2.js",
+                "catalog/assets/intake-20261203/ai-costly/README.md",
+                "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+                "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 40,
+              height: 330,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/ai-costly/verify-source.mjs"
+              }
+            }
+          },
+          purpose: "\u9002\u5408\u8868\u8FBE\u300C\u4ECE\u539F\u6587\u63D0\u53D6\u8981\u70B9\u3001\u8DE8\u9762\u677F\u4F20\u9012\u4FE1\u606F\u300D\uFF1A\u6E90\u5904\u4EAE\u63CF\u8FB9\u4F5C\u8BB0\u53F7\u3001\u7EB8\u7247\u6CBF\u5F27\u7EBF\u642C\u8FD0\u3001\u843D\u4F4D\u540E\u5728\u76EE\u6807\u5B57\u6BB5\u91CC\u6253\u6210\u5185\u5BB9\uFF1B\u5DE6\u6E90\u53F3\u9776\u7684\u7248\u5F0F\u53EF\u6362\u3002",
+          objects: "\u6E90\u6D88\u606F\u884C\u3001\u6CBF\u5F27\u7EBF\u98DE\u884C\u7684\u7EB8\u7247\u3001\u76EE\u6807\u5B57\u6BB5\u6216\u7A97\u53E3",
+          phases: [
+            "\u6E90\u6D88\u606F\u4EAE\u8D77\u9EC4\u8272\u63CF\u8FB9\uFF0C\u7EB8\u7247\u5728\u539F\u5904\u663E\u73B0\u3002",
+            "\u7EB8\u7247\u6CBF\u629B\u7269\u5F27\u7EBF\u98DE\u5411\u76EE\u6807\uFF0C\u5F27\u9876\u62AC\u8D77\u5E76\u8F7B\u5FAE\u6446\u52A8\u3002",
+            "\u843D\u4F4D\u540E\u5185\u5BB9\u9010\u5B57\u6253\u51FA\uFF0C\u5B57\u6BB5\u9EC4\u5E95\u95EA\u4E00\u4E0B\u518D\u892A\u53BB\uFF1B\u4EA4\u63A5\u5355\u8DE8\u7A97\u629B\u9012\u4E0E\u6BCF\u8F6E\u526F\u672C\u5165\u7A97\u662F\u540C\u4E00\u673A\u5236\u7684\u53E6\u4E24\u79CD\u6837\u5F0F\u3002"
+          ],
+          retain: "\u6E90\u63CF\u8FB9\u6807\u8BB0\u3001\u5F27\u9876\u62AC\u5347\u4E0E\u8F7B\u5FAE\u6446\u52A8\u3001\u843D\u4F4D\u6253\u5B57\u4E0E\u9EC4\u5E95\u95EA\u70C1\u7684\u8282\u62CD\u5982\u5B9E\u4FDD\u7559\uFF1B\u4EA4\u63A5\u5355\u843D\u5730\u6DE1\u51FA\u540E\u8FDB\u5EA6\u6761\u63A5\u529B\uFF0C\u7B2C\u4E09\u8F6E\u526F\u672C\u7559\u5728\u7A97\u5185\u3002",
+          avoid: "\u4E0D\u628A\u5F27\u7EBF\u98DE\u6539\u6210\u76F4\u7EBF\u5300\u901F\uFF0C\u4E0D\u6253\u4E71\u6E90\u4EAE\u8D77\u2192\u98DE\u884C\u2192\u843D\u4F4D\u6253\u5B57\u7684\u987A\u5E8F\uFF0C\u4E0D\u5E26\u6E90\u573A\u666F\u7684\u5176\u4F59\u7248\u9762\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 1.73 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u8868\u8FBE\u300C\u4ECE\u539F\u6587\u63D0\u53D6\u8981\u70B9\u3001\u8DE8\u9762\u677F\u4F20\u9012\u4FE1\u606F\u300D\uFF1A\u6E90\u5904\u4EAE\u63CF\u8FB9\u4F5C\u8BB0\u53F7\u3001\u7EB8\u7247\u6CBF\u5F27\u7EBF\u642C\u8FD0\u3001\u843D\u4F4D\u540E\u5728\u76EE\u6807\u5B57\u6BB5\u91CC\u6253\u6210\u5185\u5BB9\uFF0C\u8FD9\u6761\u94FE\u662F\u5E93\u91CC\u6CA1\u6709\u7684\u7EC4\u5408\u3002\u4E3B\u4F53\u8FDE\u63A5\u4E24\u573A\uFF08shared-object\uFF09\u3001\u6ED1\u5165\u540E\u6253\u5B57\uFF08slide-type-reveal\uFF09\u3001\u5149\u70B9\u8FFD\u4E0A\u76EE\u6807\u5E76\u70B9\u4EAE\uFF08spark-follow-text\uFF09\u5404\u81EA\u5DF2\u6709\uFF0C\u82E5\u53EA\u9700\u5176\u4E2D\u4E00\u6B65\u7528\u90A3\u4E9B\u6761\u76EE\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u9ED8\u8BA4\u6309 40,330,1000,930 \u7B49\u6BD4\u53D6\u666F\uFF1B\u7EB8\u8272\u5E95 #FDF0E7\u3001\u58A8\u8272\u63CF\u8FB9\u3001\u5F97\u610F\u9ED1\u5B57\u4F53\uFF0C\u9EC4 #F2BB3C \u4E0E\u6D45\u9EC4 #FBE1A1 \u5F3A\u8C03\u3002",
+            objects: "\u6E90\u6D88\u606F\u884C\u3001\u6CBF\u5F27\u7EBF\u98DE\u884C\u7684\u7EB8\u7247\u3001\u76EE\u6807\u5B57\u6BB5\u6216\u7A97\u53E3",
+            retain: "\u6E90\u63CF\u8FB9\u6807\u8BB0\u3001\u5F27\u9876\u62AC\u5347\u4E0E\u8F7B\u5FAE\u6446\u52A8\u3001\u843D\u4F4D\u6253\u5B57\u4E0E\u9EC4\u5E95\u95EA\u70C1\u7684\u8282\u62CD\u5982\u5B9E\u4FDD\u7559\uFF1B\u4EA4\u63A5\u5355\u843D\u5730\u6DE1\u51FA\u540E\u8FDB\u5EA6\u6761\u63A5\u529B\uFF0C\u7B2C\u4E09\u8F6E\u526F\u672C\u7559\u5728\u7A97\u5185\u3002",
+            phases: [
+              "\u6E90\u6D88\u606F\u4EAE\u8D77\u9EC4\u8272\u63CF\u8FB9\uFF0C\u7EB8\u7247\u5728\u539F\u5904\u663E\u73B0\u3002",
+              "\u7EB8\u7247\u6CBF\u629B\u7269\u5F27\u7EBF\u98DE\u5411\u76EE\u6807\uFF0C\u5F27\u9876\u62AC\u8D77\u5E76\u8F7B\u5FAE\u6446\u52A8\u3002",
+              "\u843D\u4F4D\u540E\u5185\u5BB9\u9010\u5B57\u6253\u51FA\uFF0C\u5B57\u6BB5\u9EC4\u5E95\u95EA\u4E00\u4E0B\u518D\u892A\u53BB\uFF1B\u4EA4\u63A5\u5355\u8DE8\u7A97\u629B\u9012\u4E0E\u6BCF\u8F6E\u526F\u672C\u5165\u7A97\u662F\u540C\u4E00\u673A\u5236\u7684\u53E6\u4E24\u79CD\u6837\u5F0F\u3002"
+            ],
+            avoid: "\u4E0D\u628A\u5F27\u7EBF\u98DE\u6539\u6210\u76F4\u7EBF\u5300\u901F\uFF0C\u4E0D\u6253\u4E71\u6E90\u4EAE\u8D77\u2192\u98DE\u884C\u2192\u843D\u4F4D\u6253\u5B57\u7684\u987A\u5E8F\uFF0C\u4E0D\u5E26\u6E90\u573A\u666F\u7684\u5176\u4F59\u7248\u9762\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u6309\u955C\u5934\u65F6\u95F4\u6620\u5C04\u6362\u6210\u9875\u5185\u52A8\u753B\u79D2\uFF08\u9ED8\u8BA4\u753B\u9762\u4E3A\u6210\u7247 84.38\u201386.11 \u79D2\uFF0C\u53E6\u4E24\u6BB5 91.3\u201392.43 \u4E0E 108.32\u2013109.24\uFF0C\u5230\u6BB5\u5C3E\u4FDD\u6301\uFF09\u3002",
+              "\u4FDD\u7559\u6E90\u63CF\u8FB9\u6807\u8BB0\u3001\u5F27\u9876\u62AC\u5347\u4E0E\u8F7B\u5FAE\u6446\u52A8\u3001\u843D\u4F4D\u6253\u5B57\u4E0E\u9EC4\u5E95\u95EA\u70C1\u7684\u8282\u62CD\uFF1B\u4EA4\u63A5\u5355\u843D\u5730\u6DE1\u51FA\u540E\u8FDB\u5EA6\u6761\u63A5\u529B\uFF0C\u7B2C\u4E09\u8F6E\u526F\u672C\u7559\u5728\u7A97\u5185\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u5185\u5BB9\u548C\u5B57\u6BB5\u540D\u4E3A\u539F\u5DE5\u7A0B\u7684\u56FA\u5B9A\u8BB2\u89E3\u793A\u4F8B\uFF1B\u5DE6\u6E90\u53F3\u9776\u7684\u7248\u5F0F\u53EF\u66FF\u6362\uFF0C\u673A\u5236\u4E0D\u53D8\u3002\u9ED8\u8BA4\u753B\u9762\u4E3A\u5B57\u6BB5\u6458\u53D6\uFF0C\u53E6\u4E24\u79CD\u6837\u5F0F\u89C1\u793A\u4F8B\u5217\u8868\u3002"
+        },
+        {
+          id: "handoff",
+          label: "\u4EA4\u63A5\u5355\u98DE\u9012\u5230\u65B0\u7A97\u53E3",
+          duration_ms: 1130,
+          preview_ms: 350,
+          summary: "\u4EA4\u63A5\u6587\u6863\u5C0F\u5361\u4ECE\u65E7\u7A97\u53E3\u4E0A\u7A7A\u629B\u5411\u65B0\u7A97\u53E3\uFF0C\u98DE\u884C\u5E26\u6B63\u5F26\u5F27\u9876\u4E0E\u8F7B\u5FAE\u6446\u52A8\uFF0C\u843D\u5730\u6DE1\u51FA\u540E\u65B0\u7A97\u53E3\u300C\u63A5\u7740\u5E72\u300D\u6D6E\u73B0\u3001\u8FDB\u5EA6\u6761\u7EE7\u7EED\u524D\u8FDB\u3002",
+          purpose: "\u8DE8\u7A97\u53E3\u4EA4\u63A5\u6574\u4E2A\u6587\u6863\u5E76\u7528\u8FDB\u5EA6\u6761\u7EED\u63A5\u5DE5\u4F5C\u3002",
+          objects: "\u4EA4\u63A5\u6587\u6863\u5C0F\u5361\u3001\u65E7\u7A97\u53E3\u4E0E\u65B0\u7A97\u53E3\u3001\u65B0\u7A97\u53E3\u7684\u300C\u63A5\u7740\u5E72\u300D\u4E0E\u8FDB\u5EA6\u6761",
+          phases: [
+            "\u4EA4\u63A5\u6587\u6863\u5C0F\u5361\u60AC\u5728\u65E7\u7A97\u53E3\u65C1\uFF0C\u4E24\u7A97\u7528\u91CF\u4E00\u6EE1\u4E00\u7A7A\u3002",
+            "\u5C0F\u5361\u6CBF\u6B63\u5F26\u5F27\u9876\u98DE\u5411\u65B0\u7A97\u53E3\uFF0C\u98DE\u884C\u5E26\u8F7B\u5FAE\u6446\u52A8\u3002",
+            "\u5C0F\u5361\u5728\u65B0\u7A97\u53E3\u843D\u5730\u6DE1\u51FA\uFF0C\u300C\u63A5\u7740\u5E72\u300D\u6D6E\u73B0\u3001\u8FDB\u5EA6\u6761\u7EE7\u7EED\u524D\u8FDB\u3002"
+          ],
+          retain: "\u6B63\u5F26\u5F27\u9876 260px \u7684\u62AC\u5347\u4E0E\u98DE\u884C\u6446\u52A8\u3001\u843D\u5730\u6DE1\u51FA\u540E\u8FDB\u5EA6\u6761\u63A5\u529B\u7684\u8282\u62CD\u5982\u5B9E\u4FDD\u7559\u3002",
+          avoid: "\u4E0D\u628A\u5F27\u7EBF\u98DE\u6539\u6210\u76F4\u7EBF\u5300\u901F\uFF0C\u4E0D\u5E26\u4E24\u7A97\u4E4B\u5916\u7684\u5176\u4F59\u7248\u9762\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 1.13 \u79D2\u3002",
+          recommendation: "\u8FD9\u662F\u300C\u8981\u70B9\u7EB8\u7247\u98DE\u5165\u6587\u6863\u300D\u7684\u8DE8\u7A97\u53E3\u6837\u5F0F\uFF1A\u6587\u6863\u5C0F\u5361\u6574\u4F53\u4ECE\u65E7\u7A97\u9012\u5230\u65B0\u7A97\u3001\u843D\u5730\u540E\u63A5\u529B\u63A8\u8FDB\uFF0C\u4E0E\u9ED8\u8BA4\u753B\u9762\u300C\u6E90\u63CF\u8FB9\u2192\u5F27\u98DE\u2192\u843D\u4F4D\u6253\u5B57\u300D\u5171\u7528\u540C\u4E00\u673A\u5236\u3002\u8BB2\u4EA4\u63A5\u6587\u6863\u7684\u4EA4\u63A5\u52A8\u4F5C\u4E0E\u65B0\u7A97\u53E3\u7EED\u63A5\u7528\u5B83\uFF1B\u9010\u5B57\u6BB5\u6458\u53D6\u7528\u9ED8\u8BA4\u753B\u9762\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309 40,340,1000,800 \u7B49\u6BD4\u53D6\u666F\uFF1B\u7EB8\u8272\u5E95 #FDF0E7\u3001\u65E7\u7A97\u53E3\u6D45\u5361\u7EA2\u8BFB\u6570\u3001\u65B0\u7A97\u53E3\u767D\u5361\u3001\u4EA4\u63A5\u5C0F\u5361\u767D\u5E95\u58A8\u8FB9\u5E26\u9EC4\u70B9\u884C\uFF0C\u5F97\u610F\u9ED1\u5B57\u4F53\u3002",
+            objects: "\u4EA4\u63A5\u6587\u6863\u5C0F\u5361\u3001\u65E7\u7A97\u53E3\u4E0E\u65B0\u7A97\u53E3\u3001\u65B0\u7A97\u53E3\u7684\u300C\u63A5\u7740\u5E72\u300D\u4E0E\u8FDB\u5EA6\u6761",
+            retain: "\u6B63\u5F26\u5F27\u9876 260px \u7684\u62AC\u5347\u4E0E\u98DE\u884C\u6446\u52A8\u3001\u843D\u5730\u6DE1\u51FA\u540E\u8FDB\u5EA6\u6761\u63A5\u529B\u7684\u8282\u62CD\u5982\u5B9E\u4FDD\u7559\u3002",
+            phases: [
+              "\u4EA4\u63A5\u6587\u6863\u5C0F\u5361\u60AC\u5728\u65E7\u7A97\u53E3\u65C1\uFF0C\u4E24\u7A97\u7528\u91CF\u4E00\u6EE1\u4E00\u7A7A\u3002",
+              "\u5C0F\u5361\u6CBF\u6B63\u5F26\u5F27\u9876\u98DE\u5411\u65B0\u7A97\u53E3\uFF0C\u98DE\u884C\u5E26\u8F7B\u5FAE\u6446\u52A8\u3002",
+              "\u5C0F\u5361\u5728\u65B0\u7A97\u53E3\u843D\u5730\u6DE1\u51FA\uFF0C\u300C\u63A5\u7740\u5E72\u300D\u6D6E\u73B0\u3001\u8FDB\u5EA6\u6761\u7EE7\u7EED\u524D\u8FDB\u3002"
+            ],
+            avoid: "\u4E0D\u628A\u5F27\u7EBF\u98DE\u6539\u6210\u76F4\u7EBF\u5300\u901F\uFF0C\u4E0D\u5E26\u4E24\u7A97\u4E4B\u5916\u7684\u5176\u4F59\u7248\u9762\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u6309\u955C\u5934\u65F6\u95F4\u6620\u5C04\u6362\u6210\u9875\u5185\u52A8\u753B\u79D2\uFF08\u6210\u7247 91.3\u201392.43 \u79D2\uFF0C\u5230\u6BB5\u5C3E\u4FDD\u6301\uFF09\u3002",
+              "\u6B63\u5F26\u5F27\u9876 260px \u7684\u62AC\u5347\u4E0E\u98DE\u884C\u6446\u52A8\u3001\u843D\u5730\u6DE1\u51FA\u540E\u8FDB\u5EA6\u6761\u63A5\u529B\u7684\u8282\u62CD\u5982\u5B9E\u4FDD\u7559\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u7A97\u53E3\u6807\u9898\u4E0E\u300C\u63A5\u7740\u5E72\u300D\u6587\u6848\u4E3A\u539F\u5DE5\u7A0B\u7684\u56FA\u5B9A\u8BB2\u89E3\u793A\u4F8B\uFF0C\u53EF\u5728\u573A\u666F\u6A21\u5757\u5185\u7F16\u8F91\u3002",
+          source: {
+            path: "catalog/effects/intake-20261203-ai-costly.js",
+            factory: "note-chip-arc-into-doc-handoff",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/ai-costly/README.md",
+              "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+              "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4E3A\u4EC0\u4E48\u4F60\u7684 AI \u53C8\u8D35\u53C8\u96BE\u7528\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u539F DOM \u7ED3\u6784\u3001v16 \u8BBE\u8BA1\u53D8\u91CF\u3001\u52A8\u753B\u5F15\u64CE\uFF08\u5165\u573A\u9879\u3001\u5C45\u4E2D\u504F\u79FB\u3001\u9010\u5E27\u6C42\u503C\uFF09\u3001\u65C1\u767D\u951A\u70B9\u4E0E\u7F13\u52A8\uFF1B\u65F6\u95F4\u6539\u4E3A\u6309\u955C\u5934\u6620\u5C04\u4ECE\u5F53\u524D\u64AD\u653E\u79D2\u76F4\u63A5\u6C42\u503C\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+              export_name: "WiseAiCostlyMotion",
+              package_name: "wise-ai-costly-motion",
+              files: [
+                "catalog/remotion/intake-20261203/ai-costly/specs.js",
+                "catalog/remotion/intake-20261203/ai-costly/engine.js",
+                "catalog/remotion/intake-20261203/ai-costly/shots.js",
+                "catalog/remotion/intake-20261203/ai-costly/painter.js",
+                "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/index.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/lines.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/a3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b2.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c5.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e6.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e8.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e9.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/f2.js",
+                "catalog/assets/intake-20261203/ai-costly/README.md",
+                "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+                "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 40,
+              height: 340,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/ai-costly/verify-source.mjs"
+              }
+            }
+          }
+        },
+        {
+          id: "rounds",
+          label: "\u6BCF\u8F6E\u526F\u672C\u98DE\u5165\u4E0A\u4E0B\u6587",
+          duration_ms: 920,
+          preview_ms: 280,
+          summary: "\u89C4\u5219\u4E0E\u8BB0\u5FC6\u7684\u526F\u672C\u6BCF\u8F6E\u5BF9\u8BDD\u6CBF\u5F27\u7EBF\u98DE\u8FDB\u53F3\u4FA7\u4E0A\u4E0B\u6587\u7A97\u53E3\uFF0C\u524D\u4E24\u8F6E\u98DE\u884C\u540E\u6DE1\u53BB\uFF0C\u7B2C\u4E09\u8F6E\u526F\u672C\u7559\u5728\u7A97\u5185\uFF0C\u8F6E\u6B21\u8BA1\u6570\u540C\u6B65\u5230\u300C\u7B2C 3 \u6B21\u5BF9\u8BDD\u300D\u3002",
+          purpose: "\u5F3A\u8C03\u6BCF\u8F6E\u5BF9\u8BDD\u90FD\u91CD\u590D\u628A\u89C4\u5219\u4E0E\u8BB0\u5FC6\u642C\u8FDB\u4E0A\u4E0B\u6587\u7684\u7D2F\u79EF\u6210\u672C\u3002",
+          objects: "\u89C4\u5219\u6587\u4EF6\u4E0E\u8BB0\u5FC6\u5361\u3001\u6BCF\u8F6E\u98DE\u884C\u7684\u89C4\u5219\u526F\u672C\u4E0E\u8BB0\u5FC6\u526F\u672C\u3001\u53F3\u4FA7\u4E0A\u4E0B\u6587\u7A97\u53E3\u4E0E\u8F6E\u6B21\u8BFB\u6570",
+          phases: [
+            "\u5DE6\u4FA7\u89C4\u5219\u6587\u4EF6\u3001\u8BB0\u5FC6\u4E0E\u660E\u7EC6\u5DF2\u5C31\u4F4D\uFF0C\u4E0A\u4E0B\u6587\u7A97\u53E3\u663E\u793A\u300C\u7B2C 1 \u6B21\u5BF9\u8BDD\u300D\u3002",
+            "\u6BCF\u8F6E\u4E00\u6761\u9EC4\u5E95\u89C4\u5219\u526F\u672C\u4E0E\u4E00\u6761\u6D45\u8272\u8BB0\u5FC6\u526F\u672C\u6CBF\u5F27\u7EBF\u98DE\u8FDB\u4E0A\u4E0B\u6587\u7A97\u53E3\uFF0C\u524D\u4E24\u8F6E\u5230\u7AD9\u540E\u4F9D\u6B21\u6DE1\u53BB\u3002",
+            "\u7B2C\u4E09\u8F6E\u526F\u672C\u98DE\u8FDB\u7A97\u5185\u5E76\u7559\u4E0B\uFF0C\u8F6E\u6B21\u8BFB\u6570\u540C\u6B65\u5230\u300C\u7B2C 3 \u6B21\u5BF9\u8BDD\u300D\u3002"
+          ],
+          retain: "\u4E24\u5757\u526F\u672C\u540C\u65F6\u98DE\u884C\u7684\u5F27\u9876\u62AC\u5347\u3001\u6BCF\u8F6E 0.62 \u79D2\u7684\u5468\u671F\u4E0E\u524D\u4E24\u8F6E\u6DE1\u53BB\u3001\u7B2C\u4E09\u8F6E\u7559\u4E0B\u7684\u5DEE\u522B\u5982\u5B9E\u4FDD\u7559\u3002",
+          avoid: "\u4E0D\u5E26\u67E5\u8BE2\u626B\u63CF\u4E0E\u5355\u6761\u547D\u4E2D\u642C\u79FB\u7684\u540E\u6BB5\uFF0C\u4E0D\u628A\u5468\u671F\u98DE\u6539\u6210\u5300\u901F\u8FDE\u53D1\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 0.92 \u79D2\u3002",
+          recommendation: "\u8FD9\u662F\u300C\u8981\u70B9\u7EB8\u7247\u98DE\u5165\u6587\u6863\u300D\u7684\u6BCF\u8F6E\u526F\u672C\u6837\u5F0F\uFF1A\u6BCF\u8F6E\u90FD\u628A\u89C4\u5219\u4E0E\u8BB0\u5FC6\u6CBF\u5F27\u7EBF\u642C\u8FDB\u4E0A\u4E0B\u6587\uFF0C\u7B2C\u4E09\u8F6E\u7559\u5728\u7A97\u5185\uFF0C\u4E0E\u9ED8\u8BA4\u753B\u9762\u5171\u7528\u540C\u4E00\u673A\u5236\u3002\u8BB2\u300C\u6BCF\u8F6E\u90FD\u8981\u5E26\u4E0A\u5168\u90E8\u89C4\u5219\u4E0E\u8BB0\u5FC6\u300D\u7684\u7D2F\u79EF\u6210\u672C\u7528\u5B83\uFF1B\u5355\u6761\u8981\u70B9\u6458\u53D6\u7528\u9ED8\u8BA4\u753B\u9762\uFF0C\u8DE8\u7A97\u53E3\u4EA4\u63A5\u6574\u4EFD\u6587\u6863\u7528\u4EA4\u63A5\u5355\u6837\u5F0F\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309 40,200,1000,900 \u7B49\u6BD4\u53D6\u666F\uFF1B\u7EB8\u8272\u5E95\u3001\u5DE6\u4FA7\u767D\u5361\u4E0E\u9EC4\u5E95\u8BB0\u5FC6\u5361\u3001\u53F3\u4FA7\u4E0A\u4E0B\u6587\u7A97\u53E3\uFF0C\u526F\u672C\u4E00\u9EC4\u4E00\u6D45\u5404\u4E00\u3002",
+            objects: "\u89C4\u5219\u6587\u4EF6\u4E0E\u8BB0\u5FC6\u5361\u3001\u6BCF\u8F6E\u98DE\u884C\u7684\u89C4\u5219\u526F\u672C\u4E0E\u8BB0\u5FC6\u526F\u672C\u3001\u53F3\u4FA7\u4E0A\u4E0B\u6587\u7A97\u53E3\u4E0E\u8F6E\u6B21\u8BFB\u6570",
+            retain: "\u4E24\u5757\u526F\u672C\u540C\u65F6\u98DE\u884C\u7684\u5F27\u9876\u62AC\u5347\u3001\u6BCF\u8F6E 0.62 \u79D2\u7684\u5468\u671F\u4E0E\u524D\u4E24\u8F6E\u6DE1\u53BB\u3001\u7B2C\u4E09\u8F6E\u7559\u4E0B\u7684\u5DEE\u522B\u5982\u5B9E\u4FDD\u7559\u3002",
+            phases: [
+              "\u5DE6\u4FA7\u89C4\u5219\u6587\u4EF6\u3001\u8BB0\u5FC6\u4E0E\u660E\u7EC6\u5DF2\u5C31\u4F4D\uFF0C\u4E0A\u4E0B\u6587\u7A97\u53E3\u663E\u793A\u300C\u7B2C 1 \u6B21\u5BF9\u8BDD\u300D\u3002",
+              "\u6BCF\u8F6E\u4E00\u6761\u9EC4\u5E95\u89C4\u5219\u526F\u672C\u4E0E\u4E00\u6761\u6D45\u8272\u8BB0\u5FC6\u526F\u672C\u6CBF\u5F27\u7EBF\u98DE\u8FDB\u4E0A\u4E0B\u6587\u7A97\u53E3\uFF0C\u524D\u4E24\u8F6E\u5230\u7AD9\u540E\u4F9D\u6B21\u6DE1\u53BB\u3002",
+              "\u7B2C\u4E09\u8F6E\u526F\u672C\u98DE\u8FDB\u7A97\u5185\u5E76\u7559\u4E0B\uFF0C\u8F6E\u6B21\u8BFB\u6570\u540C\u6B65\u5230\u300C\u7B2C 3 \u6B21\u5BF9\u8BDD\u300D\u3002"
+            ],
+            avoid: "\u4E0D\u5E26\u67E5\u8BE2\u626B\u63CF\u4E0E\u5355\u6761\u547D\u4E2D\u642C\u79FB\u7684\u540E\u6BB5\uFF0C\u4E0D\u628A\u5468\u671F\u98DE\u6539\u6210\u5300\u901F\u8FDE\u53D1\u3002",
+            details: [
+              "\u5F53\u524D\u64AD\u653E\u79D2\u6309\u955C\u5934\u65F6\u95F4\u6620\u5C04\u6362\u6210\u9875\u5185\u52A8\u753B\u79D2\uFF08\u6210\u7247 108.32\u2013109.24 \u79D2\uFF0C\u5230\u6BB5\u5C3E\u4FDD\u6301\uFF09\u3002",
+              "\u4E24\u5757\u526F\u672C\u540C\u65F6\u98DE\u884C\u7684\u5F27\u9876\u62AC\u5347\u3001\u6BCF\u8F6E 0.62 \u79D2\u7684\u5468\u671F\u4E0E\u524D\u4E24\u8F6E\u6DE1\u53BB\u3001\u7B2C\u4E09\u8F6E\u7559\u4E0B\u7684\u5DEE\u522B\u5982\u5B9E\u4FDD\u7559\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u526F\u672C\u6587\u6848\uFF08AGENTS.md\u3001\u8BB0\u5FC6 \xB7 \u56DE\u7B54\u7B80\u77ED\uFF09\u4E3A\u539F\u5DE5\u7A0B\u7684\u56FA\u5B9A\u8BB2\u89E3\u793A\u4F8B\uFF0C\u53EF\u5728\u573A\u666F\u6A21\u5757\u5185\u7F16\u8F91\u3002",
+          source: {
+            path: "catalog/effects/intake-20261203-ai-costly.js",
+            factory: "note-chip-arc-into-doc-rounds",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/ai-costly/README.md",
+              "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+              "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u4E3A\u4EC0\u4E48\u4F60\u7684 AI \u53C8\u8D35\u53C8\u96BE\u7528\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u539F DOM \u7ED3\u6784\u3001v16 \u8BBE\u8BA1\u53D8\u91CF\u3001\u52A8\u753B\u5F15\u64CE\uFF08\u5165\u573A\u9879\u3001\u5C45\u4E2D\u504F\u79FB\u3001\u9010\u5E27\u6C42\u503C\uFF09\u3001\u65C1\u767D\u951A\u70B9\u4E0E\u7F13\u52A8\uFF1B\u65F6\u95F4\u6539\u4E3A\u6309\u955C\u5934\u6620\u5C04\u4ECE\u5F53\u524D\u64AD\u653E\u79D2\u76F4\u63A5\u6C42\u503C\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+              export_name: "WiseAiCostlyMotion",
+              package_name: "wise-ai-costly-motion",
+              files: [
+                "catalog/remotion/intake-20261203/ai-costly/specs.js",
+                "catalog/remotion/intake-20261203/ai-costly/engine.js",
+                "catalog/remotion/intake-20261203/ai-costly/shots.js",
+                "catalog/remotion/intake-20261203/ai-costly/painter.js",
+                "catalog/remotion/intake-20261203/ai-costly/index.jsx",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/index.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/lines.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/a3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b2.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b3.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/b4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/c5.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e1.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e4.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e6.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e8.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/e9.js",
+                "catalog/remotion/intake-20261203/ai-costly/scenes/f2.js",
+                "catalog/assets/intake-20261203/ai-costly/README.md",
+                "catalog/assets/intake-20261203/ai-costly/SOURCE.json",
+                "catalog/assets/intake-20261203/ai-costly/verify-source.mjs",
+                "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 40,
+              height: 200,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u4E0D\u5305\u542B\u914D\u97F3\u4E0E\u5B57\u5E55\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/ai-costly/verify-source.mjs"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      id: "flash-turn-wave",
+      name: "\u95EA\u5149\u8F6C\u5411\u6CE2\u63A0\u8FC7\u9E1F\u7FA4",
+      kind: "action",
+      category: "particles",
+      summary: "\u8FB9\u7F18\u4E00\u53EA\u9E1F\u5148\u8F6C\u5411\uFF0C\u767D\u4EAE\u95EA\u5149\u50CF\u6CE2\u5CF0\u4E00\u6837\u9010\u9E1F\u4F20\u8FC7\u6574\u7FA4\uFF1A\u6CE2\u5230\u7684\u9E1F\u653E\u5927\u3001\u538B\u5761\u7FFC\u3001\u95EA\u6210\u6696\u767D\u518D\u892A\u56DE\u58A8\u8272\uFF0C\u961F\u5F62\u968F\u4E4B\u5F2F\u51FA\u5F27\u7EBF\uFF1B\u5F00\u573A\u53E6\u6709\u6574\u4F53\u7F16\u961F\u76D8\u65CB\u7684\u540C\u578B\u6837\u5F0F\u3002",
+      purpose: "\u628A\u300C\u5C40\u90E8\u4FE1\u53F7\u5982\u4F55\u4F20\u6210\u7FA4\u4F53\u884C\u4E3A\u300D\u753B\u6210\u53EF\u89C1\u7684\u6CE2\uFF0C\u9002\u5408\u8BB2\u4F20\u64AD\u3001\u7EA7\u8054\u3001\u4ECE\u4F17\uFF1B\u6362\u4E00\u7FA4\u70B9\u3001\u6362\u6210\u989C\u8272\u90FD\u80FD\u590D\u7528\u3002",
+      objects: "\u5915\u9633\u6D77\u9762\u4E0A\u7684\u690B\u9E1F\u7FA4\u3001\u767D\u4EAE\u6CE2\u5CF0\u95EA\u5149\u3001\u8FB9\u7F18\u9E1F\u77ED\u66DD\u5149\u63CF\u7EBF",
+      phases: [
+        "\u5915\u9633\u91CC\u7684\u9E1F\u7FA4\u6574\u4F53\u76D8\u65CB\uFF0C\u961F\u5F62\u968F\u822A\u5411\u53D8\u5316\u5F2F\u51FA\u5F27\u7EBF\u3002",
+        "\u8FB9\u7F18\u4E00\u53EA\u9E1F\u5148\u8F6C\u5411\uFF0C\u767D\u4EAE\u95EA\u5149\u50CF\u6CE2\u5CF0\u4E00\u6837\u9010\u9E1F\u4F20\u8FC7\u6574\u7FA4\u3002",
+        "\u6CE2\u4F20\u5B8C\u3001\u95EA\u5149\u892A\u56DE\u58A8\u8272\uFF0C\u961F\u5F62\u4FDD\u6301\u5F2F\u51FA\u7684\u5F27\u7EBF\u7EE7\u7EED\u98DE\u3002"
+      ],
+      aliases: [
+        "\u8F6C\u5411\u6CE2",
+        "\u7FA4\u4F53\u95EA\u5149",
+        "\u9E1F\u7FA4\u8F6C\u5F2F",
+        "\u4F20\u64AD\u6CE2",
+        "\u6CE2\u5CF0\u95EA\u5149",
+        "\u690B\u9E1F\u7FA4"
+      ],
+      behaviors: [
+        "sequence",
+        "particles",
+        "response",
+        "color",
+        "scale"
+      ],
+      retain: "\u4FDD\u7559\u6CE2\u5CF0\u7684\u4E09\u91CD\u53D8\u5316\uFF08\u4F53\u578B\u8109\u51B2\u3001\u7FFC\u503E\u7FFB\u5377\u3001\u95EA\u5149\u67D3\u8272\uFF09\u3001\u8FB9\u7F18\u9E1F\u767D\u8272\u63CF\u7EBF\u3001\u9006\u5149\u4E0B\u7684\u7F16\u961F\u503E\u659C\u4E0E\u6CE2\u7531\u771F\u5B9E\u8F6C\u5411\u9A71\u52A8\u7684\u5148\u540E\u4F20\u9012\u3002",
+      avoid: "\u4E0D\u628A\u6CE2\u5CF0\u505A\u6210\u5B9A\u65F6\u4FE1\u53F7\u6216\u6574\u7FA4\u9F50\u95EA\uFF0C\u4E0D\u52A0\u5B57\u5E55\u4E0E\u955C\u5934\u63A8\u62C9\u7684\u6025\u5267\u6BB5\uFF0C\u4E0D\u66FF\u6362\u5915\u9633\u80CC\u666F\u4E3A\u7EAF\u8272\u3002",
+      duration_ms: 6330,
+      preview_ms: 2690,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261203-boids.js",
+        factory: "flash-turn-wave",
+        dependencies: [
+          "catalog/effects/intake-20261203-boids-images.js",
+          "catalog/effects/intake-20261203-boids-field-data.js"
+        ],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261203/boids/README.md",
+          "catalog/assets/intake-20261203/boids/SOURCE.json",
+          "catalog/assets/intake-20261203/boids/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+          "catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+          "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+        ],
+        reference: {
+          name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+        },
+        extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u8F6C\u5411\u7F16\u961F\u6CE2\u516C\u5F0F\u3001\u6BCF\u9E1F\u6CE2\u5CF0\u54CD\u5E94\u3001\u56FA\u5B9A\u7FFC\u9891\u4E0E\u8FB9\u7F18\u9E1F\u63CF\u7EBF\uFF1B\u4F4D\u7F6E\u7531\u539F\u5DE5\u7A0B 30Hz \u8F68\u8FF9\u6309\u7247\u6BB5\u7A97\u53E3\u70D8\u7119\u6210\u7D27\u51D1\u6570\u636E\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002\u5915\u9633\u80CC\u666F\u4E3A Pexels \u7167\u7247\uFF08\u89C1\u7D20\u6750\u8BF4\u660E\uFF09\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261203/boids/index.jsx",
+          export_name: "WiseBoidsMotion",
+          package_name: "wise-boids-motion",
+          files: [
+            "catalog/remotion/intake-20261203/boids/clock.js",
+            "catalog/remotion/intake-20261203/boids/cine.js",
+            "catalog/remotion/intake-20261203/boids/draw.js",
+            "catalog/remotion/intake-20261203/boids/field.js",
+            "catalog/remotion/intake-20261203/boids/finale.js",
+            "catalog/remotion/intake-20261203/boids/index.jsx",
+            "catalog/remotion/intake-20261203/boids/neighbors.js",
+            "catalog/remotion/intake-20261203/boids/painter.js",
+            "catalog/remotion/intake-20261203/boids/relay.js",
+            "catalog/remotion/intake-20261203/boids/research.js",
+            "catalog/remotion/intake-20261203/boids/rules.js",
+            "catalog/remotion/intake-20261203/boids/specs.js",
+            "catalog/remotion/intake-20261203/boids/tracks.js",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/intake-20261203/boids/README.md",
+            "catalog/assets/intake-20261203/boids/SOURCE.json",
+            "catalog/assets/intake-20261203/boids/verify-source.mjs",
+            "catalog/assets/intake-20261203/boids/Pexels-license.txt",
+            "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 880,
+          fps: 60,
+          reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+          binary_files: [
+            {
+              source: "catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+              target: "public/catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+              bytes: 30706,
+              sha256: "77757cf0b3c877729537d0b394aca0458c42eabed94eccef1d60c4c85e952a04"
+            },
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            },
+            {
+              source: "catalog/effects/intake-20261203-boids-field-data.js",
+              target: "public/catalog/effects/intake-20261203-boids-field-data.js",
+              bytes: 5825819,
+              sha256: "91907682636506a3752217d69923693152b3295c864a1d5434d00f3d53c39a6b"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u6309\u56FA\u5B9A\u65F6\u95F4\u64AD\u653E\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u4E0E\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      analogy: "\u4E00\u9897\u767D\u8272\u4FE1\u53F7\u6CE2\u4ECE\u9E1F\u7FA4\u8FB9\u7F18\u8361\u5F00\uFF0C\u4F20\u5230\u54EA\u91CC\u54EA\u91CC\u4EAE\u4E00\u4E0B\u3002",
+      assumptions: "\u6CE2\u5CF0\u8FC7\u5904\u9E1F\u7FA4\u77AC\u95F4\u53D8\u767D\u662F\u98CE\u683C\u5316\u7684\uFF0C\u4E0D\u662F\u771F\u5B9E\u62CD\u6444\u6548\u679C\uFF1B\u8FB9\u7F18\u9E1F\u662F recorded \u8F68\u8FF9\u91CC\u7684\u771F\u5B9E\u4E2A\u4F53\u3002\u5F00\u573A\u7F16\u961F\u6837\u5F0F\u5171\u7528\u540C\u4E00\u7FA4\u8F68\u8FF9\u3002",
+      tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 6.33 \u79D2\u3002",
+      recommendation: "\u9002\u5408\u8BB2\u4F20\u64AD\u3001\u7EA7\u8054\u3001\u4ECE\u4F17\uFF1A\u5C40\u90E8\u4FE1\u53F7\u5982\u4F55\u4F20\u6210\u7FA4\u4F53\u884C\u4E3A\u3002\u7FA4\u4F53\u6309\u8DDD\u79BB\u4F9D\u6B21\u54CD\u5E94\u4E0E\u6CE2\u626B\u683C\u9635\u5DF2\u6709\uFF0C\u672C\u6761\u7684\u589E\u91CF\u5728\u6CE2\u5CF0\u643A\u5E26\u4F53\u578B\u8109\u51B2\u3001\u7FFC\u503E\u7FFB\u5377\u4E0E\u95EA\u5149\u67D3\u8272\uFF0C\u961F\u5F62\u968F\u771F\u5B9E\u8F6C\u5411\u8FDE\u7EED\u53D8\u5F62\uFF1B\u53EA\u8981\u62BD\u8C61\u7684\u4F9D\u6B21\u54CD\u5E94\u5C31\u7528\u5DF2\u6709\u6761\u76EE\uFF0C\u8981\u53EF\u89C1\u7684\u8F7D\u4F53\u5F62\u53D8\u4E0E\u53D9\u4E8B\u611F\u7528\u672C\u6761\u3002",
+      reproduction: {
+        presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u68460\u300180\u30011080\u3001880\u7B49\u6BD4\u53D6\u666F\uFF1B\u5915\u9633\u6D77\u9762\u4E3A Pexels \u7167\u7247\uFF08Sebastian Voortman \u6444\uFF0C\u7AD6\u5E45\u88C1\u5207\u8C03\u8272\uFF09\uFF0C\u9E1F\u7FA4\u58A8\u8272\u3001\u95EA\u5149\u6696\u767D\u3002",
+        objects: "\u5915\u9633\u6D77\u9762\u4E0A\u7684\u690B\u9E1F\u7FA4\u3001\u767D\u4EAE\u6CE2\u5CF0\u95EA\u5149\u3001\u8FB9\u7F18\u9E1F\u77ED\u66DD\u5149\u63CF\u7EBF",
+        phases: [
+          "\u5915\u9633\u91CC\u7684\u9E1F\u7FA4\u6574\u4F53\u76D8\u65CB\uFF0C\u961F\u5F62\u968F\u822A\u5411\u53D8\u5316\u5F2F\u51FA\u5F27\u7EBF\u3002",
+          "\u8FB9\u7F18\u4E00\u53EA\u9E1F\u5148\u8F6C\u5411\uFF0C\u767D\u4EAE\u95EA\u5149\u50CF\u6CE2\u5CF0\u4E00\u6837\u9010\u9E1F\u4F20\u8FC7\u6574\u7FA4\u3002",
+          "\u6CE2\u4F20\u5B8C\u3001\u95EA\u5149\u892A\u56DE\u58A8\u8272\uFF0C\u961F\u5F62\u4FDD\u6301\u5F2F\u51FA\u7684\u5F27\u7EBF\u7EE7\u7EED\u98DE\u3002"
+        ],
+        retain: "\u4FDD\u7559\u6CE2\u5CF0\u7684\u4E09\u91CD\u53D8\u5316\u3001\u8FB9\u7F18\u9E1F\u767D\u8272\u63CF\u7EBF\u3001\u9006\u5149\u7F16\u961F\u503E\u659C\u4E0E\u6CE2\u7531\u771F\u5B9E\u8F6C\u5411\u9A71\u52A8\u7684\u5148\u540E\u4F20\u9012\u3002",
+        avoid: "\u4E0D\u628A\u6CE2\u5CF0\u505A\u6210\u5B9A\u65F6\u4FE1\u53F7\u6216\u6574\u7FA4\u9F50\u95EA\uFF0C\u4E0D\u52A0\u5B57\u5E55\u4E0E\u955C\u5934\u63A8\u62C9\u7684\u6025\u5267\u6BB5\u3002",
+        details: [
+          "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 14.43 \u79D2\uFF08\u6E90\u65F6\u95F4\u8F74\u7EA6 16.84 \u79D2\uFF09\uFF0C\u5230 6.33 \u79D2\uFF08\u6E90\u7EA6 22.85 \u79D2\uFF09\u4FDD\u6301\uFF1B\u7B2C\u4E8C\u4E2A\u793A\u4F8B\u300C\u5F00\u573A\u7F16\u961F\u76D8\u65CB\u8F6C\u5F2F\u300D\u52A0 1.31 \u79D2\uFF08\u6E90 2.2 \u79D2\u8D77\uFF0C\u753B\u9762\u65F6\u949F\u5728\u6E90 5 \u79D2\u524D\u5148\u5FEB\u540E\u6162\uFF09\u3002",
+          "\u4FDD\u7559\u6CE2\u5CF0\u7684\u4F53\u578B\u8109\u51B2\u3001\u7FFC\u503E\u7FFB\u5377\u3001\u95EA\u5149\u67D3\u8272\u3001\u8FB9\u7F18\u9E1F\u77ED\u66DD\u5149\u63CF\u7EBF\u4E0E\u9006\u5149\u7F16\u961F\u503E\u659C\uFF1B\u5F00\u573A\u6837\u5F0F\u4FDD\u7559\u6574\u4F53\u76D8\u65CB\u4E0E\u822A\u5411\u7684\u5EF6\u8FDF\u4F20\u9012\u3002",
+          "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+        ]
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u8FB9\u7F18\u8F6C\u5411\u6CE2",
+          duration_ms: 6330,
+          preview_ms: 2690,
+          summary: "\u8FB9\u7F18\u4E00\u53EA\u9E1F\u5148\u8F6C\u5411\uFF0C\u767D\u4EAE\u95EA\u5149\u50CF\u6CE2\u5CF0\u4E00\u6837\u9010\u9E1F\u4F20\u8FC7\u6574\u7FA4\uFF0C\u961F\u5F62\u968F\u4E4B\u5F2F\u51FA\u5F27\u7EBF\u3002",
+          source: {
+            dependencies: [
+              "catalog/effects/intake-20261203-boids-images.js",
+              "catalog/effects/intake-20261203-boids-field-data.js"
+            ],
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+              "catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+              "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u8F6C\u5411\u7F16\u961F\u6CE2\u516C\u5F0F\u3001\u6BCF\u9E1F\u6CE2\u5CF0\u54CD\u5E94\u3001\u56FA\u5B9A\u7FFC\u9891\u4E0E\u8FB9\u7F18\u9E1F\u63CF\u7EBF\uFF1B\u4F4D\u7F6E\u7531\u539F\u5DE5\u7A0B 30Hz \u8F68\u8FF9\u6309\u7247\u6BB5\u7A97\u53E3\u70D8\u7119\u6210\u7D27\u51D1\u6570\u636E\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002\u5915\u9633\u80CC\u666F\u4E3A Pexels \u7167\u7247\uFF08\u89C1\u7D20\u6750\u8BF4\u660E\uFF09\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1080,
+              height: 880,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+                  bytes: 30706,
+                  sha256: "77757cf0b3c877729537d0b394aca0458c42eabed94eccef1d60c4c85e952a04"
+                },
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                },
+                {
+                  source: "catalog/effects/intake-20261203-boids-field-data.js",
+                  target: "public/catalog/effects/intake-20261203-boids-field-data.js",
+                  bytes: 5825819,
+                  sha256: "91907682636506a3752217d69923693152b3295c864a1d5434d00f3d53c39a6b"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            },
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "flash-turn-wave",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532"
+          },
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u68460\u300180\u30011080\u3001880\u7B49\u6BD4\u53D6\u666F\uFF1B\u5915\u9633\u6D77\u9762\u4E3A Pexels \u7167\u7247\uFF08Sebastian Voortman \u6444\uFF0C\u7AD6\u5E45\u88C1\u5207\u8C03\u8272\uFF09\uFF0C\u9E1F\u7FA4\u58A8\u8272\u3001\u95EA\u5149\u6696\u767D\u3002",
+            objects: "\u5915\u9633\u6D77\u9762\u4E0A\u7684\u690B\u9E1F\u7FA4\u3001\u767D\u4EAE\u6CE2\u5CF0\u95EA\u5149\u3001\u8FB9\u7F18\u9E1F\u77ED\u66DD\u5149\u63CF\u7EBF",
+            phases: [
+              "\u5915\u9633\u91CC\u7684\u9E1F\u7FA4\u6574\u4F53\u76D8\u65CB\uFF0C\u961F\u5F62\u968F\u822A\u5411\u53D8\u5316\u5F2F\u51FA\u5F27\u7EBF\u3002",
+              "\u8FB9\u7F18\u4E00\u53EA\u9E1F\u5148\u8F6C\u5411\uFF0C\u767D\u4EAE\u95EA\u5149\u50CF\u6CE2\u5CF0\u4E00\u6837\u9010\u9E1F\u4F20\u8FC7\u6574\u7FA4\u3002",
+              "\u6CE2\u4F20\u5B8C\u3001\u95EA\u5149\u892A\u56DE\u58A8\u8272\uFF0C\u961F\u5F62\u4FDD\u6301\u5F2F\u51FA\u7684\u5F27\u7EBF\u7EE7\u7EED\u98DE\u3002"
+            ],
+            retain: "\u4FDD\u7559\u6CE2\u5CF0\u7684\u4E09\u91CD\u53D8\u5316\u3001\u8FB9\u7F18\u9E1F\u767D\u8272\u63CF\u7EBF\u3001\u9006\u5149\u7F16\u961F\u503E\u659C\u4E0E\u6CE2\u7531\u771F\u5B9E\u8F6C\u5411\u9A71\u52A8\u7684\u5148\u540E\u4F20\u9012\u3002",
+            avoid: "\u4E0D\u628A\u6CE2\u5CF0\u505A\u6210\u5B9A\u65F6\u4FE1\u53F7\u6216\u6574\u7FA4\u9F50\u95EA\uFF0C\u4E0D\u52A0\u5B57\u5E55\u4E0E\u955C\u5934\u63A8\u62C9\u7684\u6025\u5267\u6BB5\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 14.43 \u79D2\uFF08\u6E90\u65F6\u95F4\u8F74\u7EA6 16.84 \u79D2\uFF09\uFF0C\u5230 6.33 \u79D2\uFF08\u6E90\u7EA6 22.85 \u79D2\uFF09\u4FDD\u6301\uFF1B\u7B2C\u4E8C\u4E2A\u793A\u4F8B\u300C\u5F00\u573A\u7F16\u961F\u76D8\u65CB\u8F6C\u5F2F\u300D\u52A0 1.31 \u79D2\uFF08\u6E90 2.2 \u79D2\u8D77\uFF0C\u753B\u9762\u65F6\u949F\u5728\u6E90 5 \u79D2\u524D\u5148\u5FEB\u540E\u6162\uFF09\u3002",
+              "\u4FDD\u7559\u6CE2\u5CF0\u7684\u4F53\u578B\u8109\u51B2\u3001\u7FFC\u503E\u7FFB\u5377\u3001\u95EA\u5149\u67D3\u8272\u3001\u8FB9\u7F18\u9E1F\u77ED\u66DD\u5149\u63CF\u7EBF\u4E0E\u9006\u5149\u7F16\u961F\u503E\u659C\uFF1B\u5F00\u573A\u6837\u5F0F\u4FDD\u7559\u6574\u4F53\u76D8\u65CB\u4E0E\u822A\u5411\u7684\u5EF6\u8FDF\u4F20\u9012\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          purpose: "\u628A\u300C\u5C40\u90E8\u4FE1\u53F7\u5982\u4F55\u4F20\u6210\u7FA4\u4F53\u884C\u4E3A\u300D\u753B\u6210\u53EF\u89C1\u7684\u6CE2\uFF0C\u9002\u5408\u8BB2\u4F20\u64AD\u3001\u7EA7\u8054\u3001\u4ECE\u4F17\uFF1B\u6362\u4E00\u7FA4\u70B9\u3001\u6362\u6210\u989C\u8272\u90FD\u80FD\u590D\u7528\u3002",
+          objects: "\u5915\u9633\u6D77\u9762\u4E0A\u7684\u690B\u9E1F\u7FA4\u3001\u767D\u4EAE\u6CE2\u5CF0\u95EA\u5149\u3001\u8FB9\u7F18\u9E1F\u77ED\u66DD\u5149\u63CF\u7EBF",
+          phases: [
+            "\u5915\u9633\u91CC\u7684\u9E1F\u7FA4\u6574\u4F53\u76D8\u65CB\uFF0C\u961F\u5F62\u968F\u822A\u5411\u53D8\u5316\u5F2F\u51FA\u5F27\u7EBF\u3002",
+            "\u8FB9\u7F18\u4E00\u53EA\u9E1F\u5148\u8F6C\u5411\uFF0C\u767D\u4EAE\u95EA\u5149\u50CF\u6CE2\u5CF0\u4E00\u6837\u9010\u9E1F\u4F20\u8FC7\u6574\u7FA4\u3002",
+            "\u6CE2\u4F20\u5B8C\u3001\u95EA\u5149\u892A\u56DE\u58A8\u8272\uFF0C\u961F\u5F62\u4FDD\u6301\u5F2F\u51FA\u7684\u5F27\u7EBF\u7EE7\u7EED\u98DE\u3002"
+          ],
+          retain: "\u4FDD\u7559\u6CE2\u5CF0\u7684\u4E09\u91CD\u53D8\u5316\uFF08\u4F53\u578B\u8109\u51B2\u3001\u7FFC\u503E\u7FFB\u5377\u3001\u95EA\u5149\u67D3\u8272\uFF09\u3001\u8FB9\u7F18\u9E1F\u767D\u8272\u63CF\u7EBF\u3001\u9006\u5149\u4E0B\u7684\u7F16\u961F\u503E\u659C\u4E0E\u6CE2\u7531\u771F\u5B9E\u8F6C\u5411\u9A71\u52A8\u7684\u5148\u540E\u4F20\u9012\u3002",
+          avoid: "\u4E0D\u628A\u6CE2\u5CF0\u505A\u6210\u5B9A\u65F6\u4FE1\u53F7\u6216\u6574\u7FA4\u9F50\u95EA\uFF0C\u4E0D\u52A0\u5B57\u5E55\u4E0E\u955C\u5934\u63A8\u62C9\u7684\u6025\u5267\u6BB5\uFF0C\u4E0D\u66FF\u6362\u5915\u9633\u80CC\u666F\u4E3A\u7EAF\u8272\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 6.33 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u8BB2\u4F20\u64AD\u3001\u7EA7\u8054\u3001\u4ECE\u4F17\uFF1A\u5C40\u90E8\u4FE1\u53F7\u5982\u4F55\u4F20\u6210\u7FA4\u4F53\u884C\u4E3A\u3002\u7FA4\u4F53\u6309\u8DDD\u79BB\u4F9D\u6B21\u54CD\u5E94\u4E0E\u6CE2\u626B\u683C\u9635\u5DF2\u6709\uFF0C\u672C\u6761\u7684\u589E\u91CF\u5728\u6CE2\u5CF0\u643A\u5E26\u4F53\u578B\u8109\u51B2\u3001\u7FFC\u503E\u7FFB\u5377\u4E0E\u95EA\u5149\u67D3\u8272\uFF0C\u961F\u5F62\u968F\u771F\u5B9E\u8F6C\u5411\u8FDE\u7EED\u53D8\u5F62\uFF1B\u53EA\u8981\u62BD\u8C61\u7684\u4F9D\u6B21\u54CD\u5E94\u5C31\u7528\u5DF2\u6709\u6761\u76EE\uFF0C\u8981\u53EF\u89C1\u7684\u8F7D\u4F53\u5F62\u53D8\u4E0E\u53D9\u4E8B\u611F\u7528\u672C\u6761\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u6CE2\u5CF0\u8FC7\u5904\u9E1F\u7FA4\u77AC\u95F4\u53D8\u767D\u662F\u98CE\u683C\u5316\u7684\uFF0C\u4E0D\u662F\u771F\u5B9E\u62CD\u6444\u6548\u679C\uFF1B\u8FB9\u7F18\u9E1F\u662F recorded \u8F68\u8FF9\u91CC\u7684\u771F\u5B9E\u4E2A\u4F53\u3002\u5F00\u573A\u7F16\u961F\u6837\u5F0F\u5171\u7528\u540C\u4E00\u7FA4\u8F68\u8FF9\u3002"
+        },
+        {
+          id: "opening",
+          label: "\u5F00\u573A\u7F16\u961F\u76D8\u65CB\u8F6C\u5F2F",
+          duration_ms: 3100,
+          preview_ms: 2200,
+          summary: "\u5915\u9633\u91CC\u6574\u7FA4\u9E1F\u6309\u540C\u578B\u6837\u5F0F\u76D8\u65CB\u8F6C\u5F2F\uFF0C\u822A\u5411\u53D8\u5316\u6CBF\u9E1F\u7FA4\u5EF6\u8FDF\u4F20\u9012\uFF0C\u961F\u5F62\u8FDE\u7EED\u53D8\u5F62\u3002",
+          purpose: "\u8868\u73B0\u6574\u7FA4\u9E1F\u5982\u4F55\u6309\u540C\u578B\u6837\u5F0F\u76D8\u65CB\u8F6C\u5F2F\uFF1A\u822A\u5411\u53D8\u5316\u6CBF\u9E1F\u7FA4\u5EF6\u8FDF\u4F20\u9012\uFF0C\u961F\u5F62\u8FDE\u7EED\u53D8\u5F62\u3002",
+          objects: "\u5915\u9633\u6D77\u9762\u4E0A\u7684\u690B\u9E1F\u7FA4\u3001\u6574\u4F53\u503E\u659C\u7684\u7F16\u961F",
+          phases: [
+            "\u5915\u9633\u91CC\u7684\u9E1F\u7FA4\u4FDD\u6301\u7F16\u961F\u5E73\u98DE\u3002",
+            "\u822A\u5411\u53D8\u5316\u6CBF\u9E1F\u7FA4\u5EF6\u8FDF\u4F20\u9012\uFF0C\u961F\u5F62\u5F2F\u51FA\u5F27\u7EBF\u3002",
+            "\u5F27\u7EBF\u6210\u5F62\uFF0C\u7F16\u961F\u4FDD\u6301\u503E\u659C\u7EE7\u7EED\u76D8\u65CB\u3002"
+          ],
+          retain: "\u4FDD\u7559\u9006\u5149\u4E0B\u7684\u6574\u4F53\u503E\u659C\u3001\u6BCF\u53EA\u9E1F\u81EA\u5DF1\u7684\u5F27\u7EBF\u526F\u672C\u4E0E\u822A\u5411\u53D8\u5316\u7684\u5EF6\u8FDF\u4F20\u9012\u3002",
+          avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u628A\u5EF6\u8FDF\u4F20\u9012\u6539\u6210\u9F50\u8F6C\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u4F4D\u7F6E\u6765\u81EA\u539F\u5DE5\u7A0B 30Hz \u8F68\u8FF9\u7684\u70D8\u7119\u5207\u7247\uFF1B\u5F00\u573A\u753B\u9762\u65F6\u949F\u5148\u5FEB\u540E\u6162\u843D\u56DE\u6E90\u65F6\u95F4\u8F74\uFF0C\u4E3A\u539F\u5DE5\u7A0B\u81EA\u5DF1\u7684\u5904\u7406\uFF0C\u5982\u5B9E\u4FDD\u7559\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 3.10 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u8868\u73B0\u7FA4\u4F53\u7684\u6574\u4F53\u8F6C\u5F2F\u4E0E\u5EF6\u8FDF\u4F20\u9012\uFF1A\u4E0E\u8FB9\u7F18\u8F6C\u5411\u6CE2\u540C\u6E90\uFF0C\u53EA\u8BB2\u300C\u961F\u5F62\u5982\u4F55\u5F2F\u51FA\u5F27\u7EBF\u300D\u65F6\u7528\u672C\u793A\u4F8B\uFF0C\u8BB2\u4F20\u64AD\u8109\u51B2\u7528\u9ED8\u8BA4\u753B\u9762\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u68460\u300160\u30011080\u3001800\u7B49\u6BD4\u53D6\u666F\uFF1B\u5915\u9633\u6D77\u9762\uFF08Pexels \u7167\u7247\uFF0C\u7AD6\u5E45\u88C1\u5207\u8C03\u8272\uFF09\u4E0E\u9006\u5149\u7F16\u961F\u3002",
+            objects: "\u5915\u9633\u6D77\u9762\u4E0A\u7684\u690B\u9E1F\u7FA4\u3001\u6574\u4F53\u503E\u659C\u7684\u7F16\u961F",
+            phases: [
+              "\u5915\u9633\u91CC\u7684\u9E1F\u7FA4\u4FDD\u6301\u7F16\u961F\u5E73\u98DE\u3002",
+              "\u822A\u5411\u53D8\u5316\u6CBF\u9E1F\u7FA4\u5EF6\u8FDF\u4F20\u9012\uFF0C\u961F\u5F62\u5F2F\u51FA\u5F27\u7EBF\u3002",
+              "\u5F27\u7EBF\u6210\u5F62\uFF0C\u7F16\u961F\u4FDD\u6301\u503E\u659C\u7EE7\u7EED\u76D8\u65CB\u3002"
+            ],
+            retain: "\u4FDD\u7559\u9006\u5149\u4E0B\u7684\u6574\u4F53\u503E\u659C\u3001\u6BCF\u53EA\u9E1F\u81EA\u5DF1\u7684\u5F27\u7EBF\u526F\u672C\u4E0E\u822A\u5411\u53D8\u5316\u7684\u5EF6\u8FDF\u4F20\u9012\u3002",
+            avoid: "\u4E0D\u5E26\u5B57\u5E55\uFF1B\u4E0D\u628A\u5EF6\u8FDF\u4F20\u9012\u6539\u6210\u9F50\u8F6C\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 1.31 \u79D2\uFF08\u6E90 2.20 \u79D2\uFF0C\u753B\u9762\u65F6\u949F\u5148\u5FEB\u540E\u6162\u843D\u56DE\u6E90\u65F6\u95F4\u8F74\uFF09\uFF0C\u5230 3.10 \u79D2\uFF08\u6E90 7.40 \u79D2\uFF09\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u6574\u4F53\u76D8\u65CB\u7684\u8F6C\u5411\u5F27\u7EBF\u3001\u9006\u5149\u503E\u659C\u4E0E\u6BCF\u53EA\u9E1F\u81EA\u5DF1\u7684\u5F27\u7EBF\u526F\u672C\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "flash-turn-wave-opening",
+            dependencies: [
+              "catalog/effects/intake-20261203-boids-images.js",
+              "catalog/effects/intake-20261203-boids-field-data.js"
+            ],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt",
+              "catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+              "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u8F6C\u5411\u7F16\u961F\u6CE2\u516C\u5F0F\u3001\u56FA\u5B9A\u7FFC\u9891\u4E0E\u9006\u5149\u503E\u659C\uFF1B\u4F4D\u7F6E\u7531\u539F\u5DE5\u7A0B 30Hz \u8F68\u8FF9\u6309\u7247\u6BB5\u7A97\u53E3\u70D8\u7119\u6210\u7D27\u51D1\u6570\u636E\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002\u5915\u9633\u80CC\u666F\u4E3A Pexels \u7167\u7247\uFF08\u89C1\u7D20\u6750\u8BF4\u660E\uFF09\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1080,
+              height: 800,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+                  target: "public/catalog/assets/intake-20261203/boids/sunset-ocean.webp",
+                  bytes: 30706,
+                  sha256: "77757cf0b3c877729537d0b394aca0458c42eabed94eccef1d60c4c85e952a04"
+                },
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                },
+                {
+                  source: "catalog/effects/intake-20261203-boids-field-data.js",
+                  target: "public/catalog/effects/intake-20261203-boids-field-data.js",
+                  bytes: 5825819,
+                  sha256: "91907682636506a3752217d69923693152b3295c864a1d5434d00f3d53c39a6b"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      id: "hawk-evade-wake",
+      name: "\u7FA4\u9E1F\u907F\u9E70\u62D6\u51FA\u6B8B\u5F71",
+      kind: "action",
+      category: "particles",
+      summary: "\u5DE5\u7B14\u9E70\u4FEF\u51B2\u7A7F\u8FC7\u9E1F\u7FA4\uFF0C\u53EA\u6709\u9E70\u5599\u540E\u65B9\u4E00\u4E2A\u6247\u5F62\u91CC\u7684\u9E1F\u5373\u65F6\u4FA7\u79FB\u907F\u8BA9\uFF0C\u88AB\u60CA\u52A8\u7684\u9E1F\u62D6\u51FA\u4E00\u9053\u9053\u94F6\u8272\u6B8B\u5F71\u5C3E\u8FF9\uFF0C\u9E70\u8EAB\u540E\u4E5F\u7559\u4E0B\u6A59\u8272\u63A0\u5F71\uFF0C\u7A7F\u8FC7\u540E\u961F\u5F62\u81EA\u884C\u6108\u5408\u3002",
+      purpose: "\u56E0\u679C\u6027\u907F\u8BA9\u52A0\u4E2A\u4F53\u8FD0\u52A8\u6B8B\u5F71\uFF0C\u9002\u5408\u8BB2\u51B2\u51FB\u4F20\u64AD\u3001\u6270\u52A8\u6062\u590D\u3001\u56E0\u679C\u5F71\u54CD\u8303\u56F4\uFF1B\u9E70\u7684\u5DE5\u7B14\u9020\u578B\u53EF\u590D\u7528\u4E3A\u300C\u6355\u98DF\u8005/\u538B\u529B\u6E90\u300D\u89D2\u8272\u3002",
+      objects: "\u5DE5\u7B14\u9E70\u3001\u907F\u8BA9\u6247\u5F62\u91CC\u7684\u690B\u9E1F\u3001\u94F6\u8272\u6B8B\u5F71\u5C3E\u8FF9\u3001\u6A59\u8272\u9E70\u5F71\u8F68\u8FF9",
+      phases: [
+        "\u9E70\u5165\u753B\u4FEF\u51B2\uFF0C\u9E1F\u7FA4\u4FDD\u6301\u961F\u5F62\u3002",
+        "\u9E70\u5599\u540E\u65B9\u6247\u5F62\u91CC\u7684\u9E1F\u5373\u65F6\u4FA7\u79FB\u907F\u8BA9\uFF0C\u62D6\u51FA\u94F6\u8272\u6B8B\u5F71\uFF0C\u9E70\u8EAB\u540E\u7559\u4E0B\u6A59\u8272\u63A0\u5F71\u3002",
+        "\u9E70\u7A7F\u51FA\u753B\u9762\uFF0C\u5C3E\u8FF9\u6DE1\u51C0\uFF0C\u961F\u5F62\u81EA\u884C\u6108\u5408\u3002"
+      ],
+      aliases: [
+        "\u9E70\u7A7F\u7FA4",
+        "\u907F\u9E70\u6B8B\u5F71",
+        "\u6355\u98DF\u8005\u51B2\u51FB",
+        "\u9E70\u63A0\u9E1F\u7FA4",
+        "\u6B8B\u5F71\u5C3E\u8FF9"
+      ],
+      behaviors: [
+        "particles",
+        "response",
+        "move",
+        "depth"
+      ],
+      retain: "\u4FDD\u7559\u4E25\u683C\u56E0\u679C\u7684\u6247\u5F62\u907F\u8BA9\uFF08\u53EA\u5F71\u54CD\u9E70\u540E\u7684\u9E1F\uFF09\u3001\u9010\u5E27\u5386\u53F2\u6B8B\u5F71\u3001\u9E70\u7684\u6A59\u8272\u8F68\u8FF9\u4E0E\u5DE5\u7B14\u9E70\u6309 recorded \u5E27\u7B97\u7684\u4FA7\u503E\u3002",
+      avoid: "\u4E0D\u5E26\u56FA\u5B9A\u534A\u5F84\u5708\u4E0E\u300CN \u4E2A\u90BB\u5C45\u300D\u8BFB\u6570\uFF08\u90A3\u662F\u53E6\u4E00\u4E2A\u52A8\u4F5C\u7684\u5143\u7D20\uFF09\uFF0C\u4E0D\u52A0\u5B57\u5E55\uFF1B\u6B8B\u5F71\u4FDD\u6301\u7EC6\u7EBF\uFF081\u20133px\uFF09\u4E0D\u5938\u5F20\u3002",
+      duration_ms: 3860,
+      preview_ms: 1740,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261203-boids.js",
+        factory: "hawk-evade-wake",
+        dependencies: [
+          "catalog/effects/intake-20261203-boids-research-data.js"
+        ],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261203/boids/README.md",
+          "catalog/assets/intake-20261203/boids/SOURCE.json",
+          "catalog/assets/intake-20261203/boids/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+        },
+        extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u56E0\u679C\u6247\u5F62\u907F\u8BA9\u3001\u9010\u5E27\u5386\u53F2\u6B8B\u5F71\u3001\u9E70\u7684\u6A59\u8272\u8F68\u8FF9\u4E0E\u5DE5\u7B14\u9E70\u7ED8\u5236\uFF08\u542B\u6309 recorded \u5E27\u7B97 bank\uFF09\uFF1B\u9E1F\u4F4D\u6765\u81EA\u539F\u5DE5\u7A0B 30Hz \u5F55\u5236\u5E27\u7684\u7247\u6BB5\u70D8\u7119\uFF0C\u5F53\u524D\u5E27\u9A71\u52A8\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261203/boids/index.jsx",
+          export_name: "WiseBoidsMotion",
+          package_name: "wise-boids-motion",
+          files: [
+            "catalog/remotion/intake-20261203/boids/clock.js",
+            "catalog/remotion/intake-20261203/boids/cine.js",
+            "catalog/remotion/intake-20261203/boids/draw.js",
+            "catalog/remotion/intake-20261203/boids/field.js",
+            "catalog/remotion/intake-20261203/boids/finale.js",
+            "catalog/remotion/intake-20261203/boids/index.jsx",
+            "catalog/remotion/intake-20261203/boids/neighbors.js",
+            "catalog/remotion/intake-20261203/boids/painter.js",
+            "catalog/remotion/intake-20261203/boids/relay.js",
+            "catalog/remotion/intake-20261203/boids/research.js",
+            "catalog/remotion/intake-20261203/boids/rules.js",
+            "catalog/remotion/intake-20261203/boids/specs.js",
+            "catalog/remotion/intake-20261203/boids/tracks.js",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/intake-20261203/boids/README.md",
+            "catalog/assets/intake-20261203/boids/SOURCE.json",
+            "catalog/assets/intake-20261203/boids/verify-source.mjs",
+            "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 940,
+          height: 700,
+          fps: 60,
+          reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            },
+            {
+              source: "catalog/effects/intake-20261203-boids-research-data.js",
+              target: "public/catalog/effects/intake-20261203-boids-research-data.js",
+              bytes: 505862,
+              sha256: "cce1942619a4fdc1fd3f29d8e897063cb2d9318a5666c5ed8363961b0326f971"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u6309\u56FA\u5B9A\u65F6\u95F4\u64AD\u653E\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u4E0E\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      analogy: "\u4E00\u5757\u77F3\u5934\u5212\u8FC7\u6C34\u9762\uFF0C\u53EA\u6709\u8DEF\u5F84\u9644\u8FD1\u7684\u9E1F\u88AB\u63A8\u5F00\uFF0C\u5212\u8FC7\u4E4B\u540E\u6C34\u9762\u81EA\u5DF1\u5E73\u590D\u3002",
+      assumptions: "\u6B8B\u5F71\u5F88\u7EC6\uFF081\u20133px\uFF09\uFF0C\u653E\u5927\u770B\u624D\u660E\u663E\uFF0C\u5C5E\u5982\u5B9E\u4FDD\u7559\uFF1B\u9E70\u7684\u8DEF\u7EBF\u662F\u6392\u7EC3\u811A\u672C\uFF0C\u907F\u8BA9\u662F\u771F\u5B9E\u5F55\u5236\u5E27\u7684\u53E0\u52A0\u8BA1\u5212\u3002",
+      tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 3.86 \u79D2\u3002",
+      recommendation: "\u9002\u5408\u8BB2\u51B2\u51FB\u4F20\u64AD\u3001\u56E0\u679C\u5F71\u54CD\u8303\u56F4\u4E0E\u6270\u52A8\u6062\u590D\uFF1A\u53EA\u6709\u9E70\u63A0\u8FC7\u8DEF\u5F84\u4E0A\u7684\u9E1F\u5373\u65F6\u907F\u8BA9\uFF0C\u7A7F\u8FC7\u540E\u961F\u5F62\u81EA\u884C\u6108\u5408\u3002\u52A8\u7269\u76F8\u9047\u4F34\u98DE\u5DF2\u542B\u76F8\u9047\u4F4D\u7F6E\u907F\u8BA9\u3001\u6B8B\u5F71\u5C3E\u8FF9\u4E5F\u6709\u591A\u6761\uFF0C\u672C\u6761\u7684\u589E\u91CF\u5728\u907F\u8BA9\u533A\u7531\u9E70\u7684\u4F4D\u7F6E\u4E0E\u822A\u5411\u5B9E\u65F6\u51B3\u5B9A\uFF08\u4E25\u683C\u53EA\u5F71\u54CD\u9E70\u540E\u7684\u9E1F\uFF09\u5E76\u53E0\u52A0\u9010\u5E27\u5386\u53F2\u6B8B\u5F71\uFF1B\u53EA\u9002\u5408\u9E1F\u7FA4\u9C7C\u7FA4\u9898\u6750\uFF0C\u62BD\u8C61\u573A\u666F\u7528\u65E2\u6709\u6761\u76EE\u3002",
+      reproduction: {
+        presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u6846140\u3001200\u3001940\u3001700\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u9ED1\u5E95\u3001\u94F6\u7070\u9E1F\u7FA4\u3001\u5DE5\u7B14\u9E70\u4E0E\u6A59\u8272\u8F68\u8FF9\u3002",
+        objects: "\u5DE5\u7B14\u9E70\u3001\u907F\u8BA9\u6247\u5F62\u91CC\u7684\u690B\u9E1F\u3001\u94F6\u8272\u6B8B\u5F71\u5C3E\u8FF9\u3001\u6A59\u8272\u9E70\u5F71\u8F68\u8FF9",
+        retain: "\u4FDD\u7559\u4E25\u683C\u56E0\u679C\u7684\u6247\u5F62\u907F\u8BA9\u3001\u9010\u5E27\u5386\u53F2\u6B8B\u5F71\u4E0E\u961F\u5F62\u6108\u5408\u3002",
+        avoid: "\u4E0D\u5E26\u56FA\u5B9A\u534A\u5F84\u5708\u4E0E\u90BB\u5C45\u8BFB\u6570\uFF0C\u4E0D\u52A0\u5B57\u5E55\u3002",
+        details: [
+          "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 99.92 \u79D2\uFF08\u6E90\u7EA6 105.6 \u79D2\uFF09\uFF0C\u5230 3.86 \u79D2\uFF08\u6E90\u7EA6 109.8 \u79D2\uFF09\u4FDD\u6301\u3002",
+          "\u4FDD\u7559\u9E70\u540E\u6247\u5F62\u907F\u8BA9\u3001\u4E5D\u5E27\u5386\u53F2\u6B8B\u5F71\u3001\u9E70\u7684\u6A59\u8272\u8F68\u8FF9\u4E0E\u88AB\u60CA\u8D77\u9E1F\u7684\u63D0\u4EAE\u653E\u5927\u3002",
+          "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+        ]
+      }
+    },
+    {
+      id: "lane-compare-same-flock",
+      name: "\u9E1F\u7FA4\u4E09\u6CF3\u9053\u5BF9\u7167",
+      kind: "action",
+      category: "data",
+      summary: "\u4E09\u6761\u6C34\u5E73\u6CF3\u9053\u5171\u7528\u540C\u4E00\u7FA4\u521D\u59CB\u9E1F\uFF0C\u53EA\u5DEE\u89C4\u5219\u5F00\u5173\uFF1A\u53EA\u5F00\u5206\u79BB\u7684\u4E00\u7FA4\u6563\u6210\u6C99\uFF0C\u52A0\u5BF9\u9F50\u7684\u6D41\u51FA\u6EAA\u6D41\uFF0C\u518D\u52A0\u805A\u96C6\u7684\u62B1\u6210\u56E2\uFF1B\u6BCF\u6761\u6CF3\u9053\u76F8\u673A\u5404\u81EA\u8DDF\u968F\u81EA\u5BB6\u7FA4\u5FC3\uFF0C\u9E1F\u771F\u5B9E\u98DE\u51FA\u6CF3\u9053\u8FB9\u754C\u5C31\u6D88\u5931\uFF0C\u5DE6\u4FA7\u914D\u5C0F\u5267\u573A\u56FE\u89E3\u3002",
+      purpose: "\u300C\u540C\u6E90\u5BF9\u7167\u5B9E\u9A8C\u300D\u7684\u5B8C\u6574\u8303\u5F0F\uFF1A\u521D\u59CB\u6761\u4EF6\u4E25\u683C\u76F8\u540C\u3001\u5355\u53D8\u91CF\u5F00\u5173\u3001\u7ED3\u679C\u7531\u8FD0\u52A8\u81EA\u5DF1\u5448\u73B0\uFF0C\u9002\u5408\u8BB2 A/B \u6D4B\u8BD5\u3001\u6D88\u878D\u5B9E\u9A8C\u3001\u89C4\u5219\u4E0E\u6D8C\u73B0\u3002",
+      objects: "\u4E09\u6761\u6CF3\u9053\u3001\u89C4\u5219\u4EE3\u7801\u6807\u7B7E\uFF08sep / sep + ali / sep + ali + coh\uFF09\u3001\u5C0F\u5267\u573A\u7F29\u6F14\u3001\u4E09\u7FA4\u4EFF\u771F\u9E1F",
+      phases: [
+        "\u4E09\u6761\u6CF3\u9053\u7ACB\u8D77\uFF0C\u540C\u4E00\u7FA4\u521D\u59CB\u9E1F\u6309\u5404\u81EA\u89C4\u5219\u5F00\u8DD1\u3002",
+        "\u53EA\u5F00\u5206\u79BB\u7684\u6563\u6210\u6C99\uFF0C\u52A0\u5BF9\u9F50\u7684\u6D41\u51FA\u6EAA\u6D41\uFF0C\u518D\u52A0\u805A\u96C6\u7684\u62B1\u6210\u56E2\uFF0C\u76F8\u673A\u5404\u8DDF\u7FA4\u5FC3\u3002",
+        "\u4E09\u6761\u7FA4\u5F62\u5206\u5316\u5B8C\u6210\uFF0C\u5C0F\u5267\u573A\u4E0E\u89C4\u5219\u6807\u7B7E\u4FDD\u6301\u53EF\u8BFB\u3002"
+      ],
+      aliases: [
+        "\u540C\u6E90\u5BF9\u7167",
+        "\u4E09\u680F\u4EFF\u771F",
+        "\u89C4\u5219\u5F00\u5173\u5BF9\u7167",
+        "\u6CF3\u9053\u5BF9\u7167",
+        "\u6D88\u878D\u5B9E\u9A8C"
+      ],
+      behaviors: [
+        "sequence",
+        "layout",
+        "data",
+        "particles",
+        "response"
+      ],
+      retain: "\u4FDD\u7559\u540C\u79CD\u5B50\u540C\u5E03\u70B9\u7684\u521D\u59CB\u7FA4\u3001\u5355\u53D8\u91CF\u89C4\u5219\u5F00\u5173\u3001\u6CF3\u9053\u5206\u9694\u7EBF\u3001\u5DE6\u4FA7\u5C0F\u5267\u573A\u7F29\u6F14\u3001\u89C4\u5219\u4EE3\u7801\u6807\u7B7E\u4E0E\u8DDF\u7FA4\u5FC3\u76F8\u673A\u3002",
+      avoid: "\u4E0D\u52A0\u56DE\u62C9\uFF1A\u98DE\u51FA\u6CF3\u9053\u7684\u9E1F\u6309\u539F\u8BBE\u8BA1\u6C38\u4E45\u6D88\u5931\uFF1B\u4E0D\u9884\u8BBE\u7ED3\u679C\u6216\u52A0\u65C1\u767D\u8BF4\u660E\u3002",
+      duration_ms: 8180,
+      preview_ms: 4750,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261203-boids.js",
+        factory: "lane-compare-same-flock",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261203/boids/README.md",
+          "catalog/assets/intake-20261203/boids/SOURCE.json",
+          "catalog/assets/intake-20261203/boids/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+        },
+        extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u540C\u6E90\u4E09\u4EFF\u771F\uFF08\u56FA\u5B9A\u79CD\u5B50 7 \u7684 mulberry32\uFF09\u3001\u5E27\u7F13\u5B58\u4E0E\u63D2\u503C\u3001\u6CF3\u9053\u6E32\u67D3\u8DDF\u7FA4\u5FC3\u76F8\u673A\u4E0E\u4E09\u89C4\u5219\u5C0F\u5267\u573A\uFF1B\u4EFF\u771F\u5728\u8FD0\u884C\u65F6\u6309\u539F\u516C\u5F0F\u590D\u523B\uFF0C\u4E0D\u70D8\u7119\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261203/boids/index.jsx",
+          export_name: "WiseBoidsMotion",
+          package_name: "wise-boids-motion",
+          files: [
+            "catalog/remotion/intake-20261203/boids/clock.js",
+            "catalog/remotion/intake-20261203/boids/cine.js",
+            "catalog/remotion/intake-20261203/boids/draw.js",
+            "catalog/remotion/intake-20261203/boids/field.js",
+            "catalog/remotion/intake-20261203/boids/finale.js",
+            "catalog/remotion/intake-20261203/boids/index.jsx",
+            "catalog/remotion/intake-20261203/boids/neighbors.js",
+            "catalog/remotion/intake-20261203/boids/painter.js",
+            "catalog/remotion/intake-20261203/boids/relay.js",
+            "catalog/remotion/intake-20261203/boids/research.js",
+            "catalog/remotion/intake-20261203/boids/rules.js",
+            "catalog/remotion/intake-20261203/boids/specs.js",
+            "catalog/remotion/intake-20261203/boids/tracks.js",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/intake-20261203/boids/README.md",
+            "catalog/assets/intake-20261203/boids/SOURCE.json",
+            "catalog/assets/intake-20261203/boids/verify-source.mjs",
+            "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1e3,
+          height: 970,
+          fps: 60,
+          reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u6309\u56FA\u5B9A\u65F6\u95F4\u64AD\u653E\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u4E0E\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      analogy: "\u540C\u4E00\u6279\u9E1F\u5206\u8FDB\u4E09\u6761\u8DD1\u9053\uFF0C\u5404\u81EA\u53EA\u6539\u4E00\u6761\u89C4\u5219\uFF0C\u7ED3\u5C40\u81EA\u5DF1\u8D70\u51FA\u6765\u7684\u4E09\u5F20\u5BF9\u7167\u56FE\u3002",
+      assumptions: "\u6CF3\u9053\u4F1A\u9010\u6E10\u53D8\u7A7A\uFF08\u98DE\u51FA\u7684\u9E1F\u4E0D\u56DE\u6765\uFF09\u662F\u8BBE\u8BA1\u51B3\u5B9A\uFF0C\u5982\u5B9E\u4FDD\u7559\uFF1B\u4E09\u7FA4\u7ED3\u5C40\u7531\u56FA\u5B9A\u79CD\u5B50\u4EFF\u771F\u51B3\u5B9A\uFF0C\u53EF\u590D\u73B0\u3002",
+      tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 8.18 \u79D2\u3002",
+      recommendation: "\u9002\u5408\u8BB2 A/B \u6D4B\u8BD5\u3001\u6D88\u878D\u5B9E\u9A8C\u3001\u89C4\u5219\u4E0E\u6D8C\u73B0\uFF1A\u540C\u6E90\u521D\u59CB\u7FA4\u3001\u5355\u53D8\u91CF\u5F00\u5173\u3001\u7ED3\u679C\u7531\u8FD0\u52A8\u81EA\u5DF1\u5448\u73B0\u3002\u53CC\u7A97\u8BA1\u65F6\u5DF2\u8986\u76D6\u5E76\u6392\u5BF9\u7167\u7684\u9AA8\u67B6\uFF0C\u4E14\u672C\u6761\u4F9D\u8D56\u6574\u7FA4\u4EFF\u771F\u3001\u7ED3\u679C\u4E0D\u53EF\u9884\u8BBE\uFF1B\u9700\u8981\u4E25\u683C\u540C\u6E90\u7684\u89C4\u5219\u5BF9\u7167\u6216\u4E09\u680F\u4EFF\u771F\u5206\u5316\u65F6\u7528\u672C\u6761\uFF0C\u4E00\u822C\u7684\u53CC\u680F\u5BF9\u6BD4\u7528\u5DF2\u6709\u6761\u76EE\u3002",
+      reproduction: {
+        presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u684640\u3001110\u30011000\u3001970\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u767D\u5DE5\u4F5C\u5BA4\u5E95\u3001\u4E09\u6CF3\u9053\u3001\u58A8\u8272\u9E1F\u7FA4\u4E0E\u6A59\u8272\u7126\u70B9\u9E1F\u3002",
+        objects: "\u4E09\u6761\u6CF3\u9053\u3001\u89C4\u5219\u4EE3\u7801\u6807\u7B7E\u3001\u5C0F\u5267\u573A\u7F29\u6F14\u3001\u4E09\u7FA4\u4EFF\u771F\u9E1F",
+        retain: "\u4FDD\u7559\u540C\u79CD\u5B50\u540C\u5E03\u70B9\u3001\u5355\u53D8\u91CF\u5F00\u5173\u3001\u5C0F\u5267\u573A\u7F29\u6F14\u4E0E\u8DDF\u7FA4\u5FC3\u76F8\u673A\u3002",
+        avoid: "\u4E0D\u52A0\u56DE\u62C9\uFF0C\u4E0D\u9884\u8BBE\u7ED3\u679C\u3002",
+        details: [
+          "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 64.13 \u79D2\uFF08\u6E90 68.40 \u79D2\uFF09\uFF0C\u5230 8.18 \u79D2\uFF08\u6E90 77.70 \u79D2\uFF09\u4FDD\u6301\uFF1B\u7B2C\u4E8C\u4E2A\u793A\u4F8B\u300C\u5355\u89C4\u5219\u6563\u6C99\u300D\u52A0 38.29 \u79D2\uFF08\u6E90 41.00\u201348.40 \u79D2\uFF09\u3002",
+          "\u4FDD\u7559\u4E09\u6761\u6CF3\u9053\u7684\u771F\u5B9E\u4EFF\u771F\u5206\u5316\u3001\u6CF3\u9053\u5206\u9694\u7EBF\u3001\u5C0F\u5267\u573A\u7F29\u6F14\u4E0E\u89C4\u5219\u4EE3\u7801\u6807\u7B7E\u3002",
+          "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+        ]
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u4E09\u6CF3\u9053\u5206\u5316",
+          duration_ms: 8180,
+          preview_ms: 4750,
+          summary: "\u4E09\u6761\u6CF3\u9053\u5171\u7528\u540C\u4E00\u7FA4\u521D\u59CB\u9E1F\uFF0C\u53EA\u5DEE\u89C4\u5219\u5F00\u5173\uFF0C\u7FA4\u5F62\u4ECE\u540C\u4E00\u8D77\u70B9\u5206\u5316\u6210\u6C99\u3001\u6EAA\u6D41\u4E0E\u56E2\u3002",
+          source: {
+            dependencies: [],
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u540C\u6E90\u4E09\u4EFF\u771F\uFF08\u56FA\u5B9A\u79CD\u5B50 7 \u7684 mulberry32\uFF09\u3001\u5E27\u7F13\u5B58\u4E0E\u63D2\u503C\u3001\u6CF3\u9053\u6E32\u67D3\u8DDF\u7FA4\u5FC3\u76F8\u673A\u4E0E\u4E09\u89C4\u5219\u5C0F\u5267\u573A\uFF1B\u4EFF\u771F\u5728\u8FD0\u884C\u65F6\u6309\u539F\u516C\u5F0F\u590D\u523B\uFF0C\u4E0D\u70D8\u7119\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1e3,
+              height: 970,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            },
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "lane-compare-same-flock",
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532"
+          },
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u684640\u3001110\u30011000\u3001970\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u767D\u5DE5\u4F5C\u5BA4\u5E95\u3001\u4E09\u6CF3\u9053\u3001\u58A8\u8272\u9E1F\u7FA4\u4E0E\u6A59\u8272\u7126\u70B9\u9E1F\u3002",
+            objects: "\u4E09\u6761\u6CF3\u9053\u3001\u89C4\u5219\u4EE3\u7801\u6807\u7B7E\u3001\u5C0F\u5267\u573A\u7F29\u6F14\u3001\u4E09\u7FA4\u4EFF\u771F\u9E1F",
+            retain: "\u4FDD\u7559\u540C\u79CD\u5B50\u540C\u5E03\u70B9\u3001\u5355\u53D8\u91CF\u5F00\u5173\u3001\u5C0F\u5267\u573A\u7F29\u6F14\u4E0E\u8DDF\u7FA4\u5FC3\u76F8\u673A\u3002",
+            avoid: "\u4E0D\u52A0\u56DE\u62C9\uFF0C\u4E0D\u9884\u8BBE\u7ED3\u679C\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 64.13 \u79D2\uFF08\u6E90 68.40 \u79D2\uFF09\uFF0C\u5230 8.18 \u79D2\uFF08\u6E90 77.70 \u79D2\uFF09\u4FDD\u6301\uFF1B\u7B2C\u4E8C\u4E2A\u793A\u4F8B\u300C\u5355\u89C4\u5219\u6563\u6C99\u300D\u52A0 38.29 \u79D2\uFF08\u6E90 41.00\u201348.40 \u79D2\uFF09\u3002",
+              "\u4FDD\u7559\u4E09\u6761\u6CF3\u9053\u7684\u771F\u5B9E\u4EFF\u771F\u5206\u5316\u3001\u6CF3\u9053\u5206\u9694\u7EBF\u3001\u5C0F\u5267\u573A\u7F29\u6F14\u4E0E\u89C4\u5219\u4EE3\u7801\u6807\u7B7E\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          purpose: "\u300C\u540C\u6E90\u5BF9\u7167\u5B9E\u9A8C\u300D\u7684\u5B8C\u6574\u8303\u5F0F\uFF1A\u521D\u59CB\u6761\u4EF6\u4E25\u683C\u76F8\u540C\u3001\u5355\u53D8\u91CF\u5F00\u5173\u3001\u7ED3\u679C\u7531\u8FD0\u52A8\u81EA\u5DF1\u5448\u73B0\uFF0C\u9002\u5408\u8BB2 A/B \u6D4B\u8BD5\u3001\u6D88\u878D\u5B9E\u9A8C\u3001\u89C4\u5219\u4E0E\u6D8C\u73B0\u3002",
+          objects: "\u4E09\u6761\u6CF3\u9053\u3001\u89C4\u5219\u4EE3\u7801\u6807\u7B7E\uFF08sep / sep + ali / sep + ali + coh\uFF09\u3001\u5C0F\u5267\u573A\u7F29\u6F14\u3001\u4E09\u7FA4\u4EFF\u771F\u9E1F",
+          phases: [
+            "\u4E09\u6761\u6CF3\u9053\u7ACB\u8D77\uFF0C\u540C\u4E00\u7FA4\u521D\u59CB\u9E1F\u6309\u5404\u81EA\u89C4\u5219\u5F00\u8DD1\u3002",
+            "\u53EA\u5F00\u5206\u79BB\u7684\u6563\u6210\u6C99\uFF0C\u52A0\u5BF9\u9F50\u7684\u6D41\u51FA\u6EAA\u6D41\uFF0C\u518D\u52A0\u805A\u96C6\u7684\u62B1\u6210\u56E2\uFF0C\u76F8\u673A\u5404\u8DDF\u7FA4\u5FC3\u3002",
+            "\u4E09\u6761\u7FA4\u5F62\u5206\u5316\u5B8C\u6210\uFF0C\u5C0F\u5267\u573A\u4E0E\u89C4\u5219\u6807\u7B7E\u4FDD\u6301\u53EF\u8BFB\u3002"
+          ],
+          retain: "\u4FDD\u7559\u540C\u79CD\u5B50\u540C\u5E03\u70B9\u7684\u521D\u59CB\u7FA4\u3001\u5355\u53D8\u91CF\u89C4\u5219\u5F00\u5173\u3001\u6CF3\u9053\u5206\u9694\u7EBF\u3001\u5DE6\u4FA7\u5C0F\u5267\u573A\u7F29\u6F14\u3001\u89C4\u5219\u4EE3\u7801\u6807\u7B7E\u4E0E\u8DDF\u7FA4\u5FC3\u76F8\u673A\u3002",
+          avoid: "\u4E0D\u52A0\u56DE\u62C9\uFF1A\u98DE\u51FA\u6CF3\u9053\u7684\u9E1F\u6309\u539F\u8BBE\u8BA1\u6C38\u4E45\u6D88\u5931\uFF1B\u4E0D\u9884\u8BBE\u7ED3\u679C\u6216\u52A0\u65C1\u767D\u8BF4\u660E\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 8.18 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u8BB2 A/B \u6D4B\u8BD5\u3001\u6D88\u878D\u5B9E\u9A8C\u3001\u89C4\u5219\u4E0E\u6D8C\u73B0\uFF1A\u540C\u6E90\u521D\u59CB\u7FA4\u3001\u5355\u53D8\u91CF\u5F00\u5173\u3001\u7ED3\u679C\u7531\u8FD0\u52A8\u81EA\u5DF1\u5448\u73B0\u3002\u53CC\u7A97\u8BA1\u65F6\u5DF2\u8986\u76D6\u5E76\u6392\u5BF9\u7167\u7684\u9AA8\u67B6\uFF0C\u4E14\u672C\u6761\u4F9D\u8D56\u6574\u7FA4\u4EFF\u771F\u3001\u7ED3\u679C\u4E0D\u53EF\u9884\u8BBE\uFF1B\u9700\u8981\u4E25\u683C\u540C\u6E90\u7684\u89C4\u5219\u5BF9\u7167\u6216\u4E09\u680F\u4EFF\u771F\u5206\u5316\u65F6\u7528\u672C\u6761\uFF0C\u4E00\u822C\u7684\u53CC\u680F\u5BF9\u6BD4\u7528\u5DF2\u6709\u6761\u76EE\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u6CF3\u9053\u4F1A\u9010\u6E10\u53D8\u7A7A\uFF08\u98DE\u51FA\u7684\u9E1F\u4E0D\u56DE\u6765\uFF09\u662F\u8BBE\u8BA1\u51B3\u5B9A\uFF0C\u5982\u5B9E\u4FDD\u7559\uFF1B\u4E09\u7FA4\u7ED3\u5C40\u7531\u56FA\u5B9A\u79CD\u5B50\u4EFF\u771F\u51B3\u5B9A\uFF0C\u53EF\u590D\u73B0\u3002"
+        },
+        {
+          id: "solo",
+          label: "\u5355\u89C4\u5219\u6563\u6C99",
+          duration_ms: 6110,
+          preview_ms: 3470,
+          summary: "\u53EA\u5F00\u5206\u79BB\u89C4\u5219\u7684 300 \u53EA\u9E1F\u4ECE\u540C\u4E00\u521D\u59CB\u7FA4\u6563\u6210\u6EE1\u5C4F\u6C99\uFF0C\u76F8\u673A\u8DDF\u7740\u7FA4\u5FC3\u770B\u79BB\u6563\u8FC7\u7A0B\u3002",
+          purpose: "\u5355\u89C4\u5219\uFF08\u53EA\u5F00\u5206\u79BB\uFF09\u7684\u771F\u5B9E\u4EFF\u771F\u6F14\u793A\uFF1A\u540C\u6E90 300 \u53EA\u9E1F\u5982\u4F55\u6563\u6210\u6EE1\u5C4F\u6C99\u3002",
+          objects: "\u5355\u6CF3\u9053\u7684 300 \u53EA\u4EFF\u771F\u9E1F\u4E0E\u77ED\u5C3E\u8FF9",
+          phases: [
+            "\u540C\u4E00\u521D\u59CB\u7FA4\u5728\u53EA\u5F00\u5206\u79BB\u89C4\u5219\u4E0B\u8D77\u8DD1\u3002",
+            "\u95F4\u8DDD\u8FC7\u8FD1\u7684\u9E1F\u76F8\u4E92\u63A8\u5F00\uFF0C\u7FA4\u5F62\u9010\u6E10\u6563\u5F00\u3002",
+            "\u6563\u6C99\u94FA\u6EE1\u6CF3\u9053\uFF0C\u76F8\u673A\u8DDF\u7740\u7FA4\u5FC3\u7EE7\u7EED\u3002"
+          ],
+          retain: "\u4FDD\u7559\u56FA\u5B9A\u79CD\u5B50 7 \u7684\u521D\u59CB\u5E03\u70B9\u3001\u53EA\u5F00\u5206\u79BB\u7684\u771F\u5B9E\u4EFF\u771F\u3001\u6BCF\u53EA\u9E1F\u7684\u77ED\u5C3E\u8FF9\u4E0E\u8DDF\u7FA4\u5FC3\u76F8\u673A\u3002",
+          avoid: "\u4E0D\u52A0\u5BF9\u9F50\u6216\u805A\u96C6\uFF0C\u4E0D\u52A0\u56DE\u62C9\uFF1A\u98DE\u51FA\u753B\u9762\u7684\u9E1F\u6309\u539F\u8BBE\u8BA1\u4E0D\u518D\u56DE\u6765\u3002",
+          parameters: {
+            speed: {
+              label: "\u64AD\u653E\u901F\u5EA6",
+              default: 1,
+              min: 0.5,
+              max: 2,
+              step: 0.25
+            }
+          },
+          assumptions: "\u7ED3\u5C40\u7531\u56FA\u5B9A\u79CD\u5B50\u4EFF\u771F\u51B3\u5B9A\uFF0C\u53EF\u590D\u73B0\uFF1B\u6CF3\u9053\u9010\u6E10\u53D8\u7A7A\uFF08\u98DE\u51FA\u7684\u9E1F\u4E0D\u56DE\u6765\uFF09\u662F\u539F\u8BBE\u8BA1\u51B3\u5B9A\uFF0C\u5982\u5B9E\u4FDD\u7559\u3002",
+          tempo_note: "\u9ED8\u8BA4\u6CBF\u7528\u6210\u7247\u8282\u594F\uFF0C\u7EA6 6.11 \u79D2\u3002",
+          recommendation: "\u9002\u5408\u5355\u89C4\u5219\u7684\u6563\u6C99\u5BF9\u7167\u6216\u6781\u7B80\u80CC\u666F\u6F14\u793A\uFF1A\u53EA\u5F00\u5206\u79BB\u89C4\u5219\u7684\u771F\u5B9E\u4EFF\u771F\uFF1B\u8981\u4E09\u89C4\u5219\u540C\u6E90\u5BF9\u7167\u7528\u9ED8\u8BA4\u753B\u9762\uFF0C\u4E00\u822C\u6563\u70B9\u7528\u5DF2\u6709\u6761\u76EE\u3002",
+          reproduction: {
+            presentation: "\u539F\u753B\u677F1080\xD71440\uFF0C\u6309\u53D6\u666F\u68460\u300140\u30011080\u30011160\u7B49\u6BD4\u53D6\u666F\uFF1B\u8FD1\u767D\u5DE5\u4F5C\u5BA4\u5E95\u3001\u6EE1\u5C4F\u6563\u6C99\u9E1F\u7FA4\u3002",
+            objects: "\u5355\u6CF3\u9053\u7684 300 \u53EA\u4EFF\u771F\u9E1F\u4E0E\u77ED\u5C3E\u8FF9",
+            phases: [
+              "\u540C\u4E00\u521D\u59CB\u7FA4\u5728\u53EA\u5F00\u5206\u79BB\u89C4\u5219\u4E0B\u8D77\u8DD1\u3002",
+              "\u95F4\u8DDD\u8FC7\u8FD1\u7684\u9E1F\u76F8\u4E92\u63A8\u5F00\uFF0C\u7FA4\u5F62\u9010\u6E10\u6563\u5F00\u3002",
+              "\u6563\u6C99\u94FA\u6EE1\u6CF3\u9053\uFF0C\u76F8\u673A\u8DDF\u7740\u7FA4\u5FC3\u7EE7\u7EED\u3002"
+            ],
+            retain: "\u4FDD\u7559\u56FA\u5B9A\u79CD\u5B50 7 \u7684\u521D\u59CB\u5E03\u70B9\u3001\u53EA\u5F00\u5206\u79BB\u7684\u771F\u5B9E\u4EFF\u771F\u4E0E\u8DDF\u7FA4\u5FC3\u76F8\u673A\u3002",
+            avoid: "\u4E0D\u52A0\u5BF9\u9F50\u6216\u805A\u96C6\uFF0C\u4E0D\u52A0\u56DE\u62C9\u3002",
+            details: [
+              "\u64AD\u653E\u79D2 0 \u52A0\u539F\u7247 38.29 \u79D2\uFF08\u6E90 41.00 \u79D2\uFF09\uFF0C\u5230 6.11 \u79D2\uFF08\u6E90 48.40 \u79D2\uFF09\u4FDD\u6301\u3002",
+              "\u4FDD\u7559\u5206\u79BB\u89C4\u5219\u4E0B\u7684\u6563\u6C99\u8FC7\u7A0B\u4E0E\u6BCF\u53EA\u9E1F\u7684\u77ED\u5C3E\u8FF9\u3002",
+              "\u53EA\u521B\u5EFA\u5DF2\u9009\u4E3B\u4F53\uFF1B\u672A\u5E26\u6574\u6BB5\u89C6\u9891\u3001\u914D\u97F3\u6216\u5728\u7EBF\u8D44\u6E90\u3002"
+            ]
+          },
+          source: {
+            path: "catalog/effects/intake-20261203-boids.js",
+            factory: "lane-compare-same-flock-solo",
+            dependencies: [],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261203/boids/README.md",
+              "catalog/assets/intake-20261203/boids/SOURCE.json",
+              "catalog/assets/intake-20261203/boids/verify-source.mjs",
+              "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+            ],
+            reference: {
+              name: "\u7528\u6237\u63D0\u4F9B\u7684\u300A\u51E0\u4E07\u53EA\u9E1F\u4E3A\u4EC0\u4E48\u80FD\u591F\u4E00\u8D77\u8F6C\u5F2F\u300B\u5B9A\u7A3F\u5DE5\u7A0B"
+            },
+            extraction: "\u63092026\u5E7412\u67083\u65E5\u786E\u8BA4\u8303\u56F4\u63D0\u53D6\u5B9E\u9645\u7ED8\u5236\u51FD\u6570\u3002\u4FDD\u7559\u540C\u6E90\u4EFF\u771F\uFF08\u56FA\u5B9A\u79CD\u5B50 7 \u7684 mulberry32\uFF09\u3001\u53EA\u5F00\u5206\u79BB\u89C4\u5219\u7684\u5355\u6CF3\u9053\u6E32\u67D3\u4E0E\u8DDF\u7FA4\u5FC3\u76F8\u673A\uFF1B\u4EFF\u771F\u5728\u8FD0\u884C\u65F6\u6309\u539F\u516C\u5F0F\u590D\u523B\uFF0C\u4E0D\u70D8\u7119\uFF0C\u539F\u5DE5\u7A0B\u53EA\u8BFB\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261203/boids/index.jsx",
+              export_name: "WiseBoidsMotion",
+              package_name: "wise-boids-motion",
+              files: [
+                "catalog/remotion/intake-20261203/boids/clock.js",
+                "catalog/remotion/intake-20261203/boids/cine.js",
+                "catalog/remotion/intake-20261203/boids/draw.js",
+                "catalog/remotion/intake-20261203/boids/field.js",
+                "catalog/remotion/intake-20261203/boids/finale.js",
+                "catalog/remotion/intake-20261203/boids/index.jsx",
+                "catalog/remotion/intake-20261203/boids/neighbors.js",
+                "catalog/remotion/intake-20261203/boids/painter.js",
+                "catalog/remotion/intake-20261203/boids/relay.js",
+                "catalog/remotion/intake-20261203/boids/research.js",
+                "catalog/remotion/intake-20261203/boids/rules.js",
+                "catalog/remotion/intake-20261203/boids/specs.js",
+                "catalog/remotion/intake-20261203/boids/tracks.js",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+                "catalog/remotion/binary-assets-installer.mjs",
+                "catalog/assets/intake-20261203/boids/README.md",
+                "catalog/assets/intake-20261203/boids/SOURCE.json",
+                "catalog/assets/intake-20261203/boids/verify-source.mjs",
+                "catalog/assets/intake-20261203/boids/Pexels-license.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1080,
+              height: 1160,
+              fps: 60,
+              reuse_notes: "\u9884\u89C8\u4E0E\u9010\u5E27\u5BFC\u51FA\u4F7F\u7528\u540C\u4E00\u7ED8\u5236\u51FD\u6570\u3002speed=1 \u6CBF\u7528\u6210\u7247\u8282\u594F\uFF08\u6210\u7247\u79D2\u4E0E\u64AD\u653E\u79D2 1:1\uFF09\uFF1B\u56FA\u5B9A\u793A\u4F8B\u5728\u7EC4\u4EF6\u6E90\u7801\u5185\u7F16\u8F91\u3002\u6309\u539F 1080\xD71440 \u753B\u5E03\u7ED8\u5236\u5E76\u6309\u53D6\u666F\u6846\u7B49\u6BD4\u7F29\u653E\uFF0C\u4E0D\u5305\u542B\u914D\u97F3\u3001\u5B57\u5E55\u4E0E\u97F3\u6548\u3002",
+              binary_files: [
+                {
+                  source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+                  bytes: 2003884,
+                  sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+                }
+              ],
+              asset_installer: "catalog/remotion/binary-assets-installer.mjs",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261203/boids/verify-source.mjs"
+              }
+            }
+          }
+        }
+      ]
     }
   ],
   redirects: {
@@ -77034,7 +84792,7 @@ var import_content2 = __toESM(require_content());
 // catalog/layer-audit.json
 var layer_audit_default = {
   version: 2,
-  scope: "\u4E09\u79CD\u7EAF\u6587\u5B57\u7ED8\u5236\uFF1B\u9ED8\u8BA4\u548C\u4E2D\u6587\u5185\u5BB9\u3001\u6DF1\u6D45\u5916\u89C2\uFF1B\u5404\u53D6\u6837\u5E27\u6574\u5E45\u753B\u9762\u7684\u900F\u660E\u901A\u9053\u3002",
+  scope: "\u76EE\u5F55\u767B\u8BB0\u4E3A\u900F\u660E\u53E0\u52A0\u5C42\u7684\u7EAF\u6587\u5B57\u7ED8\u5236\uFF1B\u9ED8\u8BA4\u548C\u4E2D\u6587\u5185\u5BB9\u3001\u6DF1\u6D45\u5916\u89C2\uFF1B\u5404\u53D6\u6837\u5E27\u6574\u5E45\u753B\u9762\u7684\u900F\u660E\u901A\u9053\u3002",
   fingerprintScope: "\u5B9E\u9645\u7ED8\u5236\u4F9D\u8D56\u53CA\u987A\u5E8F\u3001\u5171\u4EAB\u6837\u5F0F\u4E0E\u5B57\u4F53\u3001\u5E27\u9002\u914D\u5668\u3001\u7EC4\u4EF6\u548C\u5BA1\u8BA1\u5224\u65AD\uFF1B\u4E0D\u5305\u542B\u76EE\u5F55\u4EA4\u4E92\u6837\u5F0F\u6216\u65E0\u5173\u7ED8\u5236\u5668\u6E05\u5355\u3002",
   results: [
     {
@@ -77471,8 +85229,8 @@ var layer_audit_default = {
     },
     {
       id: "word-focus",
-      variant: null,
-      fingerprint: "c5f0ec049e47abc2cd261dd7079204150eeecc988a382ac1ab3229bd3a950ea6",
+      variant: "original",
+      fingerprint: "fef3d0deb1c252689107bfab5568292accdc60668568749280ee42e91ef61a23",
       status: "overlay-ok",
       samples: [
         {
@@ -77699,18 +85457,7 @@ var layer_audit_default = {
           edge: 0,
           fraction: 0.009379340277777778
         }
-      ],
-      revalidation: {
-        effect: "word-focus",
-        reason: "\u4EC5\u4FEE\u6539\u539F\u751F\u6761\u76EE\u7684\u5E27\u6570\u8BA1\u7B97\uFF1B\u6B64\u6761\u76EE\u672A\u5F00\u542F\u539F\u5E27\u6570\u6A21\u5F0F\uFF0C\u53D6\u6837\u7ED8\u5236\u51FD\u6570\u9010\u5B57\u672A\u53D8\u3002\u5176\u4F59\u5168\u90E8\u7ED8\u5236\u4F9D\u8D56\u7684\u5408\u5E76\u6307\u7EB9\u4E0E\u539F\u900F\u660E\u53D6\u8BC1\u5B8C\u5168\u76F8\u540C\u3002",
-        previous_fingerprint: "de448396fe4296a693f6aac3219fdbd0ea9c666f6ded62c55a0053c1f27c0b02",
-        current_fingerprint: "c5f0ec049e47abc2cd261dd7079204150eeecc988a382ac1ab3229bd3a950ea6",
-        old_clock_sha256: "e96240e8c42c93f20b0ffb166a637bf368b087b6d329c2c806f4cb66ff8243a3",
-        current_clock_sha256: "00769c802c3fe05cf8bb825ea618bfe6f2bf8ddf0425c78acd713779ce6d10d9",
-        metadata_cases: 63,
-        retained_alpha_samples: 28,
-        rendered_again: false
-      }
+      ]
     }
   ],
   browser: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.7790.0 Safari/537.36",
@@ -77732,7 +85479,7 @@ var layer_audit_default = {
 var layer_fingerprints_default = {
   version: 2,
   fingerprints: {
-    "word-focus/": "c5f0ec049e47abc2cd261dd7079204150eeecc988a382ac1ab3229bd3a950ea6"
+    "word-focus/original": "fef3d0deb1c252689107bfab5568292accdc60668568749280ee42e91ef61a23"
   }
 };
 

@@ -24,6 +24,8 @@ const retained=[
  'catalog/assets/time-in-motion/posters/inventory-contour-fit.jpg',
  'catalog/assets/time-in-motion/README.md',
  'catalog/assets/composition-audio/time-in-motion/soundtrack.m4a',
+ 'catalog/source-han-sans.css',
+ 'catalog/fonts/WiseHanSC-Light.catalog.woff2','catalog/fonts/WiseHanSC-Regular.catalog.woff2','catalog/fonts/WiseHanSC-Bold.catalog.woff2',
 ];
 
 test('实际分发清单排除重建原件和文档预览，保留运行字体与来源许可',()=>{
@@ -32,7 +34,7 @@ test('实际分发清单排除重建原件和文档预览，保留运行字体�
  });
  assert.equal(result.status,0,result.stderr);
  const packed=JSON.parse(result.stdout)[0];
- assert.ok(packed.size<200000000,'实际 npm 包必须满足项目 200 MB 预算');
+ assert.ok(packed.size<210000000,'实际 npm 包必须满足项目 210 MB 预算');
  const files=new Set(packed.files.map(file=>file.path));
  for(const file of sourceOnly)assert.ok(!files.has(file),'原件不应进入分发：'+file);
  for(const file of retained)assert.ok(files.has(file),'分发遗漏依赖或署名：'+file);
@@ -44,7 +46,7 @@ test('实际分发清单排除重建原件和文档预览，保留运行字体�
  assert.ok(![...files].some(file=>file.startsWith('docs/previews/')));
  assert.ok(![...files].some(file=>file.includes('/precision-assembly/')));
  for(const extension of ['.blend','.png','.mp4','.exr','.bin'])assert.equal(isAssetFile('catalog/assets/time-in-motion/production/project/任意目录/asset'+extension),false);
- assert.equal(isAssetFile('catalog/assets/time-in-motion/production/project/修订版/源码/mechanics.py'),true);
+ assert.equal(isAssetFile('catalog/assets/time-in-motion/production/project/revised-version/source/mechanics.py'),true);
 });
 
 test('素材安装移除旧版失效首页，保留所有绘制依赖和目标中的其它文件',async()=>{

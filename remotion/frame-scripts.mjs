@@ -106,5 +106,15 @@ export const FRAME_SCRIPTS = Object.freeze([
   "catalog/effects/aboutlove.js",
   "catalog/effects/lego-kingdom.js",
   "catalog/effects/deepseek-review.js",
-  "catalog/effects/knowledge-video.js"
+  "catalog/effects/knowledge-video.js",
+  "catalog/effects/intake-20261203-codex6skill.js",
+  "catalog/effects/intake-20261203-inference.js"
+,
+  "catalog/effects/intake-20261203-ai-costly.js"
+,
+  "catalog/effects/intake-20261203-boids-field-data.js",
+  "catalog/effects/intake-20261203-boids-research-data.js",
+  "catalog/effects/intake-20261203-boids-images.js",
+  "catalog/effects/intake-20261203-boids.js"
+
 ]);

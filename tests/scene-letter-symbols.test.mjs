@@ -60,7 +60,7 @@ test('整组默认展示原24件符号，保留材质、六种单件及定位一
 });
 
 test('符号轮廓和材质绘制共用原作函数',async()=>{
- const original=await readFile('/Users/wisewong/Documents/Developer/scenes/星月来信/animation.js','utf8');
+ const original=await readFile('/Users/wisewong/Documents/Developer/scenes/star-moon-letter/animation.js','utf8');
  const source=await readFile(new URL('../catalog/effects/scene-letter.js',import.meta.url),'utf8');
  for(const [begin,end]of [['function makeButterflyWing(','function createParticle('],['function butterflySpread(','// 参考动作库“自身轨迹光丝”']]){
   const start=original.indexOf(begin),finish=original.indexOf(end,start+1);assert.ok(start>=0&&finish>start);

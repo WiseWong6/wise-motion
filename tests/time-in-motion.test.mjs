@@ -49,7 +49,7 @@ test('原机械运动与文字源码真实交付，独立导出可编译且没�
     assert.ok(result.outputFiles[0].text.includes('OffthreadVideo'));
     const editable=await build({entryPoints:[path.join(out.directory,'catalog/assets/time-in-motion/editable/Root.jsx')],bundle:true,write:false,format:'esm',platform:'node',external:['react','remotion'],logLevel:'silent'});
     assert.ok(editable.outputFiles[0].text.includes('THE ARCHITECTURE OF TIME'));
-    const source=await readFile(path.join(out.directory,'catalog/assets/time-in-motion/production/project/修订版/源码/mechanics.py'),'utf8');
+    const source=await readFile(path.join(out.directory,'catalog/assets/time-in-motion/production/project/revised-version/source/mechanics.py'),'utf8');
     assert.match(source,/def state\(t\)/);assert.match(source,/math\.radians\(145\)/);
     assert.ok(await stat(path.join(out.directory,'catalog/assets/time-in-motion/editable/graphics/KineticWord.jsx')));
     assert.equal(spawnSync(process.execPath,['catalog/assets/time-in-motion/verify-source.mjs'],{cwd:out.directory,encoding:'utf8'}).status,0);

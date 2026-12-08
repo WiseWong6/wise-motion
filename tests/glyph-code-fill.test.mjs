@@ -4,8 +4,9 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import {environment,frameMarkup} from './helpers.mjs';
+import {readHistorySource} from './history-sources.mjs';
 
-const original=await readFile('/Users/wisewong/Documents/Developer/wise-video/claude/video/main.js','utf8');
+const original=await readHistorySource('/Users/wisewong/Documents/Developer/wise-video/claude/video/main.js','utf8');
 const source=await readFile(new URL('../catalog/effects/glyph-code-fill.js',import.meta.url),'utf8');
 const definition={id:'glyph-code-fill',duration_ms:4000,preview_ms:1600,loop:true,default_ease:'linear',parameters:{}};
 const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-9,`${actual} != ${expected}`);

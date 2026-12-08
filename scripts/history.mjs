@@ -2,11 +2,34 @@
 import {readFile,stat} from 'node:fs/promises';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
+import {execFileSync} from 'node:child_process';
 import {reproductionSources} from './reproduction-sources.mjs';
 import assert from 'node:assert/strict';
 export const root=fileURLToPath(new URL('../',import.meta.url));
 export const state=path.resolve(root,'../../state/wise-motion/history');
 const json=async name=>JSON.parse(await readFile(path.join(state,name),'utf8'));
+// 原作目录后来改过名；收录时的路径与指纹保持不变，只按已知的新位置查找文件。
+const moves=[['/scenes/未完成/小葵和我的短片/','/scenes/小葵和我的短片/'],['/scenes/未完成/小葵和我的短片/','/scenes/xiaokui-and-me-short-film/'],['/scenes/星月来信/','/scenes/motion-catalog/packs/completed/source/letter/'],['/scenes/星月来信/','/scenes/star-moon-letter/'],['/packs/completed/source/cat/游戏/','/packs/completed/source/cat/games/']];
+export const originalCandidates=file=>[...new Set([file,...moves.map(([from,to])=>file.replace(from,to))])];
+// 已清出 wise-video 工作区的原作，收录版本保存在其 Git 历史中；只读提取。
+const archived='/Users/wisewong/Documents/Developer/wise-video/',ARCHIVE='3a2ef4d53823a26762f6b27ff65a6865ee0ef68f';
+const archiveGit=(file,args,options)=>{
+  if(!file.startsWith(archived))return false;
+  try{execFileSync('git',['-C',archived,...args,ARCHIVE+':'+file.slice(archived.length)],options);return true;}
+  catch(error){if(error.status===128)return false;throw error;}
+};
+export function readArchivedOriginal(file){
+  if(!archiveGit(file,['cat-file','-e'],{stdio:'ignore'}))return null;
+  return execFileSync('git',['-C',archived,'show',ARCHIVE+':'+file.slice(archived.length)],{maxBuffer:8*1024*1024});
+}
+// 原作不在任何已知位置时仍对收录路径做检查，让缺失的文件以原路径报出。
+const statOriginal=async file=>{
+  for(const candidate of originalCandidates(file)){
+    try{if((await stat(candidate)).isFile())return;}catch(error){if(error.code!=='ENOENT')throw error;}
+  }
+  if(archiveGit(file,['cat-file','-e'],{stdio:'ignore'}))return;
+  return stat(file);
+};
 const labels={equivalent:'动作结构等效',component:'提炼组成动作','source-only':'保留原作专用逻辑'};
 export async function history(registry) {
   const snapshot=await json('source-snapshot.json'),crosswalk=await json('crosswalk.json');
@@ -69,9 +92,9 @@ export async function history(registry) {
     for(const entry of entries){
       assert.ok(entry.code.length,entry.id+' 缺少本案例源码');
       assert.ok(entry.preview.duration>0,entry.id+' 没有有效时长');
-      for(const ref of entry.code){assert.ok(ref.anchors.length);assert.ok((await stat(ref.file)).isFile());}
-      if(entry.preview.type==='original-crop'||entry.preview.type==='source-clip')assert.ok((await stat(fileURLToPath(entry.preview.file))).isFile(),entry.id+' 预览文件丢失');
-      if(typeof entry.preview.poster==='string')assert.ok((await stat(fileURLToPath(entry.preview.poster))).isFile());
+      for(const ref of entry.code){assert.ok(ref.anchors.length);assert.ok((await statOriginal(ref.file)).isFile());}
+      if(entry.preview.type==='original-crop'||entry.preview.type==='source-clip')assert.ok((await statOriginal(fileURLToPath(entry.preview.file))).isFile(),entry.id+' 预览文件丢失');
+      if(typeof entry.preview.poster==='string')assert.ok((await statOriginal(fileURLToPath(entry.preview.poster))).isFile());
     }
     const process=review.process||rule.process;
     const phases=process.includes('→')?process.split('→').map(x=>x.trim()).filter(Boolean):[summary];
