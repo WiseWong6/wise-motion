@@ -16,10 +16,9 @@ export function checkRelease({manifest, lockfile, repository, event, ref}) {
       throw new Error('包配置与依赖锁定文件的名称或版本不同，请先同步');
     }
   }
-  if (manifest.repository?.url !== `git+https://github.com/${repositoryName}.git` ||
-      manifest.publishConfig?.access !== 'public' ||
-      manifest.publishConfig?.registry !== 'https://registry.npmjs.org/') {
-    throw new Error('发布仓库、公开访问或 npm 官方仓库配置不匹配');
+  // 安装程序和按需素材都固定从这个 GitHub 仓库取包，发布仓库配置必须与之对应。
+  if (manifest.repository?.url !== `git+https://github.com/${repositoryName}.git`) {
+    throw new Error('发布仓库配置与 WiseWong6/wise-motion 不匹配');
   }
   const tagRef = `refs/tags/v${manifest.version}`;
   if (event === 'push') {

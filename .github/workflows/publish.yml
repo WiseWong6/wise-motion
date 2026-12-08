@@ -1,4 +1,4 @@
-name: Publish to npm
+name: Publish release
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: '只构建、检查和打包，不上传到 npm'
+        description: '只构建、检查和打包，不创建 Release'
         type: boolean
         required: true
         default: true
@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: npm-publish
+  group: release-publish
   cancel-in-progress: false
 
 jobs:
@@ -25,10 +25,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
-      contents: read
-      id-token: write
+      # 创建版本对应的 Release 并上传包文件。
+      contents: write
     env:
-      NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+      GH_TOKEN: ${{ github.token }}
     steps:
       - name: 获取源码和版本标签
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -45,11 +45,7 @@ jobs:
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24.19.0'
-          registry-url: https://registry.npmjs.org/
           package-manager-cache: false
-
-      - name: 使用已验证的 npm 客户端
-        run: npm install --global npm@11.17.0
 
       - name: 准备字体检查环境
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
@@ -68,19 +64,21 @@ jobs:
       - name: 运行公开仓库可独立完成的检查
         run: npm run test:ci
 
-      - name: 打包并试运行发布
+      - name: 打包
         id: package
         shell: bash
         run: |
           package_file=$(npm pack --ignore-scripts --silent --pack-destination "$RUNNER_TEMP")
           package_path="$RUNNER_TEMP/$package_file"
-          npm run publish:package -- "$package_path" --dry-run
           echo "file=$package_path" >> "$GITHUB_OUTPUT"
 
-      - name: 通过 npm 可信发布上传同一份包
+      - name: 核对按需素材的下载入口
+        # 在主分支试运行时版本标签可能还没推送，只有在标签上运行或真实发布时才核对。
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'push' || !inputs.dry_run
+        run: node scripts/verify-download-assets.mjs
+
+      - name: 创建 GitHub Release 并上传同一个包
         if: github.event_name == 'push' || !inputs.dry_run
         env:
           PACKAGE_FILE: ${{ steps.package.outputs.file }}
-        run: |
-          node scripts/verify-download-assets.mjs
-          npm run publish:package -- "$PACKAGE_FILE"
+        run: npm run release:package -- "$PACKAGE_FILE"

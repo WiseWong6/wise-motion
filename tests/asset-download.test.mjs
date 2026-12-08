@@ -10,7 +10,7 @@ import {spawnSync} from 'node:child_process';
 import {assetDownloadUrl} from '../scripts/install-assets.mjs';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 
-// 模拟真实 npm 包：脚本、清单和普通素材齐全，大素材不在包内。
+// 模拟真实发布包：脚本、清单和普通素材齐全，大素材不在包内。
 async function fixture(run){
  const dir=await mkdtemp(path.join(tmpdir(),'wise-download-')),originalFetch=globalThis.fetch;
  try{

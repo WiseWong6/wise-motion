@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
-// 真正发包前验证固定版本的下载入口，防止主包上架后背景缺失。
+// 创建 Release 前验证固定版本的下载入口，防止包发布后背景缺失。
 import {readFile} from 'node:fs/promises';
 import {downloadAsset,isDownloadAsset,mapAssets} from './install-assets.mjs';
 try{

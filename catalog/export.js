@@ -6,70 +6,69 @@
   const hasDownloadAssets = spec => spec.binary_files?.some(item=>item.source.startsWith('catalog/assets/lego-kingdom/layout/'));
   const assetInstallCommand = effect => 'node node_modules/wise-motion/scripts/install-assets.mjs public/wise-motion --effect '+effect.id+(effect.variant_id?' --variant '+effect.variant_id:'');
   // 此函数只在目标工程的 Node.js 中执行；浏览器复制和文件导出使用同一份安装程序。
-  function installPackage({version,effectId,variantId}, {run,readInstalled,log=console.log}={}) {
+  // 共享包从对应版本的 GitHub Release 安装；npm 上的旧版本不再更新。
+  async function installPackage({version,effectId,variantId}, {run,readInstalled,fetchImpl=fetch,log=console.log}={}) {
     const stable=/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
     if(!stable.test(version))throw Error('安装版本必须是完整的稳定版本号。');
     run=run||require('node:child_process').spawnSync;
     const npm=process.platform==='win32'?'npm.cmd':'npm';
     const options={encoding:'utf8',shell:process.platform==='win32'};
-    function view(spec,fields) {
-      const result=run(npm,['view',spec,...fields,'--json'],options);
-      let data;
-      try{data=JSON.parse(result.stdout||'null');}catch{throw Error('npm 仓库返回的数据无法解析：'+spec);}
-      if(result.error||result.status!==0) {
-        const error=Error(result.error?.message||data?.error?.summary||result.stderr?.trim()||'npm 查询失败：'+spec);
-        error.code=data?.error?.code;
-        throw error;
-      }
-      return data;
-    }
-    let selected=version,metadata;
-    try{metadata=view('wise-motion@'+selected,['version','dependencies']);}
-    catch(error) {
-      // 只有所选版本未上架才降级；联网、权限等错误不能当成发布等待。
-      if(!['E404','ETARGET'].includes(error.code))throw error;
-      const versions=view('wise-motion',['versions']);
-      if((Array.isArray(versions)?versions:[versions]).includes(version))throw error;
+    const packageUrl=release=>'https://github.com/WiseWong6/wise-motion/releases/download/v'+release+'/wise-motion-'+release+'.tgz';
+    // 只有 Release 里确实没有这个版本的包才算未发布；联网、权限等错误不能当成发布等待。
+    const published=async release=>{
+      const request={method:'HEAD',redirect:'manual',signal:AbortSignal.timeout(30000)};
+      let response;
+      try{response=await fetchImpl(packageUrl(release),request);}
+      catch(error){throw Object.assign(Error('无法连接 GitHub，未能确认版本 '+release+' 是否已发布：'+(error?.message||error)),{code:error?.cause?.code||error?.code||'EGITHUB'});}
+      if(response.status===404)return false;
+      if(response.status>=200&&response.status<400)return true;
+      throw Object.assign(Error('GitHub 返回 HTTP '+response.status+'，未能确认版本 '+release+' 是否已发布。'),{code:'E'+response.status});
+    };
+    let selected=version;
+    if(!await published(version)) {
       const [major,minor,patch]=version.split('.').map(Number);
-      const candidates=(Array.isArray(versions)?versions:[versions]).filter(candidate=>{
-        if(typeof candidate!=='string'||!stable.test(candidate))return false;
-        const parts=candidate.split('.').map(Number);
-        return parts[0]===major&&parts[1]===minor&&parts[2]<patch;
-      }).sort((a,b)=>Number(b.split('.')[2])-Number(a.split('.')[2]));
-      if(!candidates.length)throw Error('当前版本 '+version+' 尚未发布，同一版本系列也没有可降级的稳定版。');
-      selected=candidates[0];
-      metadata=view('wise-motion@'+selected,['version','dependencies']);
-      log('当前版本 '+version+' 尚未上架，自动降级为已发布版本 '+selected+'。');
+      selected='';
+      for(let lower=patch-1;lower>=0;lower--) {
+        const candidate=major+'.'+minor+'.'+lower;
+        if(await published(candidate)){selected=candidate;break;}
+      }
+      if(!selected)throw Error('当前版本 '+version+' 尚未发布，同一版本系列也没有可降级的稳定版。');
+      log('当前版本 '+version+' 尚未发布，自动降级为已发布版本 '+selected+'。');
     }
-    if(metadata?.version!==selected)throw Error('npm 仓库返回的包版本与所选版本不一致。');
-    const packages=['react','react-dom','remotion','@remotion/cli'].map(name=>{
-      const dependency=metadata.dependencies?.[name];
-      if(!stable.test(dependency||''))throw Error('包内配套依赖缺少固定版本：'+name);
-      return name+'@'+dependency;
-    });
+    const install=specs=>{
+      const result=run(npm,['install','--save-exact',...specs],{...options,stdio:'inherit'});
+      if(result.error||result.status!==0)throw Error(result.error?.message||'安装失败，请按上方 npm 错误处理后重试。');
+    };
     log('正在安装 wise-motion@'+selected+' 及该版本的配套依赖。');
-    const result=run(npm,['install','--save-exact','wise-motion@'+selected,...packages],{...options,stdio:'inherit'});
-    if(result.error||result.status!==0)throw Error(result.error?.message||'安装失败，请按上方 npm 错误处理后重试。');
+    install([packageUrl(selected)]);
     if(!readInstalled)readInstalled=()=>{
       const fs=require('node:fs'),path=require('node:path');
       const localRequire=require('node:module').createRequire(path.join(process.cwd(),'package.json'));
       const packageRoot=path.resolve(path.dirname(localRequire.resolve('wise-motion')),'..');
       const read=file=>JSON.parse(fs.readFileSync(path.join(packageRoot,file),'utf8'));
-      return {version:read('package.json').version,registry:effectId?read('catalog/registry.json'):undefined};
+      return {version:read('package.json').version,dependencies:read('package.json').dependencies,registry:effectId?read('catalog/registry.json'):undefined};
     };
     const installed=readInstalled();
     if(installed.version!==selected)throw Error('实际安装版本与所选版本不一致，请检查目标工程的依赖。');
+    // 配套依赖按所选包声明的固定版本写进目标工程，与包保持一致。
+    install(['react','react-dom','remotion','@remotion/cli'].map(name=>{
+      const dependency=installed.dependencies?.[name];
+      if(!stable.test(dependency||''))throw Error('包内配套依赖缺少固定版本：'+name);
+      return name+'@'+dependency;
+    }));
     if(effectId) {
       const effect=installed.registry?.effects?.find(effect=>effect.id===effectId);
       if(!effect||(variantId&&!effect.variants?.some(variant=>variant.id===variantId)))
-        throw Error('已安装版本 '+selected+' 尚不包含所选动效或样式 '+effectId+(variantId?'/'+variantId:'')+'；请等待当前版本上架，或安装从当前源码打包的包文件。');
+        throw Error('已安装版本 '+selected+' 尚不包含所选动效或样式 '+effectId+(variantId?'/'+variantId:'')+'；请使用包含该内容的版本，或安装从当前源码打包的包文件。');
     }
     log('安装完成，实际使用 wise-motion@'+selected+'（已固定版本）。');
     return selected;
   }
   function packageInstaller(settings={}) {
     const config={version:sharedPackageVersion,...(settings.effectId?{effectId:settings.effectId}:{}),...(settings.variantId?{variantId:settings.variantId}:{})};
-    return '// Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0\ntry {\n('+installPackage.toString()+')('+JSON.stringify(config)+');\n} catch(error) { console.error(error.message); process.exitCode=1; }\n';
+    return '// Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0\n'+
+      "(async () => {\n  try {\n    await ("+installPackage.toString()+')('+JSON.stringify(config)+");\n"+
+      '  } catch(error) { console.error(error.message); process.exitCode=1; }\n})();\n';
   }
   function packageInstallCommand(settings={}) {
     return "node --input-type=commonjs <<'WISE_MOTION_INSTALL'\n"+packageInstaller(settings)+'WISE_MOTION_INSTALL';
@@ -302,8 +301,8 @@ registerRoot(Root);
       files['binary-assets.json']=JSON.stringify(spec.binary_files,null,2)+'\n';
       files['prepare-assets.mjs']=binaryInstaller(spec);
       files['README.md']+='\n命令行 export.mjs 已复制 binary-assets.json 列出的工程与素材，不需要再次准备。仅从目录复制文字源码时，还需运行 node prepare-assets.mjs <素材包根目录或网址>，再运行 npm run check:source。程序只复制清单里的文件，核对内容摘要并保护已有修改；模型、视频、纹理与原声不会内嵌到文字源码。\n';
-      if(hasDownloadAssets(spec))files['README.md']+='\n积木背景不进入 npm 主包。没有完整本地素材时，运行 `node prepare-assets.mjs '+githubAssetBase()+'`，从当前版本下载清单里的文件；校验后保存在工程中，后续播放不联网。\n';
-      if(effect.source.production_guide)files['README.md']+='\n制作与可编辑剪辑的素材准备步骤：'+effect.source.production_guide+'。制作原件单独准备，npm 包只提供运行素材和文字源码。\n';
+      if(hasDownloadAssets(spec))files['README.md']+='\n积木背景不进入发布包。没有完整本地素材时，运行 `node prepare-assets.mjs '+githubAssetBase()+'`，从当前版本下载清单里的文件；校验后保存在工程中，后续播放不联网。\n';
+      if(effect.source.production_guide)files['README.md']+='\n制作与可编辑剪辑的素材准备步骤：'+effect.source.production_guide+'。制作原件单独准备，发布包只提供运行素材和文字源码。\n';
     }
     return files;
   }
@@ -476,10 +475,10 @@ window.addEventListener('pageshow',e=>{if(e.persisted&&player.destroyed)location
 自有代码 Apache-2.0；第三方和素材许可见源码包 NOTICE.md。
 
 这是调用共享包的接入代码；完整绘制实现位于以下源码文件。
-${currentSources.length?'当前目录中的绘制源码：\n'+currentSources.join('\n')+'\n\n':''}安装公开包后，绘制源码位于目标工程：
+${currentSources.length?'当前目录中的绘制源码：\n'+currentSources.join('\n')+'\n\n':''}安装共享包后，绘制源码位于目标工程：
 ${drawingSources.map(file=>'node_modules/wise-motion/'+file).join('\n')}
 
-在独立目标工程运行下方整段命令：优先安装当前版本，尚未上架时自动降级为同系列最近的已发布稳定版，依赖随所选包版本安装。
+在独立目标工程运行下方整段命令：从 GitHub Release 优先安装当前版本，尚未发布时自动降级为同系列最近的已发布稳定版，依赖随所选包版本安装。
 ${packageInstallCommand({effectId:effect.id,variantId:effect.variant_id})}
 ${assetInstallCommand(effect)}
 将 src/index.jsx 写为：import {registerRoot} from 'remotion'; import {Root} from './Root'; registerRoot(Root);
@@ -513,7 +512,7 @@ export const Root = () => <Composition id="Effect" component={Effect}
       'src/Root.jsx':remotionCode(effect,settings),
       'src/index.jsx':"import {registerRoot} from 'remotion';\nimport {Root} from './Root.jsx';\nregisterRoot(Root);\n",
       'install-wise-motion.cjs':packageInstaller({effectId:effect.id,variantId:effect.variant_id}),
-      'README.md':'# '+effect.name+'\n\n这是共享组件包的接入示例；运行前需准备包和素材。导出未安装依赖。'+(effect.variant_id?'\n样式：'+effect.variant_id+'（'+effect.variant_name+'）。':'')+'\n\n在本目录安装公开包并准备素材：\n\n```sh\nnode install-wise-motion.cjs\n'+assetInstallCommand(effect)+'\nnpx remotion studio src/index.jsx\n# 渲染\nnpx remotion render src/index.jsx Effect output.mp4'+(usesGl?' --gl=angle':'')+'\n```\n\n安装程序优先使用当前交付版本 '+sharedPackageVersion+'；该版本尚未上架时，自动降级为同一版本系列最近的已发布稳定版，并安装该包声明的配套依赖。实际版本会显示并固定到项目依赖中；重跑安装程序会再次优先检查当前交付版本。联网、权限和依赖冲突不会触发降级。旧版缺少所选动效或样式时会报错，请等待上架或安装从当前源码打包的包文件。\n\n源码入口与原素材路径见 src/Root.jsx 顶部注释；代码、字体和许可随共享包提供；大素材按当前版本下载并校验，安装后本地使用。修改 settings 可调整条目支持的内容、样式、速度与缓动；内容字段需符合该条目的接口。'+(effect.kind==='composition'&&effect.audio?.tracks?.length?'组合保留原声音，设置 includeAudio={false} 可关闭。':'')+'\n'
+      'README.md':'# '+effect.name+'\n\n这是共享组件包的接入示例；运行前需准备包和素材。导出未安装依赖。'+(effect.variant_id?'\n样式：'+effect.variant_id+'（'+effect.variant_name+'）。':'')+'\n\n在本目录安装共享包并准备素材：\n\n```sh\nnode install-wise-motion.cjs\n'+assetInstallCommand(effect)+'\nnpx remotion studio src/index.jsx\n# 渲染\nnpx remotion render src/index.jsx Effect output.mp4'+(usesGl?' --gl=angle':'')+'\n```\n\n安装程序优先使用当前交付版本 '+sharedPackageVersion+'；该版本尚未发布时，自动降级为同一版本系列最近的已发布稳定版，并安装该包声明的配套依赖。实际版本会显示并固定到项目依赖中；重跑安装程序会再次优先检查当前交付版本。联网、权限和依赖冲突不会触发降级。旧版缺少所选动效或样式时会报错，请等待该版本发布，或安装从当前源码打包的包文件。\n\n源码入口与原素材路径见 src/Root.jsx 顶部注释；代码、字体和许可随共享包提供；大素材按当前版本下载并校验，安装后本地使用。修改 settings 可调整条目支持的内容、样式、速度与缓动；内容字段需符合该条目的接口。'+(effect.kind==='composition'&&effect.audio?.tracks?.length?'组合保留原声音，设置 includeAudio={false} 可关闭。':'')+'\n'
     };
     return {kind:'shared-package',files};
   }

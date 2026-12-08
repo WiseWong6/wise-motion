@@ -37,7 +37,7 @@ node catalog/assets/mechanical-windows/editable/import-originals.mjs --from /怀
 npm run studio:editable
 ```
 
-输入目录须包含原项目的 `public/`。程序先核对全部源文件与目标冲突，然后只复制清单中的视频、图纸与alpha序列；不覆盖本地修改，不修改原项目，不自动下载。原媒体共173项（含另行选择的配乐），大小及摘要见 `editable/original-assets.json`。npm和默认独立工程只包含轻量缓存与文字源码。
+输入目录须包含原项目的 `public/`。程序先核对全部源文件与目标冲突，然后只复制清单中的视频、图纸与alpha序列；不覆盖本地修改，不修改原项目，不自动下载。原媒体共173项（含另行选择的配乐），大小及摘要见 `editable/original-assets.json`。共享组件包和默认独立工程只包含轻量缓存与文字源码。
 
 原FilmV2、窗口和帧表在 `production/` 原样归档。可运行剪辑在 `editable/`：改用当前包已有的Remotion媒体组件，系统HelveticaNeue字体改为随包SIL OFL授权的Oswald；编辑版字形与原成片不同。原窗口函数与目录共用，不另维护一套关键点。三维建模源码继续见前一版 [TIME, IN MOTION说明](https://github.com/WiseWong6/wise-motion/tree/main/catalog/assets/time-in-motion)。
 

@@ -217,7 +217,7 @@ The search example means “cards enter upward one by one and stay in place, wit
 
 `show` returns concise integration guidance by default; add `--details` for motion phases and content constraints. `export` accepts `--variant <variant-id>` and uses the same generation logic as the catalog's “复制源码” (Copy source) action. It can write into an existing directory, but stops the entire export if any destination file already exists; it never overwrites files.
 
-已有独立工程的条目导出全部工程文件；普通条目导出组件接入示例、安装程序和说明，在目标工程运行 `node install-wise-motion.cjs` 安装共享组件包，再按说明准备素材。安装程序优先使用当前交付版本；尚未上架时自动降级为同系列最近的已发布稳定版，显示并固定实际版本，配套依赖随所选包安装。导出本身不会安装依赖，源码写入文件后返回绝对路径。见 [快速上手](references/quickstart.md) 和 [组件说明](REMOTION.md)。
+已有独立工程的条目导出全部工程文件；普通条目导出组件接入示例、安装程序和说明，在目标工程运行 `node install-wise-motion.cjs` 安装共享组件包，再按说明准备素材。共享组件包通过 GitHub Release 分发。安装程序优先使用当前交付版本；尚未发布时自动降级为同系列最近的已发布稳定版，显示并固定实际版本，配套依赖随所选包安装。导出本身不会安装依赖，源码写入文件后返回绝对路径。见 [快速上手](references/quickstart.md) 和 [组件说明](REMOTION.md)。
 
 Entries with standalone projects export all project files. Other entries export a component integration example, an installer, and instructions. Run `node install-wise-motion.cjs` in the destination project to install the shared component package, then prepare the assets as instructed. The installer prefers the version delivered with the export; if it is not yet published, it falls back to the latest published stable version in the same release series, displays and pins the selected version, and installs its companion dependencies. Exporting itself does not install dependencies and returns absolute paths after writing the files. See the [quick start](references/quickstart.md) and [component guide](REMOTION.md).
 
@@ -241,15 +241,15 @@ Video rendering uses a temporary Remotion server; browsing the local catalog doe
 
 For maintenance, choose checks from the [validation matrix](references/validation-matrix.md). Run selected tests with `npm run test:files -- tests/<test-name>.test.mjs`, replacing the placeholder with the actual test filename. The full `npm test` suite also requires local private historical archives. See the [manual playback checks](tests/manual.md) and [catalog maintenance guide](references/catalog-maintenance.md).
 
-维护者可通过 GitHub 可信发布自动构建并上传 npm，无需长期发包密钥；支持版本标签触发和手动试运行，见 [自动发布说明](references/publishing.md)。
+维护者推送版本标签后，GitHub Actions 自动构建、检查，并把共享组件包上传到对应的 GitHub Release；支持手动试运行，见 [自动发布说明](references/publishing.md)。
 
-Maintainers can use npm trusted publishing through GitHub Actions to build and publish without a long-lived publishing token. Version tags trigger releases, and manual dry runs are supported; see the [automated publishing guide](references/publishing.md).
+When a maintainer pushes a version tag, GitHub Actions builds and validates the shared component package and uploads it to the matching GitHub Release; manual dry runs are supported. See the [automated publishing guide](references/publishing.md).
 
 ## 获取完整三维工程 / Get the complete 3D project
 
-最新横屏 TIME, IN MOTION 收录 10 个独立动作与 44 秒完整组合。文字、刻度、剪辑及三维制作源码随独立工程导出；npm 只提供轻量运行素材。原剪辑媒体与 Blender 场景按摘要单独准备，见 [动作、源码与制作素材](catalog/assets/time-in-motion/README.md)。旧怀表条目与运行素材已替换，旧书签对应到新条目。
+最新横屏 TIME, IN MOTION 收录 10 个独立动作与 44 秒完整组合。文字、刻度、剪辑及三维制作源码随独立工程导出；共享组件包只提供轻量运行素材。原剪辑媒体与 Blender 场景按摘要单独准备，见 [动作、源码与制作素材](catalog/assets/time-in-motion/README.md)。旧怀表条目与运行素材已替换，旧书签对应到新条目。
 
-The latest landscape edition of TIME, IN MOTION includes 10 individual motions and a complete 44-second sequence. Standalone exports include the text, tick marks, editing, and 3D production source code; npm carries only lightweight runtime assets. Original editing media and Blender scenes are prepared separately and verified against checksums; see [motions, source code, and production assets](catalog/assets/time-in-motion/README.md). The old pocket-watch entries and runtime assets have been replaced, and old bookmarks map to the new entries.
+The latest landscape edition of TIME, IN MOTION includes 10 individual motions and a complete 44-second sequence. Standalone exports include the text, tick marks, editing, and 3D production source code; the shared component package carries only lightweight runtime assets. Original editing media and Blender scenes are prepared separately and verified against checksums; see [motions, source code, and production assets](catalog/assets/time-in-motion/README.md). The old pocket-watch entries and runtime assets have been replaced, and old bookmarks map to the new entries.
 
 ## 持续窗口与机械细节 / Persistent windows and mechanical detail
 
@@ -259,18 +259,17 @@ The second edition of MECHANICAL WINDOWS includes four new motions, two new exam
 
 ## 发布组件包 / Publish the component package
 
-维护者先构建、检查并用 `npm pack --pack-destination /path/to/releases` 生成包，将发布目录和版本占位符替换为实际值，再执行：
+共享组件包只通过 GitHub Release 分发，[npm 上的 wise-motion](https://www.npmjs.com/package/wise-motion) 不再更新。在目标工程安装已发布的版本，把两处版本替换为实际值：
 
-Maintainers should first build, validate, and create a package with `npm pack --pack-destination /path/to/releases`. Replace the release directory and version placeholder with the actual values, then run:
+The shared component package is distributed only through GitHub Releases; [wise-motion on npm](https://www.npmjs.com/package/wise-motion) is no longer updated. To install a published version in a destination project, replace both version placeholders with the actual value:
 
 ```sh
-npm run publish:package -- /path/to/releases/wise-motion-<version>.tgz --dry-run
-npm run publish:package -- /path/to/releases/wise-motion-<version>.tgz
+npm install --save-exact https://github.com/WiseWong6/wise-motion/releases/download/v<version>/wise-motion-<version>.tgz
 ```
 
-发布脚本使用当前 npm 11 客户端向官方仓库发布，保留正常登录与网页身份验证，并压缩上传请求；仅压缩请求仍可能被仓库拒绝，必须控制实际发布包体积。三维制作原件与剪辑原媒体按清单单独准备，运行素材继续随 npm 提供。脚本要求包名称和版本与当前项目一致，并在联网前拒绝超过项目 210 MB 预算的包；这是项目控制体积的约定，不是 npm 官方限制。升级 npm 大版本后需先适配接口并运行 `npm run test:publish`，验证真实请求的压缩和包内容。试运行不会上架，正式发布仍需核对官方仓库的版本与包摘要。
+配套依赖按包内 `package.json` 的固定版本安装；技能目录的 `scripts/install-package.mjs` 和导出的 `install-wise-motion.cjs` 会自动完成并固定版本。维护者推送版本标签后由 GitHub Actions 构建并上传，操作与失败处理见 [自动发布说明](references/publishing.md)。
 
-The publishing script uses the current npm 11 client to publish to the official registry, preserves normal login and browser authentication, and compresses the upload request. Compression alone does not guarantee acceptance; the actual package size must stay under control. Original 3D production files and editing media are prepared separately according to their manifests, while runtime assets remain available through npm. The script requires the package name and version to match the current project and rejects packages over the project's 210 MB budget before connecting to the registry. This is a project budget, not an official npm limit. Before upgrading to a new npm major version, adapt the integration and run `npm run test:publish` to verify request compression and package contents. A dry run does not publish anything; after a real release, verify the version and package integrity against the official registry.
+Companion dependencies are installed at the versions pinned in the package's own `package.json`. `scripts/install-package.mjs` in the skill directory and the exported `install-wise-motion.cjs` do both and pin the installed version. Pushing a version tag makes GitHub Actions build and upload the package; see the [automated publishing guide](references/publishing.md) for the procedure and failure handling.
 
 ## 许可 / License
 
