@@ -1,5 +1,7 @@
 # Wise Motion
 
+**[在线预览动效 / Live Preview](https://wisewong.com/projects/wise-motion/)** · 无需下载仓库或安装 Skill。
+
 理解动作需求，拆解并匹配参考，交付现有源码与接入说明。字幕、分镜、配色和整片组合由调用方的 AI 自行设计；文字动效、转场、插画和组合均可按需取用。
 
 Understand a motion request, break it down, find matching references, and deliver existing source code with integration guidance. The AI using this skill designs captions, storyboards, colors, and the overall video; text animations, transitions, illustrations, and sequences are available to reuse as needed.
@@ -171,7 +173,7 @@ Reuse a complete visual subject with its own local motion, materials, and lighti
 
 ## 浏览与使用 / Browse and use
 
-直接打开 [动效目录](catalog/index.html)，无需安装依赖或启动服务器。搜索覆盖全部动作、组合和插画，不受当前页签或分类限制；清空搜索后回到当前页签浏览。选择条目后可预览、调整参数，再复制提示词或源码。
+下载仓库后，直接打开 [本地动效目录](catalog/index.html)，无需安装依赖或启动服务器。搜索覆盖全部动作、组合和插画，不受当前页签或分类限制；清空搜索后回到当前页签浏览。选择条目后可预览、调整参数，再复制提示词或源码。
 
 Open the [motion catalog](catalog/index.html) directly from your local files; no dependency installation or server is needed. Search covers all motions, sequences, and illustrations, regardless of the active tab or category. Clearing the search returns you to the active tab. Select an entry to preview it, adjust its parameters, and copy its prompt or source code.
 
