@@ -273,6 +273,15 @@ npm install --save-exact https://github.com/WiseWong6/wise-motion/releases/downl
 
 Companion dependencies are installed at the versions pinned in the package's own `package.json`. `scripts/install-package.mjs` in the skill directory and the exported `install-wise-motion.cjs` do both and pin the installed version. Pushing a version tag makes GitHub Actions build and upload the package; see the [automated publishing guide](references/publishing.md) for the procedure and failure handling.
 
+## Star 增长趋势 / Star History
+
+<a href="https://www.repostars.dev/?repos=WiseWong6/wise-motion">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://www.repostars.dev/api/og?repos=WiseWong6/wise-motion&amp;theme=dark">
+    <img src="https://www.repostars.dev/api/og?repos=WiseWong6/wise-motion&amp;theme=light" width="100%" alt="Wise Motion GitHub Star History">
+  </picture>
+</a>
+
 ## 许可 / License
 
 自有技能与源码使用 **Apache-2.0**，允许商业使用、修改、分发和闭源集成；第三方代码、字体和素材保留各自许可与署名。使用及分发前查阅 [版权与来源说明](NOTICE.md) 和 [完整许可](LICENSE)。
