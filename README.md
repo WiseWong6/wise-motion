@@ -275,11 +275,8 @@ Companion dependencies are installed at the versions pinned in the package's own
 
 ## Star 增长趋势 / Star History
 
-<a href="https://www.repostars.dev/?repos=WiseWong6/wise-motion">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://www.repostars.dev/api/og?repos=WiseWong6/wise-motion&amp;theme=dark">
-    <img src="https://www.repostars.dev/api/og?repos=WiseWong6/wise-motion&amp;theme=light" width="100%" alt="Wise Motion GitHub Star History">
-  </picture>
+<a href="https://www.star-history.com/?repos=WiseWong6%2Fwise-motion&amp;type=date&amp;legend=top-left">
+  <img src="https://api.star-history.com/svg?repos=WiseWong6/wise-motion&amp;type=date&amp;legend=top-left" width="100%" alt="Wise Motion GitHub Star History">
 </a>
 
 ## 许可 / License
