@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -9,7 +10,7 @@ import {resolveEffect} from '../remotion/clock.mjs';
 
 const crosswalk=JSON.parse(await readFile(state+'/crosswalk.json','utf8'));
 const migration=id=>crosswalk.rules[id].migration;
-const source=async(id,suffix)=>readFile(migration(id).files.find(x=>x.file.endsWith(suffix)).file,'utf8');
+const source=async(id,suffix)=>readVideoSource(migration(id).files.find(x=>x.file.endsWith(suffix)).file,'utf8');
 const close=env=>{env.w.MotionThumbs?.disposeAll();env.close();};
 
 test('快切按原录屏加速帧表换图，边界只有一张画面，最后停留且重复定位一致',async()=>{
@@ -83,7 +84,7 @@ test('指定历史入口已清理，两个标准动作只入库一次，来源�
   assert.ok(data.effects.some(e=>e.id==='tile-wall-focus'));
   for(const id of ['naive-capture-mount','naive-conveyor-belts']){
     assert.equal(data.effects.filter(e=>e.id===migration(id).effect).length,1);
-    for(const item of migration(id).files)assert.equal(createHash('sha256').update(await readFile(item.file)).digest('hex'),item.sha256);
+    for(const item of migration(id).files)assert.equal(createHash('sha256').update(await readVideoSource(item.file)).digest('hex'),item.sha256);
   }
 });
 

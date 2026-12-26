@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import {environment,data,frameMarkup} from './helpers.mjs';
 
@@ -10,8 +10,8 @@ const ids=['striped-sun-rise','perspective-grid-flow'];
 const numbers=text=>(text.match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi)||[]).map(Number);
 const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-7,`${actual} / ${expected}`);
 const sourceRoot='/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/';
-const source=await readFile(sourceRoot+'reel.js','utf8'),shared={window:{}};
-runInNewContext(await readFile(sourceRoot+'shared.js','utf8'),shared);
+const source=await readVideoSource(sourceRoot+'reel.js','utf8'),shared={window:{}};
+runInNewContext(await readVideoSource(sourceRoot+'shared.js','utf8'),shared);
 const functions=source.slice(source.indexOf('const clamp ='),source.indexOf('function noise2'))+
   source.slice(source.indexOf('function pulse('),source.indexOf('function bez1('))+
   source.slice(source.indexOf('function sNeon('),source.indexOf('  // chrome logo with stacked echoes'))+'}';

@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
@@ -8,8 +9,8 @@ import {environment} from './helpers.mjs';
 const code=await readFile(new URL('../catalog/effects/reel-prompt-outro.js',import.meta.url),'utf8');
 const art=JSON.parse(code.match(/const artwork = (.*);\n/)[1]);
 const sourceRoot='/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/';
-const source=await readFile(sourceRoot+'reel.js','utf8'),shared={window:{}};
-runInNewContext(await readFile(sourceRoot+'shared.js','utf8'),shared);
+const source=await readVideoSource(sourceRoot+'reel.js','utf8'),shared={window:{}};
+runInNewContext(await readVideoSource(sourceRoot+'shared.js','utf8'),shared);
 const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-7,`${actual} / ${expected}`);
 const nums=s=>(s.match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi)||[]).map(Number);
 const defs={

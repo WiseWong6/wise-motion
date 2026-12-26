@@ -1,11 +1,11 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import {environment} from './helpers.mjs';
 import {resolveEffect} from '../remotion/clock.mjs';
-const source=await readFile('/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/reel.js','utf8');
+const source=await readVideoSource('/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/reel.js','utf8');
 const math=source.slice(source.indexOf('const clamp ='),source.indexOf('function noise2'));
 const originalMask=source.slice(source.indexOf('function transClip'),source.indexOf('function transFx'));
 const cases=[['iris-open-transition','iris',4,.8],['slat-alternate-transition','slats',10,.7],['glitch-band-transition','glitch',16,.45],['radial-flash-transition','flash',22,.5],['tile-wave-transition','tiles',30,.9],['diagonal-edge-transition','diag',38,.7],['pixel-dissolve-transition','pixel',46,.8]];

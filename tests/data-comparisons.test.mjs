@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {readHistorySource} from './history-sources.mjs';
+import {readHistorySource,readVideoSource} from './history-sources.mjs';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {runInNewContext} from 'node:vm';
@@ -76,7 +76,7 @@ test('双百分数平缓交接，柱高、读数和柱顶保持同步且可倒�
 });
 
 test('曲线手柄沿原作回弹，曲线点与匀速对照由横坐标求值，大曲线和小球同高',async()=>{
-  const source=await readFile(crosswalk.rules['reel-bezier-editor'].migration.files[0].file,'utf8');
+  const source=await readVideoSource(crosswalk.rules['reel-bezier-editor'].migration.files[0].file,'utf8');
   const definitions=['const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)); const prog = (t,a,b) => clamp((t-a)/(b-a)); const lerp=(a,b,p)=>a+(b-a)*p;',source.match(/const E = \{[\s\S]*?\n\};/)[0],
     source.match(/function bez1[^\n]+/)[0],source.match(/function cubicEase[\s\S]*?\n\}/)[0],source.match(/function easeHandles[\s\S]*?\n\}/)[0]].join('\n');
   const original=runInNewContext(definitions+';({easeHandles,cubicEase})');

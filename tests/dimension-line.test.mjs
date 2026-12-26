@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -47,7 +48,7 @@ test('尺寸线保留对称展开、固定引出线、跟随斜记和过半留�
     assert.ok(data.effects.some(e=>e.id==='reduction-dimension'&&e.category==='data'));
     const cross=JSON.parse(await readFile(new URL('../../../state/wise-motion/history/crosswalk.json',import.meta.url),'utf8'));
     for(const file of cross.rules['naive-dim-line'].migration.files){
-      assert.equal(createHash('sha256').update(await readFile(file.file)).digest('hex'),file.sha256);
+      assert.equal(createHash('sha256').update(await readVideoSource(file.file)).digest('hex'),file.sha256);
     }
   }finally{env.w.MotionThumbs.disposeAll();env.close();}
 });

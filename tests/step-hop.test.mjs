@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource,sourcePath} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
@@ -9,11 +10,11 @@ import {history,state} from '../scripts/history.mjs';
 import {environment,data,sourceDefinition,frameMarkup} from './helpers.mjs';
 const effect=data.effects.find(e=>e.id==='step-hop'),base='/Users/wisewong/Documents/Developer/wise-video/motion-tutorial/ai-motion-tutorial-portrait-remake/';
 const cross=JSON.parse(await readFile(state+'/crosswalk.json','utf8'));
-const source=await readFile(base+'scenes/opening.js','utf8'),film=await readFile(base+'runtime/film.js','utf8');
+const source=await readVideoSource(base+'scenes/opening.js','utf8'),film=await readVideoSource(base+'runtime/film.js','utf8');
 const context=vm.createContext({window:{FilmScenes:[],FilmAssets:{}}});
-for(const file of ['runtime/theme.js','scenes/opening.js'])vm.runInContext(await readFile(base+file,'utf8'),context);
+for(const file of ['runtime/theme.js','scenes/opening.js'])vm.runInContext(await readVideoSource(base+file,'utf8'),context);
 const scene=context.window.FilmScenes.find(s=>s.id==='workflow');
-const pacing=createRequire(import.meta.url)(base+'runtime/pacing.js');
+const pacing=createRequire(import.meta.url)(sourcePath(base+'runtime/pacing.js'));
 const start=pacing.visualBeats.find(b=>b.sourceStart===38).programStart;
 const math=vm.runInNewContext(film.match(/const clamp=[^\n]+/)[0]+film.match(/const ease=[^\n]+/)[0]+film.match(/const mix=[^\n]+/)[0]+';({ease,mix})');
 const ball=vm.runInNewContext(source.match(/const cx=\[232[^\n]+/)[0]+source.match(/const ballAt=\(tt\)=>\{[\s\S]*?\n     \};/)[0]+';ballAt',{a:math});
@@ -80,7 +81,7 @@ test('光球跳台阶可搜索与直达，缩略图和预览一致，历史去�
   const historical=await history(data);assert.equal(effect.category,'connection');
   assert.ok(historical.excluded.some(e=>e.id==='tutorial-steps-ball'));
   assert.ok(!historical.recipes.some(e=>e.history_id==='tutorial-steps-ball'));
-  for(const file of cross.rules['tutorial-steps-ball'].migration.files)assert.equal(createHash('sha256').update(await readFile(file.file)).digest('hex'),file.sha256);
+  for(const file of cross.rules['tutorial-steps-ball'].migration.files)assert.equal(createHash('sha256').update(await readVideoSource(file.file)).digest('hex'),file.sha256);
   const env=await environment(true,{staticPreview:true,hash:'#step-hop'});
   try{
     const {w}=env,d=w.document;await env.reveal('[data-effect="step-hop"] .thumb');

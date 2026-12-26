@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -63,7 +64,7 @@ test('矩形波浪正式纳入且历史去重，旧名称能找到；距离传�
   assert.equal(effect.kind,'action');assert.equal(effect.category,'environment');
   assert.ok(!historical.recipes.some(e=>e.history_id==='tutorial-probability'));
   assert.ok(historical.excluded.some(e=>e.id==='tutorial-probability'));
-  for(const file of cross.rules['tutorial-probability'].migration.files)assert.equal(createHash('sha256').update(await readFile(file.file)).digest('hex'),file.sha256);
+  for(const file of cross.rules['tutorial-probability'].migration.files)assert.equal(createHash('sha256').update(await readVideoSource(file.file)).digest('hex'),file.sha256);
   const env=await environment(true,{staticPreview:true,hash:'#rect-wave-field'});
   try{
     const {w}=env,d=w.document;await env.reveal('[data-effect="rect-wave-field"] .thumb');assert.equal(d.getElementById('preview-title').textContent,current.name);

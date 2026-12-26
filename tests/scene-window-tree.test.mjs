@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {losslessWebpDimensions} from './image-assets.mjs';
@@ -108,13 +109,19 @@ test('完整窗框组合与独立开花共用原花位和花期，暂停、回�
 });
 
 test('接入时钟和花位对照原实验页面的现行计算',async t=>{
- let original;
- try{original=await readFile(provenance.source_project+'/lab.js','utf8');}
- catch(error){if(error.code==='ENOENT'){t.skip('未附原工程；原数据、绘制段和素材仍由来源记录校验');return;}throw error;}
+ let original,project;
+ // 保留收录路径，同时识别本地改名后的实验目录。下方仍按收录校验值逐字节核对。
+ for(const candidate of [pathToFileURL(provenance.source_project+'/'),new URL('../../../../scenes/unfinished/outsideTheWindow/',import.meta.url)]){
+   try{original=await readFile(new URL('lab.js',candidate),'utf8');project=candidate;break;}
+   catch(error){if(error.code!=='ENOENT')throw error;}
+ }
+ if(original===undefined){t.skip('未附原工程；原数据、绘制段和素材仍由来源记录校验');return;}
  assert.equal(hash(original),provenance.original_files['lab.js'].sha256);
  const reference=vm.createContext({document:{querySelector(){return{};}},matchMedia(){return{matches:false};},window:{devicePixelRatio:2}});
  vm.runInContext(await source('catalog/effects/scene-window-data.js'),reference);reference.NightTreeData=reference.WiseWindowTreeData;
- vm.runInContext(await readFile(provenance.source_project+'/flower-assets.js','utf8'),reference);
+ const flowers=await readFile(new URL('flower-assets.js',project),'utf8');
+ assert.equal(hash(flowers),provenance.original_files['flower-assets.js'].sha256);
+ vm.runInContext(flowers,reference);
  vm.runInContext(original.slice(0,original.indexOf('function stageName(t)'))+`globalThis.sample=time=>({clock:bloomClock(time),flowers:canopyFlowers.filter(flowerIsVisible).map(f=>({position:flowerPosition(f),style:flowerPane(f),variant:f.variant,progress:flowerProgress(f,bloomClock(time)),clock:flowerClocks.get(f)}))});})();`,reference);
  const env=await environment('window-experiment-journey');let render;
  try{

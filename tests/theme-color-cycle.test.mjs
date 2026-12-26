@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -9,7 +10,7 @@ import {environment,data,sourceDefinition,motionTime,frameMarkup} from './helper
 const effect=data.effects.find(e=>e.id==='theme-color-cycle');
 const cross=JSON.parse(await readFile(state+'/crosswalk.json','utf8'));
 const sourceFile=cross.rules['theme-switch'].migration.files.find(f=>f.file.endsWith('.js')).file;
-const source=await readFile(sourceFile,'utf8');
+const source=await readVideoSource(sourceFile,'utf8');
 const colors=vm.runInNewContext('('+source.match(/var customColors = (\[[\s\S]*?\n  \]);/)[1]+')');
 
 test('六色、色名与选中项对照原组件，换色边界同步且固定几何不变',async()=>{
@@ -52,7 +53,7 @@ test('六色、色名与选中项对照原组件，换色边界同步且固定�
 test('换色单独归入强调与色彩，和换图、平滑变色可分别搜索，历史去重且原工程只读',async()=>{
   const historical=await history(data);assert.equal(effect.category,'attention');
   assert.ok(!historical.recipes.some(e=>e.history_id==='theme-switch'));assert.ok(historical.excluded.some(e=>e.id==='theme-switch'));
-  for(const file of cross.rules['theme-switch'].migration.files)assert.equal(createHash('sha256').update(await readFile(file.file)).digest('hex'),file.sha256);
+  for(const file of cross.rules['theme-switch'].migration.files)assert.equal(createHash('sha256').update(await readVideoSource(file.file)).digest('hex'),file.sha256);
   const env=await environment(true,{staticPreview:true,hash:'#theme-color-cycle'});
   try{
     const {w}=env,d=w.document;await env.reveal('[data-effect="theme-color-cycle"] .thumb');assert.equal(d.getElementById('preview-title').textContent,effect.name);

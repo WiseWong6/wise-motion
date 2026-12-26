@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {readHistorySource} from './history-sources.mjs';
+import {readHistorySource,readVideoSource} from './history-sources.mjs';
 import {createHash} from 'node:crypto';
 import {JSDOM} from 'jsdom';
 import {environment,data,themed,sourceDefinition} from './helpers.mjs';
@@ -10,7 +10,7 @@ import {environment,data,themed,sourceDefinition} from './helpers.mjs';
 test('定位公式保留原词点、两步合行和细线，缩略图完整，重播及倒拖保持同一批文字',async()=>{
   const source='/Users/wisewong/Documents/Developer/wise-video/resume-tutorial/wise-resume-writing/';
   const original=new JSDOM(await readHistorySource(source+'editions/compact/preview.html','utf8'));
-  const cues=JSON.parse(await readFile(source+'editions/compact/timing.json','utf8')).cues;
+  const cues=JSON.parse(await readVideoSource(source+'editions/compact/timing.json','utf8')).cues;
   const point=(id,word)=>{const cue=cues.find(c=>c.id===id);return cue.start+cue.charAt[cue.text.indexOf(word)];};
   const anchor=point('s020','几年'),demo=seconds=>120+(seconds-anchor)*500;
   const clamp=p=>Math.min(1,Math.max(0,p));

@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -10,7 +11,7 @@ import {environment,data,sourceDefinition,frameMarkup} from './helpers.mjs';
 const effect=data.effects.find(e=>e.id==='word-slam');
 const crosswalk=JSON.parse(await readFile(state+'/crosswalk.json','utf8'));
 const migration=crosswalk.rules['reel-word-slam'].migration;
-const source=await readFile(migration.files[0].file,'utf8');
+const source=await readVideoSource(migration.files[0].file,'utf8');
 const numbers=node=>node.getAttribute('transform').match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi).map(Number);
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} != ${b}`);
 const measured=spawnSync('/usr/local/bin/python3',['-c',`

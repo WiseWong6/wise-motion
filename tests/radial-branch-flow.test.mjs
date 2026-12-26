@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -81,7 +82,7 @@ test('两个历史入口合为正式组合，旧名称可搜索，缩略图与�
   for(const id of ['tutorial-capsule-ripple','tutorial-branch-flow']){
     assert.ok(!historical.recipes.some(e=>e.history_id===id));assert.ok(historical.excluded.some(e=>e.id===id));
     assert.equal(cross.rules[id].migration.effect,effect.id);
-    for(const file of cross.rules[id].migration.files)assert.equal(createHash('sha256').update(await readFile(file.file)).digest('hex'),file.sha256);
+    for(const file of cross.rules[id].migration.files)assert.equal(createHash('sha256').update(await readVideoSource(file.file)).digest('hex'),file.sha256);
   }
   const env=await environment(true,{staticPreview:true,hash:'#radial-branch-flow'});
   try{

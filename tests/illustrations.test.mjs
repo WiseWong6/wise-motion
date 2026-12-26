@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {environment, data} from './helpers.mjs';
 
@@ -94,9 +94,9 @@ test('汇聚点沿原曲线内流，纸卷边缘与卷辊同步，双实例图�
 
 test('点阵插画保留原八百九十六个圆点和真实目标，连线抵达后才命中', async () => {
   const sourceRoot='/Users/wisewong/Documents/Developer/wise-video/kimi-k3-promo/';
-  const source=await readFile(sourceRoot+'scenes/s2_params.html','utf8');
+  const source=await readVideoSource(sourceRoot+'scenes/s2_params.html','utf8');
   const context=vm.createContext({window:{},GRID:{x0:470,y0:300,cols:32,rows:28},GSX:540/31,GSY:520/27,ROUTER:{x:378,y:560},targets:[]});
-  vm.runInContext(await readFile(sourceRoot+'core/anim.js','utf8'),context);
+  vm.runInContext(await readVideoSource(sourceRoot+'core/anim.js','utf8'),context);
   context.ANIM=context.window.ANIM;
   const selection=source.slice(source.indexOf('const Rt = ANIM.rng'),source.indexOf('// 铁粉：'));
   assert.ok(selection.includes('targets.sort'));

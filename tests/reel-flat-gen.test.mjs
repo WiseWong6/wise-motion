@@ -1,12 +1,13 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import {environment,data} from './helpers.mjs';
 
-const source=await readFile('/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/reel.js','utf8');
-const shared={window:{}};runInNewContext(await readFile('/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/shared.js','utf8'),shared);
+const source=await readVideoSource('/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/reel.js','utf8');
+const shared={window:{}};runInNewContext(await readVideoSource('/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/shared.js','utf8'),shared);
 const implementation=await readFile(new URL('../catalog/effects/reel-flat-gen.js',import.meta.url),'utf8');
 const math=source.slice(source.indexOf('const clamp ='),source.indexOf('function bez1('));
 const flat=source.slice(source.indexOf('const PAL ='),source.indexOf('/* ============================================================\n   SCENE 6'));

@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import {data,environment,frameMarkup} from './helpers.mjs';
 
@@ -9,8 +9,8 @@ const get=id=>data.effects.find(e=>e.id===id);
 const numbers=text=>(text.match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi)||[]).map(Number);
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} / ${b}`);
 const sourceRoot='/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/';
-const source=await readFile(sourceRoot+'reel.js','utf8'),shared={window:{}};
-runInNewContext(await readFile(sourceRoot+'shared.js','utf8'),shared);
+const source=await readVideoSource(sourceRoot+'reel.js','utf8'),shared={window:{}};
+runInNewContext(await readVideoSource(sourceRoot+'shared.js','utf8'),shared);
 const sourceMath=source.slice(source.indexOf('const clamp ='),source.indexOf('function noise2'))+
   source.slice(source.indexOf('function pulse('),source.indexOf('function bez1('));
 const sourceType=source.slice(source.indexOf("  const word = 'BROADCAST';"),source.indexOf('  // lens flare'))+

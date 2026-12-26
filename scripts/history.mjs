@@ -10,24 +10,45 @@ export const state=path.resolve(root,'../../state/wise-motion/history');
 const json=async name=>JSON.parse(await readFile(path.join(state,name),'utf8'));
 // 原作目录后来改过名；收录时的路径与指纹保持不变，只按已知的新位置查找文件。
 const moves=[['/scenes/未完成/小葵和我的短片/','/scenes/小葵和我的短片/'],['/scenes/未完成/小葵和我的短片/','/scenes/xiaokui-and-me-short-film/'],['/scenes/星月来信/','/scenes/motion-catalog/packs/completed/source/letter/'],['/scenes/星月来信/','/scenes/star-moon-letter/'],['/packs/completed/source/cat/游戏/','/packs/completed/source/cat/games/']];
-export const originalCandidates=file=>[...new Set([file,...moves.map(([from,to])=>file.replace(from,to))])];
+// Wise Video 按作品重排，只做完整目录前缀匹配，保留收录时的文件名和校验值。
+const filmMoves = [
+  ['wise-ppt-video/', 'Wise PPT/工程/'],
+  ['wise-ppt-subtract/', 'Wise PPT 减法/工程/'],
+  ['motion-tutorial/ai-motion-tutorial-portrait-remake/', 'AI 动效教程/工程/竖版/'],
+  ['resume-tutorial/wise-resume-writing/', '简历写作教程/工程/'],
+  ['claude-showreel-2026/', 'Claude 动效演进史/工程/'],
+  ['Naive-NO.5-Flash/promo-atelier/', 'Naive NO.5 Flash/工程/'],
+  ['kimi-k3-promo/', 'Kimi K3/工程/']
+];
+export function originalCandidates(file) {
+  const locations = new Set([file,...moves.map(([from,to])=>file.replace(from,to))]);
+  for (const [from,to] of filmMoves) {
+    if (file.startsWith(archived+from)) locations.add(archived+to+file.slice((archived+from).length));
+  }
+  return [...locations];
+}
 // 已清出 wise-video 工作区的原作，收录版本保存在其 Git 历史中；只读提取。
-const archived='/Users/wisewong/Documents/Developer/wise-video/',ARCHIVE='3a2ef4d53823a26762f6b27ff65a6865ee0ef68f';
-const archiveGit=(file,args,options)=>{
-  if(!file.startsWith(archived))return false;
-  try{execFileSync('git',['-C',archived,...args,ARCHIVE+':'+file.slice(archived.length)],options);return true;}
-  catch(error){if(error.status===128)return false;throw error;}
+const archived='/Users/wisewong/Documents/Developer/wise-video/';
+// 历史截断前后的两份快照。迁入的 71 份源码均已与后一份逐文件核对。
+const snapshots=['3a2ef4d53823a26762f6b27ff65a6865ee0ef68f','db011452ebba926e3af1bebc6b54163b3dc44015'];
+const archiveObject=file=>{
+  if (!file.startsWith(archived)) return;
+  for (const revision of snapshots) {
+    const ref=revision+':'+file.slice(archived.length);
+    try{execFileSync('git',['-C',archived,'cat-file','-e',ref],{stdio:'ignore'});return ref;}
+    catch(error){if(error.status!==128)throw error;}
+  }
 };
 export function readArchivedOriginal(file){
-  if(!archiveGit(file,['cat-file','-e'],{stdio:'ignore'}))return null;
-  return execFileSync('git',['-C',archived,'show',ARCHIVE+':'+file.slice(archived.length)],{maxBuffer:8*1024*1024});
+  const ref=archiveObject(file);
+  return ref ? execFileSync('git',['-C',archived,'show',ref],{maxBuffer:8*1024*1024}) : null;
 }
 // 原作不在任何已知位置时仍对收录路径做检查，让缺失的文件以原路径报出。
 const statOriginal=async file=>{
   for(const candidate of originalCandidates(file)){
     try{if((await stat(candidate)).isFile())return;}catch(error){if(error.code!=='ENOENT')throw error;}
   }
-  if(archiveGit(file,['cat-file','-e'],{stdio:'ignore'}))return;
+  if(archiveObject(file))return;
   return stat(file);
 };
 const labels={equivalent:'动作结构等效',component:'提炼组成动作','source-only':'保留原作专用逻辑'};

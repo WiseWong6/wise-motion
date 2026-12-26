@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {readHistorySource} from './history-sources.mjs';
+import {readHistorySource,readVideoSource,sourcePath} from './history-sources.mjs';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import vm from 'node:vm';
@@ -14,9 +14,9 @@ const number=(root,id,key)=>Number(part(root,id).getAttribute(key));
 test('词云保留原十三词、云形、独立漂移与实际收拢时钟，反复定位后稳定停住',async()=>{
   const sourceRoot='/Users/wisewong/Documents/Developer/wise-video/motion-tutorial/ai-motion-tutorial-portrait-remake/';
   const sandbox=vm.createContext({window:{}});
-  for(const file of ['runtime/theme.js','scenes/language.js'])vm.runInContext(await readFile(sourceRoot+file,'utf8'),sandbox);
+  for(const file of ['runtime/theme.js','scenes/language.js'])vm.runInContext(await readVideoSource(sourceRoot+file,'utf8'),sandbox);
   const source=sandbox.window.FilmScenes.find(s=>s.id==='language-cloud');
-  const pacing=createRequire(import.meta.url)(sourceRoot+'runtime/pacing.js');
+  const pacing=createRequire(import.meta.url)(sourcePath(sourceRoot+'runtime/pacing.js'));
   const start=pacing.visualBeats.find(b=>b.sourceStart===source.start).programStart;
   const originalAt=ms=>{
     const words=[],stack=[];let outline,cloud,commands=[];
@@ -134,7 +134,7 @@ test('词云全文在淡入、漂移和收拢全过程位于云形内，并保�
 test('论据图标保持原词点、细线与基线生长，定位和缩略图完整，旧图标入口清理',async()=>{
   const sourceRoot='/Users/wisewong/Documents/Developer/wise-video/resume-tutorial/wise-resume-writing/';
   const original=new JSDOM(await readHistorySource(sourceRoot+'editions/compact/preview.html','utf8'));
-  const timing=JSON.parse(await readFile(sourceRoot+'editions/compact/timing.json','utf8'));
+  const timing=JSON.parse(await readVideoSource(sourceRoot+'editions/compact/timing.json','utf8'));
   const cue=timing.cues.find(c=>c.id==='s026'),icons=[...original.window.document.querySelectorAll('[data-icon-cue="s026"]')];
   const clock=word=>cue.start+cue.charAt[cue.text.indexOf(word)],anchor=clock('经历');
   const env=await environment(true);
@@ -200,7 +200,7 @@ test('论据图标保持原词点、细线与基线生长，定位和缩略图�
   }finally{env.w.MotionThumbs.disposeAll();env.close();original.window.close();}
 });
 test('成组展开保留原六卡的缩放和标签时差，缩略图完整并清理重复历史入口',async()=>{
-  const source=await readFile('/Users/wisewong/Documents/Developer/wise-video/wise-ppt-video/video/compositions/g03.html','utf8');
+  const source=await readVideoSource('/Users/wisewong/Documents/Developer/wise-video/wise-ppt-video/video/compositions/g03.html','utf8');
   const image=source.match(/fromTo\(c\.img, \{ opacity: 0, scale: ([\d.]+) \}, \{ opacity: 1, scale: 1, duration: ([\d.]+), ease: "power3.out"/);
   const label=source.match(/fromTo\(c\.label, \{ opacity: 0, y: ([\d.]+) \}, \{ opacity: 1, y: 0, duration: ([\d.]+), ease: "power2.out" \}, at \+ ([\d.]+)/);
   const interval=Number(source.match(/popIn\(c, SECOND03 \+ i \* ([\d.]+)\)/)[1])*1000;
@@ -238,7 +238,7 @@ test('成组展开保留原六卡的缩放和标签时差，缩略图完整并�
   }finally{env.w.MotionThumbs.disposeAll();env.close();}
 });
 test('纸层倾斜按原时刻分出三层透视后归位，内容身份保持且擦除不重复入库',async()=>{
-  const source=await readFile('/Users/wisewong/Documents/Developer/wise-video/wise-ppt-subtract/wise-ppt-subtract-paper-engine-colors-v6/assets/paper-engine.js','utf8');
+  const source=await readVideoSource('/Users/wisewong/Documents/Developer/wise-video/wise-ppt-subtract/wise-ppt-subtract-paper-engine-colors-v6/assets/paper-engine.js','utf8');
   const clock=source.match(/openAt = start \+ ([\d.]+), closeAt = start \+ ([\d.]+), settleAt = start \+ ([\d.]+)/);
   const open=Number(clock[1])*1000,close=Number(clock[2])*1000,settled=Number(clock[3])*1000;
   const length=Number(source.match(/duration: ([\d.]+), ease: 'power2.inOut', immediateRender: false/)[1])*1000;
@@ -283,7 +283,7 @@ test('跨页承接采用统一主题的三列配色，先上色，再让同一�
     const root=d.querySelector('#preview .motion-stage'),definition=sourceDefinition(data.effects.find(e=>e.id==='scene-carry'));
     assert.equal(definition.category,'layout');
     assert.equal(root.querySelectorAll('text,image,foreignObject,filter').length,0,'不携带表情、文稿、图片和原背景');
-    const source=await readFile('/Users/wisewong/Documents/Developer/wise-video/wise-ppt-video/video/compositions/p01.html','utf8');
+    const source=await readVideoSource('/Users/wisewong/Documents/Developer/wise-video/wise-ppt-video/video/compositions/p01.html','utf8');
     assert.deepEqual(JSON.parse(source.match(/const colColor = (\[[^;]+\]);/)[1]),['#8B5CF6','#22C55E','#111827']);
     const draw=w.MotionFactories['scene-carry'](root,w.MotionKit,definition);
     const columns=[0,1,2].map(i=>part(root,'column'+i)),grid=part(root,'grid');
@@ -359,7 +359,7 @@ test('滚动、刹停和轮播按不同的速度与停留关系执行',async()=>
   }finally{env.close();}
 });
 test('文稿公共前缀与输入框动作得到保留',async()=>{
-  const original=await readFile('/Users/wisewong/Documents/Developer/wise-video/Naive-NO.5-Flash/promo-atelier/src/scenes/Input.tsx','utf8');
+  const original=await readVideoSource('/Users/wisewong/Documents/Developer/wise-video/Naive-NO.5-Flash/promo-atelier/src/scenes/Input.tsx','utf8');
   const value=name=>original.match(new RegExp("const "+name+" = '([^']*)';"))[1];
   const draft=value('DRAFT'),prefix=value('KEEP'),final=value('FINAL_A')+value('FINAL_B')+value('FINAL_C');
   const env=await environment();

@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource,sourcePath} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
@@ -10,9 +11,9 @@ import {environment,data,sourceDefinition} from './helpers.mjs';
 test('经验卡保留成片讲述时钟与卡内进度，同一主题配色，缩略图和倒拖完整',async()=>{
   const source='/Users/wisewong/Documents/Developer/wise-video/motion-tutorial/ai-motion-tutorial-portrait-remake/';
   const sandbox=vm.createContext({window:{FilmScenes:[],FilmAssets:{}}});
-  for(const file of ['runtime/theme.js','scenes/opening.js'])vm.runInContext(await readFile(source+file,'utf8'),sandbox);
+  for(const file of ['runtime/theme.js','scenes/opening.js'])vm.runInContext(await readVideoSource(source+file,'utf8'),sandbox);
   const scene=sandbox.window.FilmScenes.find(s=>s.id==='opening');
-  const pacing=createRequire(import.meta.url)(source+'runtime/pacing.js');
+  const pacing=createRequire(import.meta.url)(sourcePath(source+'runtime/pacing.js'));
   const first=pacing.visualBeats.find(b=>b.sourceStart===22.4).programStart;
   const last=pacing.visualBeats.find(b=>b.sourceEnd===38).programEnd;
   const start=120,duration=(last-first)*250;
@@ -103,6 +104,6 @@ test('经验卡保留成片讲述时钟与卡内进度，同一主题配色，�
     assert.ok(!w.MotionHistory.recipes.some(e=>e.history_id==='tutorial-exp-card'));
     assert.ok(data.effects.some(e=>e.id==='progress-readout'),'保留独立的进度与读数同步');
     const cross=JSON.parse(await readFile(new URL('../../../state/wise-motion/history/crosswalk.json',import.meta.url),'utf8'));
-    for(const file of cross.rules['tutorial-exp-card'].migration.files)assert.equal(createHash('sha256').update(await readFile(file.file)).digest('hex'),file.sha256,'原工程保持只读');
+    for(const file of cross.rules['tutorial-exp-card'].migration.files)assert.equal(createHash('sha256').update(await readVideoSource(file.file)).digest('hex'),file.sha256,'原工程保持只读');
   }finally{env.w.MotionThumbs.disposeAll();env.close();}
 });

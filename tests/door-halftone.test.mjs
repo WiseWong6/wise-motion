@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -8,8 +9,8 @@ import {history,state} from '../scripts/history.mjs';
 const effect=data.effects.find(e=>e.id==='door-halftone-illustration');
 const cross=JSON.parse(await readFile(state+'/crosswalk.json','utf8'));
 const migration=cross.rules['naive-halftone-reveal'].migration;
-const source=await readFile(migration.files[0].file,'utf8');
-const theme=await readFile(migration.files[1].file,'utf8');
+const source=await readVideoSource(migration.files[0].file,'utf8');
+const theme=await readVideoSource(migration.files[1].file,'utf8');
 const n=(node,key)=>Number(node.getAttribute(key));
 function bezier(x,curve){
   x=Math.max(0,Math.min(1,x));if(x===0||x===1)return x;
@@ -59,7 +60,7 @@ test('插画分类、旧名搜索和缩略图完整，遮罩及点阵不串用�
   assert.equal(effect.category,'illustration-object');
   const h=await history(data);assert.ok(!h.recipes.some(e=>e.history_id==='naive-halftone-reveal'));
   assert.ok(h.excluded.some(e=>e.id==='naive-halftone-reveal'));
-  for(const file of migration.files)assert.equal(createHash('sha256').update(await readFile(file.file)).digest('hex'),file.sha256);
+  for(const file of migration.files)assert.equal(createHash('sha256').update(await readVideoSource(file.file)).digest('hex'),file.sha256);
   const env=await environment(true,{staticPreview:true,hash:'#door-halftone-illustration'});
   try{
     const {w}=env,d=w.document;await env.reveal('[data-effect="door-halftone-illustration"] .thumb');assert.equal(d.getElementById('preview-title').textContent,effect.name);

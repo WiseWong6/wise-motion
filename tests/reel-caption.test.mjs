@@ -1,11 +1,12 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import {environment,data} from './helpers.mjs';
 
-const source=await readFile('/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/reel.js','utf8');
+const source=await readVideoSource('/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/reel.js','utf8');
 const helpers=source.slice(source.indexOf('const clamp ='),source.indexOf('const lerp ='))+
   source.slice(source.indexOf('const F ='),source.indexOf('const CREDIT ='))+
   source.slice(source.indexOf('function setFont('),source.indexOf('function chevron('));

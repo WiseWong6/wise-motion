@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
@@ -10,9 +11,9 @@ const values=text=>(text.match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi)||[]).map(Numbe
 const transform=node=>values(node.getAttribute('transform')||'');
 const close=(actual,expected,tolerance=1e-7)=>assert.ok(Math.abs(actual-expected)<tolerance,`${actual} / ${expected}`);
 const sourceRoot='/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/';
-const source=await readFile(sourceRoot+'reel.js','utf8');
+const source=await readVideoSource(sourceRoot+'reel.js','utf8');
 const shared={window:{}};
-runInNewContext(await readFile(sourceRoot+'shared.js','utf8'),shared);
+runInNewContext(await readVideoSource(sourceRoot+'shared.js','utf8'),shared);
 const sourceFunctions=source.slice(source.indexOf('const clamp ='),source.indexOf('function noise2'))+
   source.slice(source.indexOf('function pulse('),source.indexOf('function bez1('))+
   source.slice(source.indexOf('function paperBar('),source.indexOf('const off ='));

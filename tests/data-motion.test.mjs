@@ -1,9 +1,9 @@
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {environment,data,sourceDefinition} from './helpers.mjs';
 test('三栏数据图保留原三组九项数值、横条比例和样式，去除顶部标题',async()=>{
- const original=JSON.parse(await readFile('/Users/wisewong/Documents/Developer/wise-video/Naive-NO.5-Flash/promo-atelier/src/data/benchmarks.json','utf8'));
+ const original=JSON.parse(await readVideoSource('/Users/wisewong/Documents/Developer/wise-video/Naive-NO.5-Flash/promo-atelier/src/data/benchmarks.json','utf8'));
  const env=await environment();try{
   const {w}=env,root=w.document.getElementById('root');
   const e=sourceDefinition(data.effects.find(x=>x.id==='benchmark-columns')),player=w.MotionRuntime.create(root,e);

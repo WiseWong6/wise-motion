@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource,sourcePath} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -20,7 +21,7 @@ test('三项剔除与四项迁移可追溯，原素材保持只读，旧名称�
   }
   for(const id of ['recovered-stamp','reel-motion-compare','tutorial-scale','naive-ruler-wipe']){
     const migration=crosswalk.rules[id].migration;assert.ok(effect(migration.effect));
-    for(const file of migration.files)assert.equal(createHash('sha256').update(await readFile(file.file)).digest('hex'),file.sha256);
+    for(const file of migration.files)assert.equal(createHash('sha256').update(await readVideoSource(file.file)).digest('hex'),file.sha256);
   }
   assert.equal(effect('stamp-land').category,'entrance');assert.equal(effect('motion-compare').category,'data');
   assert.equal(effect('steel-ruler-illustration').category,'illustration-object');
@@ -31,9 +32,9 @@ test('三项剔除与四项迁移可追溯，原素材保持只读，旧名称�
 
 test('落印缩放、倾角与墨色对照原场景，同一进度落定后保持',async()=>{
   const sourceRoot='/Users/wisewong/Documents/Developer/wise-video/kimi-k3-promo/';
-  const original=vm.createContext({window:{}});vm.runInContext(await readFile(sourceRoot+'core/anim.js','utf8'),original);
+  const original=vm.createContext({window:{}});vm.runInContext(await readVideoSource(sourceRoot+'core/anim.js','utf8'),original);
   original.ANIM=original.window.ANIM;
-  const html=await readFile(sourceRoot+'scenes/s1_desk.html','utf8');
+  const html=await readVideoSource(sourceRoot+'scenes/s1_desk.html','utf8');
   const calls={},ctx={save(){},restore(){},translate(){},scale(x){calls.scale=x;}};
   Object.assign(original,{ctx,CARD:{x:0,y:0,w:0,h:0},T:{serifCN:'serif'},PAPER:{drawStamp(c,x,y,text,opts){calls.alpha=opts.alpha;calls.angle=opts.rot;}}});
   vm.runInContext('const {seg,easeOutCubic,lerp}=ANIM;function stamp(t){'+html.slice(html.indexOf('const st = seg(t, 3.15'),html.indexOf('// ---- 铁粉'))+'}',original);
@@ -51,7 +52,7 @@ test('落印缩放、倾角与墨色对照原场景，同一进度落定后保�
 });
 
 test('双轨与曲线直接对照原绘制器，保留比例、颜色、手柄联动与完整案例时间',async()=>{
-  const source=await readFile('/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/reel.js','utf8');
+  const source=await readVideoSource('/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/reel.js','utf8');
   const snapshot=JSON.parse(await readFile(state+'/source-snapshot.json','utf8'));
   const historical=snapshot.rules.find(e=>e.id==='reel-motion-compare').cases[0];
   const rectangles=[],paths=[],circles=[],texts=[];let current=[];
@@ -114,9 +115,9 @@ test('双轨与曲线直接对照原绘制器，保留比例、颜色、手柄�
 
 test('SFT 天平直接对照原绘制器和成片时钟，微调块、余摆、边框及粒子保持联动',async()=>{
   const sourceRoot='/Users/wisewong/Documents/Developer/wise-video/motion-tutorial/ai-motion-tutorial-portrait-remake/';
-  const source=await readFile(sourceRoot+'scenes/language.js','utf8');
-  const original=vm.createContext({window:{}});vm.runInContext(await readFile(sourceRoot+'runtime/theme.js','utf8'),original);
-  const pacing=createRequire(import.meta.url)(sourceRoot+'runtime/pacing.js');
+  const source=await readVideoSource(sourceRoot+'scenes/language.js','utf8');
+  const original=vm.createContext({window:{}});vm.runInContext(await readVideoSource(sourceRoot+'runtime/theme.js','utf8'),original);
+  const pacing=createRequire(import.meta.url)(sourcePath(sourceRoot+'runtime/pacing.js'));
   const snapshot=JSON.parse(await readFile(state+'/source-snapshot.json','utf8'));
   const historical=snapshot.rules.find(r=>r.id==='tutorial-scale').cases.find(c=>c.id==='tutorial-scale-instruction');
   const paths=[],circles=[],rectangles=[],outlines=[],labels=[],stack=[];let points=[],circle=null;
@@ -179,7 +180,7 @@ test('SFT 天平直接对照原绘制器和成片时钟，微调块、余摆、�
 });
 
 test('钢尺保留完整刻度和金属配色，沿原曲线扫过，双实例标识独立',async()=>{
-  const source=await readFile('/Users/wisewong/Documents/Developer/wise-video/Naive-NO.5-Flash/promo-atelier/src/atelier/Ruler.tsx','utf8');
+  const source=await readVideoSource('/Users/wisewong/Documents/Developer/wise-video/Naive-NO.5-Flash/promo-atelier/src/atelier/Ruler.tsx','utf8');
   const env=await environment();
   try{
     const root=env.w.document.getElementById('root'),other=env.w.document.createElement('div'),e=effect('steel-ruler-illustration');root.after(other);

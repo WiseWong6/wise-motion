@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource,sourcePath} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
@@ -9,10 +10,10 @@ import {environment,data,themed,sourceDefinition} from './helpers.mjs';
 
 test('刻度尺和引线标注对照原组件保持逐格、三档刻度、圆点轻弹与标签接出',async()=>{
   const source='/Users/wisewong/Documents/Developer/wise-video/Naive-NO.5-Flash/promo-atelier/';
-  const require=createRequire(source+'package.json'),React=require('react');
+  const require=createRequire(sourcePath(source+'package.json')),React=require('react');
   const {transformSync}=require('esbuild'),{renderToStaticMarkup}=require('react-dom/server');
   const load=async(file,dependencies={})=>{
-    const compiled=transformSync(await readFile(source+'src/'+file,'utf8'),{loader:file.endsWith('.tsx')?'tsx':'ts',format:'cjs',jsx:'transform'}).code;
+    const compiled=transformSync(await readVideoSource(source+'src/'+file,'utf8'),{loader:file.endsWith('.tsx')?'tsx':'ts',format:'cjs',jsx:'transform'}).code;
     const module={exports:{}};
     vm.runInNewContext('(function(require,module,exports){'+compiled+'\n})',{}, {filename:file})(id=>dependencies[id]||require(id),module,module.exports);
     return module.exports;
@@ -82,7 +83,7 @@ test('刻度尺和引线标注对照原组件保持逐格、三档刻度、圆�
     const cross=JSON.parse(await readFile(new URL('../../../state/wise-motion/history/crosswalk.json',import.meta.url),'utf8'));
     for(const id of ['naive-scale-ticks','naive-leader-callout']){
       assert.ok(w.MotionHistory.excluded.some(e=>e.id===id));assert.ok(!w.MotionHistory.recipes.some(e=>e.history_id===id));
-      for(const file of cross.rules[id].migration.files)assert.equal(createHash('sha256').update(await readFile(file.file)).digest('hex'),file.sha256);
+      for(const file of cross.rules[id].migration.files)assert.equal(createHash('sha256').update(await readVideoSource(file.file)).digest('hex'),file.sha256);
     }
     assert.ok(data.effects.some(e=>e.id==='dimension-line'));assert.ok(data.effects.some(e=>e.id==='stroke-draw'));
   }finally{env.w.MotionThumbs.disposeAll();env.close();}

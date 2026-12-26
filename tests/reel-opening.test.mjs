@@ -1,14 +1,14 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import {environment,data,motionTime,frameMarkup} from './helpers.mjs';
 
 const get=id=>data.effects.find(e=>e.id===id);
 const numbers=node=>node.getAttribute('transform').match(/-?\d+(?:\.\d+)?/g).map(Number);
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} / ${b}`);
-const source=await readFile('/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/reel.js','utf8');
+const source=await readVideoSource('/Users/wisewong/Documents/Developer/wise-video/claude-showreel-2026/reel.js','utf8');
 const sourceMath=source.slice(source.indexOf('const clamp ='),source.indexOf('const hash ='));
 const original={};
 runInNewContext(sourceMath+'; globalThis.reference={E,prog};',original);

@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
@@ -10,8 +11,8 @@ const snapshot=JSON.parse(await readFile(state+'/source-snapshot.json','utf8'));
 const crosswalk=JSON.parse(await readFile(state+'/crosswalk.json','utf8'));
 const imported=snapshot.imports.find(x=>x.source==='showreel'&&x.date==='2026-10-02');
 const historical=await history(data);
-const source=await readFile(imported.video.file.replace(/[^/]+$/, 'reel.js'),'utf8');
-const sources=new Map(await Promise.all([...new Set(snapshot.rules.filter(r=>r.id.startsWith('reel-')).flatMap(r=>r.references.map(ref=>ref.file)))].map(async file=>[file,(await readFile(file,'utf8')).split('\n')])));
+const source=await readVideoSource(imported.video.file.replace(/[^/]+$/, 'reel.js'),'utf8');
+const sources=new Map(await Promise.all([...new Set(snapshot.rules.filter(r=>r.id.startsWith('reel-')).flatMap(r=>r.references.map(ref=>ref.file)))].map(async file=>[file,(await readVideoSource(file,'utf8')).split('\n')])));
 const scenes=[...source.matchAll(/\{ s: (\d+), e: (\d+), draw: (\w+) \}/g)].map(([,s,e,draw])=>({s:Number(s),e:Number(e),draw}));
 
 test('演进史所有配方均有提炼或去重结论，既有剔除结论没有被恢复',()=>{

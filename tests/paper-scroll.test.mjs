@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource,sourcePath} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
@@ -13,12 +14,12 @@ const effect=data.effects.find(e=>e.id==='paper-scroll-illustration');
 const near=(a,b)=>assert.ok(Math.abs(Number(a)-Number(b))<1e-3,`${a} 应等于原组件 ${b}`);
 
 async function original(){
-  const require=createRequire(source+'package.json'),{transformSync}=require('esbuild'),calls=[];
+  const require=createRequire(sourcePath(source+'package.json')),{transformSync}=require('esbuild'),calls=[];
   const ctx=new Proxy({getImageData(){return{data:[]};},createRadialGradient(){return{addColorStop(){}};},createLinearGradient(){return{addColorStop(){}};}},{get(target,key){return target[key]??((...args)=>calls.push([key,...args]));}});
   let refs=0;
   const canvas={getContext:()=>ctx},React={createElement(){},useLayoutEffect(fn){fn();},useRef(){return{current:refs++%2===0?canvas:{}};}};
   const load=async(file,dependencies={},extra='')=>{
-    const code=transformSync(await readFile(source+'src/'+file,'utf8')+extra,{loader:file.endsWith('.tsx')?'tsx':'ts',format:'cjs',jsx:'transform'}).code,module={exports:{}};
+    const code=transformSync(await readVideoSource(source+'src/'+file,'utf8')+extra,{loader:file.endsWith('.tsx')?'tsx':'ts',format:'cjs',jsx:'transform'}).code,module={exports:{}};
     vm.runInNewContext('(function(require,module,exports){'+code+'\n})',{document:{createElement:()=>canvas}},{filename:file})(id=>dependencies[id]||require(id),module,module.exports);
     return module.exports;
   };
@@ -60,7 +61,7 @@ test('纸卷对照原组件的展开、滚动、卷辊厚度和印刷行，定�
 test('纸卷仅保留标准目录入口，原作只读，复制代码与目录使用同一绘制器',async()=>{
   const cross=JSON.parse(await readFile(new URL('../../../state/wise-motion/history/crosswalk.json',import.meta.url),'utf8'));
   const review=cross.rules['naive-scroll-unroll'];assert.equal(review.status,'excluded');assert.equal(review.migration.effect,effect.id);
-  for(const file of review.migration.files)assert.equal(createHash('sha256').update(await readFile(file.file)).digest('hex'),file.sha256);
+  for(const file of review.migration.files)assert.equal(createHash('sha256').update(await readVideoSource(file.file)).digest('hex'),file.sha256);
   const env=await environment(true);
   try{
     const {w}=env,d=w.document;d.querySelector('[data-kind="illustration"]').click();await env.reveal();

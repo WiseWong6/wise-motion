@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import {readFile} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {state,originalCandidates,readArchivedOriginal} from '../scripts/history.mjs';
@@ -8,6 +9,13 @@ const crosswalk=JSON.parse(await readFile(state+'/crosswalk.json','utf8'));
 const evidence=JSON.parse(await readFile(state+'/source-evidence.json','utf8'));
 const records=[...evidence,...Object.values(crosswalk.rules).flatMap(rule=>rule.migration?.files||[])];
 const cached=new Map();
+
+// 原版依赖和辅助文件按现在的项目目录解析。登记过的原作一律验证收录时的指纹。
+export const sourcePath = file => originalCandidates(file).find(existsSync) || file;
+export async function readVideoSource(file, encoding) {
+  const record=records.find(item=>item.file===file);
+  return record ? readHistorySource(record,encoding) : readFile(sourcePath(file),encoding);
+}
 
 // 对照收录时的原作；原工程可以继续创作，历史指纹不能随之改成新预期。
 export async function readHistorySource(source,encoding){

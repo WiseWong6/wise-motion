@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -8,9 +9,9 @@ import {environment,data,themed,sourceDefinition} from './helpers.mjs';
 
 test('主题卡对照原绘制器保留界面、错峰排版、裁剪和独立扫光，静态缩略图完整',async()=>{
   const source='/Users/wisewong/Documents/Developer/wise-video/motion-tutorial/ai-motion-tutorial-portrait-remake/';
-  const original=await readFile(source+'scenes/opening.js','utf8');
+  const original=await readVideoSource(source+'scenes/opening.js','utf8');
   const sandbox=vm.createContext({window:{FilmScenes:[],FilmAssets:{}}});
-  vm.runInContext(await readFile(source+'runtime/theme.js','utf8'),sandbox);
+  vm.runInContext(await readVideoSource(source+'runtime/theme.js','utf8'),sandbox);
   assert.equal(original.split('   if(t<7){').length,2);
   // 仅开放原分支的最后一帧，用原绘制器核对完成后的卡片；不改原工程。
   vm.runInContext(original.replace('   if(t<7){','   if(t<7||a.themeCardOnly){'),sandbox);
@@ -71,6 +72,6 @@ test('主题卡对照原绘制器保留界面、错峰排版、裁剪和独立�
     assert.ok(w.MotionHistory.excluded.some(e=>e.id==='tutorial-theme-card'));assert.ok(!w.MotionHistory.recipes.some(e=>e.history_id==='tutorial-theme-card'));
     assert.ok(data.effects.some(e=>e.id==='stagger-in'));assert.ok(data.effects.some(e=>e.id==='local-scan'));
     const cross=JSON.parse(await readFile(new URL('../../../state/wise-motion/history/crosswalk.json',import.meta.url),'utf8'));
-    for(const file of cross.rules['tutorial-theme-card'].migration.files)assert.equal(createHash('sha256').update(await readFile(file.file)).digest('hex'),file.sha256);
+    for(const file of cross.rules['tutorial-theme-card'].migration.files)assert.equal(createHash('sha256').update(await readVideoSource(file.file)).digest('hex'),file.sha256);
   }finally{env.w.MotionThumbs.disposeAll();env.close();}
 });

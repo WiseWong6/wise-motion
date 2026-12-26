@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource,sourcePath} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
@@ -9,9 +10,9 @@ import {environment,data,themed,sourceDefinition} from './helpers.mjs';
 
 test('三行终端按统一字号计算字距，保留逐字时钟、光标和光带，缩略图完整且末尾停止',async()=>{
   const source='/Users/wisewong/Documents/Developer/wise-video/motion-tutorial/ai-motion-tutorial-portrait-remake/';
-  const original=await readFile(source+'scenes/opening.js','utf8');
+  const original=await readVideoSource(source+'scenes/opening.js','utf8');
   const sandbox=vm.createContext({window:{FilmScenes:[],FilmAssets:{}}});
-  vm.runInContext(await readFile(source+'runtime/theme.js','utf8'),sandbox);
+  vm.runInContext(await readVideoSource(source+'runtime/theme.js','utf8'),sandbox);
   // 只在测试沙箱暴露原函数，原工程文件保持只读。
   vm.runInContext(original.replace(' F.push(', ' window.terminalSource=terminal; F.push('),sandbox);
   const measured=spawnSync('/usr/local/bin/python3',['-c',`
@@ -19,7 +20,7 @@ import json, sys
 from fontTools.ttLib import TTFont
 f=TTFont(sys.argv[1]); cmap=f.getBestCmap()
 print(json.dumps({chr(n):f['hmtx'].metrics[name][0]*31/f['head'].unitsPerEm for n,name in cmap.items()},ensure_ascii=False))
-`,source+'assets/fonts/SourceHanSansCN-Regular.otf'],{encoding:'utf8',maxBuffer:4*1024*1024});
+`,sourcePath(source+'assets/fonts/SourceHanSansCN-Regular.otf')],{encoding:'utf8',maxBuffer:4*1024*1024});
   assert.equal(measured.status,0,measured.stderr);
   const widths=JSON.parse(measured.stdout),width=str=>Array.from(str).reduce((n,ch)=>n+widths[ch],0);
   const fontMetrics=spawnSync('/usr/local/bin/python3',['-c',`
@@ -87,6 +88,6 @@ print(json.dumps([{chr(n):f['hmtx'].metrics[name][0]/f['head'].unitsPerEm for n,
     assert.ok(!w.MotionHistory.recipes.some(e=>e.history_id==='tutorial-terminal'));
     assert.ok(data.effects.some(e=>e.id==='terminal-window-illustration'),'已有命令与日志终端独立保留');
     const cross=JSON.parse(await readFile(new URL('../../../state/wise-motion/history/crosswalk.json',import.meta.url),'utf8'));
-    for(const file of cross.rules['tutorial-terminal'].migration.files)assert.equal(createHash('sha256').update(await readFile(file.file)).digest('hex'),file.sha256);
+    for(const file of cross.rules['tutorial-terminal'].migration.files)assert.equal(createHash('sha256').update(await readVideoSource(file.file)).digest('hex'),file.sha256);
   }finally{env.w.MotionThumbs.disposeAll();env.close();}
 });

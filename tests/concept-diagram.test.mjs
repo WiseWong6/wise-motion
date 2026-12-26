@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wise Wong. SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import {readVideoSource,sourcePath} from './history-sources.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
@@ -9,11 +10,11 @@ import {history,state} from '../scripts/history.mjs';
 import {environment,data,frameMarkup} from './helpers.mjs';
 const effect=data.effects.find(e=>e.id==='concept-diagram');
 const base='/Users/wisewong/Documents/Developer/wise-video/motion-tutorial/ai-motion-tutorial-portrait-remake/';
-const source=await readFile(base+'scenes/physics.js','utf8');
+const source=await readVideoSource(base+'scenes/physics.js','utf8');
 const context=vm.createContext({window:{}});
-vm.runInContext(await readFile(base+'runtime/theme.js','utf8'),context);
+vm.runInContext(await readVideoSource(base+'runtime/theme.js','utf8'),context);
 vm.runInContext(source.slice(0,source.indexOf('  // Shared transition:'))+'window.Diagrams={definitionMotion,conceptMotion};})();',context);
-const pacing=createRequire(import.meta.url)(base+'runtime/pacing.js');
+const pacing=createRequire(import.meta.url)(sourcePath(base+'runtime/pacing.js'));
 const beat=pacing.visualBeats.find(b=>b.sourceStart===232);
 const start=beat.programStart+(232.55-beat.sourceStart)/(beat.sourceEnd-beat.sourceStart)*(beat.programEnd-beat.programStart);
 const near=(a,b)=>assert.ok(Math.abs(Number(a)-b)<1e-8,`${a} != ${b}`);
@@ -95,7 +96,7 @@ test('概念图解的两个案例一并迁入，可搜索直达，缩略图与�
   assert.equal(effect.kind,'composition');assert.equal(effect.category,'composition-interface');assert.ok(!historical.recipes.some(e=>e.history_id==='tutorial-definition'));
   assert.ok(historical.excluded.some(e=>e.id==='tutorial-definition'));
   assert.deepEqual(cross.rules['tutorial-definition'].migration.cases,['tutorial-definition','tutorial-concept']);
-  for(const file of cross.rules['tutorial-definition'].migration.files)assert.equal(createHash('sha256').update(await readFile(file.file)).digest('hex'),file.sha256);
+  for(const file of cross.rules['tutorial-definition'].migration.files)assert.equal(createHash('sha256').update(await readVideoSource(file.file)).digest('hex'),file.sha256);
   const env=await environment(true,{staticPreview:true,hash:'#concept-diagram'});
   try{
     const {w}=env,d=w.document;await env.reveal('[data-effect="concept-diagram"] .thumb');assert.equal(d.getElementById('preview-title').textContent,effect.name);
