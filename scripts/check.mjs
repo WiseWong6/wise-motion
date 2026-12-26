@@ -188,7 +188,9 @@ const extractSources=(await readdir(path.join(root,'catalog/remotion/reel-extrac
 const legoSources=(await readdir(path.join(root,'catalog/remotion/lego-kingdom'))).filter(name=>/\.(jsx|js|mjs)$/.test(name)).map(name=>'catalog/remotion/lego-kingdom/'+name);
 const reviewSources=(await readdir(path.join(root,'catalog/remotion/deepseek-review'))).filter(name=>/\.(tsx?|jsx?|mjs)$/.test(name)).map(name=>'catalog/remotion/deepseek-review/'+name);
 const knowledgeSources=(await readdir(path.join(root,'catalog/remotion/knowledge-video'))).filter(name=>/\.(jsx?|mjs)$/.test(name)).map(name=>'catalog/remotion/knowledge-video/'+name);
-const intakeSources=(await readdir(path.join(root,'catalog/remotion/intake-20261203'),{recursive:true})).filter(name=>/\.(jsx?|mjs)$/.test(name)).map(name=>'catalog/remotion/intake-20261203/'+name);
+const intakeSources=(await readdir(path.join(root,'catalog/remotion'),{recursive:true}))
+  .filter(name => /^intake-\d{8}[/\\].*\.(jsx?|mjs)$/.test(name))
+  .map(name => 'catalog/remotion/'+name);
 const ownFiles = [...knowledgeSources,...intakeSources,...extractSources,...legoSources,...reviewSources,'catalog/runtime.js','catalog/history-runtime.js','catalog/history.css','catalog/export.js','catalog/dropdown.js','catalog/matching.js','catalog/app.js','catalog/app.css','catalog/frame.css','catalog/source-han-sans.css','catalog/scenes.css','catalog/book-controls.js','catalog/book-controls.css','catalog/composition-controls.js','catalog/related-preview.js', ...files];
 for (const file of ownFiles) {
   const content = await read(file);

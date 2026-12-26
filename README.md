@@ -7,9 +7,9 @@
 Understand a motion request, break it down, find matching references, and deliver existing source code with integration guidance. The AI using this skill designs captions, storyboards, colors, and the overall video; text animations, transitions, illustrations, and sequences are available to reuse as needed.
 
 <!-- catalog-counts:start -->
-目录有 334 个单个动作、98 个插画单图、54 个组合片段，共 486 项；数量由目录定义自动生成，详见 [目录统计](CATALOG-STATS.md)。
+目录有 350 个单个动作、98 个插画单图、54 个组合片段，共 502 项；数量由目录定义自动生成，详见 [目录统计](CATALOG-STATS.md)。
 
-The catalog contains 334 individual motions, 98 illustrations, and 54 sequences — 486 entries in total. Counts are generated from the catalog definition; see [catalog statistics](CATALOG-STATS.md).
+The catalog contains 350 individual motions, 98 illustrations, and 54 sequences — 502 entries in total. Counts are generated from the catalog definition; see [catalog statistics](CATALOG-STATS.md).
 <!-- catalog-counts:end -->
 
 ## 精选动效 / Featured motions

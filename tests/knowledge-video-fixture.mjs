@@ -1,5 +1,7 @@
 // 知识视频使用的画布交给已有的绘图调用记录器，仅验证结构与控制，不生成像素。
 export function installKnowledgeVideoFixture(w, data) {
+  // 使用与 getTotalLength 配套的占位线段。此处只验证调用与 DOM 结构。
+  w.SVGElement.prototype.getPointAtLength ??= distance => ({x:distance,y:0});
   function recordCanvas(work) {
     const create = w.document.createElement;
     w.document.createElement = function (tag, ...args) {

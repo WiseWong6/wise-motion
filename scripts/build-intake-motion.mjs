@@ -3,20 +3,22 @@ import {build} from 'esbuild';
 import {readFile, readdir, writeFile, stat} from 'node:fs/promises';
 import path from 'node:path';
 import {assertProjectWrite} from './output-boundary.mjs';
-// 2026-12-03 确认收录的四部作品，每部一个绘制包；尚未提供组件目录的作品跳过。
-const FILMS = ['inference', 'ai-costly', 'codex6skill', 'boids'];
-const NAMES = {inference: '推理框架', 'ai-costly': '又贵又难用', codex6skill: 'AI 必装的 6 个 Skill', boids: '鸟群'};
+// 按来源和收录批次拆包。只加载当前动作的绘制代码。
+const INTAKES = {
+  '20261203': {inference: '推理框架', 'ai-costly': '又贵又难用', codex6skill: 'AI 必装的 6 个 Skill', boids: '鸟群'},
+  '20261226': {colony: '偏航', grains: '积沙与行水'}
+};
 export async function buildIntakeMotion(checking = false) {
   const root = new URL('../', import.meta.url);
-  for (const film of FILMS) {
-    const entry = new URL(`catalog/remotion/intake-20261203/${film}/catalog.js`, root);
-    if (!await stat(entry).then(() => true, () => false)) continue;
+  for (const [stamp, films] of Object.entries(INTAKES)) for (const [film, name] of Object.entries(films)) {
+    const date = stamp.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
+    const entry = new URL(`catalog/remotion/intake-${stamp}/${film}/catalog.js`, root);
     const result = await build({absWorkingDir: root.pathname, entryPoints: [entry.pathname], bundle: true, write: false,
       format: 'iife', target: ['chrome120', 'safari17'], minify: true, legalComments: 'eof'});
-    const content = `/* ${NAMES[film]} selected drawings (2026-12-03 intake). Apache-2.0; see catalog/assets/intake-20261203/${film}. */\n` + result.outputFiles[0].text;
-    const target = new URL(`catalog/effects/intake-20261203-${film}.js`, root);
+    const content = `/* ${name} selected drawings (${date} intake). Apache-2.0; see catalog/assets/intake-${stamp}/${film}. */\n` + result.outputFiles[0].text;
+    const target = new URL(`catalog/effects/intake-${stamp}-${film}.js`, root);
     if (checking) {
-      if (await readFile(target, 'utf8') !== content) throw new Error(`${NAMES[film]}动作绘制文件过期，请运行 npm run build`);
+      if (await readFile(target, 'utf8') !== content) throw new Error(`${name}动作绘制文件过期，请运行 npm run build`);
     } else {
       await assertProjectWrite(target.pathname);
       await writeFile(target, content);

@@ -226,7 +226,9 @@ var FRAME_SCRIPTS = Object.freeze([
   "catalog/effects/intake-20261203-boids-field-data.js",
   "catalog/effects/intake-20261203-boids-research-data.js",
   "catalog/effects/intake-20261203-boids-images.js",
-  "catalog/effects/intake-20261203-boids.js"
+  "catalog/effects/intake-20261203-boids.js",
+  "catalog/effects/intake-20261226-colony.js",
+  "catalog/effects/intake-20261226-grains.js"
 ]);
 
 // remotion/frame-document.mjs
@@ -84610,6 +84612,2557 @@ var registry_default = {
           }
         }
       ]
+    },
+    {
+      id: "ant-march-traces",
+      name: "\u8681\u5217\u94FA\u51FA\u6CE2\u7EB9",
+      kind: "action",
+      category: "particles",
+      summary: "\u4E2D\u95F4\u4E00\u961F\u5148\u8D70\uFF0C\u53E6\u5916\u516D\u961F\u4ECE\u4E24\u4FA7\u9646\u7EED\u8DDF\u4E0A\uFF0C\u6A59\u8272\u8DB3\u8FF9\u5728\u767D\u7EB8\u4E0A\u6392\u6210\u4E03\u884C\u8D77\u4F0F\u7684\u7EC6\u6CE2\u3002",
+      purpose: "\u7528\u5728\u9700\u8981\u628A\u96F6\u6563\u884C\u52A8\u6C47\u6210\u6709\u79E9\u5E8F\u7684\u961F\u5217\u7684\u5F00\u573A\u3002",
+      objects: "\u4E03\u961F\u9ED1\u8681\u3001\u73CA\u745A\u8272\u53CC\u5C42\u70B9\u8FF9",
+      phases: [
+        "\u7B2C\u4E00\u53EA\u8682\u8681\u4ECE\u4E2D\u95F4\u5411\u53F3\u8D70\uFF0C\u8EAB\u540E\u5DF2\u6709\u4E00\u6BB5\u8DB3\u8FF9\u3002",
+        "\u9760\u8FD1\u4E2D\u5FC3\u7684\u4E24\u5217\u5148\u51FA\u73B0\uFF0C\u6700\u5916\u4E24\u5217\u6700\u540E\u8DDF\u4E0A\u3002",
+        "\u6BCF\u961F\u9996\u5C3E\u9519\u5F00\uFF0C\u540E\u9762\u7684\u8682\u8681\u7EE7\u7EED\u4ECE\u5DE6\u4FA7\u8865\u5165\u3002"
+      ],
+      aliases: [
+        "\u8682\u8681\u884C\u519B",
+        "\u8681\u7FA4",
+        "\u70B9\u9635\u8F68\u8FF9",
+        "\u6B63\u5F26\u961F\u5217",
+        "\u6CE2\u6D6A\u6392\u961F",
+        "\u884C\u8FDB\u7559\u75D5"
+      ],
+      behaviors: [
+        "particles",
+        "path",
+        "trail",
+        "stagger"
+      ],
+      retain: "\u8EAB\u4F53\u6CBF\u66F2\u7EBF\u5207\u7EBF\u8F6C\u5411\uFF0C\u8DB3\u8FF9\u7559\u5728\u5DF2\u7ECF\u8D70\u8FC7\u7684\u4F4D\u7F6E\u3002",
+      avoid: "\u907F\u514D\u6574\u6392\u4E0A\u4E0B\u5E73\u79FB\uFF0C\u8DB3\u8FF9\u4E5F\u4E0D\u8981\u8D70\u5728\u8682\u8681\u524D\u9762\u3002",
+      duration_ms: 4424,
+      preview_ms: 3950,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-colony.js",
+        factory: "ant-march-traces",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u504F\u822A\u300B"
+        },
+        extraction: "\u62C6\u5206\u955C\u5934\u7684\u7ED8\u5236\u51FD\u6570\u548C\u6A21\u62DF\u72B6\u6001\uFF0C\u6309\u5C40\u90E8\u65F6\u95F4\u5B9A\u4F4D\u3002\u79FB\u9664\u914D\u97F3\u3001\u5916\u5C42\u5B57\u5E55\u4E0E\u76F8\u90BB\u573A\u666F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/colony/index.jsx",
+          export_name: "WiseColonyMotion",
+          package_name: "wise-colony-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1440,
+          fps: 30,
+          reuse_notes: "\u753B\u5E03\u6309 1080 \xD7 1440 \u7ED8\u5236\u3002\u6309 effectId \u9009\u62E9\u52A8\u4F5C\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u7EAF\u7A0B\u5E8F\u7ED8\u5236\uFF0C\u65E0\u5916\u90E8\u7D20\u6750\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u50CF\u4ECE\u4E00\u6761\u811A\u5370\u957F\u51FA\u4E03\u884C\u66F2\u8C31\u3002",
+      assumptions: "\u79CD\u5B50\u4E0E\u65F6\u5E8F\u56FA\u5B9A\uFF0C\u53EF\u76F4\u63A5\u64AD\u653E\u6216\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 4.424 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u7528\u5728\u9700\u8981\u628A\u96F6\u6563\u884C\u52A8\u6C47\u6210\u6709\u79E9\u5E8F\u7684\u961F\u5217\u7684\u5F00\u573A\u3002 \u8EAB\u4F53\u6CBF\u66F2\u7EBF\u5207\u7EBF\u8F6C\u5411\uFF0C\u8DB3\u8FF9\u7559\u5728\u5DF2\u7ECF\u8D70\u8FC7\u7684\u4F4D\u7F6E\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1440 \u7AD6\u5E45\u3002\u6D45\u7070\u7EB8\u9762\u4ECE #F7F7F5 \u8FC7\u6E21\u81F3 #DFDFDF\uFF0C\u9ED1\u8272\u8681\u8EAB\u548C\u73CA\u745A\u8272\u8F68\u8FF9\u3002",
+        objects: "\u4E03\u961F\u9ED1\u8681\u3001\u73CA\u745A\u8272\u53CC\u5C42\u70B9\u8FF9",
+        retain: "\u8EAB\u4F53\u6CBF\u66F2\u7EBF\u5207\u7EBF\u8F6C\u5411\uFF0C\u8DB3\u8FF9\u7559\u5728\u5DF2\u7ECF\u8D70\u8FC7\u7684\u4F4D\u7F6E\u3002",
+        phases: [
+          "\u7B2C\u4E00\u53EA\u8682\u8681\u4ECE\u4E2D\u95F4\u5411\u53F3\u8D70\uFF0C\u8EAB\u540E\u5DF2\u6709\u4E00\u6BB5\u8DB3\u8FF9\u3002",
+          "\u9760\u8FD1\u4E2D\u5FC3\u7684\u4E24\u5217\u5148\u51FA\u73B0\uFF0C\u6700\u5916\u4E24\u5217\u6700\u540E\u8DDF\u4E0A\u3002",
+          "\u6BCF\u961F\u9996\u5C3E\u9519\u5F00\uFF0C\u540E\u9762\u7684\u8682\u8681\u7EE7\u7EED\u4ECE\u5DE6\u4FA7\u8865\u5165\u3002"
+        ],
+        avoid: "\u907F\u514D\u6574\u6392\u4E0A\u4E0B\u5E73\u79FB\uFF0C\u8DB3\u8FF9\u4E5F\u4E0D\u8981\u8D70\u5728\u8682\u8681\u524D\u9762\u3002",
+        details: [
+          "\u884C\u8DDD 82 \u50CF\u7D20\uFF0C\u6CE2\u5E45 58 \u50CF\u7D20\uFF0C\u5404\u884C\u76F8\u4F4D\u76F8\u5DEE 0.22 \u5F27\u5EA6\u3002",
+          "\u4E2D\u5FC3\u524D\u950B\u4ECE x=512 \u8D77\u6BCF\u79D2\u524D\u8FDB 134 \u50CF\u7D20\uFF0C\u5916\u884C\u6309\u884C\u53F7\u5E73\u65B9\u540E\u79FB\u3002",
+          "\u6BCF\u524D\u8FDB 4 \u50CF\u7D20\u7559\u4E24\u679A\u5927\u5C0F\u4E0D\u540C\u7684\u70B9\uFF0C\u811A\u6B65\u76F8\u4F4D\u7531\u8DEF\u7A0B\u51B3\u5B9A\u3002"
+        ]
+      }
+    },
+    {
+      id: "scent-trail-decay",
+      name: "\u8DB3\u8FF9\u6E10\u6DE1\u753B\u51FA\u66F2\u7EBF",
+      kind: "action",
+      category: "data",
+      summary: "\u4E5D\u53EA\u8682\u8681\u8D70\u8FC7\u540E\uFF0C\u65E7\u7684\u6A59\u8272\u8F68\u8FF9\u9010\u6E10\u53D8\u6DE1\u3002\u955C\u5934\u62C9\u8FDC\uFF0C\u4E0B\u9762\u4E00\u5217\u5217\u5C0F\u70B9\u753B\u51FA\u6D53\u5EA6\u4E0B\u964D\u7684\u66F2\u7EBF\u3002",
+      purpose: "\u89E3\u91CA\u6709\u8BB0\u5FC6\u7684\u8F68\u8FF9\u600E\u6837\u968F\u65F6\u95F4\u6D88\u9000\uFF0C\u9002\u7528\u4E8E\u7F13\u5B58\u8870\u51CF\u548C\u9057\u5FD8\u8FC7\u7A0B\u3002",
+      objects: "\u9ED1\u8681\u3001\u6A59\u8272\u4FE1\u606F\u7D20\u3001\u6D53\u5EA6\u66F2\u7EBF\u3001\u767E\u5206\u6570\u4E0E\u89C4\u5219\u6807\u9898",
+      phases: [
+        "\u4E5D\u53EA\u8682\u8681\u8D70\u51FA\u5F2F\u9053\uFF0C\u80CC\u540E\u7684\u8DEF\u5F84\u4E0D\u65AD\u52A0\u6DF1\u3002",
+        "\u955C\u5934\u7ED5\u8F68\u8FF9\u7AEF\u70B9\u5C0F\u5E45\u65CB\u8F6C\uFF0C\u7F29\u5C0F\u4E3B\u4F53\u8BA9\u51FA\u4E0B\u65B9\u7A7A\u95F4\u3002",
+        "\u9ED1\u70B9\u8FDE\u6210\u4E0B\u964D\u66F2\u7EBF\uFF0C\u6A59\u8272\u5149\u70B9\u548C\u767E\u5206\u6570\u540C\u6B65\u66F4\u65B0\u3002"
+      ],
+      aliases: [
+        "\u4FE1\u606F\u7D20\u6325\u53D1",
+        "\u8681\u7FA4\u8F68\u8FF9",
+        "\u6307\u6570\u8870\u51CF",
+        "\u8870\u51CF\u66F2\u7EBF",
+        "\u6298\u7EBF\u56FE",
+        "\u6C14\u5473"
+      ],
+      behaviors: [
+        "trail",
+        "data",
+        "draw",
+        "scale"
+      ],
+      retain: "\u540C\u4E00\u6BB5\u8DEF\u5F84\u65E2\u80FD\u8865\u5145\u53C8\u80FD\u8870\u51CF\uFF0C\u66F2\u7EBF\u4E0A\u9AD8\u4EAE\u70B9\u548C\u8BFB\u6570\u8981\u4E00\u8D77\u8D70\u3002",
+      avoid: "\u4E0D\u8981\u8BA9\u6574\u6761\u8DEF\u5F84\u5728\u540C\u4E00\u65F6\u523B\u7A81\u7136\u6D88\u5931\u3002",
+      duration_ms: 7365,
+      preview_ms: 5596,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-colony.js",
+        factory: "scent-trail-decay",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u504F\u822A\u300B"
+        },
+        extraction: "\u62C6\u5206\u955C\u5934\u7684\u7ED8\u5236\u51FD\u6570\u548C\u6A21\u62DF\u72B6\u6001\uFF0C\u6309\u5C40\u90E8\u65F6\u95F4\u5B9A\u4F4D\u3002\u79FB\u9664\u914D\u97F3\u3001\u5916\u5C42\u5B57\u5E55\u4E0E\u76F8\u90BB\u573A\u666F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/colony/index.jsx",
+          export_name: "WiseColonyMotion",
+          package_name: "wise-colony-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1440,
+          fps: 30,
+          reuse_notes: "\u753B\u5E03\u6309 1080 \xD7 1440 \u7ED8\u5236\u3002\u6309 effectId \u9009\u62E9\u52A8\u4F5C\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u5F97\u610F\u9ED1\u5B57\u4F53\u6309\u7D20\u6750\u6E05\u5355\u88C5\u5165\u672C\u5730\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u4E00\u4E32\u811A\u5370\u8D8A\u8D70\u8D8A\u957F\uFF0C\u6700\u65E9\u8E29\u4E0B\u7684\u4E00\u6BB5\u5374\u8D8A\u6765\u8D8A\u6D45\u3002",
+      assumptions: "\u79CD\u5B50\u4E0E\u65F6\u5E8F\u56FA\u5B9A\uFF0C\u53EF\u76F4\u63A5\u64AD\u653E\u6216\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 7.365 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u89E3\u91CA\u6709\u8BB0\u5FC6\u7684\u8F68\u8FF9\u600E\u6837\u968F\u65F6\u95F4\u6D88\u9000\uFF0C\u9002\u7528\u4E8E\u7F13\u5B58\u8870\u51CF\u548C\u9057\u5FD8\u8FC7\u7A0B\u3002 \u540C\u4E00\u6BB5\u8DEF\u5F84\u65E2\u80FD\u8865\u5145\u53C8\u80FD\u8870\u51CF\uFF0C\u66F2\u7EBF\u4E0A\u9AD8\u4EAE\u70B9\u548C\u8BFB\u6570\u8981\u4E00\u8D77\u8D70\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1440 \u7AD6\u5E45\u3002\u6D45\u7070\u7EB8\u9762\u4ECE #F7F7F5 \u8FC7\u6E21\u81F3 #DFDFDF\uFF0C\u9ED1\u8272\u8681\u8EAB\u548C\u73CA\u745A\u8272\u8F68\u8FF9\u3002\u6587\u5B57\u4F7F\u7528\u5F97\u610F\u9ED1\u3002",
+        objects: "\u9ED1\u8681\u3001\u6A59\u8272\u4FE1\u606F\u7D20\u3001\u6D53\u5EA6\u66F2\u7EBF\u3001\u767E\u5206\u6570\u4E0E\u89C4\u5219\u6807\u9898",
+        retain: "\u540C\u4E00\u6BB5\u8DEF\u5F84\u65E2\u80FD\u8865\u5145\u53C8\u80FD\u8870\u51CF\uFF0C\u66F2\u7EBF\u4E0A\u9AD8\u4EAE\u70B9\u548C\u8BFB\u6570\u8981\u4E00\u8D77\u8D70\u3002",
+        phases: [
+          "\u4E5D\u53EA\u8682\u8681\u8D70\u51FA\u5F2F\u9053\uFF0C\u80CC\u540E\u7684\u8DEF\u5F84\u4E0D\u65AD\u52A0\u6DF1\u3002",
+          "\u955C\u5934\u7ED5\u8F68\u8FF9\u7AEF\u70B9\u5C0F\u5E45\u65CB\u8F6C\uFF0C\u7F29\u5C0F\u4E3B\u4F53\u8BA9\u51FA\u4E0B\u65B9\u7A7A\u95F4\u3002",
+          "\u9ED1\u70B9\u8FDE\u6210\u4E0B\u964D\u66F2\u7EBF\uFF0C\u6A59\u8272\u5149\u70B9\u548C\u767E\u5206\u6570\u540C\u6B65\u66F4\u65B0\u3002"
+        ],
+        avoid: "\u4E0D\u8981\u8BA9\u6574\u6761\u8DEF\u5F84\u5728\u540C\u4E00\u65F6\u523B\u7A81\u7136\u6D88\u5931\u3002",
+        details: [
+          "\u5148\u4EE5 1.32 \u500D\u89C2\u5BDF\uFF0C\u955C\u5934\u7528 0.64 \u79D2\u8F6C\u8FC7 0.38 \u5F27\u5EA6\u5E76\u7F29\u81F3\u5C40\u90E8\u539F\u5C3A\u5BF8\u7684 65%\u3002",
+          "\u4EE5 303 \u4E3A\u968F\u673A\u79CD\u5B50\uFF0C\u6A21\u62DF\u524D 180 \u6B65\u7684\u6325\u53D1\u7CFB\u6570\u4E3A 0.0042\uFF0C\u968F\u540E\u4E3A 0.0155\u3002",
+          "\u9876\u90E8\u5728 y=122 \u548C y=193 \u5206\u522B\u5199\u89C4\u5219\u4E0E\u9010\u5B57\u5C55\u5F00\u7684\u793A\u4F8B\uFF0C\u4E0D\u906E\u6321\u961F\u9996\u3002"
+        ]
+      }
+    },
+    {
+      id: "ant-fork-probe",
+      name: "\u8681\u7FA4\u5728\u5C94\u53E3\u63A2\u8DEF",
+      kind: "action",
+      category: "scanning",
+      summary: "\u961F\u9996\u5728\u6A59\u8272\u5C94\u8DEF\u524D\u626B\u8FC7\u4E03\u4E2A\u65B9\u5411\uFF0C\u89E6\u89D2\u524D\u65B9\u7684\u5C0F\u70B9\u968F\u6D53\u5EA6\u4EAE\u8D77\uFF0C\u540E\u9762\u7684\u8682\u8681\u4F9D\u6B21\u62D0\u5F2F\u3002",
+      purpose: "\u628A\u5019\u9009\u65B9\u5411\u3001\u5C40\u90E8\u8BFB\u6570\u548C\u8DEF\u5F84\u9009\u62E9\u540C\u65F6\u653E\u8FDB\u4E00\u4E2A\u955C\u5934\u3002",
+      objects: "\u4E5D\u53EA\u8682\u8681\u3001Y \u5F62\u8F68\u8FF9\u3001\u4E03\u679A\u63A2\u9488\u3001\u626B\u7EBF",
+      phases: [
+        "\u961F\u9996\u6CBF\u4E3B\u5E72\u9760\u8FD1\u5C94\u8DEF\uFF0C\u626B\u63CF\u6247\u9762\u5C55\u5F00\u3002",
+        "\u4E03\u679A\u63A2\u9488\u5206\u522B\u8BFB\u53D6\u9644\u8FD1\u7684\u8DEF\u5F84\u6D53\u5EA6\uFF0C\u4EAE\u70B9\u8DDF\u7740\u626B\u7EBF\u8D70\u3002",
+        "\u961F\u9996\u9009\u5B9A\u5206\u652F\uFF0C\u4F59\u4E0B\u961F\u5458\u6CBF\u540C\u4E00\u8F68\u8FF9\u9519\u65F6\u8F6C\u5F2F\u3002"
+      ],
+      aliases: [
+        "\u8681\u7FA4\u9009\u8DEF",
+        "\u4FE1\u606F\u7D20",
+        "\u6247\u5F62\u63A2\u9488",
+        "Y\u5F62\u5206\u5C94",
+        "\u8D2A\u5FC3\u9009\u62E9",
+        "\u8DEF\u5F84\u51B3\u7B56"
+      ],
+      behaviors: [
+        "path",
+        "follow",
+        "focus",
+        "response"
+      ],
+      retain: "\u6247\u5F62\u5FC5\u987B\u8DDF\u7740\u961F\u9996\u7684\u4F4D\u7F6E\u4E0E\u671D\u5411\u66F4\u65B0\u3002",
+      avoid: "\u907F\u514D\u5728\u5C94\u53E3\u76F4\u63A5\u753B\u7BAD\u5934\u9884\u544A\u7B54\u6848\u3002",
+      duration_ms: 3460,
+      preview_ms: 1861,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-colony.js",
+        factory: "ant-fork-probe",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u504F\u822A\u300B"
+        },
+        extraction: "\u62C6\u5206\u955C\u5934\u7684\u7ED8\u5236\u51FD\u6570\u548C\u6A21\u62DF\u72B6\u6001\uFF0C\u6309\u5C40\u90E8\u65F6\u95F4\u5B9A\u4F4D\u3002\u79FB\u9664\u914D\u97F3\u3001\u5916\u5C42\u5B57\u5E55\u4E0E\u76F8\u90BB\u573A\u666F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/colony/index.jsx",
+          export_name: "WiseColonyMotion",
+          package_name: "wise-colony-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1440,
+          fps: 30,
+          reuse_notes: "\u753B\u5E03\u6309 1080 \xD7 1440 \u7ED8\u5236\u3002\u6309 effectId \u9009\u62E9\u52A8\u4F5C\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u5F97\u610F\u9ED1\u5B57\u4F53\u6309\u7D20\u6750\u6E05\u5355\u88C5\u5165\u672C\u5730\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u50CF\u7528\u4E00\u628A\u968F\u961F\u9996\u8F6C\u52A8\u7684\u6247\u5B50\u91CF\u51FA\u54EA\u6761\u8DEF\u66F4\u6E05\u695A\u3002",
+      assumptions: "\u79CD\u5B50\u4E0E\u65F6\u5E8F\u56FA\u5B9A\uFF0C\u53EF\u76F4\u63A5\u64AD\u653E\u6216\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 3.46 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u628A\u5019\u9009\u65B9\u5411\u3001\u5C40\u90E8\u8BFB\u6570\u548C\u8DEF\u5F84\u9009\u62E9\u540C\u65F6\u653E\u8FDB\u4E00\u4E2A\u955C\u5934\u3002 \u6247\u5F62\u5FC5\u987B\u8DDF\u7740\u961F\u9996\u7684\u4F4D\u7F6E\u4E0E\u671D\u5411\u66F4\u65B0\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1440 \u7AD6\u5E45\u3002\u6D45\u7070\u7EB8\u9762\u4ECE #F7F7F5 \u8FC7\u6E21\u81F3 #DFDFDF\uFF0C\u9ED1\u8272\u8681\u8EAB\u548C\u73CA\u745A\u8272\u8F68\u8FF9\u3002\u6587\u5B57\u4F7F\u7528\u5F97\u610F\u9ED1\u3002",
+        objects: "\u4E5D\u53EA\u8682\u8681\u3001Y \u5F62\u8F68\u8FF9\u3001\u4E03\u679A\u63A2\u9488\u3001\u626B\u7EBF",
+        retain: "\u6247\u5F62\u5FC5\u987B\u8DDF\u7740\u961F\u9996\u7684\u4F4D\u7F6E\u4E0E\u671D\u5411\u66F4\u65B0\u3002",
+        phases: [
+          "\u961F\u9996\u6CBF\u4E3B\u5E72\u9760\u8FD1\u5C94\u8DEF\uFF0C\u626B\u63CF\u6247\u9762\u5C55\u5F00\u3002",
+          "\u4E03\u679A\u63A2\u9488\u5206\u522B\u8BFB\u53D6\u9644\u8FD1\u7684\u8DEF\u5F84\u6D53\u5EA6\uFF0C\u4EAE\u70B9\u8DDF\u7740\u626B\u7EBF\u8D70\u3002",
+          "\u961F\u9996\u9009\u5B9A\u5206\u652F\uFF0C\u4F59\u4E0B\u961F\u5458\u6CBF\u540C\u4E00\u8F68\u8FF9\u9519\u65F6\u8F6C\u5F2F\u3002"
+        ],
+        avoid: "\u907F\u514D\u5728\u5C94\u53E3\u76F4\u63A5\u753B\u7BAD\u5934\u9884\u544A\u7B54\u6848\u3002",
+        details: [
+          "\u89C6\u91CE\u4E2D\u5FC3\u8BBE\u4E3A (540,568)\uFF0C\u653E\u5927 1.36 \u500D\u3002",
+          "\u4E03\u4E2A\u8BFB\u53D6\u89D2\u4ECE \u221254\xB0 \u5230 54\xB0\uFF0C\u6BCF\u9694 18\xB0 \u4E00\u4E2A\u3002\u8BA9\u5404\u70B9\u7684\u660E\u6697\u968F\u5C40\u90E8\u6D53\u5EA6\u800C\u53D8\u3002",
+          "\u5148\u8BFB\u6A21\u62DF\u7684\u7B2C 301 \u6B65\uFF0C\u518D\u4F9D\u6B21\u8D70\u8FC7 156 \u6B65\uFF0C\u4E34\u8FD1\u9000\u51FA\u65F6\u6536\u8D77\u6247\u9762\u3002"
+        ]
+      }
+    },
+    {
+      id: "ant-carry-highway",
+      name: "\u8682\u8681\u5F80\u8FD4\u94FA\u51FA\u4E3B\u8DEF",
+      kind: "action",
+      category: "particles",
+      summary: "\u8682\u8681\u5728\u5DE2\u7A74\u4E0E\u98DF\u7269\u4E4B\u95F4\u6765\u56DE\u7A7F\u884C\u3002\u8FD4\u7A0B\u7684\u4E2A\u4F53\u5E26\u7740\u98DF\u7269\uFF0C\u6563\u5F00\u7684\u7EC6\u7EBF\u9010\u6E10\u6C47\u6210\u4E00\u6761\u4E3B\u8DEF\u3002",
+      purpose: "\u5C55\u793A\u53CC\u5411\u8FD0\u8F93\u5982\u4F55\u53CD\u590D\u5F3A\u5316\u4E00\u6761\u5171\u540C\u8DEF\u5F84\u3002",
+      objects: "\u4E09\u5341\u56DB\u53EA\u8682\u8681\u3001\u5DE2\u7A74\u3001\u98DF\u7269\u788E\u5757\u3001\u4FE1\u606F\u7D20",
+      phases: [
+        "\u5DE2\u7A74\u4E0E\u788E\u5757\u4E00\u4E0A\u4E00\u4E0B\u51FA\u73B0\uFF0C\u5DE5\u8681\u4ECE\u4E24\u7AEF\u4E4B\u95F4\u6563\u5F00\u3002",
+        "\u63A5\u89E6\u788E\u5757\u540E\u5E26\u4E0A\u98DF\u7269\u6298\u8FD4\uFF0C\u6765\u56DE\u4E24\u80A1\u961F\u4F0D\u4EA4\u9519\u901A\u8FC7\u3002",
+        "\u53CD\u590D\u7ECF\u8FC7\u7684\u8DEF\u5F84\u53D8\u6DF1\uFF0C\u955C\u5934\u5411\u53F3\u5E73\u79FB\u3002"
+      ],
+      aliases: [
+        "\u642C\u8FD0\u98DF\u7269",
+        "\u8681\u7FA4\u89C5\u98DF",
+        "\u53CC\u5411\u8F66\u6D41",
+        "\u8DEF\u5F84\u5F3A\u5316",
+        "\u8681\u5DE2",
+        "\u5F80\u8FD4\u8FD0\u8F93"
+      ],
+      behaviors: [
+        "particles",
+        "path",
+        "flow",
+        "trail"
+      ],
+      retain: "\u4E2A\u4F53\u65B9\u5411\u4E0E\u643A\u5E26\u72B6\u6001\u4E00\u4E00\u5BF9\u5E94\uFF0C\u9760\u8FD1\u7EC8\u70B9\u65F6\u81EA\u7136\u8F6C\u8EAB\u3002",
+      avoid: "\u4E0D\u8981\u7528\u5300\u901F\u79FB\u52A8\u7684\u4E24\u4E32\u5706\u70B9\u4EE3\u66FF\u5F80\u8FD4\u89C5\u98DF\u3002",
+      duration_ms: 7060,
+      preview_ms: 4221,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-colony.js",
+        factory: "ant-carry-highway",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u504F\u822A\u300B"
+        },
+        extraction: "\u62C6\u5206\u955C\u5934\u7684\u7ED8\u5236\u51FD\u6570\u548C\u6A21\u62DF\u72B6\u6001\uFF0C\u6309\u5C40\u90E8\u65F6\u95F4\u5B9A\u4F4D\u3002\u79FB\u9664\u914D\u97F3\u3001\u5916\u5C42\u5B57\u5E55\u4E0E\u76F8\u90BB\u573A\u666F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/colony/index.jsx",
+          export_name: "WiseColonyMotion",
+          package_name: "wise-colony-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1440,
+          fps: 30,
+          reuse_notes: "\u753B\u5E03\u6309 1080 \xD7 1440 \u7ED8\u5236\u3002\u6309 effectId \u9009\u62E9\u52A8\u4F5C\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u7EAF\u7A0B\u5E8F\u7ED8\u5236\uFF0C\u65E0\u5916\u90E8\u7D20\u6750\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u4EBA\u4EEC\u5F80\u8FD4\u8D70\u8FC7\u8349\u5730\uFF0C\u8D70\u5F97\u6700\u591A\u7684\u4E00\u6BB5\u6700\u5148\u663E\u51FA\u8DEF\u9762\u3002",
+      assumptions: "\u79CD\u5B50\u4E0E\u65F6\u5E8F\u56FA\u5B9A\uFF0C\u53EF\u76F4\u63A5\u64AD\u653E\u6216\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 7.06 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u5C55\u793A\u53CC\u5411\u8FD0\u8F93\u5982\u4F55\u53CD\u590D\u5F3A\u5316\u4E00\u6761\u5171\u540C\u8DEF\u5F84\u3002 \u4E2A\u4F53\u65B9\u5411\u4E0E\u643A\u5E26\u72B6\u6001\u4E00\u4E00\u5BF9\u5E94\uFF0C\u9760\u8FD1\u7EC8\u70B9\u65F6\u81EA\u7136\u8F6C\u8EAB\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1440 \u7AD6\u5E45\u3002\u6D45\u7070\u7EB8\u9762\u4ECE #F7F7F5 \u8FC7\u6E21\u81F3 #DFDFDF\uFF0C\u9ED1\u8272\u8681\u8EAB\u548C\u73CA\u745A\u8272\u8F68\u8FF9\u3002",
+        objects: "\u4E09\u5341\u56DB\u53EA\u8682\u8681\u3001\u5DE2\u7A74\u3001\u98DF\u7269\u788E\u5757\u3001\u4FE1\u606F\u7D20",
+        retain: "\u4E2A\u4F53\u65B9\u5411\u4E0E\u643A\u5E26\u72B6\u6001\u4E00\u4E00\u5BF9\u5E94\uFF0C\u9760\u8FD1\u7EC8\u70B9\u65F6\u81EA\u7136\u8F6C\u8EAB\u3002",
+        phases: [
+          "\u5DE2\u7A74\u4E0E\u788E\u5757\u4E00\u4E0A\u4E00\u4E0B\u51FA\u73B0\uFF0C\u5DE5\u8681\u4ECE\u4E24\u7AEF\u4E4B\u95F4\u6563\u5F00\u3002",
+          "\u63A5\u89E6\u788E\u5757\u540E\u5E26\u4E0A\u98DF\u7269\u6298\u8FD4\uFF0C\u6765\u56DE\u4E24\u80A1\u961F\u4F0D\u4EA4\u9519\u901A\u8FC7\u3002",
+          "\u53CD\u590D\u7ECF\u8FC7\u7684\u8DEF\u5F84\u53D8\u6DF1\uFF0C\u955C\u5934\u5411\u53F3\u5E73\u79FB\u3002"
+        ],
+        avoid: "\u4E0D\u8981\u7528\u5300\u901F\u79FB\u52A8\u7684\u4E24\u4E32\u5706\u70B9\u4EE3\u66FF\u5F80\u8FD4\u89C5\u98DF\u3002",
+        details: [
+          "\u4EE5\u79CD\u5B50 30706 \u6A21\u62DF 34 \u53EA\u8682\u8681\uFF0C\u8BFB\u53D6\u4ECE 0 \u81F3 356 \u7684\u8FDE\u7EED\u6B65\u8FDB\u4F4D\u7F6E\u3002",
+          "\u76F8\u673A\u6BD4\u4F8B 0.935\uFF0C\u8681\u8EAB\u957F\u5EA6 36 \u50CF\u7D20\uFF0C\u5DE2\u53E3\u4E0E\u788E\u5757\u5206\u522B\u6309\u534A\u5F84 56 \u548C 44 \u7ED8\u5236\u3002",
+          "\u6536\u5C3E\u65F6\u628A\u76F8\u673A\u4E2D\u5FC3\u5411\u53F3\u79FB\u52A8 239 \u50CF\u7D20\uFF0C\u4FDD\u7559\u5DE2\u53E3\u548C\u8DEF\u7EBF\u4E4B\u95F4\u7684\u76F8\u5BF9\u4F4D\u7F6E\u3002"
+        ]
+      }
+    },
+    {
+      id: "ant-detour-shortcut",
+      name: "\u8681\u7FA4\u7ED5\u6811\u76AE\u8D70\u8FD1\u8DEF",
+      kind: "action",
+      category: "particles",
+      summary: "\u540C\u4E00\u5757\u6811\u76AE\u62E6\u5728\u98DF\u7269\u4E0E\u8681\u5DE2\u4E4B\u95F4\uFF0C\u4E24\u8FB9\u90FD\u7559\u4E0B\u8BD5\u63A2\u7684\u70B9\u8FF9\u3002\u5F80\u8FD4\u7684\u8682\u8681\u6162\u6162\u96C6\u4E2D\u5230\u8F83\u77ED\u7684\u4E00\u8FB9\u3002",
+      purpose: "\u7528\u5B9E\u9645\u7ECF\u8FC7\u6B21\u6570\u5448\u73B0\u4E24\u6761\u8DEF\u7684\u7ADE\u4E89\uFF0C\u9002\u5408\u8BB2\u53CD\u9988\u4E0E\u9009\u8DEF\u3002",
+      objects: "\u6811\u76AE\u3001\u4E00\u56E2\u98DF\u7269\u3001\u5DE2\u7A74\u3001\u4E24\u80A1\u6A59\u8272\u8DB3\u8FF9",
+      phases: [
+        "\u5148\u770B\u6E05\u6811\u76AE\u7684\u4F4D\u7F6E\u548C\u4E24\u4FA7\u53EF\u901A\u884C\u7684\u7A7A\u9699\u3002",
+        "\u5DE5\u8681\u6CBF\u4E24\u8FB9\u7ED5\u884C\uFF0C\u5E26\u7740\u98DF\u7269\u6389\u5934\uFF0C\u53CD\u590D\u52A0\u6DF1\u9014\u4E2D\u7684\u6C14\u5473\u3002",
+        "\u8FD1\u4FA7\u7684\u70B9\u8FF9\u8FDE\u6210\u4E3B\u7EBF\uFF0C\u53E6\u4E00\u4FA7\u4ECD\u770B\u5F97\u89C1\u5148\u524D\u7684\u63A2\u7D22\u3002"
+      ],
+      aliases: [
+        "\u8681\u7FA4\u7ED5\u969C",
+        "\u7ED5\u969C",
+        "\u6700\u77ED\u8DEF",
+        "\u8681\u7FA4\u7B97\u6CD5",
+        "\u6811\u76AE",
+        "\u53CC\u8DEF\u7ADE\u4E89",
+        "\u8682\u8681\u627E\u8FD1\u8DEF"
+      ],
+      behaviors: [
+        "particles",
+        "trail",
+        "path",
+        "response"
+      ],
+      retain: "\u4FDD\u7559\u4E24\u6761\u8DEF\u7EBF\u4ECE\u540C\u4E00\u7AEF\u51FA\u53D1\u5E76\u5728\u53E6\u4E00\u7AEF\u91CD\u5408\u7684\u5173\u7CFB\u3002",
+      avoid: "\u4E0D\u53EF\u7A7F\u8FC7\u6811\u76AE\uFF0C\u4E5F\u4E0D\u8981\u628A\u8FDC\u8DEF\u77AC\u95F4\u62B9\u53BB\u3002",
+      duration_ms: 8757,
+      preview_ms: 7941,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-colony.js",
+        factory: "ant-detour-shortcut",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u504F\u822A\u300B"
+        },
+        extraction: "\u62C6\u5206\u955C\u5934\u7684\u7ED8\u5236\u51FD\u6570\u548C\u6A21\u62DF\u72B6\u6001\uFF0C\u6309\u5C40\u90E8\u65F6\u95F4\u5B9A\u4F4D\u3002\u79FB\u9664\u914D\u97F3\u3001\u5916\u5C42\u5B57\u5E55\u4E0E\u76F8\u90BB\u573A\u666F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/colony/index.jsx",
+          export_name: "WiseColonyMotion",
+          package_name: "wise-colony-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1440,
+          fps: 30,
+          reuse_notes: "\u753B\u5E03\u6309 1080 \xD7 1440 \u7ED8\u5236\u3002\u6309 effectId \u9009\u62E9\u52A8\u4F5C\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u7EAF\u7A0B\u5E8F\u7ED8\u5236\uFF0C\u65E0\u5916\u90E8\u7D20\u6750\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u8DEF\u53E3\u5206\u6210\u4E24\u8FB9\uFF0C\u8D70\u5F97\u66F4\u5FEB\u7684\u4E00\u8FB9\u66F4\u65E9\u8FCE\u6765\u7B2C\u4E8C\u8D9F\u3002",
+      assumptions: "\u79CD\u5B50\u4E0E\u65F6\u5E8F\u56FA\u5B9A\uFF0C\u53EF\u76F4\u63A5\u64AD\u653E\u6216\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 8.757 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u7528\u5B9E\u9645\u7ECF\u8FC7\u6B21\u6570\u5448\u73B0\u4E24\u6761\u8DEF\u7684\u7ADE\u4E89\uFF0C\u9002\u5408\u8BB2\u53CD\u9988\u4E0E\u9009\u8DEF\u3002 \u4FDD\u7559\u4E24\u6761\u8DEF\u7EBF\u4ECE\u540C\u4E00\u7AEF\u51FA\u53D1\u5E76\u5728\u53E6\u4E00\u7AEF\u91CD\u5408\u7684\u5173\u7CFB\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1440 \u7AD6\u5E45\u3002\u6D45\u7070\u7EB8\u9762\u4ECE #F7F7F5 \u8FC7\u6E21\u81F3 #DFDFDF\uFF0C\u9ED1\u8272\u8681\u8EAB\u548C\u73CA\u745A\u8272\u8F68\u8FF9\u3002",
+        objects: "\u6811\u76AE\u3001\u4E00\u56E2\u98DF\u7269\u3001\u5DE2\u7A74\u3001\u4E24\u80A1\u6A59\u8272\u8DB3\u8FF9",
+        retain: "\u4FDD\u7559\u4E24\u6761\u8DEF\u7EBF\u4ECE\u540C\u4E00\u7AEF\u51FA\u53D1\u5E76\u5728\u53E6\u4E00\u7AEF\u91CD\u5408\u7684\u5173\u7CFB\u3002",
+        phases: [
+          "\u5148\u770B\u6E05\u6811\u76AE\u7684\u4F4D\u7F6E\u548C\u4E24\u4FA7\u53EF\u901A\u884C\u7684\u7A7A\u9699\u3002",
+          "\u5DE5\u8681\u6CBF\u4E24\u8FB9\u7ED5\u884C\uFF0C\u5E26\u7740\u98DF\u7269\u6389\u5934\uFF0C\u53CD\u590D\u52A0\u6DF1\u9014\u4E2D\u7684\u6C14\u5473\u3002",
+          "\u8FD1\u4FA7\u7684\u70B9\u8FF9\u8FDE\u6210\u4E3B\u7EBF\uFF0C\u53E6\u4E00\u4FA7\u4ECD\u770B\u5F97\u89C1\u5148\u524D\u7684\u63A2\u7D22\u3002"
+        ],
+        avoid: "\u4E0D\u53EF\u7A7F\u8FC7\u6811\u76AE\uFF0C\u4E5F\u4E0D\u8981\u628A\u8FDC\u8DEF\u77AC\u95F4\u62B9\u53BB\u3002",
+        details: [
+          "\u79CD\u5B50 41\uFF0C25 \u53EA\u8682\u8681\u6309\u6BCF\u79D2 90 \u4E2A\u6A21\u62DF\u6B65\u63A8\u8FDB\uFF0C\u5DE5\u8681\u63A5\u8FD1\u4E24\u7AEF\u65F6\u4F9D\u8DEF\u7A0B\u6DE1\u5165\u6DE1\u51FA\u3002",
+          "\u5165\u753B\u524D\u5148\u63A8\u8FDB 2.75 \u79D2\uFF0C\u8BA9\u63A2\u8DEF\u7684\u8DB3\u8FF9\u63D0\u524D\u51FA\u73B0\u3002",
+          "\u4EE5 (540,667) \u4E3A\u76F8\u673A\u4E2D\u5FC3\uFF0C\u6BD4\u4F8B 0.935\uFF0C\u6811\u76AE\u7EB9\u7406\u4E0E\u8DEF\u7EBF\u5171\u7528\u4E16\u754C\u5750\u6807\u3002"
+        ]
+      }
+    },
+    {
+      id: "ant-knot-reinforce",
+      name: "\u8681\u8DEF\u4EA4\u7EC7\u6210\u4E09\u53F6\u7ED3",
+      kind: "action",
+      category: "connection",
+      summary: "\u4E00\u7FA4\u9ED1\u8681\u73AF\u7ED5\u4E09\u53F6\u7ED3\u884C\u8D70\u3002\u6A59\u8272\u7EBF\u6CBF\u7740\u884C\u8FDB\u65B9\u5411\u52A0\u6DF1\uFF0C\u5728\u4EA4\u53C9\u5904\u8F6E\u6D41\u4ECE\u4E0A\u65B9\u548C\u4E0B\u65B9\u7A7F\u8FC7\u3002",
+      purpose: "\u5C55\u793A\u4E00\u6761\u8DEF\u5F84\u52A0\u6DF1\u540E\u9996\u5C3E\u76F8\u63A5\u7684\u8FC7\u7A0B\u3002",
+      objects: "\u56DB\u5341\u56DB\u53EA\u8682\u8681\u3001\u4E09\u74E3\u4EA4\u53C9\u66F2\u7EBF\u3001\u6DF1\u6D45\u4E24\u5C42\u7EBF\u8FF9",
+      phases: [
+        "\u5148\u663E\u793A\u6D45\u8272\u7684\u4E09\u74E3\u8F68\u8FF9\uFF0C\u8682\u8681\u6CBF\u66F2\u7EBF\u524D\u8FDB\u3002",
+        "\u52A0\u6DF1\u7684\u989C\u8272\u6CBF\u5355\u6761\u8DEF\u5F84\u4F20\u9012\uFF0C\u4EA4\u70B9\u5904\u9732\u51FA\u4E0A\u4E0B\u5C42\u3002",
+        "\u989C\u8272\u56DE\u5230\u51FA\u53D1\u70B9\uFF0C\u9996\u5C3E\u95ED\u5408\u540E\u8682\u8681\u7EE7\u7EED\u884C\u8FDB\u3002"
+      ],
+      aliases: [
+        "\u4E09\u53F6\u7ED3",
+        "\u6B63\u53CD\u9988",
+        "\u73AF\u5F62\u8F68\u8FF9",
+        "\u8681\u7FA4\u5F3A\u5316",
+        "\u6A59\u8272\u7EF3\u7ED3",
+        "\u95ED\u5408\u66F2\u7EBF"
+      ],
+      behaviors: [
+        "draw",
+        "path",
+        "trail",
+        "loop"
+      ],
+      retain: "\u540C\u4E00\u6839\u7EBF\u8FDE\u7EED\u901A\u8FC7\u4E09\u4E2A\u4EA4\u70B9\uFF0C\u989C\u8272\u4F20\u64AD\u4E0E\u8682\u8681\u6B65\u901F\u5206\u5F00\u63A7\u5236\u3002",
+      avoid: "\u4E0D\u8981\u8BA9\u4E09\u74E3\u5404\u81EA\u540C\u65F6\u63CF\u8FB9\uFF0C\u4E5F\u4E0D\u8981\u628A\u4EA4\u53C9\u5904\u6D82\u6210\u4E00\u4E2A\u7ED3\u5757\u3002",
+      duration_ms: 3464,
+      preview_ms: 2914,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-colony.js",
+        factory: "ant-knot-reinforce",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u504F\u822A\u300B"
+        },
+        extraction: "\u62C6\u5206\u955C\u5934\u7684\u7ED8\u5236\u51FD\u6570\u548C\u6A21\u62DF\u72B6\u6001\uFF0C\u6309\u5C40\u90E8\u65F6\u95F4\u5B9A\u4F4D\u3002\u79FB\u9664\u914D\u97F3\u3001\u5916\u5C42\u5B57\u5E55\u4E0E\u76F8\u90BB\u573A\u666F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/colony/index.jsx",
+          export_name: "WiseColonyMotion",
+          package_name: "wise-colony-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1440,
+          fps: 30,
+          reuse_notes: "\u753B\u5E03\u6309 1080 \xD7 1440 \u7ED8\u5236\u3002\u6309 effectId \u9009\u62E9\u52A8\u4F5C\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u7EAF\u7A0B\u5E8F\u7ED8\u5236\uFF0C\u65E0\u5916\u90E8\u7D20\u6750\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u50CF\u628A\u4E00\u6839\u5E26\u5B50\u6CBF\u539F\u8DEF\u63CF\u6DF1\uFF0C\u6700\u7EC8\u770B\u6E05\u7A7F\u63D2\u5173\u7CFB\u3002",
+      assumptions: "\u79CD\u5B50\u4E0E\u65F6\u5E8F\u56FA\u5B9A\uFF0C\u53EF\u76F4\u63A5\u64AD\u653E\u6216\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 3.464 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u5C55\u793A\u4E00\u6761\u8DEF\u5F84\u52A0\u6DF1\u540E\u9996\u5C3E\u76F8\u63A5\u7684\u8FC7\u7A0B\u3002 \u540C\u4E00\u6839\u7EBF\u8FDE\u7EED\u901A\u8FC7\u4E09\u4E2A\u4EA4\u70B9\uFF0C\u989C\u8272\u4F20\u64AD\u4E0E\u8682\u8681\u6B65\u901F\u5206\u5F00\u63A7\u5236\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1440 \u7AD6\u5E45\u3002\u6D45\u7070\u7EB8\u9762\u4ECE #F7F7F5 \u8FC7\u6E21\u81F3 #DFDFDF\uFF0C\u9ED1\u8272\u8681\u8EAB\u548C\u73CA\u745A\u8272\u8F68\u8FF9\u3002",
+        objects: "\u56DB\u5341\u56DB\u53EA\u8682\u8681\u3001\u4E09\u74E3\u4EA4\u53C9\u66F2\u7EBF\u3001\u6DF1\u6D45\u4E24\u5C42\u7EBF\u8FF9",
+        retain: "\u540C\u4E00\u6839\u7EBF\u8FDE\u7EED\u901A\u8FC7\u4E09\u4E2A\u4EA4\u70B9\uFF0C\u989C\u8272\u4F20\u64AD\u4E0E\u8682\u8681\u6B65\u901F\u5206\u5F00\u63A7\u5236\u3002",
+        phases: [
+          "\u5148\u663E\u793A\u6D45\u8272\u7684\u4E09\u74E3\u8F68\u8FF9\uFF0C\u8682\u8681\u6CBF\u66F2\u7EBF\u524D\u8FDB\u3002",
+          "\u52A0\u6DF1\u7684\u989C\u8272\u6CBF\u5355\u6761\u8DEF\u5F84\u4F20\u9012\uFF0C\u4EA4\u70B9\u5904\u9732\u51FA\u4E0A\u4E0B\u5C42\u3002",
+          "\u989C\u8272\u56DE\u5230\u51FA\u53D1\u70B9\uFF0C\u9996\u5C3E\u95ED\u5408\u540E\u8682\u8681\u7EE7\u7EED\u884C\u8FDB\u3002"
+        ],
+        avoid: "\u4E0D\u8981\u8BA9\u4E09\u74E3\u5404\u81EA\u540C\u65F6\u63CF\u8FB9\uFF0C\u4E5F\u4E0D\u8981\u628A\u4EA4\u53C9\u5904\u6D82\u6210\u4E00\u4E2A\u7ED3\u5757\u3002",
+        details: [
+          "\u79CD\u5B50 72041\uFF0C44 \u53EA\u5DE5\u8681\u6CBF\u4E09\u53F6\u7ED3\u884C\u8FDB\uFF0C\u4E2A\u4F53\u6709\u72EC\u7ACB\u76F8\u4F4D\u548C\u5927\u5C0F\u3002",
+          "\u95ED\u5408\u8F68\u8FF9\u7528 600 \u4E2A\u91C7\u6837\u70B9\uFF0C\u6BCF 100 \u70B9\u4E3A\u4E00\u6BB5\uFF0C\u516D\u6BB5\u4EA4\u66FF\u5904\u7406\u906E\u6321\u3002",
+          "\u66F2\u7EBF\u6536\u62E2\u65F6\u534A\u5F84\u4ECE 146 \u8FC7\u6E21\u5230 140\uFF0C\u540C\u65F6\u628A\u73AF\u7684\u4F38\u5C55\u7CFB\u6570\u4ECE 1.02 \u8C03\u5230 1.22\u3002"
+        ]
+      }
+    },
+    {
+      id: "ant-loop-capture",
+      name: "\u8681\u961F\u8FFD\u4E0A\u961F\u5C3E\u6210\u73AF",
+      kind: "action",
+      category: "space",
+      summary: "\u6811\u679D\u8BA9\u961F\u9996\u62D0\u5F2F\uFF0C\u961F\u9996\u8FFD\u4E0A\u961F\u5C3E\uFF0C\u6811\u679D\u62FF\u8D70\u540E\u8681\u961F\u4ECD\u6CBF\u7740\u73AF\u8DEF\u8F6C\u3002\u955C\u5934\u7531\u6D45\u5165\u6697\uFF0C\u63A8\u8FD1\u4E00\u53EA\u6A59\u8272\u7684\u8682\u8681\u3002",
+      purpose: "\u8BB2\u8FF0\u5916\u90E8\u8BF1\u56E0\u6D88\u5931\u540E\u4ECD\u80FD\u81EA\u6211\u7EF4\u6301\u7684\u5FAA\u73AF\u3002",
+      objects: "\u4E09\u6BB5\u6811\u679D\u3001\u56DB\u5341\u56DB\u53EA\u5DE5\u8681\u3001\u8DB3\u8FF9\u3001\u6A59\u8272\u9886\u8681",
+      phases: [
+        "\u4E09\u6BB5\u6811\u679D\u963B\u6321\u961F\u9996\uFF0C\u961F\u5217\u88AB\u5F15\u5230\u5F2F\u8DEF\u4E0A\u3002",
+        "\u961F\u9996\u9047\u5230\u540E\u65B9\u7684\u8DB3\u8FF9\uFF0C\u8681\u73AF\u95ED\u5408\uFF0C\u968F\u540E\u6811\u679D\u6DE1\u51FA\u3002",
+        "\u6D45\u7EB8\u53D8\u6210\u6697\u5730\uFF0C\u955C\u5934\u8FFD\u5230\u961F\u9996\uFF0C\u6574\u73AF\u4ECD\u5728\u79FB\u52A8\u3002"
+      ],
+      aliases: [
+        "\u8682\u8681\u6B7B\u4EA1\u87BA\u65CB",
+        "\u8681\u7FA4\u7ED5\u5708",
+        "\u64A4\u8D70\u969C\u788D",
+        "\u8681\u73AF",
+        "\u8682\u8681\u78E8\u574A",
+        "\u8681\u7FA4\u8FF7\u822A"
+      ],
+      behaviors: [
+        "path",
+        "orbit",
+        "follow",
+        "focus"
+      ],
+      retain: "\u62FF\u8D70\u969C\u788D\u7269\u540E\u4ECD\u7531\u539F\u6765\u7684\u961F\u5217\u548C\u8DEF\u5F84\u7EF4\u6301\u5FAA\u73AF\u3002",
+      avoid: "\u907F\u514D\u66FF\u6362\u6210\u9884\u5236\u7684\u6807\u51C6\u5706\u6216\u77AC\u79FB\u4E2A\u4F53\u3002",
+      duration_ms: 19659,
+      preview_ms: 12900,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-colony.js",
+        factory: "ant-loop-capture",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u504F\u822A\u300B"
+        },
+        extraction: "\u62C6\u5206\u955C\u5934\u7684\u7ED8\u5236\u51FD\u6570\u548C\u6A21\u62DF\u72B6\u6001\uFF0C\u6309\u5C40\u90E8\u65F6\u95F4\u5B9A\u4F4D\u3002\u79FB\u9664\u914D\u97F3\u3001\u5916\u5C42\u5B57\u5E55\u4E0E\u76F8\u90BB\u573A\u666F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/colony/index.jsx",
+          export_name: "WiseColonyMotion",
+          package_name: "wise-colony-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1440,
+          fps: 30,
+          reuse_notes: "\u753B\u5E03\u6309 1080 \xD7 1440 \u7ED8\u5236\u3002\u6309 effectId \u9009\u62E9\u52A8\u4F5C\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u7EAF\u7A0B\u5E8F\u7ED8\u5236\uFF0C\u65E0\u5916\u90E8\u7D20\u6750\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u4E00\u5217\u961F\u4F0D\u7ED5\u4E86\u51E0\u6B21\u5F2F\uFF0C\u9886\u961F\u53C8\u8DDF\u4E0A\u4E86\u81EA\u5DF1\u4EBA\u7684\u811A\u5370\u3002",
+      assumptions: "\u79CD\u5B50\u4E0E\u65F6\u5E8F\u56FA\u5B9A\uFF0C\u53EF\u76F4\u63A5\u64AD\u653E\u6216\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 19.659 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u8BB2\u8FF0\u5916\u90E8\u8BF1\u56E0\u6D88\u5931\u540E\u4ECD\u80FD\u81EA\u6211\u7EF4\u6301\u7684\u5FAA\u73AF\u3002 \u62FF\u8D70\u969C\u788D\u7269\u540E\u4ECD\u7531\u539F\u6765\u7684\u961F\u5217\u548C\u8DEF\u5F84\u7EF4\u6301\u5FAA\u73AF\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1440 \u7AD6\u5E45\u3002\u6D45\u7070\u7EB8\u9762\u5E73\u6ED1\u8F6C\u4E3A\u8FD1\u9ED1\u5730\u9762\uFF0C\u8FFD\u8E2A\u7684\u8682\u8681\u7528\u6A59\u8272\u3002",
+        objects: "\u4E09\u6BB5\u6811\u679D\u3001\u56DB\u5341\u56DB\u53EA\u5DE5\u8681\u3001\u8DB3\u8FF9\u3001\u6A59\u8272\u9886\u8681",
+        retain: "\u62FF\u8D70\u969C\u788D\u7269\u540E\u4ECD\u7531\u539F\u6765\u7684\u961F\u5217\u548C\u8DEF\u5F84\u7EF4\u6301\u5FAA\u73AF\u3002",
+        phases: [
+          "\u4E09\u6BB5\u6811\u679D\u963B\u6321\u961F\u9996\uFF0C\u961F\u5217\u88AB\u5F15\u5230\u5F2F\u8DEF\u4E0A\u3002",
+          "\u961F\u9996\u9047\u5230\u540E\u65B9\u7684\u8DB3\u8FF9\uFF0C\u8681\u73AF\u95ED\u5408\uFF0C\u968F\u540E\u6811\u679D\u6DE1\u51FA\u3002",
+          "\u6D45\u7EB8\u53D8\u6210\u6697\u5730\uFF0C\u955C\u5934\u8FFD\u5230\u961F\u9996\uFF0C\u6574\u73AF\u4ECD\u5728\u79FB\u52A8\u3002"
+        ],
+        avoid: "\u907F\u514D\u66FF\u6362\u6210\u9884\u5236\u7684\u6807\u51C6\u5706\u6216\u77AC\u79FB\u4E2A\u4F53\u3002",
+        details: [
+          "\u79CD\u5B50 41\uFF0C44 \u53EA\u5DE5\u8681\uFF0C\u4E09\u6B21\u5173\u952E\u4E8B\u4EF6\u4F4D\u4E8E\u6A21\u62DF\u6B65 85\u3001476 \u548C 540\u3002",
+          "\u65F6\u95F4\u66F2\u7EBF\u5728\u76F8\u90BB\u4E8B\u4EF6\u95F4\u7528\u8FDE\u7EED\u659C\u7387\u63D2\u503C\uFF0C\u5149\u7EBF\u8FC7\u6E21\u524D\u540E\u4FDD\u6301\u8682\u8681\u7684\u4F4D\u7F6E\u3002",
+          "\u4EE5 (531,690) \u4E3A\u73AF\u8DEF\u89C2\u5BDF\u4E2D\u5FC3\uFF0C\u5148\u5230 1.93 \u500D\uFF0C\u6700\u540E\u63A8\u81F3 4.15 \u500D\u8FFD\u8E2A\u961F\u9996\u3002"
+        ]
+      }
+    },
+    {
+      id: "ant-trial-matrix",
+      name: "\u4E00\u53EA\u8682\u8681\u6392\u6210\u5343\u683C",
+      kind: "action",
+      category: "data",
+      summary: "\u4E00\u53EA\u5927\u8682\u8681\u7F29\u5C0F\uFF0C\u8EAB\u65C1\u7531\u5185\u800C\u5916\u8865\u51FA\u4E00\u5343\u4E2A\u683C\u4F4D\u3002\u9635\u5217\u4E0A\u79FB\uFF0C\u4E0B\u65B9\u5341\u53EA\u8682\u8681\u5404\u81EA\u8D70\u8FC7\u4E00\u767E\u4E2A\u523B\u5EA6\u3002",
+      purpose: "\u5BF9\u7167\u4E00\u5343\u4E2A\u4E2A\u4F53\u5404\u505A\u4E00\u6B21\u4E0E\u5341\u4E2A\u4E2A\u4F53\u5404\u505A\u4E00\u767E\u6B21\u3002",
+      objects: "\u4E00\u53EA\u6A59\u8272\u8682\u8681\u3001\u5343\u683C\u9635\u5217\u3001\u5341\u6761\u70B9\u7EBF\u4E0E\u8BA1\u6570",
+      phases: [
+        "\u628A\u4E2D\u592E\u7684\u4E00\u53EA\u6A59\u8272\u5DE5\u8681\u7F29\u6210\u9635\u5217\u91CC\u7684\u7B2C\u4E00\u683C\u3002",
+        "\u5176\u4F59\u683C\u5B50\u4ECE\u4E2D\u5FC3\u5411\u5916\u8865\u9F50\uFF0C\u8BA1\u6570\u540C\u6B65\u6DA8\u5230 1000\u3002",
+        "\u77E9\u9635\u5411\u4E0A\u79FB\u52A8\uFF0C\u5341\u6761\u8DD1\u9053\u4ECE\u4E0B\u65B9\u5C55\u5F00\uFF0C\u5404\u8D70\u5230 100 \u6B21\u3002"
+      ],
+      aliases: [
+        "\u6570\u91CF\u6269\u589E",
+        "\u5343\u6B21\u8BD5\u9A8C",
+        "\u77E9\u9635\u5BF9\u6BD4",
+        "\u4E00\u5343\u53EA\u8682\u8681",
+        "\u8681\u7FA4\u9635\u5217",
+        "\u6ED1\u9053\u8BA1\u6570"
+      ],
+      behaviors: [
+        "count",
+        "grow",
+        "layout",
+        "compare"
+      ],
+      retain: "\u4E0A\u4E0B\u4E24\u79CD\u5206\u914D\u65B9\u5F0F\u6700\u540E\u540C\u65F6\u4FDD\u7559\uFF0C\u4E3B\u89D2\u59CB\u7EC8\u80FD\u88AB\u8FA8\u8BA4\u3002",
+      avoid: "\u4E0D\u8981\u8BA9\u8BA1\u6570\u5728\u9635\u5217\u586B\u6EE1\u524D\u8DF3\u5230\u7EC8\u70B9\u3002",
+      duration_ms: 5375,
+      preview_ms: 5201,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-colony.js",
+        factory: "ant-trial-matrix",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u504F\u822A\u300B"
+        },
+        extraction: "\u62C6\u5206\u955C\u5934\u7684\u7ED8\u5236\u51FD\u6570\u548C\u6A21\u62DF\u72B6\u6001\uFF0C\u6309\u5C40\u90E8\u65F6\u95F4\u5B9A\u4F4D\u3002\u79FB\u9664\u914D\u97F3\u3001\u5916\u5C42\u5B57\u5E55\u4E0E\u76F8\u90BB\u573A\u666F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/colony/index.jsx",
+          export_name: "WiseColonyMotion",
+          package_name: "wise-colony-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1440,
+          fps: 30,
+          reuse_notes: "\u753B\u5E03\u6309 1080 \xD7 1440 \u7ED8\u5236\u3002\u6309 effectId \u9009\u62E9\u52A8\u4F5C\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u5F97\u610F\u9ED1\u5B57\u4F53\u6309\u7D20\u6750\u6E05\u5355\u88C5\u5165\u672C\u5730\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u540C\u6837\u7684\u603B\u6B21\u6570\uFF0C\u80FD\u5728\u7A7A\u95F4\u4E0A\u6392\u5F00\uFF0C\u4E5F\u80FD\u5728\u65F6\u95F4\u91CC\u91CD\u590D\u3002",
+      assumptions: "\u79CD\u5B50\u4E0E\u65F6\u5E8F\u56FA\u5B9A\uFF0C\u53EF\u76F4\u63A5\u64AD\u653E\u6216\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 5.375 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u5BF9\u7167\u4E00\u5343\u4E2A\u4E2A\u4F53\u5404\u505A\u4E00\u6B21\u4E0E\u5341\u4E2A\u4E2A\u4F53\u5404\u505A\u4E00\u767E\u6B21\u3002 \u4E0A\u4E0B\u4E24\u79CD\u5206\u914D\u65B9\u5F0F\u6700\u540E\u540C\u65F6\u4FDD\u7559\uFF0C\u4E3B\u89D2\u59CB\u7EC8\u80FD\u88AB\u8FA8\u8BA4\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1440 \u7AD6\u5E45\u3002\u8FD1\u9ED1\u5730\u9762 #090909\uFF0C\u94F6\u767D\u4E3B\u4F53 #EEEDEB\uFF0C\u73CA\u745A\u8272 #EF744B \u6807\u51FA\u5F53\u524D\u9009\u62E9\u3002\u6587\u5B57\u4F7F\u7528\u5F97\u610F\u9ED1\u3002",
+        objects: "\u4E00\u53EA\u6A59\u8272\u8682\u8681\u3001\u5343\u683C\u9635\u5217\u3001\u5341\u6761\u70B9\u7EBF\u4E0E\u8BA1\u6570",
+        retain: "\u4E0A\u4E0B\u4E24\u79CD\u5206\u914D\u65B9\u5F0F\u6700\u540E\u540C\u65F6\u4FDD\u7559\uFF0C\u4E3B\u89D2\u59CB\u7EC8\u80FD\u88AB\u8FA8\u8BA4\u3002",
+        phases: [
+          "\u628A\u4E2D\u592E\u7684\u4E00\u53EA\u6A59\u8272\u5DE5\u8681\u7F29\u6210\u9635\u5217\u91CC\u7684\u7B2C\u4E00\u683C\u3002",
+          "\u5176\u4F59\u683C\u5B50\u4ECE\u4E2D\u5FC3\u5411\u5916\u8865\u9F50\uFF0C\u8BA1\u6570\u540C\u6B65\u6DA8\u5230 1000\u3002",
+          "\u77E9\u9635\u5411\u4E0A\u79FB\u52A8\uFF0C\u5341\u6761\u8DD1\u9053\u4ECE\u4E0B\u65B9\u5C55\u5F00\uFF0C\u5404\u8D70\u5230 100 \u6B21\u3002"
+        ],
+        avoid: "\u4E0D\u8981\u8BA9\u8BA1\u6570\u5728\u9635\u5217\u586B\u6EE1\u524D\u8DF3\u5230\u7EC8\u70B9\u3002",
+        details: [
+          "\u4E0A\u534A\u533A 40 \u5217 \xD7 25 \u884C\uFF0C\u5217\u8DDD 22\u3001\u884C\u8DDD 16 \u50CF\u7D20\uFF0C\u6309\u8DDD\u79BB\u4ECE\u5185\u5F80\u5916\u586B\u5165\u3002",
+          "\u6570\u91CF\u66F2\u7EBF\u53D6\u8FDB\u5EA6\u7684 1.95 \u6B21\u65B9\uFF0C\u7B2C\u4E00\u53EA\u8682\u8681\u7684\u957F\u5EA6\u4ECE 76 \u7F29\u81F3 13 \u50CF\u7D20\u3002",
+          "\u77E9\u9635\u4E2D\u5FC3\u4ECE y=627 \u4E0A\u79FB 262 \u50CF\u7D20\uFF0C\u4E0B\u65B9 10 \u884C\u95F4\u8DDD 39 \u50CF\u7D20\uFF0C\u6BCF\u884C\u63A8\u8FDB 100 \u6B21\u3002"
+        ]
+      }
+    },
+    {
+      id: "swarm-letter-cage",
+      name: "\u8682\u8681\u62FC\u5B57\u56F4\u6210\u9E1F\u7B3C",
+      kind: "action",
+      category: "shape",
+      summary: "\u6210\u6392\u7684\u8682\u8681\u805A\u6210\u300C\u9009\u62E9\u300D\uFF0C\u91CD\u6392\u6210\u300C\u6B63\u786E\u300D\uFF0C\u518D\u5206\u51FA\u7B3C\u6761\u548C\u4E00\u53EA\u6251\u7FFC\u7684\u9E1F\u3002\u89C6\u89D2\u5347\u9AD8\u65F6\uFF0C\u7B3C\u5E95\u53D8\u56DE\u4E09\u5708\u8681\u7FA4\u3002",
+      purpose: "\u9002\u5408\u628A\u6587\u5B57\u7684\u542B\u4E49\u53D8\u6210\u4E00\u4E2A\u6709\u7A7A\u95F4\u5173\u7CFB\u7684\u5177\u4F53\u7269\u4EF6\u3002",
+      objects: "\u8681\u9635\u3001\u4E24\u7EC4\u7AD6\u6392\u6C49\u5B57\u3001\u60AC\u73AF\u3001\u7B3C\u6761\u3001\u5C0F\u9E1F\u4E0E\u8681\u73AF",
+      phases: [
+        "\u4ECE\u9635\u5217\u91CC\u62BD\u51FA\u7C92\u5B50\uFF0C\u5148\u5199\u51FA\u4E0A\u4E0B\u6392\u5217\u7684\u300C\u9009\u62E9\u300D\u3002",
+        "\u91CD\u65B0\u5206\u914D\u8FD9\u4E9B\u70B9\u7EC4\u6210\u300C\u6B63\u786E\u300D\uFF0C\u968F\u540E\u62C9\u5F00\u7EB5\u6DF1\uFF0C\u5206\u6210\u9E1F\u548C\u7B3C\u5B50\u3002",
+        "\u9E1F\u5728\u7B3C\u4E2D\u632F\u7FC5\uFF0C\u955C\u5934\u5347\u5230\u7B3C\u9876\uFF0C\u73AF\u5F62\u5E95\u5EA7\u63A5\u6210\u8681\u73AF\u3002"
+      ],
+      aliases: [
+        "\u7C92\u5B50\u5B57",
+        "\u9E1F\u7B3C",
+        "\u6587\u5B57\u53D8\u5F62",
+        "\u9009\u62E9\u6B63\u786E",
+        "\u7FA4\u96C6\u6210\u5B57",
+        "\u4E09\u7EF4\u8F6C\u573A",
+        "\u8681\u7FA4"
+      ],
+      behaviors: [
+        "particles",
+        "gather",
+        "text",
+        "morph",
+        "rotation3d"
+      ],
+      retain: "\u4FDD\u7559\u6C49\u5B57\u7684\u4E0A\u4E0B\u9605\u8BFB\u6B21\u5E8F\u3001\u524D\u540E\u7B3C\u6761\u5BF9\u9E1F\u7684\u906E\u6321\u548C\u73AF\u5F62\u6536\u5C3E\u3002",
+      avoid: "\u907F\u514D\u628A\u4E24\u4E2A\u5B57\u76F4\u63A5\u4EA4\u53C9\u6DE1\u5316\uFF0C\u4E5F\u4E0D\u8981\u8BA9\u9E1F\u98DE\u51FA\u7B3C\u5B50\u3002",
+      duration_ms: 8913,
+      preview_ms: 6126,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-colony.js",
+        factory: "swarm-letter-cage",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u504F\u822A\u300B"
+        },
+        extraction: "\u62C6\u5206\u955C\u5934\u7684\u7ED8\u5236\u51FD\u6570\u548C\u6A21\u62DF\u72B6\u6001\uFF0C\u6309\u5C40\u90E8\u65F6\u95F4\u5B9A\u4F4D\u3002\u79FB\u9664\u914D\u97F3\u3001\u5916\u5C42\u5B57\u5E55\u4E0E\u76F8\u90BB\u573A\u666F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/colony/index.jsx",
+          export_name: "WiseColonyMotion",
+          package_name: "wise-colony-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1440,
+          fps: 30,
+          reuse_notes: "\u753B\u5E03\u6309 1080 \xD7 1440 \u7ED8\u5236\u3002\u6309 effectId \u9009\u62E9\u52A8\u4F5C\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u5F97\u610F\u9ED1\u5B57\u4F53\u6309\u7D20\u6750\u6E05\u5355\u88C5\u5165\u672C\u5730\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u5B57\u7684\u7B14\u753B\u4E00\u6839\u6839\u62BD\u5F00\uFF0C\u53C8\u5728\u9E1F\u7684\u56DB\u5468\u5408\u4E0A\u3002",
+      assumptions: "\u79CD\u5B50\u4E0E\u65F6\u5E8F\u56FA\u5B9A\uFF0C\u53EF\u76F4\u63A5\u64AD\u653E\u6216\u4EFB\u610F\u5B9A\u4F4D\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 8.913 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u9002\u5408\u628A\u6587\u5B57\u7684\u542B\u4E49\u53D8\u6210\u4E00\u4E2A\u6709\u7A7A\u95F4\u5173\u7CFB\u7684\u5177\u4F53\u7269\u4EF6\u3002 \u4FDD\u7559\u6C49\u5B57\u7684\u4E0A\u4E0B\u9605\u8BFB\u6B21\u5E8F\u3001\u524D\u540E\u7B3C\u6761\u5BF9\u9E1F\u7684\u906E\u6321\u548C\u73AF\u5F62\u6536\u5C3E\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1440 \u7AD6\u5E45\u3002\u8FD1\u9ED1\u5730\u9762 #090909\uFF0C\u94F6\u767D\u4E3B\u4F53 #EEEDEB\uFF0C\u73CA\u745A\u8272 #EF744B \u6807\u51FA\u5F53\u524D\u9009\u62E9\u3002\u6587\u5B57\u4F7F\u7528\u5F97\u610F\u9ED1\u3002",
+        objects: "\u8681\u9635\u3001\u4E24\u7EC4\u7AD6\u6392\u6C49\u5B57\u3001\u60AC\u73AF\u3001\u7B3C\u6761\u3001\u5C0F\u9E1F\u4E0E\u8681\u73AF",
+        retain: "\u4FDD\u7559\u6C49\u5B57\u7684\u4E0A\u4E0B\u9605\u8BFB\u6B21\u5E8F\u3001\u524D\u540E\u7B3C\u6761\u5BF9\u9E1F\u7684\u906E\u6321\u548C\u73AF\u5F62\u6536\u5C3E\u3002",
+        phases: [
+          "\u4ECE\u9635\u5217\u91CC\u62BD\u51FA\u7C92\u5B50\uFF0C\u5148\u5199\u51FA\u4E0A\u4E0B\u6392\u5217\u7684\u300C\u9009\u62E9\u300D\u3002",
+          "\u91CD\u65B0\u5206\u914D\u8FD9\u4E9B\u70B9\u7EC4\u6210\u300C\u6B63\u786E\u300D\uFF0C\u968F\u540E\u62C9\u5F00\u7EB5\u6DF1\uFF0C\u5206\u6210\u9E1F\u548C\u7B3C\u5B50\u3002",
+          "\u9E1F\u5728\u7B3C\u4E2D\u632F\u7FC5\uFF0C\u955C\u5934\u5347\u5230\u7B3C\u9876\uFF0C\u73AF\u5F62\u5E95\u5EA7\u63A5\u6210\u8681\u73AF\u3002"
+        ],
+        avoid: "\u907F\u514D\u628A\u4E24\u4E2A\u5B57\u76F4\u63A5\u4EA4\u53C9\u6DE1\u5316\uFF0C\u4E5F\u4E0D\u8981\u8BA9\u9E1F\u98DE\u51FA\u7B3C\u5B50\u3002",
+        details: [
+          "\u4F7F\u7528\u5F97\u610F\u9ED1 378 \u50CF\u7D20\u5B57\u5F62\uFF0C\u4E24\u4E2A\u5B57\u5FC3\u5206\u522B\u5728 (540,416) \u548C (540,848)\uFF0C\u91C7\u6837\u79CD\u5B50\u4E3A 3657\u3002",
+          "\u7528 22 \u6839\u5F2F\u808B\u548C\u591A\u9053\u6C34\u5E73\u73AF\u6784\u6210\u7ACB\u4F53\u7B3C\u4F53\uFF0C\u6309\u524D\u540E\u5173\u7CFB\u5206\u4E24\u6B21\u753B\uFF0C\u7FC5\u8180\u5355\u72EC\u8F6C\u52A8\u3002",
+          "\u89C6\u89D2\u62AC\u81F3\u4FEF\u89C6\uFF0C\u4E09\u5708\u8DEF\u5F84\u7684\u534A\u5F84\u4E3A 90\u3001134\u3001178 \u50CF\u7D20\uFF0C\u5404\u6709 12\u300118\u300124 \u53EA\u8682\u8681\u3002"
+        ]
+      }
+    },
+    {
+      id: "word-choice-feedback",
+      name: "\u5019\u9009\u8BCD\u9010\u4E2A\u843D\u5165\u4E5D\u5BAB\u683C",
+      kind: "action",
+      category: "writing",
+      summary: "\u4E03\u4E2A\u5019\u9009\u8BCD\u4ECE\u4E00\u4E2A\u4E2D\u5FC3\u5411\u5916\u5C55\u5F00\uFF0C\u6982\u7387\u6700\u9AD8\u7684\u8BCD\u53D8\u6A59\u5E76\u843D\u5165\u4E0B\u65B9\u3002\u6BCF\u6B21\u843D\u5B57\uFF0C\u4E0B\u4E00\u8F6E\u5019\u9009\u548C\u767E\u5206\u6BD4\u90FD\u4F1A\u66F4\u65B0\u3002",
+      purpose: "\u7528\u5728\u9010\u8BCD\u751F\u6210\u3001\u6761\u4EF6\u53D8\u5316\u548C\u9009\u62E9\u53CD\u9988\u7684\u8BB2\u89E3\u3002",
+      objects: "\u4E03\u6761\u6982\u7387\u5C04\u7EBF\u3001\u5019\u9009\u8BCD\u3001\u767E\u5206\u6BD4\u3001\u4E09\u884C\u4E09\u5217\u7684\u8BCD\u4F4D",
+      phases: [
+        "\u4EE5\u4E2D\u5FC3\u4E3A\u8D77\u70B9\u6446\u5F00\u4E03\u4E2A\u5019\u9009\u53CA\u5176\u6982\u7387\u3002",
+        "\u6700\u9AD8\u6982\u7387\u7684\u8BCD\u6CBF\u5F27\u7EBF\u843D\u5165\u4E0B\u4E00\u4E2A\u7A7A\u4F4D\uFF0C\u5DF2\u9009\u7684\u8BCD\u4ECD\u7136\u7559\u5728\u4E0B\u65B9\u3002",
+        "\u8FDE\u7EED\u9009\u6EE1\u4E5D\u4E2A\u4F4D\u7F6E\uFF0C\u4E0A\u65B9\u6247\u9762\u9690\u53BB\uFF0C\u7559\u4E0B\u6700\u540E\u4E00\u9879\u6A59\u8272\u3002"
+      ],
+      aliases: [
+        "\u5927\u6A21\u578B\u9884\u6D4B",
+        "\u8BED\u8A00\u6A21\u578B",
+        "\u4E0B\u4E00\u4E2A\u8BCD",
+        "\u8D2A\u5FC3\u89E3\u7801",
+        "\u6982\u7387\u6247\u9762",
+        "\u9009\u8BCD\u56DE\u586B"
+      ],
+      behaviors: [
+        "text",
+        "sequence",
+        "data",
+        "follow"
+      ],
+      retain: "\u9009\u8BCD\u987A\u5E8F\u5FC5\u987B\u4E0E\u524D\u4E00\u4E2A\u8BCD\u7ED9\u51FA\u7684\u6761\u4EF6\u6982\u7387\u4E00\u81F4\u3002",
+      avoid: "\u4E0D\u8981\u628A\u5019\u9009\u8BCD\u7684\u53D8\u5316\u5904\u7406\u6210\u72EC\u7ACB\u7684\u968F\u673A\u95EA\u70C1\u3002",
+      duration_ms: 10310,
+      preview_ms: 3870,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-colony.js",
+        factory: "word-choice-feedback",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u504F\u822A\u300B"
+        },
+        extraction: "\u62C6\u5206\u955C\u5934\u7684\u7ED8\u5236\u51FD\u6570\u548C\u6A21\u62DF\u72B6\u6001\uFF0C\u6309\u5C40\u90E8\u65F6\u95F4\u5B9A\u4F4D\u3002\u79FB\u9664\u914D\u97F3\u3001\u5916\u5C42\u5B57\u5E55\u4E0E\u76F8\u90BB\u573A\u666F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/colony/index.jsx",
+          export_name: "WiseColonyMotion",
+          package_name: "wise-colony-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1440,
+          fps: 30,
+          reuse_notes: "\u753B\u5E03\u6309 1080 \xD7 1440 \u7ED8\u5236\u3002\u6309 effectId \u9009\u62E9\u52A8\u4F5C\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u5F97\u610F\u9ED1\u5B57\u4F53\u6309\u7D20\u6750\u6E05\u5355\u88C5\u5165\u672C\u5730\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u6BCF\u5199\u5B8C\u4E00\u4E2A\u8BCD\uFF0C\u90FD\u91CD\u65B0\u6253\u5F00\u4E00\u7EC4\u53EF\u4F9B\u9009\u62E9\u7684\u8BCD\u3002",
+      assumptions: "\u5019\u9009\u8BCD\u548C\u6570\u503C\u6765\u81EA\u56FA\u5B9A\u6559\u5B66\u793A\u4F8B\uFF0C\u4FBF\u4E8E\u91CD\u653E\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 10.31 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u7528\u5728\u9010\u8BCD\u751F\u6210\u3001\u6761\u4EF6\u53D8\u5316\u548C\u9009\u62E9\u53CD\u9988\u7684\u8BB2\u89E3\u3002 \u9009\u8BCD\u987A\u5E8F\u5FC5\u987B\u4E0E\u524D\u4E00\u4E2A\u8BCD\u7ED9\u51FA\u7684\u6761\u4EF6\u6982\u7387\u4E00\u81F4\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1440 \u7AD6\u5E45\u3002\u8FD1\u9ED1\u5730\u9762 #090909\uFF0C\u94F6\u767D\u4E3B\u4F53 #EEEDEB\uFF0C\u73CA\u745A\u8272 #EF744B \u6807\u51FA\u5F53\u524D\u9009\u62E9\u3002\u6587\u5B57\u4F7F\u7528\u5F97\u610F\u9ED1\u3002",
+        objects: "\u4E03\u6761\u6982\u7387\u5C04\u7EBF\u3001\u5019\u9009\u8BCD\u3001\u767E\u5206\u6BD4\u3001\u4E09\u884C\u4E09\u5217\u7684\u8BCD\u4F4D",
+        retain: "\u9009\u8BCD\u987A\u5E8F\u5FC5\u987B\u4E0E\u524D\u4E00\u4E2A\u8BCD\u7ED9\u51FA\u7684\u6761\u4EF6\u6982\u7387\u4E00\u81F4\u3002",
+        phases: [
+          "\u4EE5\u4E2D\u5FC3\u4E3A\u8D77\u70B9\u6446\u5F00\u4E03\u4E2A\u5019\u9009\u53CA\u5176\u6982\u7387\u3002",
+          "\u6700\u9AD8\u6982\u7387\u7684\u8BCD\u6CBF\u5F27\u7EBF\u843D\u5165\u4E0B\u4E00\u4E2A\u7A7A\u4F4D\uFF0C\u5DF2\u9009\u7684\u8BCD\u4ECD\u7136\u7559\u5728\u4E0B\u65B9\u3002",
+          "\u8FDE\u7EED\u9009\u6EE1\u4E5D\u4E2A\u4F4D\u7F6E\uFF0C\u4E0A\u65B9\u6247\u9762\u9690\u53BB\uFF0C\u7559\u4E0B\u6700\u540E\u4E00\u9879\u6A59\u8272\u3002"
+        ],
+        avoid: "\u4E0D\u8981\u628A\u5019\u9009\u8BCD\u7684\u53D8\u5316\u5904\u7406\u6210\u72EC\u7ACB\u7684\u968F\u673A\u95EA\u70C1\u3002",
+        details: [
+          "\u7528 17 \u9879\u5C0F\u8BCD\u8868\u548C\u76F8\u90BB\u4E24\u8BCD\u7684\u6982\u7387\u6F14\u793A\uFF0C\u6E29\u5EA6\u8BBE\u4E3A 0\uFF0C\u6BCF\u8F6E\u53EA\u5C55\u793A\u6982\u7387\u6700\u9AD8\u7684 7 \u9879\u3002",
+          "\u5019\u9009\u65B9\u5411\u56F4\u7ED5\u7AD6\u76F4\u7EBF\u6BCF\u9694 0.37 \u5F27\u5EA6\u6392\u5F00\uFF0C\u5DF2\u9009\u8BCD\u4ECE (220,908) \u8D77\u6309 320 \xD7 93 \u50CF\u7D20\u95F4\u8DDD\u6392\u5217\u3002",
+          "\u5148\u6162\u540E\u5FEB\u9001\u5165 9 \u9879\uFF0C\u6BCF\u6B21\u79FB\u52A8\u6700\u591A 0.78 \u79D2\uFF0C\u6700\u540E\u8BA9\u6247\u9762\u5728 0.34 \u79D2\u5185\u9000\u53BB\u3002"
+        ]
+      }
+    },
+    {
+      id: "word-ant-vortex",
+      name: "\u6587\u5B57\u5377\u6210\u8681\u7FA4\u6F29\u6DA1",
+      kind: "action",
+      category: "space",
+      summary: "\u4E5D\u683C\u8BCD\u8BED\u9010\u4E2A\u9000\u53BB\uFF0C\u8682\u8681\u7ED5\u51FA\u56DB\u9053\u540C\u5FC3\u5706\u3002\u73AF\u9762\u5411\u8FDC\u5904\u503E\u5012\uFF0C\u91CD\u590D\u7684\u6587\u5B57\u6CBF\u7740\u8681\u73AF\u5377\u51FA\u6F0F\u6597\u3002",
+      purpose: "\u7528\u4E8E\u8868\u73B0\u8BED\u8A00\u91CD\u590D\u3001\u9677\u5165\u5FAA\u73AF\u6216\u5E73\u9762\u7ED3\u6784\u7A81\u7136\u6709\u4E86\u7EB5\u6DF1\u3002",
+      objects: "\u4E5D\u683C\u8BCD\u8BED\u3001\u56DB\u5C42\u8681\u73AF\u3001\u73AF\u7ED5\u7684\u300C\u6211\u4E0D\u77E5\u9053\u3002\u300D",
+      phases: [
+        "\u5148\u8BA9\u4E5D\u683C\u91CC\u6700\u540E\u4E00\u4E2A\u8BCD\u4FDD\u6301\u9AD8\u4EAE\uFF0C\u5176\u4ED6\u8BCD\u6309\u987A\u5E8F\u79BB\u5F00\u3002",
+        "\u56DB\u9053\u8681\u73AF\u4ECE\u5E73\u9762\u51FA\u73B0\uFF0C\u5404\u81EA\u4EE5\u4E0D\u540C\u6B65\u901F\u8F6C\u52A8\u3002",
+        "\u73AF\u9762\u503E\u659C\uFF0C\u5B57\u9010\u4E2A\u6CBF\u5207\u7EBF\u8D34\u4E0A\u53BB\uFF0C\u4E2D\u5FC3\u8BFB\u51FA\u5411\u4E0B\u7684\u6DF1\u5EA6\u3002"
+      ],
+      aliases: [
+        "\u8BED\u8A00\u6F29\u6DA1",
+        "\u6587\u5B57\u6F0F\u6597",
+        "\u76D8\u65CB\u6587\u5B57",
+        "\u8681\u7FA4",
+        "\u73AF\u5F62\u6392\u5B57",
+        "\u900F\u89C6\u65CB\u8F6C"
+      ],
+      behaviors: [
+        "text",
+        "orbit",
+        "perspective",
+        "morph"
+      ],
+      retain: "\u5B57\u4E0E\u8682\u8681\u5728\u540C\u4E00\u4E2A\u7A7A\u95F4\u4E2D\u6295\u5F71\uFF0C\u8FDC\u4FA7\u66F4\u5C0F\uFF0C\u8FD1\u4FA7\u5B57\u5F62\u53EF\u8BFB\u3002",
+      avoid: "\u4E0D\u8981\u628A\u5E73\u9762\u5706\u73AF\u7B80\u5355\u538B\u6241\u6765\u4EE3\u66FF\u900F\u89C6\u3002",
+      duration_ms: 4215,
+      preview_ms: 4031,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-colony.js",
+        factory: "word-ant-vortex",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u504F\u822A\u300B"
+        },
+        extraction: "\u62C6\u5206\u955C\u5934\u7684\u7ED8\u5236\u51FD\u6570\u548C\u6A21\u62DF\u72B6\u6001\uFF0C\u6309\u5C40\u90E8\u65F6\u95F4\u5B9A\u4F4D\u3002\u79FB\u9664\u914D\u97F3\u3001\u5916\u5C42\u5B57\u5E55\u4E0E\u76F8\u90BB\u573A\u666F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/colony/index.jsx",
+          export_name: "WiseColonyMotion",
+          package_name: "wise-colony-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1440,
+          fps: 30,
+          reuse_notes: "\u753B\u5E03\u6309 1080 \xD7 1440 \u7ED8\u5236\u3002\u6309 effectId \u9009\u62E9\u52A8\u4F5C\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u5F97\u610F\u9ED1\u5B57\u4F53\u6309\u7D20\u6750\u6E05\u5355\u88C5\u5165\u672C\u5730\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u50CF\u628A\u4E00\u9875\u91CD\u590D\u7684\u8BDD\u5377\u6210\u6709\u6DF1\u5EA6\u7684\u5531\u7247\u6C9F\u69FD\u3002",
+      assumptions: "\u5019\u9009\u8BCD\u548C\u6570\u503C\u6765\u81EA\u56FA\u5B9A\u6559\u5B66\u793A\u4F8B\uFF0C\u4FBF\u4E8E\u91CD\u653E\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 4.215 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u7528\u4E8E\u8868\u73B0\u8BED\u8A00\u91CD\u590D\u3001\u9677\u5165\u5FAA\u73AF\u6216\u5E73\u9762\u7ED3\u6784\u7A81\u7136\u6709\u4E86\u7EB5\u6DF1\u3002 \u5B57\u4E0E\u8682\u8681\u5728\u540C\u4E00\u4E2A\u7A7A\u95F4\u4E2D\u6295\u5F71\uFF0C\u8FDC\u4FA7\u66F4\u5C0F\uFF0C\u8FD1\u4FA7\u5B57\u5F62\u53EF\u8BFB\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1440 \u7AD6\u5E45\u3002\u8FD1\u9ED1\u5730\u9762 #090909\uFF0C\u94F6\u767D\u4E3B\u4F53 #EEEDEB\uFF0C\u73CA\u745A\u8272 #EF744B \u6807\u51FA\u5F53\u524D\u9009\u62E9\u3002\u6587\u5B57\u4F7F\u7528\u5F97\u610F\u9ED1\u3002",
+        objects: "\u4E5D\u683C\u8BCD\u8BED\u3001\u56DB\u5C42\u8681\u73AF\u3001\u73AF\u7ED5\u7684\u300C\u6211\u4E0D\u77E5\u9053\u3002\u300D",
+        retain: "\u5B57\u4E0E\u8682\u8681\u5728\u540C\u4E00\u4E2A\u7A7A\u95F4\u4E2D\u6295\u5F71\uFF0C\u8FDC\u4FA7\u66F4\u5C0F\uFF0C\u8FD1\u4FA7\u5B57\u5F62\u53EF\u8BFB\u3002",
+        phases: [
+          "\u5148\u8BA9\u4E5D\u683C\u91CC\u6700\u540E\u4E00\u4E2A\u8BCD\u4FDD\u6301\u9AD8\u4EAE\uFF0C\u5176\u4ED6\u8BCD\u6309\u987A\u5E8F\u79BB\u5F00\u3002",
+          "\u56DB\u9053\u8681\u73AF\u4ECE\u5E73\u9762\u51FA\u73B0\uFF0C\u5404\u81EA\u4EE5\u4E0D\u540C\u6B65\u901F\u8F6C\u52A8\u3002",
+          "\u73AF\u9762\u503E\u659C\uFF0C\u5B57\u9010\u4E2A\u6CBF\u5207\u7EBF\u8D34\u4E0A\u53BB\uFF0C\u4E2D\u5FC3\u8BFB\u51FA\u5411\u4E0B\u7684\u6DF1\u5EA6\u3002"
+        ],
+        avoid: "\u4E0D\u8981\u628A\u5E73\u9762\u5706\u73AF\u7B80\u5355\u538B\u6241\u6765\u4EE3\u66FF\u900F\u89C6\u3002",
+        details: [
+          "\u56DB\u4E2A\u57FA\u7840\u534A\u5F84\u4E3A 72\u3001114\u3001156\u3001198 \u50CF\u7D20\uFF0C\u5206\u522B\u6392 8\u300112\u300116\u300120 \u53EA\u8682\u8681\u3002",
+          "\u5185\u5916\u56DB\u5708\u7684\u76F8\u5BF9\u6DF1\u5EA6\u4ECE 340\u3001220\u3001105 \u964D\u5230 0\uFF0C\u89D2\u901F\u5EA6\u968F\u534A\u5F84\u53D8\u5316\u3002",
+          "\u4E5D\u683C\u9010\u9879\u76F8\u5DEE 0.035 \u79D2\u9000\u51FA\uFF0C\u540E\u534A\u7A0B\u7528 1.24 \u79D2\u5C55\u5F00\u7EB5\u6DF1\uFF0C\u6309\u987A\u5E8F\u91CD\u590D\u300C\u6211\u4E0D\u77E5\u9053\u3002\u300D\u3002"
+        ]
+      }
+    },
+    {
+      id: "ant-sampling-fan",
+      name: "\u8681\u73AF\u6563\u5411\u4E03\u4E2A\u8BCD",
+      kind: "action",
+      category: "transition",
+      summary: "\u9ED1\u5E95\u4E0A\u7684\u6587\u5B57\u6F29\u6DA1\u62AC\u5E73\u4E3A\u8681\u73AF\uFF0C\u80CC\u666F\u8F6C\u4EAE\u3002\u4E03\u4E2A\u8BCD\u5728\u5916\u7F18\u4F9D\u6B21\u51FA\u73B0\uFF0C\u70B9\u72B6\u8DEF\u5F84\u4ECE\u5706\u5FC3\u5916\u4FA7\u4F38\u5411\u5B83\u4EEC\u3002",
+      purpose: "\u4ECE\u4E00\u4E2A\u53CD\u590D\u51FA\u73B0\u7684\u7B54\u6848\u5207\u5230\u591A\u79CD\u53EF\u80FD\u7684\u4E0B\u4E00\u4E2A\u8BCD\u3002",
+      objects: "\u503E\u659C\u7684\u8681\u73AF\u3001\u8F6C\u4EAE\u7684\u7EB8\u9762\u3001\u4E03\u4E2A\u8BCD\u4E0E\u5206\u652F",
+      phases: [
+        "\u6F0F\u6597\u91CC\u7684\u5B57\u9690\u53BB\uFF0C\u8681\u73AF\u4ECE\u659C\u89C6\u6062\u590D\u4E3A\u6B63\u89C6\u3002",
+        "\u6697\u5730\u8FC7\u6E21\u5230\u7070\u767D\u7EB8\u9762\uFF0C\u8BCD\u8BED\u4F9D\u6B21\u5728\u5916\u5708\u4EAE\u8D77\u3002",
+        "\u865A\u7EBF\u5EF6\u957F\uFF0C\u8682\u8681\u79BB\u5F00\u73AF\u8DEF\uFF0C\u5F3A\u5206\u652F\u7528\u6A59\u8272\u6807\u51FA\u3002"
+      ],
+      aliases: [
+        "\u6F0F\u6597\u5C55\u5F00",
+        "\u6982\u7387\u5206\u652F",
+        "\u8BCD\u8BED\u5206\u6D41",
+        "\u91C7\u6837\u8DEF\u5F84",
+        "\u9ED1\u767D\u8FC7\u6E21",
+        "\u8682\u8681\u9009\u8BCD"
+      ],
+      behaviors: [
+        "transition",
+        "spread",
+        "orbit",
+        "depth"
+      ],
+      retain: "\u524D\u540E\u955C\u5934\u5171\u7528\u4E00\u5957\u73AF\u8DEF\u5750\u6807\uFF0C\u8F6C\u4EAE\u65F6\u59CB\u7EC8\u770B\u5F97\u89C1\u8DEF\u5F84\u3002",
+      avoid: "\u4E0D\u8981\u5728\u4E2D\u95F4\u63D2\u4E00\u5E27\u5168\u9ED1\u6216\u5168\u767D\u7684\u7A7A\u753B\u9762\u3002",
+      duration_ms: 5561,
+      preview_ms: 4500,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-colony.js",
+        factory: "ant-sampling-fan",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u504F\u822A\u300B"
+        },
+        extraction: "\u62C6\u5206\u955C\u5934\u7684\u7ED8\u5236\u51FD\u6570\u548C\u6A21\u62DF\u72B6\u6001\uFF0C\u6309\u5C40\u90E8\u65F6\u95F4\u5B9A\u4F4D\u3002\u79FB\u9664\u914D\u97F3\u3001\u5916\u5C42\u5B57\u5E55\u4E0E\u76F8\u90BB\u573A\u666F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/colony/index.jsx",
+          export_name: "WiseColonyMotion",
+          package_name: "wise-colony-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1440,
+          fps: 30,
+          reuse_notes: "\u753B\u5E03\u6309 1080 \xD7 1440 \u7ED8\u5236\u3002\u6309 effectId \u9009\u62E9\u52A8\u4F5C\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u5F97\u610F\u9ED1\u5B57\u4F53\u6309\u7D20\u6750\u6E05\u5355\u88C5\u5165\u672C\u5730\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u628A\u6F0F\u6597\u62AC\u5230\u6B63\u4E0A\u65B9\u770B\uFF0C\u73AF\u5916\u51FA\u73B0\u4E86\u4E03\u6761\u51FA\u8DEF\u3002",
+      assumptions: "\u5019\u9009\u8BCD\u548C\u6570\u503C\u6765\u81EA\u56FA\u5B9A\u6559\u5B66\u793A\u4F8B\uFF0C\u4FBF\u4E8E\u91CD\u653E\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 5.561 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u4ECE\u4E00\u4E2A\u53CD\u590D\u51FA\u73B0\u7684\u7B54\u6848\u5207\u5230\u591A\u79CD\u53EF\u80FD\u7684\u4E0B\u4E00\u4E2A\u8BCD\u3002 \u524D\u540E\u955C\u5934\u5171\u7528\u4E00\u5957\u73AF\u8DEF\u5750\u6807\uFF0C\u8F6C\u4EAE\u65F6\u59CB\u7EC8\u770B\u5F97\u89C1\u8DEF\u5F84\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1440 \u7AD6\u5E45\u3002\u8FD1\u9ED1\u5E95\u8F6C\u4E3A\u6D45\u7070\u7EB8\u9762\uFF0C\u4E3B\u5206\u652F\u7528\u73CA\u745A\u8272\u3002\u6587\u5B57\u4F7F\u7528\u5F97\u610F\u9ED1\u3002",
+        objects: "\u503E\u659C\u7684\u8681\u73AF\u3001\u8F6C\u4EAE\u7684\u7EB8\u9762\u3001\u4E03\u4E2A\u8BCD\u4E0E\u5206\u652F",
+        retain: "\u524D\u540E\u955C\u5934\u5171\u7528\u4E00\u5957\u73AF\u8DEF\u5750\u6807\uFF0C\u8F6C\u4EAE\u65F6\u59CB\u7EC8\u770B\u5F97\u89C1\u8DEF\u5F84\u3002",
+        phases: [
+          "\u6F0F\u6597\u91CC\u7684\u5B57\u9690\u53BB\uFF0C\u8681\u73AF\u4ECE\u659C\u89C6\u6062\u590D\u4E3A\u6B63\u89C6\u3002",
+          "\u6697\u5730\u8FC7\u6E21\u5230\u7070\u767D\u7EB8\u9762\uFF0C\u8BCD\u8BED\u4F9D\u6B21\u5728\u5916\u5708\u4EAE\u8D77\u3002",
+          "\u865A\u7EBF\u5EF6\u957F\uFF0C\u8682\u8681\u79BB\u5F00\u73AF\u8DEF\uFF0C\u5F3A\u5206\u652F\u7528\u6A59\u8272\u6807\u51FA\u3002"
+        ],
+        avoid: "\u4E0D\u8981\u5728\u4E2D\u95F4\u63D2\u4E00\u5E27\u5168\u9ED1\u6216\u5168\u767D\u7684\u7A7A\u753B\u9762\u3002",
+        details: [
+          "\u4ECE 0.04 \u79D2\u5230 0.68 \u79D2\u6DE1\u51FA\u73AF\u7ED5\u5B57\uFF0C\u5728 0.96 \u79D2\u5185\u628A\u56DB\u5708\u8DEF\u5F84\u62AC\u5E73\u3002",
+          "\u4EE5 (540,655) \u4E3A\u4E2D\u5FC3\uFF0C\u4E03\u4E2A\u5019\u9009\u8BCD\u653E\u5230\u534A\u5F84 438 \u50CF\u7D20\u7684\u5706\u5468\u4E0A\u3002",
+          "\u7528\u957F\u77ED\u548C\u5BC6\u5EA6\u4E0D\u540C\u7684\u70B9\u7EBF\u628A\u5185\u5708\u8FDE\u5230\u5916\u5708\uFF0C\u7B2C\u4E00\u6761\u8DEF\u5F84\u548C\u5BF9\u5E94\u7684\u8BCD\u4F7F\u7528\u73CA\u745A\u7EA2\u3002"
+        ]
+      }
+    },
+    {
+      id: "temperature-redistribute",
+      name: "\u5347\u6E29\u644A\u5E73\u6982\u7387\u67F1",
+      kind: "action",
+      category: "data",
+      summary: "\u4E03\u6839\u9AD8\u4F4E\u60AC\u6B8A\u7684\u6982\u7387\u67F1\u9010\u6E10\u63A5\u8FD1\uFF0C\u4E0A\u65B9\u540C\u4E00\u6761\u6A2A\u5E26\u91CC\uFF0C\u5404\u8BCD\u5360\u7684\u5BBD\u5EA6\u4E5F\u968F\u4E4B\u6539\u53D8\u3002\u62BD\u51FA\u7684\u70B9\u6C47\u6210\u4E0B\u65B9\u7684\u8BCD\u8BED\u3002",
+      purpose: "\u76F4\u89C2\u8BF4\u660E\u8C03\u8282\u6E29\u5EA6\u600E\u6837\u6539\u53D8\u5019\u9009\u7684\u76F8\u5BF9\u6982\u7387\u3002",
+      objects: "\u4E03\u6839\u70B9\u9635\u67F1\u3001\u6982\u7387\u5E26\u3001\u767E\u5206\u6570\u3001\u62BD\u6837\u70B9\u6D41",
+      phases: [
+        "\u4E03\u4E2A\u5019\u9009\u4ECE\u73AF\u5F62\u6392\u6210\u4E00\u5217\uFF0C\u5404\u81EA\u957F\u51FA\u9AD8\u5EA6\u4E0D\u540C\u7684\u67F1\u3002",
+        "\u6700\u9AD8\u7684\u67F1\u56DE\u843D\uFF0C\u4F4E\u67F1\u4E0A\u5347\uFF0C\u540C\u8272\u5C0F\u70B9\u6C47\u5165\u4E0A\u65B9\u7684\u6982\u7387\u5E26\u3002",
+        "\u51E0\u6B21\u62BD\u6837\u4ECE\u4E0D\u540C\u533A\u6BB5\u6D41\u5411\u4E0B\u65B9\uFF0C\u5E26\u51FA\u5BF9\u5E94\u8BCD\u8BED\u3002"
+      ],
+      aliases: [
+        "Temperature",
+        "\u6E29\u5EA6\u91C7\u6837",
+        "\u6982\u7387\u5206\u5E03",
+        "\u67F1\u72B6\u56FE",
+        "\u63A7\u5236\u968F\u673A\u6027",
+        "\u5019\u9009\u8BCD",
+        "\u6A21\u578B\u53C2\u6570"
+      ],
+      behaviors: [
+        "data",
+        "flow",
+        "compare",
+        "resize"
+      ],
+      retain: "\u67F1\u9AD8\u3001\u6807\u7B7E\u548C\u6982\u7387\u5E26\u5BBD\u5EA6\u540C\u65F6\u53D6\u81EA\u540C\u4E00\u7EC4\u5F52\u4E00\u5316\u6570\u503C\u3002",
+      avoid: "\u4E0D\u8981\u53EA\u6539\u67F1\u5B50\u9AD8\u5EA6\u800C\u4FDD\u7559\u65E7\u767E\u5206\u6BD4\u3002",
+      duration_ms: 11920,
+      preview_ms: 7139,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-colony.js",
+        factory: "temperature-redistribute",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u504F\u822A\u300B"
+        },
+        extraction: "\u62C6\u5206\u955C\u5934\u7684\u7ED8\u5236\u51FD\u6570\u548C\u6A21\u62DF\u72B6\u6001\uFF0C\u6309\u5C40\u90E8\u65F6\u95F4\u5B9A\u4F4D\u3002\u79FB\u9664\u914D\u97F3\u3001\u5916\u5C42\u5B57\u5E55\u4E0E\u76F8\u90BB\u573A\u666F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/colony/index.jsx",
+          export_name: "WiseColonyMotion",
+          package_name: "wise-colony-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1440,
+          fps: 30,
+          reuse_notes: "\u753B\u5E03\u6309 1080 \xD7 1440 \u7ED8\u5236\u3002\u6309 effectId \u9009\u62E9\u52A8\u4F5C\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u5F97\u610F\u9ED1\u5B57\u4F53\u6309\u7D20\u6750\u6E05\u5355\u88C5\u5165\u672C\u5730\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u628A\u540C\u4E00\u4EFD\u603B\u91CF\u88C5\u5165\u5BBD\u5EA6\u4E0D\u65AD\u53D8\u5316\u7684\u4E03\u4E2A\u683C\u5B50\u3002",
+      assumptions: "\u5019\u9009\u8BCD\u548C\u6570\u503C\u6765\u81EA\u56FA\u5B9A\u6559\u5B66\u793A\u4F8B\uFF0C\u4FBF\u4E8E\u91CD\u653E\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 11.92 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u76F4\u89C2\u8BF4\u660E\u8C03\u8282\u6E29\u5EA6\u600E\u6837\u6539\u53D8\u5019\u9009\u7684\u76F8\u5BF9\u6982\u7387\u3002 \u67F1\u9AD8\u3001\u6807\u7B7E\u548C\u6982\u7387\u5E26\u5BBD\u5EA6\u540C\u65F6\u53D6\u81EA\u540C\u4E00\u7EC4\u5F52\u4E00\u5316\u6570\u503C\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1440 \u7AD6\u5E45\u3002\u6D45\u7070\u7EB8\u9762\u4ECE #F7F7F5 \u8FC7\u6E21\u81F3 #DFDFDF\uFF0C\u9ED1\u8272\u8681\u8EAB\u548C\u73CA\u745A\u8272\u8F68\u8FF9\u3002\u6587\u5B57\u4F7F\u7528\u5F97\u610F\u9ED1\u3002",
+        objects: "\u4E03\u6839\u70B9\u9635\u67F1\u3001\u6982\u7387\u5E26\u3001\u767E\u5206\u6570\u3001\u62BD\u6837\u70B9\u6D41",
+        retain: "\u67F1\u9AD8\u3001\u6807\u7B7E\u548C\u6982\u7387\u5E26\u5BBD\u5EA6\u540C\u65F6\u53D6\u81EA\u540C\u4E00\u7EC4\u5F52\u4E00\u5316\u6570\u503C\u3002",
+        phases: [
+          "\u4E03\u4E2A\u5019\u9009\u4ECE\u73AF\u5F62\u6392\u6210\u4E00\u5217\uFF0C\u5404\u81EA\u957F\u51FA\u9AD8\u5EA6\u4E0D\u540C\u7684\u67F1\u3002",
+          "\u6700\u9AD8\u7684\u67F1\u56DE\u843D\uFF0C\u4F4E\u67F1\u4E0A\u5347\uFF0C\u540C\u8272\u5C0F\u70B9\u6C47\u5165\u4E0A\u65B9\u7684\u6982\u7387\u5E26\u3002",
+          "\u51E0\u6B21\u62BD\u6837\u4ECE\u4E0D\u540C\u533A\u6BB5\u6D41\u5411\u4E0B\u65B9\uFF0C\u5E26\u51FA\u5BF9\u5E94\u8BCD\u8BED\u3002"
+        ],
+        avoid: "\u4E0D\u8981\u53EA\u6539\u67F1\u5B50\u9AD8\u5EA6\u800C\u4FDD\u7559\u65E7\u767E\u5206\u6BD4\u3002",
+        details: [
+          "\u521D\u59CB\u6743\u91CD\u4F9D\u6B21\u4E3A 44%\u300119%\u300114%\u300110%\u30017%\u30013.5%\u30012.5%\uFF0C\u7528\u6743\u91CD\u7684\u81EA\u7136\u5BF9\u6570\u9664\u4EE5\u6E29\u5EA6\u5E76\u5F52\u4E00\u5316\u3002",
+          "\u6E29\u5EA6\u4ECE 0.57 \u5347\u81F3 1.48\uFF0C\u518D\u5347\u81F3 2.34 \u540E\u56DE\u843D\uFF0C\u62BD\u6837\u5E8F\u5217\u4EE5 6041 \u4E3A\u79CD\u5B50\u3002",
+          "\u603B\u5E26\u5BBD 912 \u50CF\u7D20\uFF0C\u6BCF\u4E2A\u533A\u6BB5\u5BBD\u5EA6\u6B63\u6BD4\u4E8E\u5F53\u524D\u6982\u7387\uFF0C\u7528\u56DB\u80A1\u70B9\u6D41\u663E\u793A\u62BD\u53D6\u7ED3\u679C\u3002"
+        ]
+      }
+    },
+    {
+      id: "nucleus-cut-draw",
+      name: "\u622A\u53D6\u6982\u7387\u518D\u62BD\u8BCD",
+      kind: "action",
+      category: "data",
+      summary: "\u6982\u7387\u6761\u4ECE\u5927\u5230\u5C0F\u91CD\u6392\uFF0C\u7D2F\u8BA1\u8FBE\u5230\u9608\u503C\u540E\u5207\u6389\u5C3E\u90E8\u3002\u4FDD\u7559\u7684\u4E94\u6BB5\u91CD\u65B0\u94FA\u6EE1\u6A2A\u5E26\uFF0C\u6E38\u6807\u843D\u4E0B\u5E76\u5E26\u51FA\u4E00\u4E2A\u8BCD\u3002",
+      purpose: "\u8BB2\u89E3\u4E3A\u4EC0\u4E48\u76F8\u540C\u7684\u5019\u9009\u8BCD\u7ECF\u8FC7\u7D2F\u8BA1\u9608\u503C\u7B5B\u9009\u540E\u4F1A\u5F97\u5230\u4E0D\u540C\u7684\u62BD\u6837\u8303\u56F4\u3002",
+      objects: "\u4E03\u6BB5\u6982\u7387\u6761\u300190% \u9608\u503C\u7EBF\u3001\u6E38\u6807\u3001\u62BD\u4E2D\u7684\u8BCD\u4E0E\u5DE5\u8681",
+      phases: [
+        "\u5C06\u4E03\u4E2A\u8BCD\u7684\u6982\u7387\u4ECE\u9AD8\u5230\u4F4E\u6392\u5217\uFF0C\u4EAE\u8272\u4ECE\u5DE6\u5411\u53F3\u7D2F\u8BA1\u3002",
+        "\u5230\u7B2C\u4E94\u9879\u65F6\u7D2F\u8BA1 94%\uFF0C\u7070\u8272\u5C3E\u90E8\u9000\u573A\uFF0C\u5176\u4F59\u9879\u6309\u6BD4\u4F8B\u91CD\u65B0\u94FA\u6EE1\u3002",
+        "\u6E38\u6807\u626B\u8FC7\u65B0\u5206\u5E03\u5E76\u505C\u5728\u4E00\u4E2A\u533A\u95F4\uFF0C\u8682\u8681\u5E26\u51FA\u62BD\u4E2D\u7684\u8BCD\u3002"
+      ],
+      aliases: [
+        "Top-p",
+        "\u6838\u91C7\u6837",
+        "\u6982\u7387\u622A\u5C3E",
+        "\u622A\u5C3E",
+        "\u91CD\u65B0\u5F52\u4E00\u5316",
+        "\u5927\u6A21\u578B\u91C7\u6837",
+        "\u7D2F\u8BA1\u9608\u503C",
+        "\u62BD\u7B7E"
+      ],
+      behaviors: [
+        "data",
+        "reorder",
+        "progress",
+        "focus"
+      ],
+      retain: "\u4FDD\u7559\u7B2C\u4E00\u4E2A\u8DE8\u8FC7\u9608\u503C\u7684\u5B8C\u6574\u533A\u95F4\uFF0C\u62BD\u8BCD\u53D1\u751F\u5728\u91CD\u65B0\u5F52\u4E00\u5316\u4E4B\u540E\u3002",
+      avoid: "\u4E0D\u8981\u628A\u8DE8\u7EBF\u7684\u7B2C\u4E94\u9879\u786C\u88C1\u5230 90%\uFF0C\u4E5F\u4E0D\u8981\u8BA9\u88AB\u5254\u9664\u7684\u8BCD\u518D\u6B21\u51FA\u73B0\u3002",
+      duration_ms: 9430,
+      preview_ms: 5269,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-colony.js",
+        factory: "nucleus-cut-draw",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u504F\u822A\u300B"
+        },
+        extraction: "\u62C6\u5206\u955C\u5934\u7684\u7ED8\u5236\u51FD\u6570\u548C\u6A21\u62DF\u72B6\u6001\uFF0C\u6309\u5C40\u90E8\u65F6\u95F4\u5B9A\u4F4D\u3002\u79FB\u9664\u914D\u97F3\u3001\u5916\u5C42\u5B57\u5E55\u4E0E\u76F8\u90BB\u573A\u666F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/colony/index.jsx",
+          export_name: "WiseColonyMotion",
+          package_name: "wise-colony-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1440,
+          fps: 30,
+          reuse_notes: "\u753B\u5E03\u6309 1080 \xD7 1440 \u7ED8\u5236\u3002\u6309 effectId \u9009\u62E9\u52A8\u4F5C\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u5F97\u610F\u9ED1\u5B57\u4F53\u6309\u7D20\u6750\u6E05\u5355\u88C5\u5165\u672C\u5730\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          binary_files: [
+            {
+              source: "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              target: "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              bytes: 2003884,
+              sha256: "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          asset_installer: "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u5148\u9009\u591F\u8986\u76D6\u8303\u56F4\u7684\u4E00\u7EC4\u7B7E\uFF0C\u518D\u5728\u8FD9\u7EC4\u7B7E\u91CC\u91CD\u753B\u523B\u5EA6\u3002",
+      assumptions: "\u5019\u9009\u8BCD\u548C\u6570\u503C\u6765\u81EA\u56FA\u5B9A\u6559\u5B66\u793A\u4F8B\uFF0C\u4FBF\u4E8E\u91CD\u653E\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 9.43 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u8BB2\u89E3\u4E3A\u4EC0\u4E48\u76F8\u540C\u7684\u5019\u9009\u8BCD\u7ECF\u8FC7\u7D2F\u8BA1\u9608\u503C\u7B5B\u9009\u540E\u4F1A\u5F97\u5230\u4E0D\u540C\u7684\u62BD\u6837\u8303\u56F4\u3002 \u4FDD\u7559\u7B2C\u4E00\u4E2A\u8DE8\u8FC7\u9608\u503C\u7684\u5B8C\u6574\u533A\u95F4\uFF0C\u62BD\u8BCD\u53D1\u751F\u5728\u91CD\u65B0\u5F52\u4E00\u5316\u4E4B\u540E\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1440 \u7AD6\u5E45\u3002\u6D45\u7070\u7EB8\u9762\u4ECE #F7F7F5 \u8FC7\u6E21\u81F3 #DFDFDF\uFF0C\u9ED1\u8272\u8681\u8EAB\u548C\u73CA\u745A\u8272\u8F68\u8FF9\u3002\u6587\u5B57\u4F7F\u7528\u5F97\u610F\u9ED1\u3002",
+        objects: "\u4E03\u6BB5\u6982\u7387\u6761\u300190% \u9608\u503C\u7EBF\u3001\u6E38\u6807\u3001\u62BD\u4E2D\u7684\u8BCD\u4E0E\u5DE5\u8681",
+        retain: "\u4FDD\u7559\u7B2C\u4E00\u4E2A\u8DE8\u8FC7\u9608\u503C\u7684\u5B8C\u6574\u533A\u95F4\uFF0C\u62BD\u8BCD\u53D1\u751F\u5728\u91CD\u65B0\u5F52\u4E00\u5316\u4E4B\u540E\u3002",
+        phases: [
+          "\u5C06\u4E03\u4E2A\u8BCD\u7684\u6982\u7387\u4ECE\u9AD8\u5230\u4F4E\u6392\u5217\uFF0C\u4EAE\u8272\u4ECE\u5DE6\u5411\u53F3\u7D2F\u8BA1\u3002",
+          "\u5230\u7B2C\u4E94\u9879\u65F6\u7D2F\u8BA1 94%\uFF0C\u7070\u8272\u5C3E\u90E8\u9000\u573A\uFF0C\u5176\u4F59\u9879\u6309\u6BD4\u4F8B\u91CD\u65B0\u94FA\u6EE1\u3002",
+          "\u6E38\u6807\u626B\u8FC7\u65B0\u5206\u5E03\u5E76\u505C\u5728\u4E00\u4E2A\u533A\u95F4\uFF0C\u8682\u8681\u5E26\u51FA\u62BD\u4E2D\u7684\u8BCD\u3002"
+        ],
+        avoid: "\u4E0D\u8981\u628A\u8DE8\u7EBF\u7684\u7B2C\u4E94\u9879\u786C\u88C1\u5230 90%\uFF0C\u4E5F\u4E0D\u8981\u8BA9\u88AB\u5254\u9664\u7684\u8BCD\u518D\u6B21\u51FA\u73B0\u3002",
+        details: [
+          "\u6E29\u5EA6\u56DE\u5230 1\uFF0C\u9608\u503C\u8BBE\u4E3A 0.90\uFF0C\u524D\u56DB\u9879\u5171 87%\uFF0C\u52A0\u4E0A\u7B2C\u4E94\u9879\u8FBE\u5230 94%\u3002",
+          "\u79FB\u53BB 3.5% \u4E0E 2.5% \u4E24\u9879\uFF0C\u5269\u4F59\u5404\u9879\u9664\u4EE5 0.94\uFF0C\u6309\u65B0\u5360\u6BD4\u74DC\u5206 912 \u50CF\u7D20\u3002",
+          "\u7528\u79CD\u5B50 13 \u56FA\u5B9A\u4E00\u6B21\u62BD\u53D6\uFF0C\u53D6\u6837\u9488\u3001\u9009\u4E2D\u6BB5\u548C\u843D\u4E0B\u7684\u6587\u5B57\u5171\u7528\u7ED3\u679C\u3002"
+        ]
+      }
+    },
+    {
+      id: "sand-fall-relief",
+      name: "\u6C99\u7C92\u843D\u6210\u8D77\u4F0F\u6C99\u4E18",
+      kind: "action",
+      category: "particles",
+      summary: "\u60AC\u7A7A\u7684\u91D1\u8272\u6C99\u7C92\u6210\u56E2\u4E0B\u843D\uFF0C\u89E6\u5E95\u540E\u5411\u7A7A\u9699\u6ED1\u52A8\uFF0C\u6162\u6162\u5806\u51FA\u9AD8\u4F4E\u4E0D\u540C\u7684\u5761\u9762\u3002\u53EF\u5207\u6362\u9010\u683C\u89C6\u56FE\u770B\u6E05\u54EA\u4E9B\u9897\u7C92\u8FD8\u5728\u79FB\u52A8\u3002",
+      purpose: "\u7528\u540C\u4E00\u6279\u6563\u7C92\u89C2\u5BDF\u5C40\u90E8\u8FD0\u52A8\u89C4\u5219\u5982\u4F55\u5F62\u6210\u53EF\u8FA8\u8BA4\u7684\u5730\u8C8C\u3002",
+      objects: "\u5341\u4E00\u4E07\u4E8C\u5343\u7C92\u6C99\u3001\u5E73\u5E95\u3001\u4E09\u7EF4\u9897\u7C92\u548C\u5761\u9762\u9634\u5F71",
+      phases: [
+        "\u4E5D\u5904\u6563\u5F00\u7684\u6C99\u56E2\u540C\u65F6\u4E0B\u5760\uFF0C\u89E6\u5E95\u524D\u4FDD\u6301\u673A\u4F4D\u3002",
+        "\u63A5\u89E6\u5E95\u9762\u7684\u6C99\u7C92\u9010\u5C42\u5806\u9AD8\uFF0C\u53D7\u963B\u7684\u9897\u7C92\u5C1D\u8BD5\u6CBF\u5761\u4FA7\u6ED1\u3002",
+        "\u955C\u5934\u6536\u5411\u6C99\u5806\uFF0C\u6700\u540E\u51E0\u7C92\u586B\u5165\u7A7A\u4F4D\uFF0C\u6574\u4E2A\u5761\u9762\u505C\u4E0B\u3002"
+      ],
+      aliases: [
+        "\u843D\u6C99",
+        "\u79EF\u6C99",
+        "\u6C99\u5806",
+        "\u9897\u7C92\u6C89\u964D",
+        "\u4E09\u7EF4\u5143\u80DE\u81EA\u52A8\u673A",
+        "\u516B\u5366\u751F\u4E07\u7269",
+        "\u6563\u7C92\u5806\u79EF"
+      ],
+      behaviors: [
+        "fall",
+        "particles",
+        "physics",
+        "settle"
+      ],
+      retain: "\u6240\u6709\u9897\u7C92\u6309\u540C\u4E00\u8F6E\u7684\u5360\u636E\u60C5\u51B5\u9009\u4F4D\u7F6E\uFF0C\u540C\u4E00\u4E2A\u843D\u70B9\u53EA\u5141\u8BB8\u4E00\u7C92\u8FDB\u5165\u3002",
+      avoid: "\u4E0D\u8981\u9884\u5148\u6307\u5B9A\u5C71\u5CF0\u7684\u8F6E\u5ED3\u6216\u5728\u7ED3\u5C3E\u66F4\u6362\u9AD8\u5EA6\u56FE\u3002",
+      duration_ms: 13616,
+      preview_ms: 9923,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-grains.js",
+        factory: "sand-fall-relief",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/grains/README.md",
+          "catalog/assets/intake-20261226/grains/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u516B\u5366\u751F\u4E07\u7269\u300B\u4E2D\u7684\u79EF\u6C99\u4E0E\u884C\u6C34"
+        },
+        extraction: "\u7528\u540C\u4E00\u7EC4\u521D\u6001\u548C\u8FD0\u52A8\u89C4\u5219\u72EC\u7ACB\u7ED8\u5236\uFF0C\u53D6\u5168\u5C4F\u89C2\u5BDF\u89C6\u89D2\uFF0C\u79FB\u9664\u5B9E\u9A8C\u63A7\u5236\u9762\u677F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/grains/index.jsx",
+          export_name: "WiseGrainMotion",
+          package_name: "wise-grain-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/grains/grid.js",
+            "catalog/remotion/intake-20261226/grains/index.jsx",
+            "catalog/remotion/intake-20261226/grains/land.js",
+            "catalog/remotion/intake-20261226/grains/liquid.js",
+            "catalog/remotion/intake-20261226/grains/optics.js",
+            "catalog/remotion/intake-20261226/grains/painter.js",
+            "catalog/remotion/intake-20261226/grains/sand.js",
+            "catalog/remotion/intake-20261226/grains/specs.js",
+            "catalog/remotion/intake-20261226/grains/timeline.js",
+            "catalog/remotion/intake-20261226/grains/view.js",
+            "catalog/remotion/intake-20261226/grains/water.js",
+            "catalog/assets/intake-20261226/grains/README.md",
+            "catalog/assets/intake-20261226/grains/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1080,
+          fps: 30,
+          reuse_notes: "\u56FA\u5B9A\u79CD\u5B50 5189\u3002\u901A\u8FC7 variantId \u5207\u6362\u6750\u8D28\u548C\u9010\u683C\u89C2\u5BDF\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u9700\u8981 WebGL 2\uFF0C\u65E0\u786C\u4EF6\u52A0\u901F\u53EF\u7528 --gl=swangle\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs grains"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u50CF\u540C\u65F6\u6253\u5F00\u4E5D\u4E2A\u6C99\u6F0F\uFF0C\u6700\u540E\u7684\u8F6E\u5ED3\u53EA\u53D6\u51B3\u4E8E\u9897\u7C92\u5728\u54EA\u91CC\u505C\u4E0B\u3002",
+      assumptions: "\u91C7\u7528\u6574\u6570\u5143\u80DE\u89C4\u5219\uFF0C\u6309\u6BCF\u8F6E\u6700\u591A\u79FB\u52A8\u4E00\u683C\u7684\u6761\u4EF6\u5C55\u793A\u5806\u79EF\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 13.616 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u7528\u540C\u4E00\u6279\u6563\u7C92\u89C2\u5BDF\u5C40\u90E8\u8FD0\u52A8\u89C4\u5219\u5982\u4F55\u5F62\u6210\u53EF\u8FA8\u8BA4\u7684\u5730\u8C8C\u3002 \u6240\u6709\u9897\u7C92\u6309\u540C\u4E00\u8F6E\u7684\u5360\u636E\u60C5\u51B5\u9009\u4F4D\u7F6E\uFF0C\u540C\u4E00\u4E2A\u843D\u70B9\u53EA\u5141\u8BB8\u4E00\u7C92\u8FDB\u5165\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1080 \u65B9\u5F62\u753B\u9762\uFF0C\u7C73\u767D\u80CC\u666F #F7F7F1\uFF0C\u6B63\u4EA4\u6295\u5F71\uFF0C\u65B9\u4F4D\u89D2 0.228 \u5F27\u5EA6\u3002\u7528\u6696\u91D1\u8272\u9897\u7C92\u548C\u4FA7\u5411\u6295\u5F71\u8868\u73B0\u5761\u9762\u3002",
+        objects: "\u5341\u4E00\u4E07\u4E8C\u5343\u7C92\u6C99\u3001\u5E73\u5E95\u3001\u4E09\u7EF4\u9897\u7C92\u548C\u5761\u9762\u9634\u5F71",
+        retain: "\u6240\u6709\u9897\u7C92\u6309\u540C\u4E00\u8F6E\u7684\u5360\u636E\u60C5\u51B5\u9009\u4F4D\u7F6E\uFF0C\u540C\u4E00\u4E2A\u843D\u70B9\u53EA\u5141\u8BB8\u4E00\u7C92\u8FDB\u5165\u3002",
+        phases: [
+          "\u4E5D\u5904\u6563\u5F00\u7684\u6C99\u56E2\u540C\u65F6\u4E0B\u5760\uFF0C\u89E6\u5E95\u524D\u4FDD\u6301\u673A\u4F4D\u3002",
+          "\u63A5\u89E6\u5E95\u9762\u7684\u6C99\u7C92\u9010\u5C42\u5806\u9AD8\uFF0C\u53D7\u963B\u7684\u9897\u7C92\u5C1D\u8BD5\u6CBF\u5761\u4FA7\u6ED1\u3002",
+          "\u955C\u5934\u6536\u5411\u6C99\u5806\uFF0C\u6700\u540E\u51E0\u7C92\u586B\u5165\u7A7A\u4F4D\uFF0C\u6574\u4E2A\u5761\u9762\u505C\u4E0B\u3002"
+        ],
+        avoid: "\u4E0D\u8981\u9884\u5148\u6307\u5B9A\u5C71\u5CF0\u7684\u8F6E\u5ED3\u6216\u5728\u7ED3\u5C3E\u66F4\u6362\u9AD8\u5EA6\u56FE\u3002",
+        details: [
+          "\u5728 176 \xD7 144 \xD7 160 \u683C\u7A7A\u95F4\u4E2D\uFF0C\u4EE5\u79CD\u5B50 5189 \u653E\u7F6E 112000 \u7C92\uFF0C\u91CD\u529B\u6CBF Y \u8F74\u5411\u4E0B\u3002",
+          "\u6BCF\u79D2\u63A8\u8FDB 13 \u8F6E\uFF0C\u6BCF\u8F6E\u4F18\u5148\u76F4\u843D\uFF0C\u53D7\u963B\u65F6\u6309\u8F6E\u6362\u987A\u5E8F\u5728\u516B\u4E2A\u65B9\u5411\u5BFB\u627E\u53EF\u4EE5\u6ED1\u5230\u7684\u4E0B\u4E00\u5C42\u7A7A\u4F4D\u3002",
+          "\u7B2C 28 \u8F6E\u9996\u6B21\u89E6\u5E95\uFF0C\u7B2C 104 \u8F6E\u9996\u6B21\u8FBE\u5230 23 \u683C\u9AD8\uFF0C\u7B2C 177 \u8F6E\u505C\u7A33\u3002\u7B2C 28 \u81F3 128 \u8F6E\u5E73\u6ED1\u8C03\u6574\u4FEF\u89D2\u3002"
+        ]
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u6C99\u7C92\u6750\u8D28",
+          summary: "\u60AC\u7A7A\u7684\u91D1\u8272\u6C99\u7C92\u6210\u56E2\u4E0B\u843D\uFF0C\u89E6\u5E95\u540E\u5411\u7A7A\u9699\u6ED1\u52A8\uFF0C\u6162\u6162\u5806\u51FA\u9AD8\u4F4E\u4E0D\u540C\u7684\u5761\u9762\u3002\u53EF\u5207\u6362\u9010\u683C\u89C6\u56FE\u770B\u6E05\u54EA\u4E9B\u9897\u7C92\u8FD8\u5728\u79FB\u52A8\u3002",
+          duration_ms: 13616,
+          preview_ms: 9923,
+          source: {
+            path: "catalog/effects/intake-20261226-grains.js",
+            factory: "sand-fall-relief",
+            dependencies: [],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261226/grains/README.md",
+              "catalog/assets/intake-20261226/grains/SOURCE.json",
+              "catalog/assets/intake-20261226/verify-source.mjs"
+            ],
+            reference: {
+              name: "Wise Video\u300A\u516B\u5366\u751F\u4E07\u7269\u300B\u4E2D\u7684\u79EF\u6C99\u4E0E\u884C\u6C34"
+            },
+            extraction: "\u7528\u540C\u4E00\u7EC4\u521D\u6001\u548C\u8FD0\u52A8\u89C4\u5219\u72EC\u7ACB\u7ED8\u5236\uFF0C\u53D6\u5168\u5C4F\u89C2\u5BDF\u89C6\u89D2\uFF0C\u79FB\u9664\u5B9E\u9A8C\u63A7\u5236\u9762\u677F\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261226/grains/index.jsx",
+              export_name: "WiseGrainMotion",
+              package_name: "wise-grain-motion",
+              files: [
+                "catalog/remotion/intake-20261226/component.jsx",
+                "catalog/remotion/intake-20261226/stage.js",
+                "catalog/remotion/intake-20261226/grains/grid.js",
+                "catalog/remotion/intake-20261226/grains/index.jsx",
+                "catalog/remotion/intake-20261226/grains/land.js",
+                "catalog/remotion/intake-20261226/grains/liquid.js",
+                "catalog/remotion/intake-20261226/grains/optics.js",
+                "catalog/remotion/intake-20261226/grains/painter.js",
+                "catalog/remotion/intake-20261226/grains/sand.js",
+                "catalog/remotion/intake-20261226/grains/specs.js",
+                "catalog/remotion/intake-20261226/grains/timeline.js",
+                "catalog/remotion/intake-20261226/grains/view.js",
+                "catalog/remotion/intake-20261226/grains/water.js",
+                "catalog/assets/intake-20261226/grains/README.md",
+                "catalog/assets/intake-20261226/grains/SOURCE.json",
+                "catalog/assets/intake-20261226/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1080,
+              height: 1080,
+              fps: 30,
+              reuse_notes: "\u56FA\u5B9A\u79CD\u5B50 5189\u3002\u901A\u8FC7 variantId \u5207\u6362\u6750\u8D28\u548C\u9010\u683C\u89C2\u5BDF\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u9700\u8981 WebGL 2\uFF0C\u65E0\u786C\u4EF6\u52A0\u901F\u53EF\u7528 --gl=swangle\u3002",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261226/verify-source.mjs grains"
+              }
+            }
+          }
+        },
+        {
+          id: "grid",
+          label: "\u9010\u683C\u89C2\u5BDF",
+          summary: "\u7528\u5F69\u8272\u5C0F\u65B9\u5757\u663E\u793A\u9897\u7C92\u4E0B\u843D\u4E0E\u4FA7\u6ED1\uFF0C\u6700\u540E\u4ECD\u5728\u79FB\u52A8\u7684\u683C\u5B50\u4F9D\u6B21\u505C\u4E0B\u3002",
+          duration_ms: 13616,
+          preview_ms: 7308,
+          source: {
+            path: "catalog/effects/intake-20261226-grains.js",
+            factory: "sand-fall-grid",
+            dependencies: [],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261226/grains/README.md",
+              "catalog/assets/intake-20261226/grains/SOURCE.json",
+              "catalog/assets/intake-20261226/verify-source.mjs"
+            ],
+            reference: {
+              name: "Wise Video\u300A\u516B\u5366\u751F\u4E07\u7269\u300B\u4E2D\u7684\u79EF\u6C99\u4E0E\u884C\u6C34"
+            },
+            extraction: "\u7528\u540C\u4E00\u7EC4\u521D\u6001\u548C\u8FD0\u52A8\u89C4\u5219\u72EC\u7ACB\u7ED8\u5236\uFF0C\u53D6\u5168\u5C4F\u89C2\u5BDF\u89C6\u89D2\uFF0C\u79FB\u9664\u5B9E\u9A8C\u63A7\u5236\u9762\u677F\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261226/grains/index.jsx",
+              export_name: "WiseGrainMotion",
+              package_name: "wise-grain-motion",
+              files: [
+                "catalog/remotion/intake-20261226/component.jsx",
+                "catalog/remotion/intake-20261226/stage.js",
+                "catalog/remotion/intake-20261226/grains/grid.js",
+                "catalog/remotion/intake-20261226/grains/index.jsx",
+                "catalog/remotion/intake-20261226/grains/land.js",
+                "catalog/remotion/intake-20261226/grains/liquid.js",
+                "catalog/remotion/intake-20261226/grains/optics.js",
+                "catalog/remotion/intake-20261226/grains/painter.js",
+                "catalog/remotion/intake-20261226/grains/sand.js",
+                "catalog/remotion/intake-20261226/grains/specs.js",
+                "catalog/remotion/intake-20261226/grains/timeline.js",
+                "catalog/remotion/intake-20261226/grains/view.js",
+                "catalog/remotion/intake-20261226/grains/water.js",
+                "catalog/assets/intake-20261226/grains/README.md",
+                "catalog/assets/intake-20261226/grains/SOURCE.json",
+                "catalog/assets/intake-20261226/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1080,
+              height: 1080,
+              fps: 30,
+              reuse_notes: "\u56FA\u5B9A\u79CD\u5B50 5189\u3002\u901A\u8FC7 variantId \u5207\u6362\u6750\u8D28\u548C\u9010\u683C\u89C2\u5BDF\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u9700\u8981 WebGL 2\uFF0C\u65E0\u786C\u4EF6\u52A0\u901F\u53EF\u7528 --gl=swangle\u3002",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261226/verify-source.mjs grains"
+              }
+            }
+          },
+          reproduction: {
+            presentation: "1080 \xD7 1080 \u65B9\u5F62\u753B\u9762\uFF0C\u7C73\u767D\u5730\u9762\u548C\u6B63\u4EA4\u76F8\u673A\uFF0C\u6BCF\u4E2A\u5360\u636E\u683C\u7ED8\u5236\u4E00\u4E2A\u7ACB\u65B9\u4F53\uFF0C\u989C\u8272\u968F\u5F53\u524D\u7684\u79FB\u52A8\u72B6\u6001\u53D8\u5316\u3002",
+            objects: "\u5341\u4E00\u4E07\u4E8C\u5343\u7C92\u6C99\u3001\u5E73\u5E95\u3001\u4E09\u7EF4\u9897\u7C92\u548C\u5761\u9762\u9634\u5F71",
+            retain: "\u6240\u6709\u9897\u7C92\u6309\u540C\u4E00\u8F6E\u7684\u5360\u636E\u60C5\u51B5\u9009\u4F4D\u7F6E\uFF0C\u540C\u4E00\u4E2A\u843D\u70B9\u53EA\u5141\u8BB8\u4E00\u7C92\u8FDB\u5165\u3002",
+            phases: [
+              "\u4E5D\u5904\u6563\u5F00\u7684\u6C99\u56E2\u540C\u65F6\u4E0B\u5760\uFF0C\u89E6\u5E95\u524D\u4FDD\u6301\u673A\u4F4D\u3002",
+              "\u63A5\u89E6\u5E95\u9762\u7684\u6C99\u7C92\u9010\u5C42\u5806\u9AD8\uFF0C\u53D7\u963B\u7684\u9897\u7C92\u5C1D\u8BD5\u6CBF\u5761\u4FA7\u6ED1\u3002",
+              "\u955C\u5934\u6536\u5411\u6C99\u5806\uFF0C\u6700\u540E\u51E0\u7C92\u586B\u5165\u7A7A\u4F4D\uFF0C\u6574\u4E2A\u5761\u9762\u505C\u4E0B\u3002"
+            ],
+            avoid: "\u4E0D\u8981\u9884\u5148\u6307\u5B9A\u5C71\u5CF0\u7684\u8F6E\u5ED3\u6216\u5728\u7ED3\u5C3E\u66F4\u6362\u9AD8\u5EA6\u56FE\u3002",
+            details: [
+              "\u5728 176 \xD7 144 \xD7 160 \u683C\u7A7A\u95F4\u4E2D\uFF0C\u4EE5\u79CD\u5B50 5189 \u653E\u7F6E 112000 \u7C92\uFF0C\u91CD\u529B\u6CBF Y \u8F74\u5411\u4E0B\u3002",
+              "\u6BCF\u79D2\u63A8\u8FDB 13 \u8F6E\uFF0C\u6BCF\u8F6E\u4F18\u5148\u76F4\u843D\uFF0C\u53D7\u963B\u65F6\u6309\u8F6E\u6362\u987A\u5E8F\u5728\u516B\u4E2A\u65B9\u5411\u5BFB\u627E\u53EF\u4EE5\u6ED1\u5230\u7684\u4E0B\u4E00\u5C42\u7A7A\u4F4D\u3002",
+              "\u7B2C 28 \u8F6E\u9996\u6B21\u89E6\u5E95\uFF0C\u7B2C 104 \u8F6E\u9996\u6B21\u8FBE\u5230 23 \u683C\u9AD8\uFF0C\u7B2C 177 \u8F6E\u505C\u7A33\u3002\u7B2C 28 \u81F3 128 \u8F6E\u5E73\u6ED1\u8C03\u6574\u4FEF\u89D2\u3002"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      id: "water-level-spread",
+      name: "\u6C34\u5C42\u6CBF\u53F0\u9636\u94FA\u5F00",
+      kind: "action",
+      category: "particles",
+      summary: "\u84DD\u8272\u6C34\u56E2\u843D\u5230\u5E73\u5E95\uFF0C\u6C34\u4ECE\u5DF2\u6709\u53F0\u9636\u5411\u4F4E\u5904\u63A5\u529B\u79FB\u52A8\u3002\u8FB9\u7F18\u5411\u56DB\u5468\u5C55\u5F00\uFF0C\u76F4\u5230\u6574\u4E2A\u5E95\u9762\u90FD\u6709\u6C34\u3002",
+      purpose: "\u548C\u79EF\u6C99\u5E76\u6392\u5BF9\u7167\uFF0C\u89C2\u5BDF\u6539\u53D8\u5C40\u90E8\u79FB\u52A8\u89C4\u5219\u600E\u6837\u6539\u53D8\u540C\u4E00\u6279\u9897\u7C92\u7684\u6700\u7EC8\u5206\u5E03\u3002",
+      objects: "\u5341\u4E00\u4E07\u4E8C\u5343\u4EFD\u6C34\u3001\u900F\u660E\u4F53\u7D20\u3001\u4EAE\u8272\u6C34\u7F18\u4E0E\u5E73\u5E95",
+      phases: [
+        "\u4ECE\u548C\u843D\u6C99\u76F8\u540C\u7684\u4E5D\u56E2\u60AC\u7A7A\u4F4D\u7F6E\u4E0B\u843D\u3002",
+        "\u6C34\u9047\u5230\u652F\u6491\u540E\u6A2A\u5411\u63A5\u529B\uFF0C\u9760\u8FD1\u7F3A\u53E3\u7684\u90E8\u5206\u5148\u964D\u5230\u4E0B\u4E00\u5C42\u3002",
+        "\u6C34\u5C42\u6CBF\u5E95\u9762\u5411\u5916\u94FA\u5C55\uFF0C\u6700\u540E\u4E00\u5904\u9732\u51FA\u7684\u5E95\u9762\u88AB\u8986\u76D6\u3002"
+      ],
+      aliases: [
+        "\u6D41\u4F53",
+        "\u884C\u6C34",
+        "\u6C34\u5C42\u6A2A\u6D41",
+        "\u4F53\u7D20\u6C34",
+        "\u900F\u660E\u6C34\u5C42",
+        "\u6A2A\u5411\u6D41\u52A8",
+        "\u5143\u80DE\u81EA\u52A8\u673A",
+        "\u516B\u5366\u751F\u4E07\u7269",
+        "\u6C34\u9762\u6269\u6563"
+      ],
+      behaviors: [
+        "fall",
+        "flow",
+        "spread",
+        "physics"
+      ],
+      retain: "\u540C\u4E00\u4EFD\u6C34\u4E00\u8F6E\u6700\u591A\u8D70\u4E00\u683C\uFF0C\u6C34\u8272\u6DF1\u6D45\u8981\u4F53\u73B0\u89C6\u7EBF\u7A7F\u8FC7\u7684\u539A\u5EA6\u3002",
+      avoid: "\u4E0D\u8981\u7528\u6574\u7247\u534A\u900F\u660E\u5E73\u9762\u5411\u5916\u653E\u5927\uFF0C\u4E5F\u4E0D\u8981\u628A\u9996\u6B21\u94FA\u6EE1\u89E3\u91CA\u6210\u5DF2\u7ECF\u9759\u6B62\u3002",
+      duration_ms: 6231,
+      preview_ms: 3404,
+      loop: false,
+      default_ease: "linear",
+      parameters: {
+        speed: {
+          label: "\u64AD\u653E\u901F\u5EA6",
+          default: 1,
+          min: 0.5,
+          max: 2,
+          step: 0.25
+        }
+      },
+      source: {
+        path: "catalog/effects/intake-20261226-grains.js",
+        factory: "water-level-spread",
+        dependencies: [],
+        origin: "original",
+        license: "Apache-2.0",
+        library: "remotion@4.0.532",
+        assets: [
+          "catalog/assets/intake-20261226/grains/README.md",
+          "catalog/assets/intake-20261226/grains/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs"
+        ],
+        reference: {
+          name: "Wise Video\u300A\u516B\u5366\u751F\u4E07\u7269\u300B\u4E2D\u7684\u79EF\u6C99\u4E0E\u884C\u6C34"
+        },
+        extraction: "\u7528\u540C\u4E00\u7EC4\u521D\u6001\u548C\u8FD0\u52A8\u89C4\u5219\u72EC\u7ACB\u7ED8\u5236\uFF0C\u53D6\u5168\u5C4F\u89C2\u5BDF\u89C6\u89D2\uFF0C\u79FB\u9664\u5B9E\u9A8C\u63A7\u5236\u9762\u677F\u3002",
+        remotion: {
+          component: "catalog/remotion/intake-20261226/grains/index.jsx",
+          export_name: "WiseGrainMotion",
+          package_name: "wise-grain-motion",
+          files: [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/grains/grid.js",
+            "catalog/remotion/intake-20261226/grains/index.jsx",
+            "catalog/remotion/intake-20261226/grains/land.js",
+            "catalog/remotion/intake-20261226/grains/liquid.js",
+            "catalog/remotion/intake-20261226/grains/optics.js",
+            "catalog/remotion/intake-20261226/grains/painter.js",
+            "catalog/remotion/intake-20261226/grains/sand.js",
+            "catalog/remotion/intake-20261226/grains/specs.js",
+            "catalog/remotion/intake-20261226/grains/timeline.js",
+            "catalog/remotion/intake-20261226/grains/view.js",
+            "catalog/remotion/intake-20261226/grains/water.js",
+            "catalog/assets/intake-20261226/grains/README.md",
+            "catalog/assets/intake-20261226/grains/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+          ],
+          packages: {
+            remotion: "4.0.532",
+            "@remotion/cli": "4.0.532",
+            react: "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          width: 1080,
+          height: 1080,
+          fps: 60,
+          reuse_notes: "\u56FA\u5B9A\u79CD\u5B50 5189\u3002\u901A\u8FC7 variantId \u5207\u6362\u6750\u8D28\u548C\u9010\u683C\u89C2\u5BDF\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u9700\u8981 WebGL 2\uFF0C\u65E0\u786C\u4EF6\u52A0\u901F\u53EF\u7528 --gl=swangle\u3002",
+          scripts: {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs grains"
+          }
+        }
+      },
+      actions: [],
+      demo_mode: "fixed-timeline",
+      content_slots: [],
+      layer: "own-background",
+      domains: [
+        "animation"
+      ],
+      trigger: "\u6253\u5F00\u540E\u64AD\u653E\u4E00\u6B21\uFF0C\u53EF\u6682\u505C\u3001\u91CD\u64AD\u6216\u62D6\u52A8\u65F6\u95F4\u8F74\u3002",
+      analogy: "\u6C34\u5148\u6CBF\u7740\u53F0\u9636\u8D70\u5230\u7F3A\u53E3\uFF0C\u518D\u843D\u5230\u4E0B\u4E00\u5C42\u3002",
+      assumptions: "\u91C7\u7528\u6574\u6570\u5143\u80DE\u89C4\u5219\uFF0C\u7EC8\u70B9\u662F\u9996\u6B21\u94FA\u6EE1\u5E95\u9762\uFF0C\u6B64\u65F6\u4ECD\u6709\u5C40\u90E8\u6D41\u52A8\u3002",
+      tempo_note: "\u9ED8\u8BA4\u65F6\u957F 6.231 \u79D2\uFF0C\u53EF\u5728 0.5 \u81F3 2 \u500D\u4E4B\u95F4\u53D8\u901F\u3002",
+      recommendation: "\u548C\u79EF\u6C99\u5E76\u6392\u5BF9\u7167\uFF0C\u89C2\u5BDF\u6539\u53D8\u5C40\u90E8\u79FB\u52A8\u89C4\u5219\u600E\u6837\u6539\u53D8\u540C\u4E00\u6279\u9897\u7C92\u7684\u6700\u7EC8\u5206\u5E03\u3002 \u540C\u4E00\u4EFD\u6C34\u4E00\u8F6E\u6700\u591A\u8D70\u4E00\u683C\uFF0C\u6C34\u8272\u6DF1\u6D45\u8981\u4F53\u73B0\u89C6\u7EBF\u7A7F\u8FC7\u7684\u539A\u5EA6\u3002",
+      reproduction: {
+        presentation: "1080 \xD7 1080 \u65B9\u5F62\u753B\u9762\uFF0C\u7C73\u767D\u80CC\u666F #F7F7F1\uFF0C\u6B63\u4EA4\u6295\u5F71\uFF0C\u65B9\u4F4D\u89D2 0.228 \u5F27\u5EA6\u3002\u4EE5\u84DD\u7EFF\u8272\u900F\u660E\u4F53\u7D20\u8868\u73B0\u539A\u5EA6\u548C\u8868\u9762\u9AD8\u5149\u3002",
+        objects: "\u5341\u4E00\u4E07\u4E8C\u5343\u4EFD\u6C34\u3001\u900F\u660E\u4F53\u7D20\u3001\u4EAE\u8272\u6C34\u7F18\u4E0E\u5E73\u5E95",
+        retain: "\u540C\u4E00\u4EFD\u6C34\u4E00\u8F6E\u6700\u591A\u8D70\u4E00\u683C\uFF0C\u6C34\u8272\u6DF1\u6D45\u8981\u4F53\u73B0\u89C6\u7EBF\u7A7F\u8FC7\u7684\u539A\u5EA6\u3002",
+        phases: [
+          "\u4ECE\u548C\u843D\u6C99\u76F8\u540C\u7684\u4E5D\u56E2\u60AC\u7A7A\u4F4D\u7F6E\u4E0B\u843D\u3002",
+          "\u6C34\u9047\u5230\u652F\u6491\u540E\u6A2A\u5411\u63A5\u529B\uFF0C\u9760\u8FD1\u7F3A\u53E3\u7684\u90E8\u5206\u5148\u964D\u5230\u4E0B\u4E00\u5C42\u3002",
+          "\u6C34\u5C42\u6CBF\u5E95\u9762\u5411\u5916\u94FA\u5C55\uFF0C\u6700\u540E\u4E00\u5904\u9732\u51FA\u7684\u5E95\u9762\u88AB\u8986\u76D6\u3002"
+        ],
+        avoid: "\u4E0D\u8981\u7528\u6574\u7247\u534A\u900F\u660E\u5E73\u9762\u5411\u5916\u653E\u5927\uFF0C\u4E5F\u4E0D\u8981\u628A\u9996\u6B21\u94FA\u6EE1\u89E3\u91CA\u6210\u5DF2\u7ECF\u9759\u6B62\u3002",
+        details: [
+          "\u79CD\u5B50 5189\uFF0C\u4E0E\u79EF\u6C99\u5171\u7528 176 \xD7 144 \xD7 160 \u683C\u7A7A\u95F4\u548C 112000 \u4E2A\u8D77\u59CB\u5750\u6807\u3002",
+          "\u6BCF\u79D2 52 \u8F6E\uFF0C\u6BCF\u8F6E\u4ECE\u7F3A\u53E3\u5411\u540C\u5C42\u56DB\u90BB\u4F20\u9012\u8DDD\u79BB\uFF0C\u5148\u51B3\u5B9A\u4F4E\u5904\u7684\u53BB\u5411\uFF0C\u518D\u8BA9\u540E\u9762\u7684\u6C34\u63A5\u66FF\u6D41\u8D70\u7684\u4F4D\u7F6E\u3002",
+          "\u7B2C 28 \u8F6E\u9996\u6B21\u89E6\u5E95\uFF0C\u7B2C 177 \u81F3 180 \u8F6E\u53EF\u89C1\u6C34\u6A2A\u79FB\u4E24\u683C\u518D\u4E0B\u843D\u3002\u7B2C 324 \u8F6E\u9996\u6B21\u8986\u76D6\u5168\u90E8 28160 \u4E2A\u5E95\u683C\u3002"
+        ]
+      },
+      variants: [
+        {
+          id: "original",
+          label: "\u6C34\u5C42\u6750\u8D28",
+          summary: "\u84DD\u8272\u6C34\u56E2\u843D\u5230\u5E73\u5E95\uFF0C\u6C34\u4ECE\u5DF2\u6709\u53F0\u9636\u5411\u4F4E\u5904\u63A5\u529B\u79FB\u52A8\u3002\u8FB9\u7F18\u5411\u56DB\u5468\u5C55\u5F00\uFF0C\u76F4\u5230\u6574\u4E2A\u5E95\u9762\u90FD\u6709\u6C34\u3002",
+          duration_ms: 6231,
+          preview_ms: 3404,
+          source: {
+            path: "catalog/effects/intake-20261226-grains.js",
+            factory: "water-level-spread",
+            dependencies: [],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261226/grains/README.md",
+              "catalog/assets/intake-20261226/grains/SOURCE.json",
+              "catalog/assets/intake-20261226/verify-source.mjs"
+            ],
+            reference: {
+              name: "Wise Video\u300A\u516B\u5366\u751F\u4E07\u7269\u300B\u4E2D\u7684\u79EF\u6C99\u4E0E\u884C\u6C34"
+            },
+            extraction: "\u7528\u540C\u4E00\u7EC4\u521D\u6001\u548C\u8FD0\u52A8\u89C4\u5219\u72EC\u7ACB\u7ED8\u5236\uFF0C\u53D6\u5168\u5C4F\u89C2\u5BDF\u89C6\u89D2\uFF0C\u79FB\u9664\u5B9E\u9A8C\u63A7\u5236\u9762\u677F\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261226/grains/index.jsx",
+              export_name: "WiseGrainMotion",
+              package_name: "wise-grain-motion",
+              files: [
+                "catalog/remotion/intake-20261226/component.jsx",
+                "catalog/remotion/intake-20261226/stage.js",
+                "catalog/remotion/intake-20261226/grains/grid.js",
+                "catalog/remotion/intake-20261226/grains/index.jsx",
+                "catalog/remotion/intake-20261226/grains/land.js",
+                "catalog/remotion/intake-20261226/grains/liquid.js",
+                "catalog/remotion/intake-20261226/grains/optics.js",
+                "catalog/remotion/intake-20261226/grains/painter.js",
+                "catalog/remotion/intake-20261226/grains/sand.js",
+                "catalog/remotion/intake-20261226/grains/specs.js",
+                "catalog/remotion/intake-20261226/grains/timeline.js",
+                "catalog/remotion/intake-20261226/grains/view.js",
+                "catalog/remotion/intake-20261226/grains/water.js",
+                "catalog/assets/intake-20261226/grains/README.md",
+                "catalog/assets/intake-20261226/grains/SOURCE.json",
+                "catalog/assets/intake-20261226/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1080,
+              height: 1080,
+              fps: 60,
+              reuse_notes: "\u56FA\u5B9A\u79CD\u5B50 5189\u3002\u901A\u8FC7 variantId \u5207\u6362\u6750\u8D28\u548C\u9010\u683C\u89C2\u5BDF\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u9700\u8981 WebGL 2\uFF0C\u65E0\u786C\u4EF6\u52A0\u901F\u53EF\u7528 --gl=swangle\u3002",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261226/verify-source.mjs grains"
+              }
+            }
+          }
+        },
+        {
+          id: "grid",
+          label: "\u9010\u683C\u89C2\u5BDF",
+          summary: "\u9010\u683C\u663E\u793A\u63A5\u529B\u6A2A\u79FB\u7684\u6C34\u548C\u8FD8\u5728\u4E0B\u843D\u7684\u6C34\uFF0C\u76F4\u5230\u6C34\u8D70\u5230\u5E73\u5E95\u7684\u6BCF\u4E2A\u89D2\u843D\u3002",
+          duration_ms: 6231,
+          preview_ms: 2712,
+          source: {
+            path: "catalog/effects/intake-20261226-grains.js",
+            factory: "water-level-grid",
+            dependencies: [],
+            origin: "original",
+            license: "Apache-2.0",
+            library: "remotion@4.0.532",
+            assets: [
+              "catalog/assets/intake-20261226/grains/README.md",
+              "catalog/assets/intake-20261226/grains/SOURCE.json",
+              "catalog/assets/intake-20261226/verify-source.mjs"
+            ],
+            reference: {
+              name: "Wise Video\u300A\u516B\u5366\u751F\u4E07\u7269\u300B\u4E2D\u7684\u79EF\u6C99\u4E0E\u884C\u6C34"
+            },
+            extraction: "\u7528\u540C\u4E00\u7EC4\u521D\u6001\u548C\u8FD0\u52A8\u89C4\u5219\u72EC\u7ACB\u7ED8\u5236\uFF0C\u53D6\u5168\u5C4F\u89C2\u5BDF\u89C6\u89D2\uFF0C\u79FB\u9664\u5B9E\u9A8C\u63A7\u5236\u9762\u677F\u3002",
+            remotion: {
+              component: "catalog/remotion/intake-20261226/grains/index.jsx",
+              export_name: "WiseGrainMotion",
+              package_name: "wise-grain-motion",
+              files: [
+                "catalog/remotion/intake-20261226/component.jsx",
+                "catalog/remotion/intake-20261226/stage.js",
+                "catalog/remotion/intake-20261226/grains/grid.js",
+                "catalog/remotion/intake-20261226/grains/index.jsx",
+                "catalog/remotion/intake-20261226/grains/land.js",
+                "catalog/remotion/intake-20261226/grains/liquid.js",
+                "catalog/remotion/intake-20261226/grains/optics.js",
+                "catalog/remotion/intake-20261226/grains/painter.js",
+                "catalog/remotion/intake-20261226/grains/sand.js",
+                "catalog/remotion/intake-20261226/grains/specs.js",
+                "catalog/remotion/intake-20261226/grains/timeline.js",
+                "catalog/remotion/intake-20261226/grains/view.js",
+                "catalog/remotion/intake-20261226/grains/water.js",
+                "catalog/assets/intake-20261226/grains/README.md",
+                "catalog/assets/intake-20261226/grains/SOURCE.json",
+                "catalog/assets/intake-20261226/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+              ],
+              packages: {
+                remotion: "4.0.532",
+                "@remotion/cli": "4.0.532",
+                react: "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              width: 1080,
+              height: 1080,
+              fps: 60,
+              reuse_notes: "\u56FA\u5B9A\u79CD\u5B50 5189\u3002\u901A\u8FC7 variantId \u5207\u6362\u6750\u8D28\u548C\u9010\u683C\u89C2\u5BDF\uFF0Cspeed \u63A7\u5236\u64AD\u653E\u901F\u5EA6\u3002\u9700\u8981 WebGL 2\uFF0C\u65E0\u786C\u4EF6\u52A0\u901F\u53EF\u7528 --gl=swangle\u3002",
+              scripts: {
+                "check:source": "node catalog/assets/intake-20261226/verify-source.mjs grains"
+              }
+            }
+          },
+          reproduction: {
+            presentation: "1080 \xD7 1080 \u65B9\u5F62\u753B\u9762\uFF0C\u7C73\u767D\u5730\u9762\u548C\u6B63\u4EA4\u76F8\u673A\uFF0C\u6BCF\u4E2A\u5360\u636E\u683C\u7ED8\u5236\u4E00\u4E2A\u7ACB\u65B9\u4F53\uFF0C\u989C\u8272\u968F\u5F53\u524D\u7684\u79FB\u52A8\u72B6\u6001\u53D8\u5316\u3002",
+            objects: "\u5341\u4E00\u4E07\u4E8C\u5343\u4EFD\u6C34\u3001\u900F\u660E\u4F53\u7D20\u3001\u4EAE\u8272\u6C34\u7F18\u4E0E\u5E73\u5E95",
+            retain: "\u540C\u4E00\u4EFD\u6C34\u4E00\u8F6E\u6700\u591A\u8D70\u4E00\u683C\uFF0C\u6C34\u8272\u6DF1\u6D45\u8981\u4F53\u73B0\u89C6\u7EBF\u7A7F\u8FC7\u7684\u539A\u5EA6\u3002",
+            phases: [
+              "\u4ECE\u548C\u843D\u6C99\u76F8\u540C\u7684\u4E5D\u56E2\u60AC\u7A7A\u4F4D\u7F6E\u4E0B\u843D\u3002",
+              "\u6C34\u9047\u5230\u652F\u6491\u540E\u6A2A\u5411\u63A5\u529B\uFF0C\u9760\u8FD1\u7F3A\u53E3\u7684\u90E8\u5206\u5148\u964D\u5230\u4E0B\u4E00\u5C42\u3002",
+              "\u6C34\u5C42\u6CBF\u5E95\u9762\u5411\u5916\u94FA\u5C55\uFF0C\u6700\u540E\u4E00\u5904\u9732\u51FA\u7684\u5E95\u9762\u88AB\u8986\u76D6\u3002"
+            ],
+            avoid: "\u4E0D\u8981\u7528\u6574\u7247\u534A\u900F\u660E\u5E73\u9762\u5411\u5916\u653E\u5927\uFF0C\u4E5F\u4E0D\u8981\u628A\u9996\u6B21\u94FA\u6EE1\u89E3\u91CA\u6210\u5DF2\u7ECF\u9759\u6B62\u3002",
+            details: [
+              "\u79CD\u5B50 5189\uFF0C\u4E0E\u79EF\u6C99\u5171\u7528 176 \xD7 144 \xD7 160 \u683C\u7A7A\u95F4\u548C 112000 \u4E2A\u8D77\u59CB\u5750\u6807\u3002",
+              "\u6BCF\u79D2 52 \u8F6E\uFF0C\u6BCF\u8F6E\u4ECE\u7F3A\u53E3\u5411\u540C\u5C42\u56DB\u90BB\u4F20\u9012\u8DDD\u79BB\uFF0C\u5148\u51B3\u5B9A\u4F4E\u5904\u7684\u53BB\u5411\uFF0C\u518D\u8BA9\u540E\u9762\u7684\u6C34\u63A5\u66FF\u6D41\u8D70\u7684\u4F4D\u7F6E\u3002",
+              "\u7B2C 28 \u8F6E\u9996\u6B21\u89E6\u5E95\uFF0C\u7B2C 177 \u81F3 180 \u8F6E\u53EF\u89C1\u6C34\u6A2A\u79FB\u4E24\u683C\u518D\u4E0B\u843D\u3002\u7B2C 324 \u8F6E\u9996\u6B21\u8986\u76D6\u5168\u90E8 28160 \u4E2A\u5E95\u683C\u3002"
+            ]
+          }
+        }
+      ]
     }
   ],
   redirects: {
@@ -85230,7 +87783,7 @@ var layer_audit_default = {
     {
       id: "word-focus",
       variant: "original",
-      fingerprint: "fef3d0deb1c252689107bfab5568292accdc60668568749280ee42e91ef61a23",
+      fingerprint: "91d819315440d544a6a189277f5b534798118f344513f3b240cdecd09c51606b",
       status: "overlay-ok",
       samples: [
         {
@@ -85479,7 +88032,7 @@ var layer_audit_default = {
 var layer_fingerprints_default = {
   version: 2,
   fingerprints: {
-    "word-focus/original": "fef3d0deb1c252689107bfab5568292accdc60668568749280ee42e91ef61a23"
+    "word-focus/original": "91d819315440d544a6a189277f5b534798118f344513f3b240cdecd09c51606b"
   }
 };
 

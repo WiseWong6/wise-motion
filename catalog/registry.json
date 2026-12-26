@@ -84204,6 +84204,2557 @@
           }
         }
       ]
+    },
+    {
+      "id": "ant-march-traces",
+      "name": "蚁列铺出波纹",
+      "kind": "action",
+      "category": "particles",
+      "summary": "中间一队先走，另外六队从两侧陆续跟上，橙色足迹在白纸上排成七行起伏的细波。",
+      "purpose": "用在需要把零散行动汇成有秩序的队列的开场。",
+      "objects": "七队黑蚁、珊瑚色双层点迹",
+      "phases": [
+        "第一只蚂蚁从中间向右走，身后已有一段足迹。",
+        "靠近中心的两列先出现，最外两列最后跟上。",
+        "每队首尾错开，后面的蚂蚁继续从左侧补入。"
+      ],
+      "aliases": [
+        "蚂蚁行军",
+        "蚁群",
+        "点阵轨迹",
+        "正弦队列",
+        "波浪排队",
+        "行进留痕"
+      ],
+      "behaviors": [
+        "particles",
+        "path",
+        "trail",
+        "stagger"
+      ],
+      "retain": "身体沿曲线切线转向，足迹留在已经走过的位置。",
+      "avoid": "避免整排上下平移，足迹也不要走在蚂蚁前面。",
+      "duration_ms": 4424,
+      "preview_ms": 3950,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-colony.js",
+        "factory": "ant-march-traces",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs"
+        ],
+        "reference": {
+          "name": "Wise Video《偏航》"
+        },
+        "extraction": "拆分镜头的绘制函数和模拟状态，按局部时间定位。移除配音、外层字幕与相邻场景。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/colony/index.jsx",
+          "export_name": "WiseColonyMotion",
+          "package_name": "wise-colony-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1440,
+          "fps": 30,
+          "reuse_notes": "画布按 1080 × 1440 绘制。按 effectId 选择动作，speed 控制播放速度。纯程序绘制，无外部素材。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          }
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "像从一条脚印长出七行曲谱。",
+      "assumptions": "种子与时序固定，可直接播放或任意定位。",
+      "tempo_note": "默认时长 4.424 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "用在需要把零散行动汇成有秩序的队列的开场。 身体沿曲线切线转向，足迹留在已经走过的位置。",
+      "reproduction": {
+        "presentation": "1080 × 1440 竖幅。浅灰纸面从 #F7F7F5 过渡至 #DFDFDF，黑色蚁身和珊瑚色轨迹。",
+        "objects": "七队黑蚁、珊瑚色双层点迹",
+        "retain": "身体沿曲线切线转向，足迹留在已经走过的位置。",
+        "phases": [
+          "第一只蚂蚁从中间向右走，身后已有一段足迹。",
+          "靠近中心的两列先出现，最外两列最后跟上。",
+          "每队首尾错开，后面的蚂蚁继续从左侧补入。"
+        ],
+        "avoid": "避免整排上下平移，足迹也不要走在蚂蚁前面。",
+        "details": [
+          "行距 82 像素，波幅 58 像素，各行相位相差 0.22 弧度。",
+          "中心前锋从 x=512 起每秒前进 134 像素，外行按行号平方后移。",
+          "每前进 4 像素留两枚大小不同的点，脚步相位由路程决定。"
+        ]
+      }
+    },
+    {
+      "id": "scent-trail-decay",
+      "name": "足迹渐淡画出曲线",
+      "kind": "action",
+      "category": "data",
+      "summary": "九只蚂蚁走过后，旧的橙色轨迹逐渐变淡。镜头拉远，下面一列列小点画出浓度下降的曲线。",
+      "purpose": "解释有记忆的轨迹怎样随时间消退，适用于缓存衰减和遗忘过程。",
+      "objects": "黑蚁、橙色信息素、浓度曲线、百分数与规则标题",
+      "phases": [
+        "九只蚂蚁走出弯道，背后的路径不断加深。",
+        "镜头绕轨迹端点小幅旋转，缩小主体让出下方空间。",
+        "黑点连成下降曲线，橙色光点和百分数同步更新。"
+      ],
+      "aliases": [
+        "信息素挥发",
+        "蚁群轨迹",
+        "指数衰减",
+        "衰减曲线",
+        "折线图",
+        "气味"
+      ],
+      "behaviors": [
+        "trail",
+        "data",
+        "draw",
+        "scale"
+      ],
+      "retain": "同一段路径既能补充又能衰减，曲线上高亮点和读数要一起走。",
+      "avoid": "不要让整条路径在同一时刻突然消失。",
+      "duration_ms": 7365,
+      "preview_ms": 5596,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-colony.js",
+        "factory": "scent-trail-decay",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        "reference": {
+          "name": "Wise Video《偏航》"
+        },
+        "extraction": "拆分镜头的绘制函数和模拟状态，按局部时间定位。移除配音、外层字幕与相邻场景。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/colony/index.jsx",
+          "export_name": "WiseColonyMotion",
+          "package_name": "wise-colony-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1440,
+          "fps": 30,
+          "reuse_notes": "画布按 1080 × 1440 绘制。按 effectId 选择动作，speed 控制播放速度。得意黑字体按素材清单装入本地。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          "binary_files": [
+            {
+              "source": "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "target": "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "bytes": 2003884,
+              "sha256": "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          "asset_installer": "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "一串脚印越走越长，最早踩下的一段却越来越浅。",
+      "assumptions": "种子与时序固定，可直接播放或任意定位。",
+      "tempo_note": "默认时长 7.365 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "解释有记忆的轨迹怎样随时间消退，适用于缓存衰减和遗忘过程。 同一段路径既能补充又能衰减，曲线上高亮点和读数要一起走。",
+      "reproduction": {
+        "presentation": "1080 × 1440 竖幅。浅灰纸面从 #F7F7F5 过渡至 #DFDFDF，黑色蚁身和珊瑚色轨迹。文字使用得意黑。",
+        "objects": "黑蚁、橙色信息素、浓度曲线、百分数与规则标题",
+        "retain": "同一段路径既能补充又能衰减，曲线上高亮点和读数要一起走。",
+        "phases": [
+          "九只蚂蚁走出弯道，背后的路径不断加深。",
+          "镜头绕轨迹端点小幅旋转，缩小主体让出下方空间。",
+          "黑点连成下降曲线，橙色光点和百分数同步更新。"
+        ],
+        "avoid": "不要让整条路径在同一时刻突然消失。",
+        "details": [
+          "先以 1.32 倍观察，镜头用 0.64 秒转过 0.38 弧度并缩至局部原尺寸的 65%。",
+          "以 303 为随机种子，模拟前 180 步的挥发系数为 0.0042，随后为 0.0155。",
+          "顶部在 y=122 和 y=193 分别写规则与逐字展开的示例，不遮挡队首。"
+        ]
+      }
+    },
+    {
+      "id": "ant-fork-probe",
+      "name": "蚁群在岔口探路",
+      "kind": "action",
+      "category": "scanning",
+      "summary": "队首在橙色岔路前扫过七个方向，触角前方的小点随浓度亮起，后面的蚂蚁依次拐弯。",
+      "purpose": "把候选方向、局部读数和路径选择同时放进一个镜头。",
+      "objects": "九只蚂蚁、Y 形轨迹、七枚探针、扫线",
+      "phases": [
+        "队首沿主干靠近岔路，扫描扇面展开。",
+        "七枚探针分别读取附近的路径浓度，亮点跟着扫线走。",
+        "队首选定分支，余下队员沿同一轨迹错时转弯。"
+      ],
+      "aliases": [
+        "蚁群选路",
+        "信息素",
+        "扇形探针",
+        "Y形分岔",
+        "贪心选择",
+        "路径决策"
+      ],
+      "behaviors": [
+        "path",
+        "follow",
+        "focus",
+        "response"
+      ],
+      "retain": "扇形必须跟着队首的位置与朝向更新。",
+      "avoid": "避免在岔口直接画箭头预告答案。",
+      "duration_ms": 3460,
+      "preview_ms": 1861,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-colony.js",
+        "factory": "ant-fork-probe",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        "reference": {
+          "name": "Wise Video《偏航》"
+        },
+        "extraction": "拆分镜头的绘制函数和模拟状态，按局部时间定位。移除配音、外层字幕与相邻场景。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/colony/index.jsx",
+          "export_name": "WiseColonyMotion",
+          "package_name": "wise-colony-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1440,
+          "fps": 30,
+          "reuse_notes": "画布按 1080 × 1440 绘制。按 effectId 选择动作，speed 控制播放速度。得意黑字体按素材清单装入本地。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          "binary_files": [
+            {
+              "source": "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "target": "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "bytes": 2003884,
+              "sha256": "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          "asset_installer": "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "像用一把随队首转动的扇子量出哪条路更清楚。",
+      "assumptions": "种子与时序固定，可直接播放或任意定位。",
+      "tempo_note": "默认时长 3.46 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "把候选方向、局部读数和路径选择同时放进一个镜头。 扇形必须跟着队首的位置与朝向更新。",
+      "reproduction": {
+        "presentation": "1080 × 1440 竖幅。浅灰纸面从 #F7F7F5 过渡至 #DFDFDF，黑色蚁身和珊瑚色轨迹。文字使用得意黑。",
+        "objects": "九只蚂蚁、Y 形轨迹、七枚探针、扫线",
+        "retain": "扇形必须跟着队首的位置与朝向更新。",
+        "phases": [
+          "队首沿主干靠近岔路，扫描扇面展开。",
+          "七枚探针分别读取附近的路径浓度，亮点跟着扫线走。",
+          "队首选定分支，余下队员沿同一轨迹错时转弯。"
+        ],
+        "avoid": "避免在岔口直接画箭头预告答案。",
+        "details": [
+          "视野中心设为 (540,568)，放大 1.36 倍。",
+          "七个读取角从 −54° 到 54°，每隔 18° 一个。让各点的明暗随局部浓度而变。",
+          "先读模拟的第 301 步，再依次走过 156 步，临近退出时收起扇面。"
+        ]
+      }
+    },
+    {
+      "id": "ant-carry-highway",
+      "name": "蚂蚁往返铺出主路",
+      "kind": "action",
+      "category": "particles",
+      "summary": "蚂蚁在巢穴与食物之间来回穿行。返程的个体带着食物，散开的细线逐渐汇成一条主路。",
+      "purpose": "展示双向运输如何反复强化一条共同路径。",
+      "objects": "三十四只蚂蚁、巢穴、食物碎块、信息素",
+      "phases": [
+        "巢穴与碎块一上一下出现，工蚁从两端之间散开。",
+        "接触碎块后带上食物折返，来回两股队伍交错通过。",
+        "反复经过的路径变深，镜头向右平移。"
+      ],
+      "aliases": [
+        "搬运食物",
+        "蚁群觅食",
+        "双向车流",
+        "路径强化",
+        "蚁巢",
+        "往返运输"
+      ],
+      "behaviors": [
+        "particles",
+        "path",
+        "flow",
+        "trail"
+      ],
+      "retain": "个体方向与携带状态一一对应，靠近终点时自然转身。",
+      "avoid": "不要用匀速移动的两串圆点代替往返觅食。",
+      "duration_ms": 7060,
+      "preview_ms": 4221,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-colony.js",
+        "factory": "ant-carry-highway",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs"
+        ],
+        "reference": {
+          "name": "Wise Video《偏航》"
+        },
+        "extraction": "拆分镜头的绘制函数和模拟状态，按局部时间定位。移除配音、外层字幕与相邻场景。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/colony/index.jsx",
+          "export_name": "WiseColonyMotion",
+          "package_name": "wise-colony-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1440,
+          "fps": 30,
+          "reuse_notes": "画布按 1080 × 1440 绘制。按 effectId 选择动作，speed 控制播放速度。纯程序绘制，无外部素材。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          }
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "人们往返走过草地，走得最多的一段最先显出路面。",
+      "assumptions": "种子与时序固定，可直接播放或任意定位。",
+      "tempo_note": "默认时长 7.06 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "展示双向运输如何反复强化一条共同路径。 个体方向与携带状态一一对应，靠近终点时自然转身。",
+      "reproduction": {
+        "presentation": "1080 × 1440 竖幅。浅灰纸面从 #F7F7F5 过渡至 #DFDFDF，黑色蚁身和珊瑚色轨迹。",
+        "objects": "三十四只蚂蚁、巢穴、食物碎块、信息素",
+        "retain": "个体方向与携带状态一一对应，靠近终点时自然转身。",
+        "phases": [
+          "巢穴与碎块一上一下出现，工蚁从两端之间散开。",
+          "接触碎块后带上食物折返，来回两股队伍交错通过。",
+          "反复经过的路径变深，镜头向右平移。"
+        ],
+        "avoid": "不要用匀速移动的两串圆点代替往返觅食。",
+        "details": [
+          "以种子 30706 模拟 34 只蚂蚁，读取从 0 至 356 的连续步进位置。",
+          "相机比例 0.935，蚁身长度 36 像素，巢口与碎块分别按半径 56 和 44 绘制。",
+          "收尾时把相机中心向右移动 239 像素，保留巢口和路线之间的相对位置。"
+        ]
+      }
+    },
+    {
+      "id": "ant-detour-shortcut",
+      "name": "蚁群绕树皮走近路",
+      "kind": "action",
+      "category": "particles",
+      "summary": "同一块树皮拦在食物与蚁巢之间，两边都留下试探的点迹。往返的蚂蚁慢慢集中到较短的一边。",
+      "purpose": "用实际经过次数呈现两条路的竞争，适合讲反馈与选路。",
+      "objects": "树皮、一团食物、巢穴、两股橙色足迹",
+      "phases": [
+        "先看清树皮的位置和两侧可通行的空隙。",
+        "工蚁沿两边绕行，带着食物掉头，反复加深途中的气味。",
+        "近侧的点迹连成主线，另一侧仍看得见先前的探索。"
+      ],
+      "aliases": [
+        "蚁群绕障",
+        "绕障",
+        "最短路",
+        "蚁群算法",
+        "树皮",
+        "双路竞争",
+        "蚂蚁找近路"
+      ],
+      "behaviors": [
+        "particles",
+        "trail",
+        "path",
+        "response"
+      ],
+      "retain": "保留两条路线从同一端出发并在另一端重合的关系。",
+      "avoid": "不可穿过树皮，也不要把远路瞬间抹去。",
+      "duration_ms": 8757,
+      "preview_ms": 7941,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-colony.js",
+        "factory": "ant-detour-shortcut",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs"
+        ],
+        "reference": {
+          "name": "Wise Video《偏航》"
+        },
+        "extraction": "拆分镜头的绘制函数和模拟状态，按局部时间定位。移除配音、外层字幕与相邻场景。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/colony/index.jsx",
+          "export_name": "WiseColonyMotion",
+          "package_name": "wise-colony-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1440,
+          "fps": 30,
+          "reuse_notes": "画布按 1080 × 1440 绘制。按 effectId 选择动作，speed 控制播放速度。纯程序绘制，无外部素材。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          }
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "路口分成两边，走得更快的一边更早迎来第二趟。",
+      "assumptions": "种子与时序固定，可直接播放或任意定位。",
+      "tempo_note": "默认时长 8.757 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "用实际经过次数呈现两条路的竞争，适合讲反馈与选路。 保留两条路线从同一端出发并在另一端重合的关系。",
+      "reproduction": {
+        "presentation": "1080 × 1440 竖幅。浅灰纸面从 #F7F7F5 过渡至 #DFDFDF，黑色蚁身和珊瑚色轨迹。",
+        "objects": "树皮、一团食物、巢穴、两股橙色足迹",
+        "retain": "保留两条路线从同一端出发并在另一端重合的关系。",
+        "phases": [
+          "先看清树皮的位置和两侧可通行的空隙。",
+          "工蚁沿两边绕行，带着食物掉头，反复加深途中的气味。",
+          "近侧的点迹连成主线，另一侧仍看得见先前的探索。"
+        ],
+        "avoid": "不可穿过树皮，也不要把远路瞬间抹去。",
+        "details": [
+          "种子 41，25 只蚂蚁按每秒 90 个模拟步推进，工蚁接近两端时依路程淡入淡出。",
+          "入画前先推进 2.75 秒，让探路的足迹提前出现。",
+          "以 (540,667) 为相机中心，比例 0.935，树皮纹理与路线共用世界坐标。"
+        ]
+      }
+    },
+    {
+      "id": "ant-knot-reinforce",
+      "name": "蚁路交织成三叶结",
+      "kind": "action",
+      "category": "connection",
+      "summary": "一群黑蚁环绕三叶结行走。橙色线沿着行进方向加深，在交叉处轮流从上方和下方穿过。",
+      "purpose": "展示一条路径加深后首尾相接的过程。",
+      "objects": "四十四只蚂蚁、三瓣交叉曲线、深浅两层线迹",
+      "phases": [
+        "先显示浅色的三瓣轨迹，蚂蚁沿曲线前进。",
+        "加深的颜色沿单条路径传递，交点处露出上下层。",
+        "颜色回到出发点，首尾闭合后蚂蚁继续行进。"
+      ],
+      "aliases": [
+        "三叶结",
+        "正反馈",
+        "环形轨迹",
+        "蚁群强化",
+        "橙色绳结",
+        "闭合曲线"
+      ],
+      "behaviors": [
+        "draw",
+        "path",
+        "trail",
+        "loop"
+      ],
+      "retain": "同一根线连续通过三个交点，颜色传播与蚂蚁步速分开控制。",
+      "avoid": "不要让三瓣各自同时描边，也不要把交叉处涂成一个结块。",
+      "duration_ms": 3464,
+      "preview_ms": 2914,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-colony.js",
+        "factory": "ant-knot-reinforce",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs"
+        ],
+        "reference": {
+          "name": "Wise Video《偏航》"
+        },
+        "extraction": "拆分镜头的绘制函数和模拟状态，按局部时间定位。移除配音、外层字幕与相邻场景。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/colony/index.jsx",
+          "export_name": "WiseColonyMotion",
+          "package_name": "wise-colony-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1440,
+          "fps": 30,
+          "reuse_notes": "画布按 1080 × 1440 绘制。按 effectId 选择动作，speed 控制播放速度。纯程序绘制，无外部素材。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          }
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "像把一根带子沿原路描深，最终看清穿插关系。",
+      "assumptions": "种子与时序固定，可直接播放或任意定位。",
+      "tempo_note": "默认时长 3.464 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "展示一条路径加深后首尾相接的过程。 同一根线连续通过三个交点，颜色传播与蚂蚁步速分开控制。",
+      "reproduction": {
+        "presentation": "1080 × 1440 竖幅。浅灰纸面从 #F7F7F5 过渡至 #DFDFDF，黑色蚁身和珊瑚色轨迹。",
+        "objects": "四十四只蚂蚁、三瓣交叉曲线、深浅两层线迹",
+        "retain": "同一根线连续通过三个交点，颜色传播与蚂蚁步速分开控制。",
+        "phases": [
+          "先显示浅色的三瓣轨迹，蚂蚁沿曲线前进。",
+          "加深的颜色沿单条路径传递，交点处露出上下层。",
+          "颜色回到出发点，首尾闭合后蚂蚁继续行进。"
+        ],
+        "avoid": "不要让三瓣各自同时描边，也不要把交叉处涂成一个结块。",
+        "details": [
+          "种子 72041，44 只工蚁沿三叶结行进，个体有独立相位和大小。",
+          "闭合轨迹用 600 个采样点，每 100 点为一段，六段交替处理遮挡。",
+          "曲线收拢时半径从 146 过渡到 140，同时把环的伸展系数从 1.02 调到 1.22。"
+        ]
+      }
+    },
+    {
+      "id": "ant-loop-capture",
+      "name": "蚁队追上队尾成环",
+      "kind": "action",
+      "category": "space",
+      "summary": "树枝让队首拐弯，队首追上队尾，树枝拿走后蚁队仍沿着环路转。镜头由浅入暗，推近一只橙色的蚂蚁。",
+      "purpose": "讲述外部诱因消失后仍能自我维持的循环。",
+      "objects": "三段树枝、四十四只工蚁、足迹、橙色领蚁",
+      "phases": [
+        "三段树枝阻挡队首，队列被引到弯路上。",
+        "队首遇到后方的足迹，蚁环闭合，随后树枝淡出。",
+        "浅纸变成暗地，镜头追到队首，整环仍在移动。"
+      ],
+      "aliases": [
+        "蚂蚁死亡螺旋",
+        "蚁群绕圈",
+        "撤走障碍",
+        "蚁环",
+        "蚂蚁磨坊",
+        "蚁群迷航"
+      ],
+      "behaviors": [
+        "path",
+        "orbit",
+        "follow",
+        "focus"
+      ],
+      "retain": "拿走障碍物后仍由原来的队列和路径维持循环。",
+      "avoid": "避免替换成预制的标准圆或瞬移个体。",
+      "duration_ms": 19659,
+      "preview_ms": 12900,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-colony.js",
+        "factory": "ant-loop-capture",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs"
+        ],
+        "reference": {
+          "name": "Wise Video《偏航》"
+        },
+        "extraction": "拆分镜头的绘制函数和模拟状态，按局部时间定位。移除配音、外层字幕与相邻场景。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/colony/index.jsx",
+          "export_name": "WiseColonyMotion",
+          "package_name": "wise-colony-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1440,
+          "fps": 30,
+          "reuse_notes": "画布按 1080 × 1440 绘制。按 effectId 选择动作，speed 控制播放速度。纯程序绘制，无外部素材。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          }
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "一列队伍绕了几次弯，领队又跟上了自己人的脚印。",
+      "assumptions": "种子与时序固定，可直接播放或任意定位。",
+      "tempo_note": "默认时长 19.659 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "讲述外部诱因消失后仍能自我维持的循环。 拿走障碍物后仍由原来的队列和路径维持循环。",
+      "reproduction": {
+        "presentation": "1080 × 1440 竖幅。浅灰纸面平滑转为近黑地面，追踪的蚂蚁用橙色。",
+        "objects": "三段树枝、四十四只工蚁、足迹、橙色领蚁",
+        "retain": "拿走障碍物后仍由原来的队列和路径维持循环。",
+        "phases": [
+          "三段树枝阻挡队首，队列被引到弯路上。",
+          "队首遇到后方的足迹，蚁环闭合，随后树枝淡出。",
+          "浅纸变成暗地，镜头追到队首，整环仍在移动。"
+        ],
+        "avoid": "避免替换成预制的标准圆或瞬移个体。",
+        "details": [
+          "种子 41，44 只工蚁，三次关键事件位于模拟步 85、476 和 540。",
+          "时间曲线在相邻事件间用连续斜率插值，光线过渡前后保持蚂蚁的位置。",
+          "以 (531,690) 为环路观察中心，先到 1.93 倍，最后推至 4.15 倍追踪队首。"
+        ]
+      }
+    },
+    {
+      "id": "ant-trial-matrix",
+      "name": "一只蚂蚁排成千格",
+      "kind": "action",
+      "category": "data",
+      "summary": "一只大蚂蚁缩小，身旁由内而外补出一千个格位。阵列上移，下方十只蚂蚁各自走过一百个刻度。",
+      "purpose": "对照一千个个体各做一次与十个个体各做一百次。",
+      "objects": "一只橙色蚂蚁、千格阵列、十条点线与计数",
+      "phases": [
+        "把中央的一只橙色工蚁缩成阵列里的第一格。",
+        "其余格子从中心向外补齐，计数同步涨到 1000。",
+        "矩阵向上移动，十条跑道从下方展开，各走到 100 次。"
+      ],
+      "aliases": [
+        "数量扩增",
+        "千次试验",
+        "矩阵对比",
+        "一千只蚂蚁",
+        "蚁群阵列",
+        "滑道计数"
+      ],
+      "behaviors": [
+        "count",
+        "grow",
+        "layout",
+        "compare"
+      ],
+      "retain": "上下两种分配方式最后同时保留，主角始终能被辨认。",
+      "avoid": "不要让计数在阵列填满前跳到终点。",
+      "duration_ms": 5375,
+      "preview_ms": 5201,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-colony.js",
+        "factory": "ant-trial-matrix",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        "reference": {
+          "name": "Wise Video《偏航》"
+        },
+        "extraction": "拆分镜头的绘制函数和模拟状态，按局部时间定位。移除配音、外层字幕与相邻场景。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/colony/index.jsx",
+          "export_name": "WiseColonyMotion",
+          "package_name": "wise-colony-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1440,
+          "fps": 30,
+          "reuse_notes": "画布按 1080 × 1440 绘制。按 effectId 选择动作，speed 控制播放速度。得意黑字体按素材清单装入本地。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          "binary_files": [
+            {
+              "source": "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "target": "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "bytes": 2003884,
+              "sha256": "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          "asset_installer": "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "同样的总次数，能在空间上排开，也能在时间里重复。",
+      "assumptions": "种子与时序固定，可直接播放或任意定位。",
+      "tempo_note": "默认时长 5.375 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "对照一千个个体各做一次与十个个体各做一百次。 上下两种分配方式最后同时保留，主角始终能被辨认。",
+      "reproduction": {
+        "presentation": "1080 × 1440 竖幅。近黑地面 #090909，银白主体 #EEEDEB，珊瑚色 #EF744B 标出当前选择。文字使用得意黑。",
+        "objects": "一只橙色蚂蚁、千格阵列、十条点线与计数",
+        "retain": "上下两种分配方式最后同时保留，主角始终能被辨认。",
+        "phases": [
+          "把中央的一只橙色工蚁缩成阵列里的第一格。",
+          "其余格子从中心向外补齐，计数同步涨到 1000。",
+          "矩阵向上移动，十条跑道从下方展开，各走到 100 次。"
+        ],
+        "avoid": "不要让计数在阵列填满前跳到终点。",
+        "details": [
+          "上半区 40 列 × 25 行，列距 22、行距 16 像素，按距离从内往外填入。",
+          "数量曲线取进度的 1.95 次方，第一只蚂蚁的长度从 76 缩至 13 像素。",
+          "矩阵中心从 y=627 上移 262 像素，下方 10 行间距 39 像素，每行推进 100 次。"
+        ]
+      }
+    },
+    {
+      "id": "swarm-letter-cage",
+      "name": "蚂蚁拼字围成鸟笼",
+      "kind": "action",
+      "category": "shape",
+      "summary": "成排的蚂蚁聚成「选择」，重排成「正确」，再分出笼条和一只扑翼的鸟。视角升高时，笼底变回三圈蚁群。",
+      "purpose": "适合把文字的含义变成一个有空间关系的具体物件。",
+      "objects": "蚁阵、两组竖排汉字、悬环、笼条、小鸟与蚁环",
+      "phases": [
+        "从阵列里抽出粒子，先写出上下排列的「选择」。",
+        "重新分配这些点组成「正确」，随后拉开纵深，分成鸟和笼子。",
+        "鸟在笼中振翅，镜头升到笼顶，环形底座接成蚁环。"
+      ],
+      "aliases": [
+        "粒子字",
+        "鸟笼",
+        "文字变形",
+        "选择正确",
+        "群集成字",
+        "三维转场",
+        "蚁群"
+      ],
+      "behaviors": [
+        "particles",
+        "gather",
+        "text",
+        "morph",
+        "rotation3d"
+      ],
+      "retain": "保留汉字的上下阅读次序、前后笼条对鸟的遮挡和环形收尾。",
+      "avoid": "避免把两个字直接交叉淡化，也不要让鸟飞出笼子。",
+      "duration_ms": 8913,
+      "preview_ms": 6126,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-colony.js",
+        "factory": "swarm-letter-cage",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        "reference": {
+          "name": "Wise Video《偏航》"
+        },
+        "extraction": "拆分镜头的绘制函数和模拟状态，按局部时间定位。移除配音、外层字幕与相邻场景。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/colony/index.jsx",
+          "export_name": "WiseColonyMotion",
+          "package_name": "wise-colony-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1440,
+          "fps": 30,
+          "reuse_notes": "画布按 1080 × 1440 绘制。按 effectId 选择动作，speed 控制播放速度。得意黑字体按素材清单装入本地。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          "binary_files": [
+            {
+              "source": "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "target": "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "bytes": 2003884,
+              "sha256": "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          "asset_installer": "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "字的笔画一根根抽开，又在鸟的四周合上。",
+      "assumptions": "种子与时序固定，可直接播放或任意定位。",
+      "tempo_note": "默认时长 8.913 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "适合把文字的含义变成一个有空间关系的具体物件。 保留汉字的上下阅读次序、前后笼条对鸟的遮挡和环形收尾。",
+      "reproduction": {
+        "presentation": "1080 × 1440 竖幅。近黑地面 #090909，银白主体 #EEEDEB，珊瑚色 #EF744B 标出当前选择。文字使用得意黑。",
+        "objects": "蚁阵、两组竖排汉字、悬环、笼条、小鸟与蚁环",
+        "retain": "保留汉字的上下阅读次序、前后笼条对鸟的遮挡和环形收尾。",
+        "phases": [
+          "从阵列里抽出粒子，先写出上下排列的「选择」。",
+          "重新分配这些点组成「正确」，随后拉开纵深，分成鸟和笼子。",
+          "鸟在笼中振翅，镜头升到笼顶，环形底座接成蚁环。"
+        ],
+        "avoid": "避免把两个字直接交叉淡化，也不要让鸟飞出笼子。",
+        "details": [
+          "使用得意黑 378 像素字形，两个字心分别在 (540,416) 和 (540,848)，采样种子为 3657。",
+          "用 22 根弯肋和多道水平环构成立体笼体，按前后关系分两次画，翅膀单独转动。",
+          "视角抬至俯视，三圈路径的半径为 90、134、178 像素，各有 12、18、24 只蚂蚁。"
+        ]
+      }
+    },
+    {
+      "id": "word-choice-feedback",
+      "name": "候选词逐个落入九宫格",
+      "kind": "action",
+      "category": "writing",
+      "summary": "七个候选词从一个中心向外展开，概率最高的词变橙并落入下方。每次落字，下一轮候选和百分比都会更新。",
+      "purpose": "用在逐词生成、条件变化和选择反馈的讲解。",
+      "objects": "七条概率射线、候选词、百分比、三行三列的词位",
+      "phases": [
+        "以中心为起点摆开七个候选及其概率。",
+        "最高概率的词沿弧线落入下一个空位，已选的词仍然留在下方。",
+        "连续选满九个位置，上方扇面隐去，留下最后一项橙色。"
+      ],
+      "aliases": [
+        "大模型预测",
+        "语言模型",
+        "下一个词",
+        "贪心解码",
+        "概率扇面",
+        "选词回填"
+      ],
+      "behaviors": [
+        "text",
+        "sequence",
+        "data",
+        "follow"
+      ],
+      "retain": "选词顺序必须与前一个词给出的条件概率一致。",
+      "avoid": "不要把候选词的变化处理成独立的随机闪烁。",
+      "duration_ms": 10310,
+      "preview_ms": 3870,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-colony.js",
+        "factory": "word-choice-feedback",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        "reference": {
+          "name": "Wise Video《偏航》"
+        },
+        "extraction": "拆分镜头的绘制函数和模拟状态，按局部时间定位。移除配音、外层字幕与相邻场景。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/colony/index.jsx",
+          "export_name": "WiseColonyMotion",
+          "package_name": "wise-colony-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1440,
+          "fps": 30,
+          "reuse_notes": "画布按 1080 × 1440 绘制。按 effectId 选择动作，speed 控制播放速度。得意黑字体按素材清单装入本地。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          "binary_files": [
+            {
+              "source": "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "target": "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "bytes": 2003884,
+              "sha256": "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          "asset_installer": "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "每写完一个词，都重新打开一组可供选择的词。",
+      "assumptions": "候选词和数值来自固定教学示例，便于重放。",
+      "tempo_note": "默认时长 10.31 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "用在逐词生成、条件变化和选择反馈的讲解。 选词顺序必须与前一个词给出的条件概率一致。",
+      "reproduction": {
+        "presentation": "1080 × 1440 竖幅。近黑地面 #090909，银白主体 #EEEDEB，珊瑚色 #EF744B 标出当前选择。文字使用得意黑。",
+        "objects": "七条概率射线、候选词、百分比、三行三列的词位",
+        "retain": "选词顺序必须与前一个词给出的条件概率一致。",
+        "phases": [
+          "以中心为起点摆开七个候选及其概率。",
+          "最高概率的词沿弧线落入下一个空位，已选的词仍然留在下方。",
+          "连续选满九个位置，上方扇面隐去，留下最后一项橙色。"
+        ],
+        "avoid": "不要把候选词的变化处理成独立的随机闪烁。",
+        "details": [
+          "用 17 项小词表和相邻两词的概率演示，温度设为 0，每轮只展示概率最高的 7 项。",
+          "候选方向围绕竖直线每隔 0.37 弧度排开，已选词从 (220,908) 起按 320 × 93 像素间距排列。",
+          "先慢后快送入 9 项，每次移动最多 0.78 秒，最后让扇面在 0.34 秒内退去。"
+        ]
+      }
+    },
+    {
+      "id": "word-ant-vortex",
+      "name": "文字卷成蚁群漩涡",
+      "kind": "action",
+      "category": "space",
+      "summary": "九格词语逐个退去，蚂蚁绕出四道同心圆。环面向远处倾倒，重复的文字沿着蚁环卷出漏斗。",
+      "purpose": "用于表现语言重复、陷入循环或平面结构突然有了纵深。",
+      "objects": "九格词语、四层蚁环、环绕的「我不知道。」",
+      "phases": [
+        "先让九格里最后一个词保持高亮，其他词按顺序离开。",
+        "四道蚁环从平面出现，各自以不同步速转动。",
+        "环面倾斜，字逐个沿切线贴上去，中心读出向下的深度。"
+      ],
+      "aliases": [
+        "语言漩涡",
+        "文字漏斗",
+        "盘旋文字",
+        "蚁群",
+        "环形排字",
+        "透视旋转"
+      ],
+      "behaviors": [
+        "text",
+        "orbit",
+        "perspective",
+        "morph"
+      ],
+      "retain": "字与蚂蚁在同一个空间中投影，远侧更小，近侧字形可读。",
+      "avoid": "不要把平面圆环简单压扁来代替透视。",
+      "duration_ms": 4215,
+      "preview_ms": 4031,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-colony.js",
+        "factory": "word-ant-vortex",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        "reference": {
+          "name": "Wise Video《偏航》"
+        },
+        "extraction": "拆分镜头的绘制函数和模拟状态，按局部时间定位。移除配音、外层字幕与相邻场景。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/colony/index.jsx",
+          "export_name": "WiseColonyMotion",
+          "package_name": "wise-colony-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1440,
+          "fps": 30,
+          "reuse_notes": "画布按 1080 × 1440 绘制。按 effectId 选择动作，speed 控制播放速度。得意黑字体按素材清单装入本地。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          "binary_files": [
+            {
+              "source": "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "target": "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "bytes": 2003884,
+              "sha256": "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          "asset_installer": "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "像把一页重复的话卷成有深度的唱片沟槽。",
+      "assumptions": "候选词和数值来自固定教学示例，便于重放。",
+      "tempo_note": "默认时长 4.215 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "用于表现语言重复、陷入循环或平面结构突然有了纵深。 字与蚂蚁在同一个空间中投影，远侧更小，近侧字形可读。",
+      "reproduction": {
+        "presentation": "1080 × 1440 竖幅。近黑地面 #090909，银白主体 #EEEDEB，珊瑚色 #EF744B 标出当前选择。文字使用得意黑。",
+        "objects": "九格词语、四层蚁环、环绕的「我不知道。」",
+        "retain": "字与蚂蚁在同一个空间中投影，远侧更小，近侧字形可读。",
+        "phases": [
+          "先让九格里最后一个词保持高亮，其他词按顺序离开。",
+          "四道蚁环从平面出现，各自以不同步速转动。",
+          "环面倾斜，字逐个沿切线贴上去，中心读出向下的深度。"
+        ],
+        "avoid": "不要把平面圆环简单压扁来代替透视。",
+        "details": [
+          "四个基础半径为 72、114、156、198 像素，分别排 8、12、16、20 只蚂蚁。",
+          "内外四圈的相对深度从 340、220、105 降到 0，角速度随半径变化。",
+          "九格逐项相差 0.035 秒退出，后半程用 1.24 秒展开纵深，按顺序重复「我不知道。」。"
+        ]
+      }
+    },
+    {
+      "id": "ant-sampling-fan",
+      "name": "蚁环散向七个词",
+      "kind": "action",
+      "category": "transition",
+      "summary": "黑底上的文字漩涡抬平为蚁环，背景转亮。七个词在外缘依次出现，点状路径从圆心外侧伸向它们。",
+      "purpose": "从一个反复出现的答案切到多种可能的下一个词。",
+      "objects": "倾斜的蚁环、转亮的纸面、七个词与分支",
+      "phases": [
+        "漏斗里的字隐去，蚁环从斜视恢复为正视。",
+        "暗地过渡到灰白纸面，词语依次在外圈亮起。",
+        "虚线延长，蚂蚁离开环路，强分支用橙色标出。"
+      ],
+      "aliases": [
+        "漏斗展开",
+        "概率分支",
+        "词语分流",
+        "采样路径",
+        "黑白过渡",
+        "蚂蚁选词"
+      ],
+      "behaviors": [
+        "transition",
+        "spread",
+        "orbit",
+        "depth"
+      ],
+      "retain": "前后镜头共用一套环路坐标，转亮时始终看得见路径。",
+      "avoid": "不要在中间插一帧全黑或全白的空画面。",
+      "duration_ms": 5561,
+      "preview_ms": 4500,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-colony.js",
+        "factory": "ant-sampling-fan",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        "reference": {
+          "name": "Wise Video《偏航》"
+        },
+        "extraction": "拆分镜头的绘制函数和模拟状态，按局部时间定位。移除配音、外层字幕与相邻场景。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/colony/index.jsx",
+          "export_name": "WiseColonyMotion",
+          "package_name": "wise-colony-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1440,
+          "fps": 30,
+          "reuse_notes": "画布按 1080 × 1440 绘制。按 effectId 选择动作，speed 控制播放速度。得意黑字体按素材清单装入本地。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          "binary_files": [
+            {
+              "source": "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "target": "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "bytes": 2003884,
+              "sha256": "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          "asset_installer": "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "把漏斗抬到正上方看，环外出现了七条出路。",
+      "assumptions": "候选词和数值来自固定教学示例，便于重放。",
+      "tempo_note": "默认时长 5.561 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "从一个反复出现的答案切到多种可能的下一个词。 前后镜头共用一套环路坐标，转亮时始终看得见路径。",
+      "reproduction": {
+        "presentation": "1080 × 1440 竖幅。近黑底转为浅灰纸面，主分支用珊瑚色。文字使用得意黑。",
+        "objects": "倾斜的蚁环、转亮的纸面、七个词与分支",
+        "retain": "前后镜头共用一套环路坐标，转亮时始终看得见路径。",
+        "phases": [
+          "漏斗里的字隐去，蚁环从斜视恢复为正视。",
+          "暗地过渡到灰白纸面，词语依次在外圈亮起。",
+          "虚线延长，蚂蚁离开环路，强分支用橙色标出。"
+        ],
+        "avoid": "不要在中间插一帧全黑或全白的空画面。",
+        "details": [
+          "从 0.04 秒到 0.68 秒淡出环绕字，在 0.96 秒内把四圈路径抬平。",
+          "以 (540,655) 为中心，七个候选词放到半径 438 像素的圆周上。",
+          "用长短和密度不同的点线把内圈连到外圈，第一条路径和对应的词使用珊瑚红。"
+        ]
+      }
+    },
+    {
+      "id": "temperature-redistribute",
+      "name": "升温摊平概率柱",
+      "kind": "action",
+      "category": "data",
+      "summary": "七根高低悬殊的概率柱逐渐接近，上方同一条横带里，各词占的宽度也随之改变。抽出的点汇成下方的词语。",
+      "purpose": "直观说明调节温度怎样改变候选的相对概率。",
+      "objects": "七根点阵柱、概率带、百分数、抽样点流",
+      "phases": [
+        "七个候选从环形排成一列，各自长出高度不同的柱。",
+        "最高的柱回落，低柱上升，同色小点汇入上方的概率带。",
+        "几次抽样从不同区段流向下方，带出对应词语。"
+      ],
+      "aliases": [
+        "Temperature",
+        "温度采样",
+        "概率分布",
+        "柱状图",
+        "控制随机性",
+        "候选词",
+        "模型参数"
+      ],
+      "behaviors": [
+        "data",
+        "flow",
+        "compare",
+        "resize"
+      ],
+      "retain": "柱高、标签和概率带宽度同时取自同一组归一化数值。",
+      "avoid": "不要只改柱子高度而保留旧百分比。",
+      "duration_ms": 11920,
+      "preview_ms": 7139,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-colony.js",
+        "factory": "temperature-redistribute",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        "reference": {
+          "name": "Wise Video《偏航》"
+        },
+        "extraction": "拆分镜头的绘制函数和模拟状态，按局部时间定位。移除配音、外层字幕与相邻场景。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/colony/index.jsx",
+          "export_name": "WiseColonyMotion",
+          "package_name": "wise-colony-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1440,
+          "fps": 30,
+          "reuse_notes": "画布按 1080 × 1440 绘制。按 effectId 选择动作，speed 控制播放速度。得意黑字体按素材清单装入本地。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          "binary_files": [
+            {
+              "source": "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "target": "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "bytes": 2003884,
+              "sha256": "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          "asset_installer": "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "把同一份总量装入宽度不断变化的七个格子。",
+      "assumptions": "候选词和数值来自固定教学示例，便于重放。",
+      "tempo_note": "默认时长 11.92 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "直观说明调节温度怎样改变候选的相对概率。 柱高、标签和概率带宽度同时取自同一组归一化数值。",
+      "reproduction": {
+        "presentation": "1080 × 1440 竖幅。浅灰纸面从 #F7F7F5 过渡至 #DFDFDF，黑色蚁身和珊瑚色轨迹。文字使用得意黑。",
+        "objects": "七根点阵柱、概率带、百分数、抽样点流",
+        "retain": "柱高、标签和概率带宽度同时取自同一组归一化数值。",
+        "phases": [
+          "七个候选从环形排成一列，各自长出高度不同的柱。",
+          "最高的柱回落，低柱上升，同色小点汇入上方的概率带。",
+          "几次抽样从不同区段流向下方，带出对应词语。"
+        ],
+        "avoid": "不要只改柱子高度而保留旧百分比。",
+        "details": [
+          "初始权重依次为 44%、19%、14%、10%、7%、3.5%、2.5%，用权重的自然对数除以温度并归一化。",
+          "温度从 0.57 升至 1.48，再升至 2.34 后回落，抽样序列以 6041 为种子。",
+          "总带宽 912 像素，每个区段宽度正比于当前概率，用四股点流显示抽取结果。"
+        ]
+      }
+    },
+    {
+      "id": "nucleus-cut-draw",
+      "name": "截取概率再抽词",
+      "kind": "action",
+      "category": "data",
+      "summary": "概率条从大到小重排，累计达到阈值后切掉尾部。保留的五段重新铺满横带，游标落下并带出一个词。",
+      "purpose": "讲解为什么相同的候选词经过累计阈值筛选后会得到不同的抽样范围。",
+      "objects": "七段概率条、90% 阈值线、游标、抽中的词与工蚁",
+      "phases": [
+        "将七个词的概率从高到低排列，亮色从左向右累计。",
+        "到第五项时累计 94%，灰色尾部退场，其余项按比例重新铺满。",
+        "游标扫过新分布并停在一个区间，蚂蚁带出抽中的词。"
+      ],
+      "aliases": [
+        "Top-p",
+        "核采样",
+        "概率截尾",
+        "截尾",
+        "重新归一化",
+        "大模型采样",
+        "累计阈值",
+        "抽签"
+      ],
+      "behaviors": [
+        "data",
+        "reorder",
+        "progress",
+        "focus"
+      ],
+      "retain": "保留第一个跨过阈值的完整区间，抽词发生在重新归一化之后。",
+      "avoid": "不要把跨线的第五项硬裁到 90%，也不要让被剔除的词再次出现。",
+      "duration_ms": 9430,
+      "preview_ms": 5269,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-colony.js",
+        "factory": "nucleus-cut-draw",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/colony/README.md",
+          "catalog/assets/intake-20261226/colony/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs",
+          "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+          "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+        ],
+        "reference": {
+          "name": "Wise Video《偏航》"
+        },
+        "extraction": "拆分镜头的绘制函数和模拟状态，按局部时间定位。移除配音、外层字幕与相邻场景。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/colony/index.jsx",
+          "export_name": "WiseColonyMotion",
+          "package_name": "wise-colony-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/colony/cage.js",
+            "catalog/remotion/intake-20261226/colony/field.js",
+            "catalog/remotion/intake-20261226/colony/grid.js",
+            "catalog/remotion/intake-20261226/colony/index.jsx",
+            "catalog/remotion/intake-20261226/colony/ink.js",
+            "catalog/remotion/intake-20261226/colony/knot.js",
+            "catalog/remotion/intake-20261226/colony/loop.js",
+            "catalog/remotion/intake-20261226/colony/march.js",
+            "catalog/remotion/intake-20261226/colony/math.js",
+            "catalog/remotion/intake-20261226/colony/painter.js",
+            "catalog/remotion/intake-20261226/colony/roads.js",
+            "catalog/remotion/intake-20261226/colony/routes.js",
+            "catalog/remotion/intake-20261226/colony/sampling.js",
+            "catalog/remotion/intake-20261226/colony/sensors.js",
+            "catalog/remotion/intake-20261226/colony/specs.js",
+            "catalog/remotion/intake-20261226/colony/vortex.js",
+            "catalog/remotion/intake-20261226/colony/words.js",
+            "catalog/assets/intake-20261226/colony/README.md",
+            "catalog/assets/intake-20261226/colony/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt",
+            "catalog/remotion/binary-assets-installer.mjs",
+            "catalog/assets/knowledge-video/OFL-SmileySans.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1440,
+          "fps": 30,
+          "reuse_notes": "画布按 1080 × 1440 绘制。按 effectId 选择动作，speed 控制播放速度。得意黑字体按素材清单装入本地。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs colony"
+          },
+          "binary_files": [
+            {
+              "source": "catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "target": "public/catalog/assets/knowledge-video/SmileySans-Oblique.otf",
+              "bytes": 2003884,
+              "sha256": "139b5dcbe70d6d52de85a62d148784c6af4bd161e38fdb62ba0c1e7e5065fca6"
+            }
+          ],
+          "asset_installer": "catalog/remotion/binary-assets-installer.mjs"
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "先选够覆盖范围的一组签，再在这组签里重画刻度。",
+      "assumptions": "候选词和数值来自固定教学示例，便于重放。",
+      "tempo_note": "默认时长 9.43 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "讲解为什么相同的候选词经过累计阈值筛选后会得到不同的抽样范围。 保留第一个跨过阈值的完整区间，抽词发生在重新归一化之后。",
+      "reproduction": {
+        "presentation": "1080 × 1440 竖幅。浅灰纸面从 #F7F7F5 过渡至 #DFDFDF，黑色蚁身和珊瑚色轨迹。文字使用得意黑。",
+        "objects": "七段概率条、90% 阈值线、游标、抽中的词与工蚁",
+        "retain": "保留第一个跨过阈值的完整区间，抽词发生在重新归一化之后。",
+        "phases": [
+          "将七个词的概率从高到低排列，亮色从左向右累计。",
+          "到第五项时累计 94%，灰色尾部退场，其余项按比例重新铺满。",
+          "游标扫过新分布并停在一个区间，蚂蚁带出抽中的词。"
+        ],
+        "avoid": "不要把跨线的第五项硬裁到 90%，也不要让被剔除的词再次出现。",
+        "details": [
+          "温度回到 1，阈值设为 0.90，前四项共 87%，加上第五项达到 94%。",
+          "移去 3.5% 与 2.5% 两项，剩余各项除以 0.94，按新占比瓜分 912 像素。",
+          "用种子 13 固定一次抽取，取样针、选中段和落下的文字共用结果。"
+        ]
+      }
+    },
+    {
+      "id": "sand-fall-relief",
+      "name": "沙粒落成起伏沙丘",
+      "kind": "action",
+      "category": "particles",
+      "summary": "悬空的金色沙粒成团下落，触底后向空隙滑动，慢慢堆出高低不同的坡面。可切换逐格视图看清哪些颗粒还在移动。",
+      "purpose": "用同一批散粒观察局部运动规则如何形成可辨认的地貌。",
+      "objects": "十一万二千粒沙、平底、三维颗粒和坡面阴影",
+      "phases": [
+        "九处散开的沙团同时下坠，触底前保持机位。",
+        "接触底面的沙粒逐层堆高，受阻的颗粒尝试沿坡侧滑。",
+        "镜头收向沙堆，最后几粒填入空位，整个坡面停下。"
+      ],
+      "aliases": [
+        "落沙",
+        "积沙",
+        "沙堆",
+        "颗粒沉降",
+        "三维元胞自动机",
+        "八卦生万物",
+        "散粒堆积"
+      ],
+      "behaviors": [
+        "fall",
+        "particles",
+        "physics",
+        "settle"
+      ],
+      "retain": "所有颗粒按同一轮的占据情况选位置，同一个落点只允许一粒进入。",
+      "avoid": "不要预先指定山峰的轮廓或在结尾更换高度图。",
+      "duration_ms": 13616,
+      "preview_ms": 9923,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-grains.js",
+        "factory": "sand-fall-relief",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/grains/README.md",
+          "catalog/assets/intake-20261226/grains/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs"
+        ],
+        "reference": {
+          "name": "Wise Video《八卦生万物》中的积沙与行水"
+        },
+        "extraction": "用同一组初态和运动规则独立绘制，取全屏观察视角，移除实验控制面板。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/grains/index.jsx",
+          "export_name": "WiseGrainMotion",
+          "package_name": "wise-grain-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/grains/grid.js",
+            "catalog/remotion/intake-20261226/grains/index.jsx",
+            "catalog/remotion/intake-20261226/grains/land.js",
+            "catalog/remotion/intake-20261226/grains/liquid.js",
+            "catalog/remotion/intake-20261226/grains/optics.js",
+            "catalog/remotion/intake-20261226/grains/painter.js",
+            "catalog/remotion/intake-20261226/grains/sand.js",
+            "catalog/remotion/intake-20261226/grains/specs.js",
+            "catalog/remotion/intake-20261226/grains/timeline.js",
+            "catalog/remotion/intake-20261226/grains/view.js",
+            "catalog/remotion/intake-20261226/grains/water.js",
+            "catalog/assets/intake-20261226/grains/README.md",
+            "catalog/assets/intake-20261226/grains/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1080,
+          "fps": 30,
+          "reuse_notes": "固定种子 5189。通过 variantId 切换材质和逐格观察，speed 控制播放速度。需要 WebGL 2，无硬件加速可用 --gl=swangle。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs grains"
+          }
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "像同时打开九个沙漏，最后的轮廓只取决于颗粒在哪里停下。",
+      "assumptions": "采用整数元胞规则，按每轮最多移动一格的条件展示堆积。",
+      "tempo_note": "默认时长 13.616 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "用同一批散粒观察局部运动规则如何形成可辨认的地貌。 所有颗粒按同一轮的占据情况选位置，同一个落点只允许一粒进入。",
+      "reproduction": {
+        "presentation": "1080 × 1080 方形画面，米白背景 #F7F7F1，正交投影，方位角 0.228 弧度。用暖金色颗粒和侧向投影表现坡面。",
+        "objects": "十一万二千粒沙、平底、三维颗粒和坡面阴影",
+        "retain": "所有颗粒按同一轮的占据情况选位置，同一个落点只允许一粒进入。",
+        "phases": [
+          "九处散开的沙团同时下坠，触底前保持机位。",
+          "接触底面的沙粒逐层堆高，受阻的颗粒尝试沿坡侧滑。",
+          "镜头收向沙堆，最后几粒填入空位，整个坡面停下。"
+        ],
+        "avoid": "不要预先指定山峰的轮廓或在结尾更换高度图。",
+        "details": [
+          "在 176 × 144 × 160 格空间中，以种子 5189 放置 112000 粒，重力沿 Y 轴向下。",
+          "每秒推进 13 轮，每轮优先直落，受阻时按轮换顺序在八个方向寻找可以滑到的下一层空位。",
+          "第 28 轮首次触底，第 104 轮首次达到 23 格高，第 177 轮停稳。第 28 至 128 轮平滑调整俯角。"
+        ]
+      },
+      "variants": [
+        {
+          "id": "original",
+          "label": "沙粒材质",
+          "summary": "悬空的金色沙粒成团下落，触底后向空隙滑动，慢慢堆出高低不同的坡面。可切换逐格视图看清哪些颗粒还在移动。",
+          "duration_ms": 13616,
+          "preview_ms": 9923,
+          "source": {
+            "path": "catalog/effects/intake-20261226-grains.js",
+            "factory": "sand-fall-relief",
+            "dependencies": [],
+            "origin": "original",
+            "license": "Apache-2.0",
+            "library": "remotion@4.0.532",
+            "assets": [
+              "catalog/assets/intake-20261226/grains/README.md",
+              "catalog/assets/intake-20261226/grains/SOURCE.json",
+              "catalog/assets/intake-20261226/verify-source.mjs"
+            ],
+            "reference": {
+              "name": "Wise Video《八卦生万物》中的积沙与行水"
+            },
+            "extraction": "用同一组初态和运动规则独立绘制，取全屏观察视角，移除实验控制面板。",
+            "remotion": {
+              "component": "catalog/remotion/intake-20261226/grains/index.jsx",
+              "export_name": "WiseGrainMotion",
+              "package_name": "wise-grain-motion",
+              "files": [
+                "catalog/remotion/intake-20261226/component.jsx",
+                "catalog/remotion/intake-20261226/stage.js",
+                "catalog/remotion/intake-20261226/grains/grid.js",
+                "catalog/remotion/intake-20261226/grains/index.jsx",
+                "catalog/remotion/intake-20261226/grains/land.js",
+                "catalog/remotion/intake-20261226/grains/liquid.js",
+                "catalog/remotion/intake-20261226/grains/optics.js",
+                "catalog/remotion/intake-20261226/grains/painter.js",
+                "catalog/remotion/intake-20261226/grains/sand.js",
+                "catalog/remotion/intake-20261226/grains/specs.js",
+                "catalog/remotion/intake-20261226/grains/timeline.js",
+                "catalog/remotion/intake-20261226/grains/view.js",
+                "catalog/remotion/intake-20261226/grains/water.js",
+                "catalog/assets/intake-20261226/grains/README.md",
+                "catalog/assets/intake-20261226/grains/SOURCE.json",
+                "catalog/assets/intake-20261226/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+              ],
+              "packages": {
+                "remotion": "4.0.532",
+                "@remotion/cli": "4.0.532",
+                "react": "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              "width": 1080,
+              "height": 1080,
+              "fps": 30,
+              "reuse_notes": "固定种子 5189。通过 variantId 切换材质和逐格观察，speed 控制播放速度。需要 WebGL 2，无硬件加速可用 --gl=swangle。",
+              "scripts": {
+                "check:source": "node catalog/assets/intake-20261226/verify-source.mjs grains"
+              }
+            }
+          }
+        },
+        {
+          "id": "grid",
+          "label": "逐格观察",
+          "summary": "用彩色小方块显示颗粒下落与侧滑，最后仍在移动的格子依次停下。",
+          "duration_ms": 13616,
+          "preview_ms": 7308,
+          "source": {
+            "path": "catalog/effects/intake-20261226-grains.js",
+            "factory": "sand-fall-grid",
+            "dependencies": [],
+            "origin": "original",
+            "license": "Apache-2.0",
+            "library": "remotion@4.0.532",
+            "assets": [
+              "catalog/assets/intake-20261226/grains/README.md",
+              "catalog/assets/intake-20261226/grains/SOURCE.json",
+              "catalog/assets/intake-20261226/verify-source.mjs"
+            ],
+            "reference": {
+              "name": "Wise Video《八卦生万物》中的积沙与行水"
+            },
+            "extraction": "用同一组初态和运动规则独立绘制，取全屏观察视角，移除实验控制面板。",
+            "remotion": {
+              "component": "catalog/remotion/intake-20261226/grains/index.jsx",
+              "export_name": "WiseGrainMotion",
+              "package_name": "wise-grain-motion",
+              "files": [
+                "catalog/remotion/intake-20261226/component.jsx",
+                "catalog/remotion/intake-20261226/stage.js",
+                "catalog/remotion/intake-20261226/grains/grid.js",
+                "catalog/remotion/intake-20261226/grains/index.jsx",
+                "catalog/remotion/intake-20261226/grains/land.js",
+                "catalog/remotion/intake-20261226/grains/liquid.js",
+                "catalog/remotion/intake-20261226/grains/optics.js",
+                "catalog/remotion/intake-20261226/grains/painter.js",
+                "catalog/remotion/intake-20261226/grains/sand.js",
+                "catalog/remotion/intake-20261226/grains/specs.js",
+                "catalog/remotion/intake-20261226/grains/timeline.js",
+                "catalog/remotion/intake-20261226/grains/view.js",
+                "catalog/remotion/intake-20261226/grains/water.js",
+                "catalog/assets/intake-20261226/grains/README.md",
+                "catalog/assets/intake-20261226/grains/SOURCE.json",
+                "catalog/assets/intake-20261226/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+              ],
+              "packages": {
+                "remotion": "4.0.532",
+                "@remotion/cli": "4.0.532",
+                "react": "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              "width": 1080,
+              "height": 1080,
+              "fps": 30,
+              "reuse_notes": "固定种子 5189。通过 variantId 切换材质和逐格观察，speed 控制播放速度。需要 WebGL 2，无硬件加速可用 --gl=swangle。",
+              "scripts": {
+                "check:source": "node catalog/assets/intake-20261226/verify-source.mjs grains"
+              }
+            }
+          },
+          "reproduction": {
+            "presentation": "1080 × 1080 方形画面，米白地面和正交相机，每个占据格绘制一个立方体，颜色随当前的移动状态变化。",
+            "objects": "十一万二千粒沙、平底、三维颗粒和坡面阴影",
+            "retain": "所有颗粒按同一轮的占据情况选位置，同一个落点只允许一粒进入。",
+            "phases": [
+              "九处散开的沙团同时下坠，触底前保持机位。",
+              "接触底面的沙粒逐层堆高，受阻的颗粒尝试沿坡侧滑。",
+              "镜头收向沙堆，最后几粒填入空位，整个坡面停下。"
+            ],
+            "avoid": "不要预先指定山峰的轮廓或在结尾更换高度图。",
+            "details": [
+              "在 176 × 144 × 160 格空间中，以种子 5189 放置 112000 粒，重力沿 Y 轴向下。",
+              "每秒推进 13 轮，每轮优先直落，受阻时按轮换顺序在八个方向寻找可以滑到的下一层空位。",
+              "第 28 轮首次触底，第 104 轮首次达到 23 格高，第 177 轮停稳。第 28 至 128 轮平滑调整俯角。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "water-level-spread",
+      "name": "水层沿台阶铺开",
+      "kind": "action",
+      "category": "particles",
+      "summary": "蓝色水团落到平底，水从已有台阶向低处接力移动。边缘向四周展开，直到整个底面都有水。",
+      "purpose": "和积沙并排对照，观察改变局部移动规则怎样改变同一批颗粒的最终分布。",
+      "objects": "十一万二千份水、透明体素、亮色水缘与平底",
+      "phases": [
+        "从和落沙相同的九团悬空位置下落。",
+        "水遇到支撑后横向接力，靠近缺口的部分先降到下一层。",
+        "水层沿底面向外铺展，最后一处露出的底面被覆盖。"
+      ],
+      "aliases": [
+        "流体",
+        "行水",
+        "水层横流",
+        "体素水",
+        "透明水层",
+        "横向流动",
+        "元胞自动机",
+        "八卦生万物",
+        "水面扩散"
+      ],
+      "behaviors": [
+        "fall",
+        "flow",
+        "spread",
+        "physics"
+      ],
+      "retain": "同一份水一轮最多走一格，水色深浅要体现视线穿过的厚度。",
+      "avoid": "不要用整片半透明平面向外放大，也不要把首次铺满解释成已经静止。",
+      "duration_ms": 6231,
+      "preview_ms": 3404,
+      "loop": false,
+      "default_ease": "linear",
+      "parameters": {
+        "speed": {
+          "label": "播放速度",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "source": {
+        "path": "catalog/effects/intake-20261226-grains.js",
+        "factory": "water-level-spread",
+        "dependencies": [],
+        "origin": "original",
+        "license": "Apache-2.0",
+        "library": "remotion@4.0.532",
+        "assets": [
+          "catalog/assets/intake-20261226/grains/README.md",
+          "catalog/assets/intake-20261226/grains/SOURCE.json",
+          "catalog/assets/intake-20261226/verify-source.mjs"
+        ],
+        "reference": {
+          "name": "Wise Video《八卦生万物》中的积沙与行水"
+        },
+        "extraction": "用同一组初态和运动规则独立绘制，取全屏观察视角，移除实验控制面板。",
+        "remotion": {
+          "component": "catalog/remotion/intake-20261226/grains/index.jsx",
+          "export_name": "WiseGrainMotion",
+          "package_name": "wise-grain-motion",
+          "files": [
+            "catalog/remotion/intake-20261226/component.jsx",
+            "catalog/remotion/intake-20261226/stage.js",
+            "catalog/remotion/intake-20261226/grains/grid.js",
+            "catalog/remotion/intake-20261226/grains/index.jsx",
+            "catalog/remotion/intake-20261226/grains/land.js",
+            "catalog/remotion/intake-20261226/grains/liquid.js",
+            "catalog/remotion/intake-20261226/grains/optics.js",
+            "catalog/remotion/intake-20261226/grains/painter.js",
+            "catalog/remotion/intake-20261226/grains/sand.js",
+            "catalog/remotion/intake-20261226/grains/specs.js",
+            "catalog/remotion/intake-20261226/grains/timeline.js",
+            "catalog/remotion/intake-20261226/grains/view.js",
+            "catalog/remotion/intake-20261226/grains/water.js",
+            "catalog/assets/intake-20261226/grains/README.md",
+            "catalog/assets/intake-20261226/grains/SOURCE.json",
+            "catalog/assets/intake-20261226/verify-source.mjs",
+            "LICENSE",
+            "catalog/assets/reel-extract/React-LICENSE.txt",
+            "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+            "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+          ],
+          "packages": {
+            "remotion": "4.0.532",
+            "@remotion/cli": "4.0.532",
+            "react": "19.3.0",
+            "react-dom": "19.3.0"
+          },
+          "width": 1080,
+          "height": 1080,
+          "fps": 60,
+          "reuse_notes": "固定种子 5189。通过 variantId 切换材质和逐格观察，speed 控制播放速度。需要 WebGL 2，无硬件加速可用 --gl=swangle。",
+          "scripts": {
+            "check:source": "node catalog/assets/intake-20261226/verify-source.mjs grains"
+          }
+        }
+      },
+      "actions": [],
+      "demo_mode": "fixed-timeline",
+      "content_slots": [],
+      "layer": "own-background",
+      "domains": [
+        "animation"
+      ],
+      "trigger": "打开后播放一次，可暂停、重播或拖动时间轴。",
+      "analogy": "水先沿着台阶走到缺口，再落到下一层。",
+      "assumptions": "采用整数元胞规则，终点是首次铺满底面，此时仍有局部流动。",
+      "tempo_note": "默认时长 6.231 秒，可在 0.5 至 2 倍之间变速。",
+      "recommendation": "和积沙并排对照，观察改变局部移动规则怎样改变同一批颗粒的最终分布。 同一份水一轮最多走一格，水色深浅要体现视线穿过的厚度。",
+      "reproduction": {
+        "presentation": "1080 × 1080 方形画面，米白背景 #F7F7F1，正交投影，方位角 0.228 弧度。以蓝绿色透明体素表现厚度和表面高光。",
+        "objects": "十一万二千份水、透明体素、亮色水缘与平底",
+        "retain": "同一份水一轮最多走一格，水色深浅要体现视线穿过的厚度。",
+        "phases": [
+          "从和落沙相同的九团悬空位置下落。",
+          "水遇到支撑后横向接力，靠近缺口的部分先降到下一层。",
+          "水层沿底面向外铺展，最后一处露出的底面被覆盖。"
+        ],
+        "avoid": "不要用整片半透明平面向外放大，也不要把首次铺满解释成已经静止。",
+        "details": [
+          "种子 5189，与积沙共用 176 × 144 × 160 格空间和 112000 个起始坐标。",
+          "每秒 52 轮，每轮从缺口向同层四邻传递距离，先决定低处的去向，再让后面的水接替流走的位置。",
+          "第 28 轮首次触底，第 177 至 180 轮可见水横移两格再下落。第 324 轮首次覆盖全部 28160 个底格。"
+        ]
+      },
+      "variants": [
+        {
+          "id": "original",
+          "label": "水层材质",
+          "summary": "蓝色水团落到平底，水从已有台阶向低处接力移动。边缘向四周展开，直到整个底面都有水。",
+          "duration_ms": 6231,
+          "preview_ms": 3404,
+          "source": {
+            "path": "catalog/effects/intake-20261226-grains.js",
+            "factory": "water-level-spread",
+            "dependencies": [],
+            "origin": "original",
+            "license": "Apache-2.0",
+            "library": "remotion@4.0.532",
+            "assets": [
+              "catalog/assets/intake-20261226/grains/README.md",
+              "catalog/assets/intake-20261226/grains/SOURCE.json",
+              "catalog/assets/intake-20261226/verify-source.mjs"
+            ],
+            "reference": {
+              "name": "Wise Video《八卦生万物》中的积沙与行水"
+            },
+            "extraction": "用同一组初态和运动规则独立绘制，取全屏观察视角，移除实验控制面板。",
+            "remotion": {
+              "component": "catalog/remotion/intake-20261226/grains/index.jsx",
+              "export_name": "WiseGrainMotion",
+              "package_name": "wise-grain-motion",
+              "files": [
+                "catalog/remotion/intake-20261226/component.jsx",
+                "catalog/remotion/intake-20261226/stage.js",
+                "catalog/remotion/intake-20261226/grains/grid.js",
+                "catalog/remotion/intake-20261226/grains/index.jsx",
+                "catalog/remotion/intake-20261226/grains/land.js",
+                "catalog/remotion/intake-20261226/grains/liquid.js",
+                "catalog/remotion/intake-20261226/grains/optics.js",
+                "catalog/remotion/intake-20261226/grains/painter.js",
+                "catalog/remotion/intake-20261226/grains/sand.js",
+                "catalog/remotion/intake-20261226/grains/specs.js",
+                "catalog/remotion/intake-20261226/grains/timeline.js",
+                "catalog/remotion/intake-20261226/grains/view.js",
+                "catalog/remotion/intake-20261226/grains/water.js",
+                "catalog/assets/intake-20261226/grains/README.md",
+                "catalog/assets/intake-20261226/grains/SOURCE.json",
+                "catalog/assets/intake-20261226/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+              ],
+              "packages": {
+                "remotion": "4.0.532",
+                "@remotion/cli": "4.0.532",
+                "react": "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              "width": 1080,
+              "height": 1080,
+              "fps": 60,
+              "reuse_notes": "固定种子 5189。通过 variantId 切换材质和逐格观察，speed 控制播放速度。需要 WebGL 2，无硬件加速可用 --gl=swangle。",
+              "scripts": {
+                "check:source": "node catalog/assets/intake-20261226/verify-source.mjs grains"
+              }
+            }
+          }
+        },
+        {
+          "id": "grid",
+          "label": "逐格观察",
+          "summary": "逐格显示接力横移的水和还在下落的水，直到水走到平底的每个角落。",
+          "duration_ms": 6231,
+          "preview_ms": 2712,
+          "source": {
+            "path": "catalog/effects/intake-20261226-grains.js",
+            "factory": "water-level-grid",
+            "dependencies": [],
+            "origin": "original",
+            "license": "Apache-2.0",
+            "library": "remotion@4.0.532",
+            "assets": [
+              "catalog/assets/intake-20261226/grains/README.md",
+              "catalog/assets/intake-20261226/grains/SOURCE.json",
+              "catalog/assets/intake-20261226/verify-source.mjs"
+            ],
+            "reference": {
+              "name": "Wise Video《八卦生万物》中的积沙与行水"
+            },
+            "extraction": "用同一组初态和运动规则独立绘制，取全屏观察视角，移除实验控制面板。",
+            "remotion": {
+              "component": "catalog/remotion/intake-20261226/grains/index.jsx",
+              "export_name": "WiseGrainMotion",
+              "package_name": "wise-grain-motion",
+              "files": [
+                "catalog/remotion/intake-20261226/component.jsx",
+                "catalog/remotion/intake-20261226/stage.js",
+                "catalog/remotion/intake-20261226/grains/grid.js",
+                "catalog/remotion/intake-20261226/grains/index.jsx",
+                "catalog/remotion/intake-20261226/grains/land.js",
+                "catalog/remotion/intake-20261226/grains/liquid.js",
+                "catalog/remotion/intake-20261226/grains/optics.js",
+                "catalog/remotion/intake-20261226/grains/painter.js",
+                "catalog/remotion/intake-20261226/grains/sand.js",
+                "catalog/remotion/intake-20261226/grains/specs.js",
+                "catalog/remotion/intake-20261226/grains/timeline.js",
+                "catalog/remotion/intake-20261226/grains/view.js",
+                "catalog/remotion/intake-20261226/grains/water.js",
+                "catalog/assets/intake-20261226/grains/README.md",
+                "catalog/assets/intake-20261226/grains/SOURCE.json",
+                "catalog/assets/intake-20261226/verify-source.mjs",
+                "LICENSE",
+                "catalog/assets/reel-extract/React-LICENSE.txt",
+                "catalog/assets/reel-extract/ReactDOM-LICENSE.txt",
+                "catalog/assets/reel-extract/Remotion-LICENSE.txt"
+              ],
+              "packages": {
+                "remotion": "4.0.532",
+                "@remotion/cli": "4.0.532",
+                "react": "19.3.0",
+                "react-dom": "19.3.0"
+              },
+              "width": 1080,
+              "height": 1080,
+              "fps": 60,
+              "reuse_notes": "固定种子 5189。通过 variantId 切换材质和逐格观察，speed 控制播放速度。需要 WebGL 2，无硬件加速可用 --gl=swangle。",
+              "scripts": {
+                "check:source": "node catalog/assets/intake-20261226/verify-source.mjs grains"
+              }
+            }
+          },
+          "reproduction": {
+            "presentation": "1080 × 1080 方形画面，米白地面和正交相机，每个占据格绘制一个立方体，颜色随当前的移动状态变化。",
+            "objects": "十一万二千份水、透明体素、亮色水缘与平底",
+            "retain": "同一份水一轮最多走一格，水色深浅要体现视线穿过的厚度。",
+            "phases": [
+              "从和落沙相同的九团悬空位置下落。",
+              "水遇到支撑后横向接力，靠近缺口的部分先降到下一层。",
+              "水层沿底面向外铺展，最后一处露出的底面被覆盖。"
+            ],
+            "avoid": "不要用整片半透明平面向外放大，也不要把首次铺满解释成已经静止。",
+            "details": [
+              "种子 5189，与积沙共用 176 × 144 × 160 格空间和 112000 个起始坐标。",
+              "每秒 52 轮，每轮从缺口向同层四邻传递距离，先决定低处的去向，再让后面的水接替流走的位置。",
+              "第 28 轮首次触底，第 177 至 180 轮可见水横移两格再下落。第 324 轮首次覆盖全部 28160 个底格。"
+            ]
+          }
+        }
+      ]
     }
   ],
   "redirects": {

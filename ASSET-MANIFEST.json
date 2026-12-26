@@ -1222,6 +1222,31 @@
       "sha256": "8c6cd55a3e4685451f34e978eef4a68742937d5c07a154f839affd401b43a509"
     },
     {
+      "path": "catalog/assets/intake-20261226/colony/README.md",
+      "bytes": 1000,
+      "sha256": "2fd73584ea8a50c7299f1cf4714da62f31cfd5606bd30d1583530964ab589b1d"
+    },
+    {
+      "path": "catalog/assets/intake-20261226/colony/SOURCE.json",
+      "bytes": 5259,
+      "sha256": "231d69bd1e4a4543b93233a16ff17df81670a4b09879726186f24fa05b25394a"
+    },
+    {
+      "path": "catalog/assets/intake-20261226/grains/README.md",
+      "bytes": 1133,
+      "sha256": "0de27bed06656bc8101ec4deaefde4f27aa0ead184f0542ae5038248aaae37bb"
+    },
+    {
+      "path": "catalog/assets/intake-20261226/grains/SOURCE.json",
+      "bytes": 2943,
+      "sha256": "ed72647a1aabc932c749b75f53500d943cd978ea2383b51c1bfc31d26f4f4f29"
+    },
+    {
+      "path": "catalog/assets/intake-20261226/verify-source.mjs",
+      "bytes": 1235,
+      "sha256": "8ffc6f79085db683bbabcfd05a94ed22c8b8e489fc17386bac1ad8115120b109"
+    },
+    {
       "path": "catalog/assets/knowledge-video/3D-Chladni-Apache-2.0.txt",
       "bytes": 11358,
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
@@ -3250,6 +3275,16 @@
       "sha256": "15e89256837faae9ab8fbc5ffb0560461ccc0ad35c5a86e532c43fe7850f4ba4"
     },
     {
+      "path": "catalog/effects/intake-20261226-colony.js",
+      "bytes": 92836,
+      "sha256": "f374728b6de7983b7f5a3a1de8515a0bd933fbe751721dd103aec58436b07b65"
+    },
+    {
+      "path": "catalog/effects/intake-20261226-grains.js",
+      "bytes": 31583,
+      "sha256": "2909461dc2bbf777eb8a20af94532ba82606556489770ccabbc0b58e634750ea"
+    },
+    {
       "path": "catalog/effects/kimi-illustrations.js",
       "bytes": 21764,
       "sha256": "3ee80e447baab9b3d4b35c51448a686cf6fae906feb66873bc1d2872f0e8ff87"
@@ -3567,7 +3602,7 @@
     {
       "path": "catalog/export.js",
       "bytes": 48083,
-      "sha256": "c0805bc5a44ebaefbc1c89a076e0d052750d98353ad627ee9dd71e0ef27d263c"
+      "sha256": "7730b911b438d131b6f082dad01c8d590dd92173f56903d904ec2ec09b8f71ca"
     },
     {
       "path": "catalog/fonts/LXGWWenKai-Regular.woff2",
@@ -3621,18 +3656,18 @@
     },
     {
       "path": "catalog/fonts/WiseHanSC-Bold.catalog.woff2",
-      "bytes": 748820,
-      "sha256": "cc03dd2ac46f70c76cdf52307dc380af5aaa5fcf8af5c4dcfa9c8df6392bedf4"
+      "bytes": 755584,
+      "sha256": "4f1a1bafc78a853bd81af1e0cd03332dc458d830dd687f7743f805199c6285ec"
     },
     {
       "path": "catalog/fonts/WiseHanSC-Light.catalog.woff2",
-      "bytes": 700956,
-      "sha256": "f3875bfce5a407ace5f1547c510d8d43ad5c9ba9df8c35dbfdfad3c49311a12c"
+      "bytes": 708112,
+      "sha256": "426acbcc0b2319374291a5f5463c58cab23dd8f20a3f53c971a3a40142f95443"
     },
     {
       "path": "catalog/fonts/WiseHanSC-Regular.catalog.woff2",
-      "bytes": 724612,
-      "sha256": "a0551f4b599fc66d10389afbd773205a6242e17c04195582a75dedf908cb5d02"
+      "bytes": 731500,
+      "sha256": "6b250a20cee4ce15b3a07bff0ccb2b7f2d0fe3cca8e34d06885df25a3ccfa83c"
     },
     {
       "path": "catalog/frame.css",
@@ -3657,17 +3692,17 @@
     {
       "path": "catalog/layer-audit.json",
       "bytes": 16707,
-      "sha256": "f49dae82d9717d821db28defd0aacd6a5524f74a38782f674e1f54bbf42f132d"
+      "sha256": "9d51ab84b44b1d602199ff49beecaf578131792d6b87dea4506552325c7fb619"
     },
     {
       "path": "catalog/layer-fingerprints.json",
       "bytes": 138,
-      "sha256": "aacd8a70557a66cd3c3b8b85014e523a42eb4ab6c180b062b0f3d24b454cd2fc"
+      "sha256": "ad8a811b9386b413b2cdbdaa0be2160df7a14ba77ac589527996a9eb7e36245b"
     },
     {
       "path": "catalog/lazy.js",
-      "bytes": 5710,
-      "sha256": "47fb9f784f51a780de7a6343fc7493893e5a6f716120cdd3988d8ec3c7c6b1e9"
+      "bytes": 5782,
+      "sha256": "f52033a17b5a666c0fcc8cba835b98ffcdaf6d49c8370c5c7a6aa30ffb933961"
     },
     {
       "path": "catalog/matching.js",
@@ -3686,13 +3721,13 @@
     },
     {
       "path": "catalog/registry-data.js",
-      "bytes": 1838698,
-      "sha256": "fa4a821832f676baceca3aadf16db2f9e4ff42ad879c3d745bc09793cf23469c"
+      "bytes": 1879542,
+      "sha256": "fc380d9c92157744cca13d26446ecebfed1c1f3c18f938cca82cdcabc01d96dd"
     },
     {
       "path": "catalog/registry.json",
-      "bytes": 4589150,
-      "sha256": "740c89d2006a50745fee7b66dce510438e2fb878b36ea95eb3af2834b088b92b"
+      "bytes": 4710401,
+      "sha256": "d7e1f9c1771e575c7668d8f4b0aaf0a56c09506c9f770bd63609ad9f63ea2d88"
     },
     {
       "path": "catalog/related-preview.js",
@@ -4040,6 +4075,166 @@
       "sha256": "ffc0df4176baf0e4d451b3ba112e6f174ad29e3cae2e1c9e98a1e2321ebbd910"
     },
     {
+      "path": "catalog/remotion/intake-20261226/colony/cage.js",
+      "bytes": 19920,
+      "sha256": "367b7fc1dabce1f57eb6698b99c9bec4f4b24664da6ea4a76e5510bb602b380a"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/catalog.js",
+      "bytes": 501,
+      "sha256": "53e145db159df3d96248a9bc74a835bbbf6d5a0d8eb842d84c94869217e19530"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/field.js",
+      "bytes": 7670,
+      "sha256": "98af2c534a4c9d02ad2e794326d5da5694de3e9b6fe464d4e19e8d8f7959dd4c"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/grid.js",
+      "bytes": 2610,
+      "sha256": "abff23e21e3531a7f60965b392b5567c4b4c53dda3c940ca142022fa6494b714"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/index.jsx",
+      "bytes": 736,
+      "sha256": "4a2f6437010b88ad08b45a44658e013cbeef6c54007b375bb97b80a260b8a12e"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/ink.js",
+      "bytes": 50464,
+      "sha256": "0c51a94ade9f2337a9ae99813a0858f88ead4e7164757b0f7b13f3d3b9db15d9"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/knot.js",
+      "bytes": 3383,
+      "sha256": "a0071ac50df64a39cf51172d1da9ee8f4a7d48f57329e42eaa696b5223202ecd"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/loop.js",
+      "bytes": 4426,
+      "sha256": "2bc7cc429e170224c5c22a8da1ca7e5d1db763c3d66e7a2d560821ca2eadcf7e"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/march.js",
+      "bytes": 1381,
+      "sha256": "8e7480cbabafdd8bbb89f84b2a8fa3f14682315388953ba89e24155930853a59"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/math.js",
+      "bytes": 362,
+      "sha256": "a7b582c9e90c26d71b2f741dc9a12b8df01ad5eed58389b3fc2cc0cecf611885"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/painter.js",
+      "bytes": 2103,
+      "sha256": "97ad1b2391311407c8e5b58524f1215b7364e492845bdaf90f54558abfec7a04"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/roads.js",
+      "bytes": 1985,
+      "sha256": "85091073461c55566f0e432b111c6f3641d08a0a779afede7d4c94552172b57d"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/routes.js",
+      "bytes": 49386,
+      "sha256": "71bfcb2d2bb7538286448c1c03247d799038b0dcabb68931d50904efe8999730"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/sampling.js",
+      "bytes": 13703,
+      "sha256": "5ededea832493732c561bf89aeee5a7abf16b72569797c81308c9e4cd70700b6"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/sensors.js",
+      "bytes": 8318,
+      "sha256": "db4c31bb60bebe668342680cc690709f7e03261c123d165d936d3d18cb8c74f5"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/specs.js",
+      "bytes": 2341,
+      "sha256": "5b34b10a412b8b09eefcaa3216e36bcd50f13b9c018cd36aa5a75f8df1d17051"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/vortex.js",
+      "bytes": 5039,
+      "sha256": "3579773586d71be7e56b27c6b3b043143cce13f8550720bfcc774f92152269bc"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/colony/words.js",
+      "bytes": 6795,
+      "sha256": "a38e6b0680f8349d533cd37a834fc74d1a35a34d8cf53b1301ea33b2d886c1e1"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/component.jsx",
+      "bytes": 1707,
+      "sha256": "a19eb98987b95ab4a9d767bafcdce0aae801d76b7a4bcd7a4fab846a7dc6d9c0"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/grains/catalog.js",
+      "bytes": 291,
+      "sha256": "8efeb8799eb810afe14b1fa577d537fa0c5d3ae9dd37ad4e98d3090e789aefef"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/grains/grid.js",
+      "bytes": 5450,
+      "sha256": "b21f8a8e7409588f517f3ce3fcdbcecddd8a7d168d36b29285153e44b847d5b0"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/grains/index.jsx",
+      "bytes": 451,
+      "sha256": "e179357155930f4a2dd8d6b4d8a0b83c03c99ebb52262d25fabd9f65f23df724"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/grains/land.js",
+      "bytes": 3670,
+      "sha256": "6ede97bf0dbf872eb5d5eeed8ef4103f01d3772a1dea458ea52320df50b23757"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/grains/liquid.js",
+      "bytes": 5405,
+      "sha256": "37ba15bc287edb6ad8aa66890273b5172b037ec2d518a5e5fdf76666ad3c4a99"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/grains/optics.js",
+      "bytes": 9362,
+      "sha256": "cbb3053360fcd69ad74d6aadf63b61253297ce4adf5a7f9c01877609de2a28da"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/grains/painter.js",
+      "bytes": 1997,
+      "sha256": "1e17f64af7eaa21b6126c3f5a52fc2136daf66d3d178445291d7d8c9e4108bde"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/grains/sand.js",
+      "bytes": 7081,
+      "sha256": "7733b7e342074669b0de81ff8c698a8d7039a16d83eae7984a30839919f984b0"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/grains/specs.js",
+      "bytes": 1083,
+      "sha256": "3e789d3a4f818ca2457babbe8c706ad34e30cc7d8285f93b0d3ca2d497670782"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/grains/timeline.js",
+      "bytes": 1674,
+      "sha256": "b633fd1907f427deff55259e1b881a1146e7b3763750cc4161a688fc629cd455"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/grains/view.js",
+      "bytes": 1195,
+      "sha256": "d06a74c8f28a2c9028c7171ebcbd824d67baa5ed845d4285296d7ef798a7ef48"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/grains/water.js",
+      "bytes": 6123,
+      "sha256": "3988c0c4d17c900b210df612a88a38a31998490d50d9dd177726c05dfc0edd6c"
+    },
+    {
+      "path": "catalog/remotion/intake-20261226/stage.js",
+      "bytes": 1545,
+      "sha256": "ba5f6027b68cdef747718498c9d9372b438e0d5a504dd12ec9c5847494686af1"
+    },
+    {
       "path": "catalog/remotion/knowledge-video/catalog.js",
       "bytes": 2535,
       "sha256": "2870443f2ded3d703032a4d8463c24eea01e0b14056128e185a060a1e08c01ac"
@@ -4291,8 +4486,8 @@
     },
     {
       "path": "catalog/remotion-sources.js",
-      "bytes": 4382961,
-      "sha256": "4cab9b1ba58945d2d83e70d5fb85d0981e2d52f7766c71e926369adedab014dd"
+      "bytes": 4632573,
+      "sha256": "2461e9859b64b3bcad3fc57ec8124fcac0d554813b468139b0ea30484b007729"
     },
     {
       "path": "catalog/runtime.js",
@@ -4306,8 +4501,8 @@
     },
     {
       "path": "catalog/source-han-sans.css",
-      "bytes": 151083,
-      "sha256": "d7b7167e00b9fe80773bca81701616e7b42e507a85b1f6156694ac55ac5883ab"
+      "bytes": 151764,
+      "sha256": "1f9204d10ad62edc12b0bc491dc9c525265d9d156782c4117174308fc861f1c6"
     },
     {
       "path": "catalog/thumbnails.js",

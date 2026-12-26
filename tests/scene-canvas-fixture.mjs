@@ -1,5 +1,9 @@
 // 仅记录迁入原作的二维绘图调用。不是浏览器像素或视觉验收的替代品。
 import assert from 'node:assert/strict';
+import {AsyncLocalStorage} from 'node:async_hooks';
+// 字体、图片就绪后的第一次绘制也会建立离屏画布。异步调用只继承自己的记录器。
+const recording = new AsyncLocalStorage();
+export const recordScene = (w, work) => recording.run(w,work);
 export function installSceneCanvas(w){
  const prior=w.HTMLCanvasElement.prototype.getContext,contexts=new WeakMap();
  // jsdom 不计算容器字体单位；按下方固定的660像素星月画板提供原字号。
@@ -13,6 +17,7 @@ export function installSceneCanvas(w){
  w.Path2D=class {constructor(path){this.path=path;} };
  for(const k of ['moveTo','lineTo','bezierCurveTo','quadraticCurveTo','arc','ellipse','rect','roundRect','closePath','addPath'])w.Path2D.prototype[k]=function(...args){finite(args);};
  w.HTMLCanvasElement.prototype.getContext=function(type){
+  if(type==='2d' && recording.getStore()===w) this.dataset.sceneSource='original';
   if(type!=='2d'||this.dataset.sceneSource!=='original')return prior.call(this,type);
   if(contexts.has(this))return contexts.get(this);
   const canvas=this,state={canvas,draws:0,globalAlpha:1,globalCompositeOperation:'source-over',lineWidth:1,fillStyle:'#000',strokeStyle:'#000',font:'10px sans-serif',stack:[]};

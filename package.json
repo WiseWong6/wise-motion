@@ -1,6 +1,6 @@
 {
   "name": "wise-motion",
-  "version": "0.1.24",
+  "version": "0.1.25",
   "description": "理解动作需求，匹配动效参考，交付源码与接入说明",
   "license": "Apache-2.0",
   "engines": {
@@ -12,7 +12,7 @@
     "check:fonts": "python3 scripts/build-fonts.py --check",
     "release:package": "node scripts/publish-release.mjs",
     "test:files": "node --test --test-concurrency=4",
-    "test:ci": "npm run check && npm run test:files -- tests/release-workflow.test.mjs tests/package-install.test.mjs tests/asset-install.test.mjs tests/asset-download.test.mjs tests/matching.test.mjs tests/global-search.test.mjs tests/source-delivery.test.mjs && npm run check:remotion",
+    "test:ci": "npm run check && npm run test:files -- tests/release-workflow.test.mjs tests/package-install.test.mjs tests/asset-install.test.mjs tests/asset-download.test.mjs tests/matching.test.mjs tests/global-search.test.mjs tests/source-delivery.test.mjs tests/intake-20261226.test.mjs && npm run check:remotion",
     "build:history": "node scripts/build-history.mjs",
     "check:history": "node scripts/build-history.mjs --check",
     "test": "npm run check && npm run check:history && npm run test:files -- tests/*.test.mjs",

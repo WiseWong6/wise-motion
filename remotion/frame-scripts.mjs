@@ -115,6 +115,8 @@ export const FRAME_SCRIPTS = Object.freeze([
   "catalog/effects/intake-20261203-boids-field-data.js",
   "catalog/effects/intake-20261203-boids-research-data.js",
   "catalog/effects/intake-20261203-boids-images.js",
-  "catalog/effects/intake-20261203-boids.js"
+  "catalog/effects/intake-20261203-boids.js",
+  "catalog/effects/intake-20261226-colony.js",
+  "catalog/effects/intake-20261226-grains.js"
 
 ]);

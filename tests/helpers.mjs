@@ -8,12 +8,11 @@ import {installCodex6skillFixture} from './intake-20261203-codex6skill-fixture.m
 import {installInferenceFixture} from './intake-20261203-inference-fixture.mjs';
 import {installAiCostlyFixture} from './intake-20261203-ai-costly-fixture.mjs';
 import {installBoidsFixture} from './intake-20261203-boids-fixture.mjs';
+import {installIntakeFixture} from './intake-20261226-fixture.mjs';
 import {historyTestData} from './history-fixture.mjs';
 import {resolveEffect} from '../remotion/clock.mjs';
-// 画布类批次的画布交给上面的绘图调用记录器。目录页环境在 app.js 之前装；不加载目录页的环境也要装本批的，
-// 否则逐条检查时这些批次画不出画布。知识库视频那一批在 JSDOM 里还缺 SVG 路径测量，沿用原状，只在目录页环境装。
-const canvasFixtures = [installKnowledgeVideoFixture, installCodex6skillFixture, installInferenceFixture, installAiCostlyFixture, installBoidsFixture];
-const standaloneFixtures = canvasFixtures.slice(1);
+// 画布类批次统一交给绘图调用记录器。目录页和独立样例使用同样的绘图能力。
+const canvasFixtures = [installKnowledgeVideoFixture, installCodex6skillFixture, installInferenceFixture, installAiCostlyFixture, installBoidsFixture, installIntakeFixture];
 export const data = JSON.parse(await readFile(new URL('../catalog/registry.json', import.meta.url), 'utf8'));
 // 已获准替换默认动作时，旧画面与内容槽的回归检查显式选择保留示例。
 export function legacyDefinition(effect) {
@@ -121,7 +120,7 @@ export async function environment(withApp = false, options = {}) {
     w.eval(await readFile(new URL('../' + file, import.meta.url), 'utf8'));
     if(file==='catalog/history-data.js'&&options.historyFixture)w.MotionHistory=historyTestData();
   }
-  if (!withApp) for (const install of standaloneFixtures) install(w, data);
+  if (!withApp) for (const install of canvasFixtures) install(w, data);
   // 原作画面对照显式选择静帧；默认环境完整保留正式页面的自动播放。
   // 使用真正的播放条暂停与定位，不替换播放器，也不改变系统偏好。
   if (withApp && options.staticPreview) {
